@@ -1109,3 +1109,14 @@ wiki/
 | [khazix-architecture-entropy-reduction-goal-prompt](/md/wiki/sources/khazix-architecture-entropy-reduction-goal-prompt) | 数字生命卡兹克：/goal 架构降熵重构提示词——七项工程属性、十二步治理循环与 Deletion Test | X/Twitter |
 | [svwang-make-big-money-three-filters](/md/wiki/sources/svwang-make-big-money-three-filters) | 硅谷王川：赚大钱的三重筛选——有钱人 × 真困扰的问题 × 有价值的解决方案 | X/Twitter |
 | [wealthy-problem-solution-triad](/md/wiki/patterns/wealthy-problem-solution-triad) | 赚钱方向三重筛选：给有钱人 → 解决真困扰的问题 → 提供真正有价值的解决方案，三道筛子依次过滤 | X/Twitter |
+| [uber-evals-one-million-agent-skills](/md/wiki/sources/uber-evals-one-million-agent-skills) | Uber Engineering：Uber 如何每月评测 100 万次 Agent Skill 调用——5000+ 技能生态的分级治理、确定性断言与 LLM-as-a-Judge | Uber Blog |
+| [meow-orca-multi-agent-orchestration-architecture](/md/wiki/sources/meow-orca-multi-agent-orchestration-architecture) | meow：Orca 多 Agent 编排架构图解——Coordinator 拆解、Run 收件箱绑定与跨主机任务结算 | X/Twitter |
+| [gauri-rag-pipeline-eight-layers-architecture](/md/wiki/sources/gauri-rag-pipeline-eight-layers-architecture) | Gauri Tripathi：现代企业级 RAG Pipeline 八层架构全景解析 | X/Twitter |
+| [xicilion-software-complexity-and-config-evolution-law](/md/wiki/sources/xicilion-software-complexity-and-config-evolution-law) | 响马：软件复杂性与配置演进法则——配置必死，终成语言与组件 | X/Twitter |
+| [tw93-silicon-employee-mac-mini-m6-hiring-report](/md/wiki/sources/tw93-silicon-employee-mac-mini-m6-hiring-report) | Tw93：硅基员工入职报告与 ROI 测算——Mac mini M6、每日 4.2 元与独立开发者多机矩阵 | X/Twitter |
+| [antivo-dsh-subagent-dispatch-and-control-decoupling](/md/wiki/sources/antivo-dsh-subagent-dispatch-and-control-decoupling) | 纳米AI：DeepSeek Harness 子 Agent 派发与控制解耦设计——tool-subagent 与通用遥控句柄 | X/Twitter |
+| [norax-energy-attention-low-cost-theft](/md/wiki/sources/norax-energy-attention-low-cost-theft) | Nora X：能量与注意力防御——为什么允许别人用极小的成本夺走你最大的资产？ | X/Twitter |
+| [norax-21-to-29-years-old-life-checklist](/md/wiki/sources/norax-21-to-29-years-old-life-checklist) | Nora X：21 到 29 岁的关键人生清单——从技能聚焦、自控力到自我构建的 12 条准则 | X/Twitter |
+| [enterprise-skill-three-tier-governance](/md/wiki/patterns/enterprise-skill-three-tier-governance) | 企业级 Agent Skill 三级治理架构：Always-on / Core / Domain 分层、双模评测与 Papercuts 修复机制 | Uber 架构提炼 |
+| [software-config-language-evolution-law](/md/wiki/patterns/software-config-language-evolution-law) | 软件配置演进定律：静态配置的表达力极限与向通用脚本语言的收敛 | 响马推文提炼 |
+| [silicon-employee-roi-and-device-matrix](/md/wiki/patterns/silicon-employee-roi-and-device-matrix) | 硅基员工硬件矩阵与边际成本模型：4.2 元日租金下的超级个体微型公司形态 | Tw93 报告提炼 |

@@ -4,6 +4,39 @@ date: "2026-05-29"
 source: "llm-wiki"
 ---
 
+## [2026-11-28] ingest: X 推文与技术长文 8 篇（Uber 百万级 Skill 评测 / Orca 编排 / RAG 八层流水线 / 配置演进法则 / Tw93 硅基员工 / DSH 子 Agent / 能量与人生清单）
+
+- 来源：
+  - `https://x.com/UberEng/status/2125008806249930999`（Uber Engineering 官方技术博客）
+  - `https://x.com/meow2149/status/2126570504559689870`（meow：Orca 多 Agent 编排架构）
+  - `https://x.com/GauriTripa94282/status/2126360962274123888`（Gauri Tripathi：8-layer RAG Pipeline Architecture）
+  - `https://x.com/xicilion/status/2126152281750131025`（响马：软件复杂性与配置演进法则）
+  - `https://x.com/HiTw93/status/2126663404723323269`（Tw93：硅基员工入职报告与 HC 申请）
+  - `https://x.com/antiAIvo/status/2126595533733331448`（纳米AI：DeepSeek Harness 子 Agent 派发与控制解耦）
+  - `https://x.com/NoraX2026/status/2125935189406978519`（Nora X：能量与注意力防御发问）
+  - `https://x.com/NoraX2026/status/2126549364416053288`（Nora X：21-29 岁人生清单 12 条准则）
+- 归档 8 篇原始文献至 `sources/`：
+  - `sources/uber-evals-one-million-agent-skills.md`
+  - `sources/meow-orca-multi-agent-orchestration-architecture.md`
+  - `sources/gauri-rag-pipeline-eight-layers-architecture.md`
+  - `sources/xicilion-software-complexity-and-config-evolution-law.md`
+  - `sources/tw93-silicon-employee-mac-mini-m6-hiring-report.md`
+  - `sources/antivo-dsh-subagent-dispatch-and-control-decoupling.md`
+  - `sources/norax-energy-attention-low-cost-theft.md`
+  - `sources/norax-21-to-29-years-old-life-checklist.md`
+- 配图本地化：全部采用 WebP 压缩且体积控制在 265KB 以内（远低于 450KB 阈值）：
+  - `images/uber-evals-one-million-agent-skills/001.webp` (41KB)
+  - `images/meow-orca-multi-agent-orchestration-architecture/001.webp` (144KB)
+  - `images/gauri-rag-pipeline-eight-layers-architecture/001.webp` (75KB)
+  - `images/tw93-silicon-employee-mac-mini-m6-hiring-report/001.webp` (260KB)
+  - `images/antivo-dsh-subagent-dispatch-and-control-decoupling/001.webp` (53KB)
+  - `images/norax-21-to-29-years-old-life-checklist/001.webp` (101KB)
+- 提炼知识模式页至 `patterns/`：
+  - `patterns/enterprise-skill-three-tier-governance.md`（企业级 Agent Skill 三级治理架构：Always-on / Core / Domain 分层、双模评测与 Papercuts 修复机制）
+  - `patterns/software-config-language-evolution-law.md`（软件配置演进定律：静态配置的表达力极限与向通用脚本语言的收敛）
+  - `patterns/silicon-employee-roi-and-device-matrix.md`（硅基员工硬件矩阵与边际成本模型：4.2 元日租金下的超级个体微型公司形态）
+- 更新统计：`sources/index.md` 原始来源篇数增至 524 篇；`index.md` 追加 11 条导航行；完成全量前置合规 Hook 校验。
+
 ## [2026-11-11] ingest: 郑天·关于 DeepSeek 的 SuperAgent，以及我们的实践（Flock 协同空间 / Sessionless / Quest 责任状）
 
 - 来源：`https://mp.weixin.qq.com/s/AI3cr067LM5vw2GKvmY6kQ`（微信公众号：郑天 / 《Alibaba Cloud AI Agent Handbook》）
