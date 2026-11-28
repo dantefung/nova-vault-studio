@@ -1106,3 +1106,6 @@ wiki/
 | [yangyi-high-cognition-poor-choose-too-much](/md/wiki/sources/yangyi-high-cognition-poor-choose-too-much) | Yangyi：高认知穷人——选择太多、看不上朴实机会 | X/Twitter |
 | [zachary-ai-frontend-design-rules](/md/wiki/sources/zachary-ai-frontend-design-rules) | Zachary：让 AI 写出干净界面的前端规范——5 模块 + 完整文件 | X/Twitter |
 | [liuxiaopai-orca-worktree-first](/md/wiki/sources/liuxiaopai-orca-worktree-first) | 刘小排：一个人管几十个 AI 程序员之二——Worktree 是一等公民，Orca 是当前最优解 | 微信公众号 |
+| [khazix-architecture-entropy-reduction-goal-prompt](/md/wiki/sources/khazix-architecture-entropy-reduction-goal-prompt) | 数字生命卡兹克：/goal 架构降熵重构提示词——七项工程属性、十二步治理循环与 Deletion Test | X/Twitter |
+| [svwang-make-big-money-three-filters](/md/wiki/sources/svwang-make-big-money-three-filters) | 硅谷王川：赚大钱的三重筛选——有钱人 × 真困扰的问题 × 有价值的解决方案 | X/Twitter |
+| [wealthy-problem-solution-triad](/md/wiki/patterns/wealthy-problem-solution-triad) | 赚钱方向三重筛选：给有钱人 → 解决真困扰的问题 → 提供真正有价值的解决方案，三道筛子依次过滤 | X/Twitter |

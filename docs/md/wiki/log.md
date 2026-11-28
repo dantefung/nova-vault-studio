@@ -5434,3 +5434,10 @@ source: "llm-wiki"
 
 - `sources/liuxiaopai-orca-worktree-first.md` —— 7 月那篇的续集。痛点：Claude Code / Codex / OpenCode 自动建 Worktree，一个项目默默攒了 37 个隐藏僵尸目录，界面根本看不清。核心解法：Orca 把 Worktree 做成一等公民，一级导航定死「机器 → 项目 → Worktree」，对话降级成 Worktree 里的标签页；切过去就是整套独立现场（专属目录/独立分支/多 Agent/终端分屏/行级 Diff 批注/内置浏览器预览），干完一键提 PR 清理现场。两大惊喜：Orca Bots（11/19 上线）用自有订阅跑 24 小时后台任务、接 Slack/Linear/GitHub、SOUL.md/MEMORY.md 明文可改、卡点集中到 Needs you；手机端国内普通网络下飞快，替掉大半 UU 远程。MIT 开源免费、通吃 34+ CLI Agent。两个坑：用 orca.yaml 共享依赖 + .worktreeinclude 同步 .env 防硬盘爆；Worktree 只隔离代码文件、不隔离网络/SSH 密钥/线上环境变量，生产项目关掉默认跳过权限。
 - 处理：8 张配图本地化（3 张 GIF 按规矩提首帧转 PNG）；H2 压平段重建；排版规范化；检查全过、wikilink 0 悬空；sources 计数 513→514。
+
+## [2026-11-28] ingest: X 推文 2 条（架构降熵 /goal 提示词 / 赚大钱三重筛选）
+
+- `sources/khazix-architecture-entropy-reduction-goal-prompt.md` —— 数字生命卡兹克公开的 /goal 架构降熵重构提示词。核心思想是「假设今天是产品诞生的第一天且已知全部真实需求」，先定义理想形态再用安全渐进可验证的重构收敛；七项工程属性（Single Source of Truth / Canonical Implementation / Deep Modules / 高内聚低耦合 / 变更局部性 / Deletion over Accumulation / Enforceable Architecture）+ 12 个治理对象检查清单 + 十二步收敛循环 + Deletion Test + 八条验收标准 + 四条禁止项；要求在隔离 Git worktree 中执行、每批改进独立 commit、维护进度文件与架构决策记录。
+- `sources/svwang-make-big-money-three-filters.md` —— 硅谷王川：赚大钱的三重筛选——给有钱人的 × 某个比较困扰的问题 × 提供有价值的解决方案，分别挡掉「没有支付能力」「伪需求自嗨」「无壁垒搬运」三类失败。
+- `patterns/wealthy-problem-solution-triad.md` —— 从三重筛选提炼的方向选择层框架：与四层筛选（行动漏斗）、认知天花板、时代赔率公式、AI 商业七层（交付升级）的分工对照表。
+- 处理：无短链；日期按 snowflake 反算；检查全过、wikilink 0 悬空；sources 计数 514→516。
