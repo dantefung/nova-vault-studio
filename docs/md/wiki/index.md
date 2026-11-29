@@ -2251,3 +2251,9 @@ wiki/
 | [zhibin-energy-management-early-sleep-dense-execution](/md/wiki/sources/zhibin-energy-management-early-sleep-dense-execution) | Robin：30 岁通过大量早睡与密集做事理顺混乱生活——精力管理、睡眠觉醒与拿回白天的掌控感 | X/Twitter |
 | [mashiro-perpay-personal-developer-payment-system](/md/wiki/sources/mashiro-perpay-personal-developer-payment-system) | 娜美知识库：PerPay 开源个人开发者收款系统——免挂机监听与免商户签约的支付宝自动化方案 | X/Twitter |
 | [tieshou-execute-and-build-instead-of-learning](/md/wiki/sources/tieshou-execute-and-build-instead-of-learning) | 铁手：去执行，去构建，而不是去学——耶鲁双语演讲与打破虚假进步感 | X/Twitter |
+| [weiyu-human-nature-unwritten-rules-social-survival](/md/wiki/sources/weiyu-human-nature-unwritten-rules-social-survival) | 动物园园长：人性的潜规则——25 条成年人社会的底层真相与生存社交法则 | X/Twitter |
+| [shelly-dropping-professionalism-for-business-tiktok-ai](/md/wiki/sources/shelly-dropping-professionalism-for-business-tiktok-ai) | Shelly：专业能力越强越需要放下专业——AI 视频 TikTok 带货的商业认知与成本控制 | X/Twitter |
+| [adou-minimalist-life-25-rules-energy-management](/md/wiki/sources/adou-minimalist-life-25-rules-energy-management) | 0x阿豆：极简生活的 25 条建议——高频耐用品投资、念头精简与超级个体能量管理 | X/Twitter |
+| [chunxiang-earning-inflection-points-and-stable-execution](/md/wiki/sources/chunxiang-earning-inflection-points-and-stable-execution) | 赵纯想：赚钱折线的拐点与支撑力——无心之举的运气敬畏与稳定可控的执行力 | X/Twitter |
+| [jimohuoshan-xianyu-three-open-source-automation-tools](/md/wiki/sources/jimohuoshan-xianyu-three-open-source-automation-tools) | 寂寞火山：闲鱼网店自动化躺赚三件套——商品监控、AI 客服与多账号管理开源工具链 | X/Twitter |
+| [goocarlos-product-definition-division-constraint-space](/md/wiki/sources/goocarlos-product-definition-division-constraint-space) | Luyu Zhang：做产品本质上是一道除法题——组合是乘法，约束是除法与产品的定义空间 | X/Twitter |

@@ -4,6 +4,28 @@ date: "2026-05-29"
 source: "llm-wiki"
 ---
 
+## [2026-11-29] ingest: X 观察与商业思考 6 篇（动物园园长潜规则 / Shelly 放下专业 / 0x阿豆极简生活 / 赵纯想拐点执行力 / 寂寞火山闲鱼三件套 / Luyu Zhang 产品除法题）
+
+- 来源：
+  - `https://x.com/weiyux2021/status/2126940725208313924`（动物园园长：人性的潜规则与成年人生存社交法则）
+  - `https://x.com/shellywangcat/status/2126271195607949439`（Shelly：专业能力越强越需要放下专业与 TikTok AI 带货商业认知）
+  - `https://x.com/0xadou/status/2126658140955717841`（0x阿豆：极简生活的 25 条建议与高频耐用品投资）
+  - `https://x.com/chunxiangai/status/2126604760510030276`（赵纯想：赚钱折线的拐点与稳定可控的执行力）
+  - `https://x.com/jimohuoshan/status/2126584996492362105`（寂寞火山：闲鱼网店自动化三件套开源工具链）
+  - `https://x.com/goocarlos/status/2126920429545906390`（Luyu Zhang：做产品本质上是一道除法题）
+- 归档 6 篇深度思考长文至 `sources/`：
+  - `sources/weiyu-human-nature-unwritten-rules-social-survival.md`
+  - `sources/shelly-dropping-professionalism-for-business-tiktok-ai.md`
+  - `sources/adou-minimalist-life-25-rules-energy-management.md`
+  - `sources/chunxiang-earning-inflection-points-and-stable-execution.md`
+  - `sources/jimohuoshan-xianyu-three-open-source-automation-tools.md`
+  - `sources/goocarlos-product-definition-division-constraint-space.md`
+- 配图本地化：
+  - `images/jimohuoshan-xianyu-three-open-source-automation-tools/001.webp` (47KB)
+  - `images/goocarlos-product-definition-division-constraint-space/001.webp` (198KB)
+  所有图片经高质量 WebP 压缩，单图体积严格控制在 450KB 规范以内。
+- 关联索引：更新 `sources/index.md` 计数至 540 篇，同步更新 `docs/md/wiki/index.md`，构建完善双向 wikilinks。
+
 ## [2026-11-28] ingest: X 推文 8 篇（海拉鲁编程客 / meow 记忆系统 / qiwihui pstack / Stanley 跨境柔性供应链 / 姜同学手机矩阵 / Robin 早睡密集做事 / 娜美 PerPay 个人支付 / 铁手耶鲁双语构建）
 
 - 来源：
