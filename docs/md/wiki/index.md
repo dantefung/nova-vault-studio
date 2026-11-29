@@ -2243,3 +2243,11 @@ wiki/
 | [silicon-employee-roi-and-device-matrix](/md/wiki/patterns/silicon-employee-roi-and-device-matrix) | 硅基员工硬件矩阵与边际成本模型：4.2 元日租金下的超级个体微型公司形态 | Tw93 报告提炼 |
 | [solllin-captae-open-source-video-downloader](/md/wiki/sources/solllin-captae-open-source-video-downloader) | Sol：Captae 开源全能视频下载器——全平台无损抓取、离线文稿检索、本地素材库与 Agent 一键接入 | X/Twitter |
 | [chainepic-leaving-state-enterprise-building-own-boat](/md/wiki/sources/chainepic-leaving-state-enterprise-building-own-boat) | Roland：央企离职一年记与「末日造船」法则——体制退潮、成年人的不表态保护与超级个体造船论 | X/Twitter |
+| [hylarucoder-architecture-refactoring-prompt-tips](/md/wiki/sources/hylarucoder-architecture-refactoring-prompt-tips) | 海拉鲁编程客：卡兹克架构降熵提示词实战心法——分支淘金、Trade-off 裁决与勿剧烈搅动屎山 | X/Twitter |
+| [meow-agent-long-term-memory-system-architecture](/md/wiki/sources/meow-agent-long-term-memory-system-architecture) | meow：Agent 长期记忆系统完整设计指南——九大模块、分层递进与本地优先架构 | X/Twitter |
+| [qiwihui-gemini-neon-pstack-engineering-practice](/md/wiki/sources/qiwihui-gemini-neon-pstack-engineering-practice) | qiwihui：Gemini Neon 结合 pstack 工程方法实战——24 小时 43 次有效 PR 的极限生产力 | X/Twitter |
+| [stanley-cross-border-influencer-flexible-supply-chain](/md/wiki/sources/stanley-cross-border-influencer-flexible-supply-chain) | Stanley：95 后姑娘转行跨境年利百万的切入点——为海外腰尾部网红做「中国柔性供应链管家」 | X/Twitter |
+| [songbnc-phone-matrix-ai-tiktok-bulk-delivery](/md/wiki/sources/songbnc-phone-matrix-ai-tiktok-bulk-delivery) | 姜同学：单人单机 40 台手机矩阵与 AI 批量 TikTok 带货极简堆量学 | X/Twitter |
+| [zhibin-energy-management-early-sleep-dense-execution](/md/wiki/sources/zhibin-energy-management-early-sleep-dense-execution) | Robin：30 岁通过大量早睡与密集做事理顺混乱生活——精力管理、睡眠觉醒与拿回白天的掌控感 | X/Twitter |
+| [mashiro-perpay-personal-developer-payment-system](/md/wiki/sources/mashiro-perpay-personal-developer-payment-system) | 娜美知识库：PerPay 开源个人开发者收款系统——免挂机监听与免商户签约的支付宝自动化方案 | X/Twitter |
+| [tieshou-execute-and-build-instead-of-learning](/md/wiki/sources/tieshou-execute-and-build-instead-of-learning) | 铁手：去执行，去构建，而不是去学——耶鲁双语演讲与打破虚假进步感 | X/Twitter |

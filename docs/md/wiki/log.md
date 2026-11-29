@@ -1,4 +1,38 @@
 ---
+title: "Wiki Log"
+date: "2026-05-29"
+source: "llm-wiki"
+---
+
+## [2026-11-28] ingest: X 推文 8 篇（海拉鲁编程客 / meow 记忆系统 / qiwihui pstack / Stanley 跨境柔性供应链 / 姜同学手机矩阵 / Robin 早睡密集做事 / 娜美 PerPay 个人支付 / 铁手耶鲁双语构建）
+
+- 来源：
+  - `https://x.com/hylarucoder/status/2126566152314978733`（海拉鲁编程客：卡兹克架构降熵提示词实战复盘与四个避坑心法）
+  - `https://x.com/meow2149/status/2126748351265968611`（meow：Agent 长期记忆系统完整设计指南与九大核心模块）
+  - `https://x.com/qiwihuix/status/2126305208015974450`（qiwihui：Gemini Neon 结合 poteto pstack 工程方法 24 小时 43 次有效 PR）
+  - `https://x.com/Stanleysobest/status/2126703704216842444`（Stanley：95 后姑娘转行跨境年利百万——给海外腰尾部网红做中国柔性供应链管家）
+  - `https://x.com/songbnc/status/2126349775574630528`（姜同学：单人单机 40 台手机矩阵与 AI 批量 TikTok 带货极简堆量学）
+  - `https://x.com/Zhibin992/status/2126501508032102713`（Robin：30 岁通过大量早睡与密集做事理顺混乱生活——精力管理与拿回白天的掌控感）
+  - `https://x.com/fhwofjow51260/status/2126649234875371568`（娜美知识库：PerPay 开源个人开发者收款系统——免挂机监听与免商户签约）
+  - `https://x.com/0427SMtieshou/status/2126615269242270098`（铁手：去执行，去构建，而不是去学——耶鲁双语演讲精读）
+- 归档 8 篇原始文献至 `sources/`：
+  - `sources/hylarucoder-architecture-refactoring-prompt-tips.md`
+  - `sources/meow-agent-long-term-memory-system-architecture.md`
+  - `sources/qiwihui-gemini-neon-pstack-engineering-practice.md`
+  - `sources/stanley-cross-border-influencer-flexible-supply-chain.md`
+  - `sources/songbnc-phone-matrix-ai-tiktok-bulk-delivery.md`
+  - `sources/zhibin-energy-management-early-sleep-dense-execution.md`
+  - `sources/mashiro-perpay-personal-developer-payment-system.md`
+  - `sources/tieshou-execute-and-build-instead-of-learning.md`
+- 配图本地化：
+  - `images/hylarucoder-architecture-refactoring-prompt-tips/001.webp` (219KB)
+  - `images/meow-agent-long-term-memory-system-architecture/001.webp` (227KB)
+  - `images/songbnc-phone-matrix-ai-tiktok-bulk-delivery/001.webp` (264KB)
+  - `images/mashiro-perpay-personal-developer-payment-system/001.webp` (105KB), `002.webp` (62KB)
+  - `images/tieshou-execute-and-build-instead-of-learning/001.webp` ~ `008.webp` (90KB~183KB)
+  所有图片经高质量 WebP 压缩，单图体积严格控制在 450KB 规范以内。
+- 关联索引：更新 `sources/index.md` 计数至 534 篇，同步更新 `docs/md/wiki/index.md`，构建完善双向 wikilinks。
+
 ## [2026-11-28] ingest: X 推文 2 篇（Sol Captae 开源视频下载器 / Roland 央企离职造船论）
 
 - 来源：
@@ -18,8 +52,6 @@ date: "2026-05-29"
 source: "llm-wiki"
 
 ---
-
-
 
 ## [2026-11-28] ingest: X 推文与技术长文 8 篇（Uber 百万级 Skill 评测 / Orca 编排 / RAG 八层流水线 / 配置演进法则 / Tw93 硅基员工 / DSH 子 Agent / 能量与人生清单）
 
@@ -85,8 +117,6 @@ source: "llm-wiki"
 
 - 更新统计：`sources/index.md` 原始来源篇数增至 524 篇；`index.md` 追加 11 条导航行；完成全量前置合规 Hook 校验。
 
-
-
 ## [2026-11-11] ingest: 郑天·关于 DeepSeek 的 SuperAgent，以及我们的实践（Flock 协同空间 / Sessionless / Quest 责任状）
 
 
@@ -105,8 +135,6 @@ source: "llm-wiki"
 
 - 内容摘要：深度解构 DeepSeek SuperAgent 双层架构（Router/Worker）与 1.6 万行开源原型的五个核心架构判断（模型提议程序裁决、先记账再动手 Outbox、外部文本永远只是数据、主动能力灰度化、人的优先级最高），结合阿里协同空间 Flock 踩坑复盘，详述 Channel 隔离与跨边界通信、Sessionless 会话耗材化、Quest 责任状生命周期、动态 DAG 任务自长出机制、Quest 链上下文链式召回、以及 MDC 统一文件空间设计，指明 Agent 架构正在高度收敛并全面回归经典分布式系统工程。
 
-
-
 ## [2026-11-11] ingest: Claude 的 4 层记忆是如何设计的？（Anthropic Agent Memory 四层架构 + Dreaming 离线纠错）
 
 
@@ -124,8 +152,6 @@ source: "llm-wiki"
   - **模式页**：`patterns/dreaming-offline-memory-repair`（离线纠错三步法：回看→列出冲突与依据→写候选版→重跑→采用）、`patterns/memory-ab-regression-test`（三组对照实验 + 先验答案再看工具调用的观察顺序）
 
 - 内容摘要：解读 Anthropic《The components of agent memory》四层记忆架构——分层是“检索时机”的分层而非“重要性”分层；只有会话记录是证据，笔记/Wiki 都是二手结论；Dreaming 作为离线计算负责纠错但不自动采用（Dreams API 写新库、不切库）；评测中 Stainless 35 万文件 25 题，Wiki+搜索把评分项满足率推到 61%、每题省约 2 万 token，但建 Wiki 本身用了 128 个会话；自建 Agent 落地三步——带出处的任务笔记、索引接入启动上下文、三种对照实验验证记忆是否真的帮上忙。
-
-
 
 ## [2026-11-10] ingest: 33 篇「稍后读」X/Twitter 队列第四批（Pi 书单 / Agent 时代 Debug / 循环工程 / GEO 长尾 / 出海选品 / AI 视频 Bot / 宏观研究 Skill / 全自媒体 Skill 等）+ 归档「产品体验走查」社区提示词
 
@@ -201,8 +227,6 @@ source: "llm-wiki"
 
 - 索引更新：`index.md` 追加 33 行
 
-
-
 ## [2026-11-09] ingest: 15 篇「稍后读」X/Twitter 队列第三批（SEO 修旧页 / 穷人思维 35 条 / 老站 SEO ROI / 赚钱 20 条 / Pinky 手机操控 / Super-agent / 蚂蚁痕迹协作 / SEO 与 GEO / Grok Bot 团队 15 项目 / 组件库 / agent-desktop / Chrome 插件外链 / 管理 Agent / Addy Osmani 管理十二条）
 
 
@@ -244,8 +268,6 @@ source: "llm-wiki"
 - 去广告处理：删除 Pinky 文末「欢迎加入 Discord 一起讨论」引流话术（项目本身与 Discord 链接作为开源项目资源保留）。
 
 - 索引更新：`index.md` 追加 15 行
-
-
 
 ## [2026-11-09] ingest: 14 篇「稍后读」X/Twitter 队列大批量归档 + 收录 arch-diagram-skill 资源
 
@@ -289,8 +311,6 @@ source: "llm-wiki"
 
 - 索引更新：`index.md` 追加 14 行
 
-
-
 ## [2026-11-06] ingest: Michael Levan《AI Agent 如何安全运行在 Kubernetes 上？——从沙箱隔离到 kagent 实战》
 
 
@@ -319,8 +339,6 @@ source: "llm-wiki"
 
 - 索引更新：`index.md` 追加 1 行
 
-
-
 ## [2026-11-06] ingest: 3 篇 X/Twitter 长文（穷忙思维 vs 贵生意 / A8 大佬 18 条 / GSC 模拟器看数据 6 件事）
 
 
@@ -344,8 +362,6 @@ source: "llm-wiki"
   3. **GSC 数据解读 6 件事**：平均排名是按曝光次数加权（100 人看第 50 名 + 1 人看第 3 名，真实值约 49.5 而非简单平均 26.5）；排第 9 与排第 11 的差别在于能否进入精选摘要、是否被折叠；每周 15 分钟把 GSC 切成 5 块看；用曲线认出自己的阶段并记住 3 个警报；建立「动作日志」表把操作与数据变化对齐；90 天地图而非按月份定截止日期；并附 4 条铁律（不碰大词、不买黑帽外链、不追页面数量、2 个月没数据别放弃）。文中百分比与天数均为模拟器设定，Google 从未公布。
 
 - 索引更新：`index.md` 追加 3 行
-
-
 
 ## [2026-11-06] ingest: Joker《SEOer 容易陷入的“数据指标”困惑》（英文 SEO 实战派成都线下分享会演讲稿）
 
@@ -379,8 +395,6 @@ source: "llm-wiki"
 
 - 索引更新：`index.md` 追加 1 行
 
-
-
 ## [2026-11-06] ingest: 澎湃王侯《【TK-POD】副业项目：逻辑概述（视频口播稿）》
 
 
@@ -407,8 +421,6 @@ source: "llm-wiki"
 
 - 索引更新：`index.md` 追加 1 行
 
-
-
 ## [2026-11-06] ingest: Eian（@EianLu）《Claude Code/Codex + Seedance AI 视频——从一个想法到成片的全流程》
 
 
@@ -427,8 +439,6 @@ source: "llm-wiki"
 
 - 索引更新：`index.md` 追加 1 行
 
-
-
 ## [2026-11-06] ingest: 3 篇 X/Twitter 长文（Grok Bot 扒选题挖评论需求 / 找词-代码-外链三线工作流 / 手写迷你 Cordis 再学 DSH）
 
 
@@ -446,8 +456,6 @@ source: "llm-wiki"
 - 索引更新：`index.md` 追加 3 行
 
 - 查重跳过：`https://x.com/FanShifu/status/2117601715147141360`（范师傅 Grok Bot 800 新站监控）此前已归档为 `sources/fanshifu-grok-bot-800-new-sites-monitoring-workflow.md`，本次不重复收录
-
-
 
 ## [2026-11-06] ingest: 6 篇 X/Twitter 长文（超级智能构建提示词 / 3 天出海建站 / 小红书 Agent 选品 / dim 事件时间线 harness / 工具站 SEO 焚诀 / X 长文 Skill 开源）
 
@@ -477,8 +485,6 @@ source: "llm-wiki"
 
 - 索引更新：`index.md` 追加 6 行
 
-
-
 ## [2026-11-05] ingest: MomoAI 两篇 GPT Images 2.6 玩法长文
 
 
@@ -507,8 +513,6 @@ source: "llm-wiki"
 
 - 未提炼知识页（两篇同作者同日发布、互为补充，已在 sources 层交叉 `related`）
 
-
-
 ## [2026-11-05] ingest: 一灰灰 blog《统一下载中心的收口思路》
 
 
@@ -518,8 +522,6 @@ source: "llm-wiki"
 - 归档至 `sources/yihuihui-unified-export-download-center.md`：多业务系统统一导出——SQL 下发 + 回调补全；数据归属权在业务、执行控制权上收平台；双向契约 SDK / 动态 SQL 引擎 / CAS 调度 / 四层一致性防线 / 补全双方案 / 元数据与 Excel 模板双模式；横向对比配置化直连、API 拉取、OFFSET vs 游标、轮询 vs 消息等取舍
 
 - 配图本地化 12 张（`images/unified-export-download-center/`）：005.png 压缩为 jpg（809KB→115KB）；webp 误扩展名改为 jpg；去重前言粘连块与引用重复
-
-
 
 ## [2026-11-05] ingest: 唐成《评论区说 ASR+TTS 300ms 不可能》+ AI 资源 voice-pipeline-mvp
 
@@ -532,8 +534,6 @@ source: "llm-wiki"
 - 配图本地化 10 张（`images/voice-pipeline-asr-tts-300ms/`），去重评论区截图重复块，删除 emoji 残留图
 
 - AI 编程资源增补：`ai-programming-resources.md` ← `voice-pipeline-mvp`
-
-
 
 ## [2026-11-05] ingest: 2 篇 X 长文（Ankole Agent OS / Grok Bot 目录站外链自动化）
 
@@ -548,8 +548,6 @@ source: "llm-wiki"
   2. `sources/intentplex-grok-bot-directory-backlink-automation.md`（Wyong @intentplex，102 行，0 图）：综合 sitin/SagaSu/爱出海实践，用 Grok Bot 云电脑+原生邮箱+Routine 批量提交免费目录外链；素材包/禁写清单/跟踪表/日报，质量优先、每天约 5 站
 
 - 交叉引用：`concepts/harness-engineering`、`sources/agentscope-2.0-harnessagent-os-architecture`、`sources/sagasu-grok-bot-automated-backlink-submission-4000-sites`、`sources/sopilot-400-directories-submission-platform`、`sources/lzj-grok-bot-beginner-guide`
-
-
 
 ## [2026-11-04] ingest: 得物技术《多 Agent 架构的三次反转》
 
@@ -566,8 +564,6 @@ source: "llm-wiki"
 - 去广告处理：删除「往期回顾」文章列表、关注/点赞转发话术、扫码引流段与二维码；保留作者署名（文 / 微辣帝）与版权声明
 
 - 验证：5 个 pre-commit 钩子全部退出码 0；11 处图片引用全部命中实际文件；内部链接目标存在；`npm run build` 通过
-
-
 
 ## [2026-11-04] ingest: 小张《JetBrains 终于出手了！开源 AI IDE ThinkRail——以后写代码，可能真不需要人盯着了》
 
@@ -590,10 +586,6 @@ source: "llm-wiki"
   6. **AI Coding 下半场**：开发工具围绕需求表达、任务编排、并行执行、质量验证、持续演进五要素展开——Agent 负责执行、规范负责约束、Git 负责隔离、测试负责验证、人负责决策。
 
   7. **边界认知**：暂不能替代成熟企业研发体系，测试覆盖、权限控制、跨模块依赖与团队治理仍需额外建设。
-
-
-
-
 
 ## [2026-11-04] ingest: 何明璐（人月聊 IT）《从本体论到本体建模-如何构建可生成可推理的业务语义规范》
 
@@ -618,10 +610,6 @@ source: "llm-wiki"
   7. **数据分析与知识库重构**：确定性计算 + 语义锚定 + 开放推理；超越纯向量 RAG，本体层前置规划查询、后置因果逻辑校验。
 
   8. **落地边界**：算法不可固定、容忍一定置信度、需溯因推理的场景；弥合翻译、表达与适应三大鸿沟。
-
-
-
-
 
 ## [2026-11-04] ingest: 12 篇「稍后读」X/Twitter 队列第八批（让 AI 说人话 / 推特一人发售 / 操盘手底层逻辑 / Reddit 留链种子用户 / 配不上的工作 / 设计界 Personal Agent / YouTube 极简火柴人 / 内容为何无客户 / 公众号贴图搞钱 / AI 漫剧实测 / 个人 IP 与 Codex 宠物 / 掌控 Codex 对话节奏）
 
@@ -655,10 +643,6 @@ source: "llm-wiki"
 
   12. `sources/niko-controlling-codex-dialogue-rhythm-interrupt-queue-branch.md`（Niko 爱学习 @ai_super_niko，269 行，11 图）：掌控 Codex 对话节奏——打断、排队、引导和分叉。
 
-
-
-
-
 ## [2026-11-04] ingest: 12 篇「稍后读」X/Twitter 队列第七批（创业百问百答 / Dan Koe Human 3.0 / X 运营入门 / Oh My X 插件 / GitHub 搞钱 6 大开源项目 / Paul Graham 时间与金钱 / 红鸦图文复刻 / AI Native 迈向 Stage 8 / Grok Bot 4000 外链 / Wise 港卡搞定 Stripe / FDE 内容交付 SOP / AI 美女变现 10 法）
 
 
@@ -690,10 +674,6 @@ source: "llm-wiki"
   11. `sources/liangzhu-fde-in-action-01-automated-local-content-delivery-sop.md`（良竹 @liangzhu_AI，837 行，16 图）：掌控 AI·FDE 实战 01｜万字实操 SOP——搭建本地自动内容交付流水线。
 
   12. `sources/threeai-10-ways-to-monetize-ai-beauty-content-china-cases.md`（三个三 @3three_AI，266 行，12 图）：从国内真实案例看，把 AI 美女变成钱的 10 种方法。
-
-
-
-
 
 ## [2026-11-04] ingest: 12 篇「稍后读」X/Twitter 队列第六批（Opus 5.5 起号 / 自动被动收入网站 / 个人 IP 三字真经 / 10 个 SEO 外链交易平台 / Reddit 分层运营 / 生财有术观察 / 独立开发工作流 / Lauren Tan 放手 Agent / Grok Bot 10 步指令 / AI 视频视听语言中册 / Reddit 评论大于发帖 / 个人建站 60+ UI 清单）
 
@@ -727,10 +707,6 @@ source: "llm-wiki"
 
   12. `sources/pamela-build-personal-website-from-scratch-60-ui-checklist.md`（PamelaAI·H @pamelaaaaa1218，498 行，3 图）：从 0 搭建个人网站——8 大类 60+ UI 设计必备清单。
 
-
-
-
-
 ## [2026-11-04] ingest: 12 篇「稍后读」X/Twitter 队列第五批（流量上升词流水线 / 开源 GSC 看板 / ChatGPT Intelligent UI / Qwen-Image 本地部署 / 理解 AI 输出 / 语音一键双平台内容 / 公众号日更 10 个 Skill / 美卡转运回国 / 出海 SEO 教程 / 大马税号申请 / CF 域名邮箱 / 美国云居民扫盲）
 
 
@@ -763,10 +739,6 @@ source: "llm-wiki"
 
   12. `sources/wlzh-us-cloud-resident-ssn-ein-address-phone-guide.md`（M. @wlzh，159 行，5 图）：人在国内，却有美国税号、美国地址和美国手机号——美国云居民扫盲。
 
-
-
-
-
 ## [2026-11-04] ingest: 「从零构建 Agent」系列补齐第 4 篇（Function Calling），全系列 12/12 完结
 
 
@@ -784,8 +756,6 @@ source: "llm-wiki"
 - 验证：12 个源码块与 CSDN 镜像素材逐字比对全等；5 个 pre-commit 钩子全部退出码 0；图片引用与内部链接全部命中
 
 - 状态：**「从零构建 Agent」系列 12 篇现已全部归档**（1–12 无缺口）
-
-
 
 ## [2026-11-04] ingest: 「从零构建 Agent」系列第 8、12 篇补采（代码块完整度修复）
 
@@ -808,8 +778,6 @@ source: "llm-wiki"
 - 验证：11 篇源码块与原文素材逐字比对 **116/116 全等**（仅 1 处冗余 markdown 转义规范化）；5 个 pre-commit 钩子全部退出码 0；图片引用与内部链接全部命中；`npm run build` 通过（232s）
 
 - 说明：系列第 4 篇仍未提供
-
-
 
 ## [2026-11-04] ingest: 「从零构建 Agent」系列补全 9 篇（从码农到工匠 / ZeroAgent）
 
@@ -857,8 +825,6 @@ source: "llm-wiki"
 
 - 内容摘要：本批次补齐 ZeroAgent 系列的完整技术主线——从技术选型、大模型交互、Agent Loop，到 MCP 工具协议、Skills 渐进式披露、Session 持久化、SubAgent 委派、Model 管理与 Extension 扩展，形成一条从「Agent Loop 原型」到「可扩展运行时」的完整演进链路
 
-
-
 ## [2026-11-04] ingest: 12 篇「稍后读」X/Twitter 队列第四批（AI Native 时代工作方式 / 开源 Cloudflare 架构 / AI 工具全景与选型 / Grok Bot 接入微信 / GPT Image 2 套利 / 丝袜材质提示词 Skill / Codex 自媒体 20 个 Skill / 公众号贴图 110 万阅读 / 1 万美金美股投资 / 17 套知识付费提示词 / 网盘与剪映 SVIP 带货 / 小红书 0 粉变现闭环）
 
 
@@ -890,8 +856,6 @@ source: "llm-wiki"
   11. `sources/yhslgg-jianying-baidunetdisk-svip-short-video-and-live-ecommerce-sop.md`（老杨啊 @yhslgg，505 行，17 图）：剪映/百度网盘 SVIP 年卡会员短视频&直播带货 0~1 保姆级教程。
 
   12. `sources/yooee-xiaohongshu-zero-followers-monetization-blueprint.md`（Yooee @Yooeec3，333 行，3 图）：妈妈教程｜像亲妈一样手把手教你 0 粉新号在小红书完成「流量→收钱」闭环。
-
-
 
 ## [2026-11-04] ingest: 12 篇「稍后读」X/Twitter 队列第三批（空气炸锅 Reddit 与 GEO 增长 / Holon 架构思考 / 宝玉 AI 原生思维 / GitHub 终极教程 / 育儿第一性原理 / Stripe 进阶指南 / 出海月入 3000 刀 / AI 工具站 SEO 清单 / 推广渠道找需求 / 百万存款生存清单 / 个体户注册合规 / Claude 订阅指南）
 
@@ -925,8 +889,6 @@ source: "llm-wiki"
 
   12. `sources/wquguru-claude-subscription-complete-guide-from-scratch.md`（WquGuru @wquguru，167 行，3 图）：普通人的 Claude 订阅方案（从 0 到 1 完整版，含支付和身份认证）。
 
-
-
 ## [2026-11-04] ingest: 11 篇「稍后读」X/Twitter 队列第二批（麦肯锡风格提示词 / 找已有人付钱的 App 点子 / GitHub 信息差 8 法 / 12 台 iPhone 8 增长机房 / IP 系统底层架构 / 古风武侠英语剧 / 108 万播放 AI 长视频 / 出海选品优先 / 零基础 AI 入门 / 万里汇海外地址证明 / WorkBuddy 汇报 PPT）
 
 
@@ -956,8 +918,6 @@ source: "llm-wiki"
   10. `sources/kk-ai-notes-opc-wanlihui-overseas-address-proof.md`（KK 的 AI 笔记 @ainotes_KK，159 行，3 图）：OPC 出海必备工具——万里汇获取海外地址证明完整教程。
 
   11. `sources/adrian-workbuddy-boss-friendly-ppt.md`（Adrian Punk @AdrianPunk115，197 行，12 图）：用 WorkBuddy 做老板爱看的 PPT——结论先行的向上汇报叙事结构。
-
-
 
 ## [2026-11-04] ingest: 12 篇「稍后读」队列清库长文（Tw93 走在前面 / Grok Bot 自媒体全流程 / Claude Code 项目级记忆 / 简历部署个人站 / AI Agent 速通 / Vibe Marketing 中译 / 心流已死 / 全球收款 / 5 个开源 OSINT 工具 / 躺赚体系 / AI 课程网站 / Pi Session Control）
 
@@ -991,8 +951,6 @@ source: "llm-wiki"
 
   12. `sources/riverai-pi-session-control-cross-agent-messaging.md`（RiverAi7z @RiverAi7z，47 行）：Pi 的 Session Control——用本机 Unix Socket 让不同终端的 Coding Agent 互相发消息与等待完成。
 
-
-
 ## [2026-11-04] ingest: 3 篇 TODO 历史队列长文（FDE 岗位辨别 / 清迈大学语言班申请 / GPT Live 免费口语外教）
 
 
@@ -1007,8 +965,6 @@ source: "llm-wiki"
 
   3. `sources/adrian-punk-gpt-live-free-speaking-tutor-guide.md`（Adrian Punk @AdrianPunk115，289 行，4 图）：一年省下 2 万块口语课｜GPT Live 实测——英语外教可以下岗了：详细测算外教课与各类冲刺班的成本对照，给出面向零基础、留学备考与职场人群的保姆级 AI 实时语音口语自学教程。
 
-
-
 ## [2026-11-04] ingest: 3 篇公众号长文（kaitox 本地 Markdown 转 X 长文工具链 / 空格 LibTV 100+ Skill 文章转视频 PPT / 卡兹克 6 个 Prompt 心法）
 
 
@@ -1022,8 +978,6 @@ source: "llm-wiki"
   2. `sources/libtv-agent-100-skills-article-to-video.md`（空格丶，146 行，10 图）：做了个 Skill，把任何文章都变成视频版 PPT：实测 LibTV Agent 100+ 一线从业者沉淀 Skill（复古 FPV 广告、游戏实机 PV、古典武侠美学导演、无厘头喜剧、精品女频短剧一键成片），并自研 B-roll 素材生成 Skill 把文章拆为 9 个逻辑图分镜合成 55 秒动效视频，沉淀「白底黑线手绘逻辑图」个人视觉语言。
 
   3. `sources/khazix-6-prompt-mindset-techniques.md`（数字生命卡兹克，190 行，11 图）：分享 6 个平时我最常用的 Prompt 心法：让 AI 选定角色后再回答、苏格拉底式 95% 置信追问、与 AI 辩论对抗谄媚效应、让 AI 提前预演失败、反向提示倒推提示词、以及「洗脚城大爷 + 专业人群」双层解释法，每条附可抄用模板与真实场景。
-
-
 
 ## [2026-11-04] ingest: 8 篇 TODO 队列清库长文（联盟营销 / awesome-seedance 463 视频 Skill / Codex 内容生产 / X 起号万字指南 / 推特起号焚诀 / AI 角色一致性 / AI 游戏 20 天赚 2.3 万 / pi-matt-implement-flow）
 
@@ -1049,8 +1003,6 @@ source: "llm-wiki"
 
   8. `sources/stephan-pi-matt-implement-flow-open-source.md`（Stephan @Stephan_Talk，81 行，1 图）：一条命令落地 Matt 工作流——开源 pi-matt-implement-flow：直击多 Ticket 场景的上下文爆炸、人工盯盘心累与裁判运动员合一三大工程化痛点。
 
-
-
 ## [2026-11-04] ingest: 5 篇出海做站/AI 视频号/SuperAgent 实践/Onboarding 与对抗式 CR 实战（虹安 18 天 10 站热梗出单 / clanhj 视频号中老年赛道 / 空谷 LobeHub 工单唤醒实践 / 孟奇 Onboarding 6 大反模式 / gKev1n 对抗式 Review 死穴）
 
 
@@ -1068,8 +1020,6 @@ source: "llm-wiki"
   4. `sources/daqi-worst-6-onboarding-antipatterns.md`（Mengqi Pei @daqi029，36 行）：我见过最糟糕的 Onboarding 新手引导 6 种反模式：用户还没尝到甜头，你先让他干活（一进门强迫注册、填长问卷、先绑卡开试用、连续弹多屏功能介绍 Next、冷启动空白页、繁琐配置）；指出 Onboarding 的核心是迅速让用户看到 Aha 时刻。
 
   5. `sources/gkevin-adversarial-subagent-code-review-pitfalls-and-formal-verification.md`（gKev1n @GKev1n，42 行）：别再沉迷让 Sub-agent 互相 Review 代码了——对抗式审查的三大死穴与实测形式化验证转向：结合 xAI 工程师 lauren（@poteto）缩减 pstack interrogate 技能的判断，直指静态 AI 互审的没苦硬吃钻牛角尖、过度设计违背 YAGNI、高昂推理 Token 盲猜逻辑三大缺陷，倡导将算力转向实测验证与形式化证明。
-
-
 
 ## [2026-11-04] ingest: 5 篇架构/AI Agent/金融基础设施/硬件 DMA 与系统管理深度长文（卡兹克 1 年 Agent 实践复盘 / 支付通道系统 / DMA Engine 全景 / 孤独大脑 LifeOS / Java Agent 与 Arthas）
 
@@ -1089,8 +1039,6 @@ source: "llm-wiki"
 
   5. `sources/java-agent-instrumentation-guide.md`（终码一生，146 行，5 图）：手把手教你实现一个 Java Agent——从 Instrumentation、Attach 到 Arthas Trace 底层原理：对比侵入式耗时打点的弊端，详解 JVM `Instrumentation` 核心接口、`premain` 启动前静态加载与 `agentmain` 运行时动态 Attach（VirtualMachine 跨进程通信），并深入剖析阿里开源 Arthas `trace` 命令如何借助 ByteKit 注解与 ASM 动态生成拦截器重写字节码。
 
-
-
 ## [2026-11-04] ingest: 1 篇卡兹克 Agent 自动化系统开源长文（数字生命卡兹克：折腾 1 年的 Agent-Autoloop 开源架构全景拆解）
 
 
@@ -1100,8 +1048,6 @@ source: "llm-wiki"
 - 归档列表：
 
   1. `sources/khazix-agent-autoloop-open-source-architecture.md`（数字生命卡兹克，170 行，7 图）：开源我这折腾了 1 年的「Agent 自动化系统」Agent-Autoloop（附极简内核与插件架构）：借鉴 Pi 与 DeepSeek Harness 哲学，打造 1600 行零依赖内核（冷启动 88ms、空闲 60MB RSS）；四向解耦事件、Agent、通道与 CI 交付插件；落地挂起零消耗、事件溯源、指令数据分离、跳数熔断四大防翻车工程机制；详解 6 个日常自动化实战模板与团队“虚实中台”落地成果。
-
-
 
 ## [2026-11-04] ingest: 1 篇哥飞 SEO 实战教程（导航站与工具站内页排名：学维基百科做词条页、分类页与密集内链网）
 
@@ -1113,8 +1059,6 @@ source: "llm-wiki"
 
   1. `sources/gefei-seo-directory-inner-pages-wikipedia-structure.md`（我是哥飞，125 行，1 图）：导航站内页拿不到排名？学维基百科做词条页和分类页：以维基百科 DeepSeek 词条为模板，深度拆解单工具词条多 H2 讲透、正文密集语义内链、See Also 推荐与多维度分类标签、分类列表页自身捕获聚合搜索排名，以及单功能衍生多 Landing Page 的 SEO 架构方法论。
 
-
-
 ## [2026-11-04] ingest: 1 篇 Agent 自动化闭环实战长文（若飞：自产自销——如何让 Agent 自己写自己查？基于 CI Doctor 与自主修复）
 
 
@@ -1124,8 +1068,6 @@ source: "llm-wiki"
 - 归档列表：
 
   1. `sources/ruofei-agent-self-write-and-self-inspect-ci-doctor.md`（若飞，172 行，4 图）：自产自销——如何让 Agent 自己写自己查？（CI Doctor 闭环与自主修复）：分析 Vibe Coding 开发者频繁人工贴日志和催进展的痛点，结合 GitHub 开源 CI Doctor 与 gh-aw #14295→#14313 真实落地案例，拆解失败事件监听、精确回传本次提交上下文、边界值用例自动修复、任务异步挂起等闭环设计，并确立规则冲突立即停机请示与告警去重降噪的人机协作边界。
-
-
 
 ## [2026-11-03] ingest: 2 篇出海监控与 GEO 实战长文（范师傅 Grok Bot 监控 800+ 新站与 130 信源 / Geektao 哥飞 GEO 谷歌与 ChatGPT 双流量五步法）
 
@@ -1139,8 +1081,6 @@ source: "llm-wiki"
 
   2. `sources/geektao-geo-google-and-chatgpt-traffic-step-by-step-guide.md`（Geektao @geektao0319，192 行，8 图）：照着哥飞的方法做 GEO——让网站同时拿到谷歌和 ChatGPT 流量：核心认知「谷歌吃教程，ChatGPT 吃工具」，拆解放行 AI 爬虫与部署 llms.txt、哥飞三步法反推用户自然提问、打造首屏免翻页直接可用的表单工具页、GA4 配置 AI Assistants 渠道归因、以及每 1-2 周对话复查优化闭环。
 
-
-
 ## [2026-11-03] ingest: 1 篇商业变现与心理账户实战长文（澎湃王侯：给人换个理由花钱——普通人切入 ToB 生意的 8 大路径）
 
 
@@ -1150,8 +1090,6 @@ source: "llm-wiki"
 - 归档列表：
 
   1. `sources/pengpai-wanghou-psychological-accounts-to-b-monetization.md`（澎湃王侯，152 行，3 图）：赚钱不难——给人换个理由花钱（心理账户迁移与普通人做 ToB 生意的 8 种路径）：把产品从个体的消费支出升级为企业的投资资产，详解技能重构、脑洞升级、数字生产力工具外包、同城信息日报、自媒体赋能、掮客中介、周边供货、体力信息差等 8 条具体商业化通路。
-
-
 
 ## [2026-11-03] ingest: 1 篇从零构建 Agent 系列长文（从码农到工匠：ZeroAgent 长期 Memory 管理与 Hindsight 跨 Session 认知实践）
 
@@ -1163,8 +1101,6 @@ source: "llm-wiki"
 
   1. `sources/zeroagent-12-longterm-memory-management.md`（从码农到工匠，192 行，2 图）：从零构建 Agent（十二）——长期 Memory 管理：深入剖析 Hermes Agent 四层记忆架构（精简层、FTS5 全文搜索、Memory Provider、Skill），为 ZeroAgent 增加统一 MemoryProvider 接口与 Extension 生命周期钩子，利用开源 Hindsight（Documents / Memory Units / Entities / Memory Links）实现跨 Session 的长期记忆。
 
-
-
 ## [2026-11-03] ingest: 1 篇微信公众号 SEO 外链工具指南（taoWithSaaS 利用 Bing 站长工具免费批量导出竞品外链）
 
 
@@ -1174,8 +1110,6 @@ source: "llm-wiki"
 - 归档列表：
 
   1. `sources/taowithsaas-bing-webmaster-free-competitor-backlinks-export.md`（taoWithSaaS，68 行，6 图）：免费导出竞品所有外链的一种方法——利用微软 Bing 站长工具（Bing Webmaster Tools）Backlinks 功能免费分析与一键 CSV 导出竞品反向链接。
-
-
 
 ## [2026-11-03] ingest: 17 篇 AI 工程与自媒体实战长文（Claude Code 团队六层 CR 规范 / 陈成 Mayoi 极速编辑器 / 米开朗基杨 FastGPT 社群客服 / 想风 Telegram 终极指南 / 卡尔豆包工作录制回放 / Kyrie 短剧商业账本 / 乐博士 21 天公众号等）
 
@@ -1219,8 +1153,6 @@ source: "llm-wiki"
 
   17. `sources/shanyanggm-digital-nomad-freelancer-monetization-tracks-manifesto.md`（山羊赚钱笔记 @shanyanggm，22 行）：你难道就没幻想过？数百个自媒体与数字游民变现赛道全景清单。
 
-
-
 ## [2026-11-03] ingest: 13 篇 AI 运营/多 Agent 编排/小红书虚拟资产/公众号贴图与自媒体商业化实战长文（铜匠 Orca ADE / Ryan Muse 贴图与长文两篇 / Stanley 贴图与汽水音乐两篇 / 裴同学小红书虚拟 AI PPT / Jessi Cao 小红书万字指南等）
 
 
@@ -1254,8 +1186,6 @@ source: "llm-wiki"
   12. `sources/mindfulreturn-wechatlongpic-skill.md`（MindfulReturn 身心修复局 @MindfulReturn，109 行，7 图）：把公众号做成长图——开源 wechatlongpic 解决长文卡死与排版难题（12 套精美主题）。
 
   13. `sources/stanley-soda-music-monetization-reality-check.md`（Stanley @Stanleysobest，318 行，1 图）：2026 最全搞钱项目测评——汽水音乐到底值不值得做？（四种变现路径深度拆解）。
-
-
 
 ## [2026-11-03] ingest: 16 篇出海/AI/知识管理/商业实战长文（卡兹克戴森球流水线 / Philipp Schmid Code Mode / SoPilot / 云天明 MD2DRAFT / Gk learn-from-materials / 壹新两篇 / 爱出海 Mika 等）
 
@@ -1319,8 +1249,6 @@ source: "llm-wiki"
 
 - **索引**：`wiki/index.md` 同步在「核心系统与架构」板块追加该概念页与摘要页链接。
 
-
-
 ## [2026-11-03] fix: 修复 Vercel 构建失败——裸 HTML 标签击穿 Vue 编译器 + 补装完整 pre-commit 钩子
 
 
@@ -1358,8 +1286,6 @@ source: "llm-wiki"
   - 本地 `npm run build`：`build complete in 232.78s`，通过。
 
 - **教训**：内容入库后，`.md` 的 HTML 标签合规必须由**本地钩子**兜住，不能指望 Vercel 构建当测试机——生产构建失败一次就意味着一次下线窗口。
-
-
 
 ## [2026-11-03] ingest: 49 篇 X 精选长文（小肥羊 GSC / cxuan Super-agent / Victor 在西雅图三篇 / 壹新二道贩子 / 上海小升初 SMK / rico Agent 设计系统 / 良竹两篇 / 太上老君口播 / InkOS 创作工作台 / 饭团需求利器 / KKKK 三篇 / 换装素材库 / 20 个动效 Skill / 小互 Super-agent 数据 / 龙心盐 1000 万账本 / 虹安出海站三种打法 / 左海两篇 Reddit 截流与挖需求 / 哥飞 MCP 重做产品 / 纳米 AI 三篇 / WquGuru 两篇 / 老杨 美女写真 SOP / 程序员 Left Super-agent / 飞鱼 Fly 纳瓦尔信息卡路里 / 爱出海 家宽 ISP 代理 / Unicorn Claude 设计规范 / Hytidel 小红书电商进阶 / 江夏尧 SuperAgent 架构反思 / myleaf phongent 群控 / Morry course2md / 黄小木 Mika 风控 / 胡二虎 Manus 增长与 Wigent 镜像 / Max Feng laperAi 编剧 / 陈大黄 GitHub+Zed+Hermes / Aliez Ren Claude Code 心法 / G 哥两篇 / 刘老板 Lauren 团队指南 / Leaf Yeah! 抖音水下商单 / awe0 前端布局术语）
 
@@ -1475,8 +1401,6 @@ source: "llm-wiki"
 
   - `wiki/index.md` 概念列表与原始来源列表同步追加所有条目。
 
-
-
 ## [2026-11-03] ingest: 1 篇微信公众号深度长文（增长黑客范冰：解读 dsh-superagent——主动型 Coding Agent 的工程常识与后厨美学）
 
 
@@ -1494,8 +1418,6 @@ source: "llm-wiki"
 - 去广告：删除「小广告：AI 写作工程学课程」段落、课程二维码图片与 `zerodaybook.mikecrm.com` 落地页链接
 
 - 索引：`wiki/index.md` 新增 1 行（来源标注「微信公众号」）
-
-
 
 ## [2026-11-03] ingest: 1 篇微信公众号实操长文（若飞：DeepSeek Super-agent 上手——从 GitHub Issue 到 PR）
 
@@ -1523,8 +1445,6 @@ source: "llm-wiki"
 
 - 索引：`wiki/index.md` 新增 1 行（来源标注「微信公众号」）
 
-
-
 ## [2026-11-02] ingest: 1 篇微信公众号长文（望宸：从长程 Agent 到 Super-agent，解锁更多场景）
 
 
@@ -1548,8 +1468,6 @@ source: "llm-wiki"
 - 关联页面：`sources/hermes-obsidian-knowledge-base`、`concepts/agentscope-harnessagent-declarative`、`concepts/agent-skill`
 
 - 索引：`wiki/index.md` 新增 1 行（来源标注「微信公众号」）
-
-
 
 ## [2026-11-02] ingest: 11 篇 X 精选实战长文（Tw93 Claude Code 半年总结 / 孙宇晨 4 小时访谈 / 微信小店全流程 / Hermes 第二大脑 / 闲鱼自动化客服 / X 14 天创作者收益 / TikTok Codex / 图文变现 2 篇 / 4 位数剪辑流 / 返利 CPS）
 
@@ -1591,8 +1509,6 @@ source: "llm-wiki"
 
 - 索引同步：`docs/md/wiki/index.md` 对应增加 11 篇条目（Agent 工程 2 条、出海工具与方法 2 条、AI 变现与套利 4 条、内容与工具工作流 3 条）
 
-
-
 ## [2026-11-02] ingest: 1 篇 X 长文（Aron 厚玉 AI 上升词自动发现与批量选题流水线）
 
 
@@ -1604,8 +1520,6 @@ source: "llm-wiki"
   1. `sources/aronhouyu-ai-rising-keyword-topic-pipeline.md`（Aron 厚玉 @aronhouyu，353 行，5 图）：把人工盯榜找选题换成自动化流水线——上升词与原始变体捕获、停用词与意图分类器过滤噪音并按同一用户任务聚类、两段硬约束提示词分别负责机会筛选与四张选题卡切角裂变、四阶段端到端架构（定时抓取入 SQLite → 规则引擎去噪 → 大模型出结构化卡片 → 推送飞书/Notion 看板），并给出种子词库贪多、负面舆情风控、12–48 小时内容真空期三条踩坑提醒
 
 - 排版处理：原文五个小节标题层级混乱（`## 一、`/`# 三、`/`# 四、`）统一为 H2 并去掉序号后的多余空格；两段提示词模板原本已在 markdown 代码围栏内，其中的双花括号占位符不会触发 Vue 插值检查
-
-
 
 ## [2026-11-02] ingest: 3 篇 X 长文（苍何 WeSight 多平台分发升级 / 北衡 Muse 小红书无人值守 / lumxss 创作者 Skill 清单）
 
@@ -1624,8 +1538,6 @@ source: "llm-wiki"
 - 排版处理：Muse 原文的 `01｜`–`10｜` 编号小节与「第 N 步」提升为 H2/H3；`项目 | 规格` 散装行重排成 Markdown 表格；TTS 命令、发布文案样例、目录树各进代码围栏
 
 - 去广告：删除苍何文末「一杯奶茶钱开启创作会员」付费引导、1024 观猹大会参展与「评论区聊聊」导流、两条「嵌入内容…未随分享发布」占位；删除 Muse 文末「评论区说说你卡在…」互动导流，保留「这套流程 2026 年 10 月 11 日真实跑通」事实陈述
-
-
 
 ## [2026-11-02] ingest: 3 篇 X 实战精选（冰河 Codex 画布终极版 / Today🦘 小红书运营完全指南 / 悉尼和稀泥 24 小时 0 成本 B 端获客）
 
@@ -1649,8 +1561,6 @@ source: "llm-wiki"
 
 - 索引同步：`docs/md/wiki/index.md` 对应增加 3 篇条目（工具与技能 1 条、内容与工具工作流 1 条、AI 变现与套利 1 条）
 
-
-
 ## [2026-11-02] ingest: 3 篇 X 创作者与电商实战（鱼总 X 收益完全指南 / 动物园园长 Claude 闲鱼电商 / 冰河排版 Skill V2.0）
 
 
@@ -1672,8 +1582,6 @@ source: "llm-wiki"
   - 执行 `normalize-typo.py` 盘古之白与标点规整
 
 - 索引同步：`docs/md/wiki/index.md` 对应增加 3 篇条目（出海工具与方法 1 条、AI 变现与套利 1 条、内容工作流 1 条）
-
-
 
 ## [2026-11-02] ingest: 2 篇 X 长文 + 1 篇微信公众号（普通人破局路线 / Codex+Obsidian 创作流 / 阿真 GrokBot 两个月分工）
 
@@ -1705,8 +1613,6 @@ source: "llm-wiki"
 
 - 索引同步：`docs/md/wiki/index.md` 对应增加 3 篇条目（AI 变现与套利 1 条、内容工作流 1 条、AI 产品与订阅 1 条）
 
-
-
 ## [2026-11-02] ingest: 3 篇 X 架构与工具精选（Addy Osmani 编排税 / 山景城小路 Super-agent 细读 / 柒晨小红书 12 款运营 Skill）
 
 
@@ -1724,8 +1630,6 @@ source: "llm-wiki"
 - 校验与规范：全部图片本地化，无远程图残留，无悬空 wikilink，通过所有 pre-commit 钩子
 
 - 索引同步：`docs/md/wiki/index.md` 对应增加 3 篇条目（Agent 工程 2 条、内容与工具工作流 1 条）
-
-
 
 ## [2026-11-02] ingest: 7 篇 X 精选长文 + 1 篇微信公众号（出海盈利小站 / Agent 自动化中台 / Grok Bot 出海 / Super-agent 细读 / AI 工作台服务 / 无限流数字人 / MJ 参照图库 / 强站带小站分析）
 
@@ -1767,8 +1671,6 @@ source: "llm-wiki"
 
 - 索引同步：`docs/md/wiki/index.md` 对应增加 8 篇条目至「出海工具与方法」、「Agent 工程」、「内容与工具工作流」三大分类
 
-
-
 ## [2026-11-02] 综合：Agent 沙箱三层模型——隔离边界 / 能力控制 / 策略治理（原创长文 + 概念页）
 
 
@@ -1804,8 +1706,6 @@ source: "llm-wiki"
 - 与既有知识的接口：护栏模式的「工具执行前必须存在模型无法绕过的决策点」在 L2 有了具体实现形态——Capability Broker，**决策点在 supervisor 手里而非模型上下文里**
 
 - 未新建 sources：本文为跨来源原创综合，未引入新的单一外部素材
-
-
 
 ## [2026-10-29] ingest: 刘军《Durable Agent 详解》——持久可恢复执行与 AgentCore Brain-Hands 分离
 
@@ -1855,8 +1755,6 @@ source: "llm-wiki"
 
 - 关联既有 `concepts/agentscope-harnessagent-declarative`、`concepts/agentscope-enterprise-platform`、`concepts/agentscope-layering`、`concepts/agentscope-governance`、`concepts/agentscope-managed-agents`、`concepts/harness-engineering`、`patterns/agent-runtime-safety-guardrails`、`sources/agentscope-2.0-harnessagent-os-architecture`、`columns/agentic-engineer/aliyun-agentcore-enterprise-architecture`
 
-
-
 ## [2026-10-29] 补齐：视频号历史人物故事赛道——精读摘要 + 概念页（闭合 story-studio 四层结构）
 
 
@@ -1884,8 +1782,6 @@ source: "llm-wiki"
 - `index.md` 同步：在「工具与技能」分类新增 2 行（概念页 + 精读摘要）
 
 - 未新增 sources：本次为纯 LLM 提炼层产出，未引入新外部素材，未新增图片
-
-
 
 ## [2026-10-29] ingest: 30 条 X 长文（新词出单复盘群像 / 出海收入复盘索引 / UGC 与 AI 内容流水线 / 独立开发者增长案例）
 
@@ -1973,8 +1869,6 @@ source: "llm-wiki"
 
   30. `https://x.com/wickedguro/status/2086788813301661865` → `sources/wickedguro-postiz-2m-arr-saas-not-dead-playbook.md`（191 行，2 图）：Postiz 突破 $2M ARR，而所有人都在说 SaaS 已死——从卖软件转向卖结果。作者运营 agentic 社媒排期工具 Postiz（可自动发帖到 30+ 平台），称其刚跨过 200 万美元 ARR，并公开 Stripe 证据链接，目标是 3 月做到 300 万美元 ARR。核心判断是 SaaS 没死、只是变难：vibe coding 让人人都能造软件，软件本身不再稀缺，所以不该卖 solution 而该卖 result（金钱、播放、客户）。
 
-
-
 ## [2026-10-29] ingest: 4 条 X 长文（GoMotion 纪录片产品复盘 / 数字人动作说明书 / WorkBuddy+LibTV 古人说唱 / Web Aloha 单页流量反查）
 
 
@@ -1995,8 +1889,6 @@ source: "llm-wiki"
 
 - 索引更新：`wiki/index.md`「工具与技能」表新增 4 行
 
-
-
 ## [2026-10-29] ingest: 1 条 X 长文（AdSense 发布商 ID 反查站群 OSINT）+ 1 条方法论提炼
 
 
@@ -2010,8 +1902,6 @@ source: "llm-wiki"
 - 方法论提炼：
 
   1. `patterns/adsense-publisher-id-site-cluster-discovery.md` — 补充了原理（ads.txt 记录格式与 IAB 行业标准背景）、边界风险表（ID 相同 ≠ 同一人、ads.txt 可能不公开、PublicWWW 付费、Similarweb 只给估算、单 ID 只覆盖一个收款账户）、以及与竞品调研四步法的分工（单站解剖 vs 站群维度）。
-
-
 
 ## [2026-10-29] ingest: 2 条 X 长文（小红书笔记 Skill 流水线 / Uncle Bob ub-mode 实测）+ 2 条方法论提炼 + 5 项 AI 编程资源
 
@@ -2034,8 +1924,6 @@ source: "llm-wiki"
 - 资源导航增补（`ai-programming-resources.md` 共 5 项）：`ub-mode`（Uncle Bob）、`crapper`、`dryer`、`mutator`、`uml-viewer`
 
 - 去广告与排版：删除裴同学文末「转发到 X 加微信免费领取 Skill」与学员引流话术；龙海文末作者署名保留职业信息、剥离「记得关注我 / 联系方式见主页」导流尾；盘古之白与全角标点全量规范化，4 个新文件 0 排版残留
-
-
 
 ## [2026-10-29] ingest: 13 条 X 长文（0 代码独立游戏复盘 / Grok Bot 交接小团队 / AI 自动内链 SEO / 5 个字幕工具 / DeepSeek DSH 部署）+ 4 条方法论提炼
 
@@ -2087,8 +1975,6 @@ source: "llm-wiki"
 
 - 内容缺口标注：Nenly 长文原文为 4/4 系列仅展开第 8、9 章，已在正文加 `::: info` 说明第 1–7 章位于前 3 篇
 
-
-
 ## [2026-10-29] ingest: 10 篇 X 精品长文（自媒体变现/选题雷达/获客方法论/AI 剪辑/婚礼视频定制/TrustMRR 出海大盘）+ 6 项 AI 编程资源
 
 
@@ -2133,8 +2019,6 @@ source: "llm-wiki"
 
 - 去广告与排版：删除各篇末尾关注、点赞、加群等引流话术，盘古之白中英文空格与标点全量规范化，10 篇新源文件 0 排版残留。
 
-
-
 ## [2026-10-29] ingest: 4 条 X 长文（Opus5.5 动画绘本 / 过审 Skill / 剪映 Skill 指南 / AI 视频 Top10）+ X 榜单资源
 
 
@@ -2162,8 +2046,6 @@ source: "llm-wiki"
 - 资源导航补交：`ai-programming-resources.md` 的「热点监控」分类新增 X 榜单（xbangdan.com）——中文区 X 博主数据门户 + X 榜单 MCP（999 元/年、每天 300 次查询、只读不碰账号），标注了付费属性
 
 - 关联既有 `concepts/ai-content-pipeline`、`sources/AI-Video竞品调研`、`sources/hypit-agent-video-workflow`、`sources/codex-video-production-skills`、`patterns/story-studio-video-pipeline`、`patterns/wechat-image-post-account-sop`
-
-
 
 ## [2026-10-29] ingest: 夏木 GROW《Story Studio》——全自动跑视频号带货的开源 Skill
 
@@ -2197,8 +2079,6 @@ source: "llm-wiki"
 
 - 关联既有 `concepts/ai-content-pipeline`、`sources/ai-book-short-video-pipeline`、`concepts/selfmedia-compound-model`、`sources/wechat-account-traffic-monetization`
 
-
-
 ## [2026-10-28] ingest: 小爷《Grok Bot 保姆级新手指南（上篇）》+ 配套封号警告
 
 
@@ -2212,8 +2092,6 @@ source: "llm-wiki"
 - 横向对照：与既有 `concepts/shared-weekly-pool.md`（四合一共用周池机制）互补——该概念页给出档位与用量倍数的 1×/4×/15×/50× 关系，本文补上「Free 与 Plus 不可用」「Plus 8 美元用不了 Grok Bot」这一最易买错的结论；与既有 `sources/yaohongan-grokbot-48-use-cases.md` 分工明确——那篇讲「能拿它做什么」，本文讲「第一步会不会卡住」
 
 - `index.md` 新增 2 条至「Agent 工程 (Agent Engineering)」。
-
-
 
 ## [2026-10-28] ingest: 弗里《AI 网站出海 5 天 1500 刀实战复盘》
 
@@ -2243,8 +2121,6 @@ source: "llm-wiki"
 
 - `index.md` 新增 1 条至「出海建站 (Overseas Website Building)」。
 
-
-
 ## [2026-10-28] ingest: 6 篇新内容（Higgsfield 大站拆解 / X 爆款写作引擎 / 哥飞 20 条建议 / CPC 选词 / 369 视频工具链 / 多智能体四难题）
 
 
@@ -2266,8 +2142,6 @@ source: "llm-wiki"
 - 图片本地化：新增 2 张至 `images/ai-robert-cpc-keyword-valuation/`（单图 140.3KB / 133.3KB）
 
 - `index.md` 新增 6 条：出海建站 3 条、Agent 工程 2 条、内容工作流 1 条
-
-
 
 ## [2026-10-28] ingest: 9 篇出海新词方法论与 GEO 实战长文（第二批 Grok Bot 抓取）
 
@@ -2301,8 +2175,6 @@ source: "llm-wiki"
 
 - `index.md` 新增 10 条：出海建站 9 条、商业模式 1 条。
 
-
-
 ## [2026-10-28] ingest: Grok Bot 抓取的 8 篇出海选词与变现长文 + 虹安 Grok Bot 48 用例图片本地化
 
 
@@ -2327,8 +2199,6 @@ source: "llm-wiki"
 
 - `index.md` 新增 6 条：出海建站 5 条、Agent 工程 1 条（Grok Bot 48 用例）。
 
-
-
 ## [2026-10-28] ingest: 蒋云何新词复盘 + 虹安找词雷达工作流
 
 
@@ -2344,8 +2214,6 @@ source: "llm-wiki"
 - 中文排版：两篇均通过盘古之白检查（中英文/中文与数字间距、全角半角标点、全角数字、重复标点、专有名词大小写），零问题。
 
 - `index.md` 新增 2 条至「出海建站 (Overseas Website Building)」；`read-later/index.md` 中该条目标记为已归档。
-
-
 
 ## [2026-10-28] ingest: 沈淦《一个人+AI 就是一个团队？拆开「个体团队」的黄金三件套》
 
@@ -2383,8 +2251,6 @@ source: "llm-wiki"
 
 - 关联既有 `patterns/agent-skill-design-patterns`、`patterns/skill-building-guide`、`concepts/openspec-superpowers-workflow`、`patterns/agent-loop`、`patterns/ai-rd-automation`
 
-
-
 ## [2026-10-28] ingest: 5 条 X 链接批量采集（冬青选品 / dontbesilent 100 条 ×2 / Mengke 160 条 / Kyrie Loop 工程）
 
 
@@ -2411,8 +2277,6 @@ source: "llm-wiki"
 
 - 补交 `docs/md/guide/ai/ai-programming-resources.md` 开源工具分类：6 个开源 SEO 工具（SEOnaut / SerpBear / OpenSEO / SEOMachine / awesome-open-source-seo；SoPilot 因属作者自有产品、已在其归档中标注自推身份而不入导航），`node scripts/build-resource-nav.js --check` 通过
 
-
-
 ## [2026-10-27] ingest: 闲鱼副业三件套开源工具 + LangChain 公司级 Harness 架构
 
 
@@ -2434,8 +2298,6 @@ source: "llm-wiki"
 - 配图本地化 6 张至 `images/langchain-five-components-company-harness/`（001~006，PNG/JPEG 真实格式，最大 355KB），并按 wiki 规范路径 `docs/md/wiki/images/` 归置
 
 - `index.md` 新增 5 条：工具与技能 4 条（闲鱼三件套 + 3 个实体页）、Agent 工程 2 条（LangChain 原文与中文解读）
-
-
 
 ## [2026-10-27] ingest: 10 篇精选出海建站、GEO、Agent 工程与商业实战 X 长文
 
@@ -2467,8 +2329,6 @@ source: "llm-wiki"
 
 - `index.md` 对应增加条目至出海建站、Agent 工程、商业模式、AdSense 变现与出海工具分类。
 
-
-
 ## [2026-10-27] ingest: @aiRobertDaily 系列推文补全（监控选词、服务器选型、Stripe 逆向选品）
 
 
@@ -2486,10 +2346,6 @@ source: "llm-wiki"
 - 排版与链接优化：替换 t.co 短链接为目标直达链接，去除外壳与互动引导话术，中英文排版规范化。
 
 - 更新既有主教程 `sources/seo-keyword-root-first-tutorial.md` 关联链接，并在 `index.md` 追加 3 条索引。
-
-
-
-
 
 ## [2026-10-27] ingest: 浅水虾《SEO 地基怎么打？新手出关指南》
 
@@ -2510,8 +2366,6 @@ source: "llm-wiki"
   - ④ **心法**：哥飞九字心法“找到正确方法 + 持续执行 + 足够耐心”，克服依赖 AI 导致的思考退化。
 
 - index.md 追加条目至「出海建站 (Overseas Website Building)」。
-
-
 
 ## [2026-10-27] ingest: 《判断，环境，与无限迭代》— AI 创业的逃逸速度
 
@@ -2535,8 +2389,6 @@ source: "llm-wiki"
 
 - 去广告处理：全文扫描无二维码/加群/领福利/价格等引流话术；NewMax 相关表述为论证中的举例而非推销，原文保留
 
-
-
 ## [2026-10-27] ingest: 2 篇 X 长文（.cc 域名选型踩坑复盘 + AI 小游戏发行全景）
 
 
@@ -2550,8 +2402,6 @@ source: "llm-wiki"
 - 去广告处理：删除大卫文末关注引导话术（`关注我@AI_DVD6` 等），两篇均保留全部客观技术分析、平台链接与实操步骤
 
 - index.md 新增 2 行，分别归入「出海建站」与「AI 变现与套利」分类
-
-
 
 ## [2026-10-27] ingest: 5 篇 X 长文/短帖（公众号起号 / 咖啡科学饮用 / Beacon 开源记忆层 / Claude Code 审查 / Reddit 需求验证）
 
@@ -2576,8 +2426,6 @@ source: "llm-wiki"
 - 大卫文末关注引导话术已删除
 
 - 其余各篇均无引流话术
-
-
 
 ## [2026-10-27] revise: 公众号贴图专题按 2026 平台规则校准
 
@@ -2617,8 +2465,6 @@ source: "llm-wiki"
 
 - `wiki/index.md` 更新概念页与模式页的索引描述
 
-
-
 ## [2026-10-26] ingest: 11 篇（含冬青两篇 + 重复修正）
 
 
@@ -2632,8 +2478,6 @@ source: "llm-wiki"
 
 
 ---
-
-
 
 ## [2026-10-26] ingest: 9 篇（3 篇 X 长文 + 1 篇博客 + 1 项 AI 编程资源）
 
@@ -2658,8 +2502,6 @@ source: "llm-wiki"
 ### index.md 更新
 
 - 新增 3 行，归入「工具与技能」分类
-
-
 
 ## [2026-10-26] ingest: 6 篇（5 篇 X 长文 + 1 篇博客）
 
@@ -2701,8 +2543,6 @@ source: "llm-wiki"
 
 - 新增 1 行，归入「工具与技能」分类
 
-
-
 ## [2026-10-26] ingest: 5 篇 X 长文（工具链 / AI 视频 / 多 Agent / 人生指南 / 搬运管线）
 
 
@@ -2722,8 +2562,6 @@ source: "llm-wiki"
 - 去广告处理：删除 Y2A-Auto 原帖的「悄悄收藏」话术、Agent Relay 文末作者自我介绍与关注引流、评论区逐个 @ 点名
 
 - index.md 新增 5 行，分别归入「工具与技能」与「内容工作流」分类
-
-
 
 ## [2026-10-22] ingest: 5 篇 X 长文 + 2 条独立归档 + 1 项 AI 编程资源
 
@@ -2753,8 +2591,6 @@ source: "llm-wiki"
 
 - index.md 相应新增 7 行，分别归入「商业模式」「工具与技能」「内容工作流」分类
 
-
-
 ## [2026-10-22] ingest: 做 X 必须关注的 10 个热门论坛
 
 
@@ -2770,8 +2606,6 @@ source: "llm-wiki"
 - 关联既有 `information-consumption-playbook`（每日 25 分钟看完全网热点的 10 个核心网站，与本清单互补）、`sources/agent-reach`（15 平台抓取路由，10 个论坛中已覆盖 V2EX 与 Reddit）、`sources/cancan-new-term-radar-practice`、`sources/kristoff-new-term-site-1100usd`、`sources/reading-english-seo-sources`
 
 - index.md 两行归入「内容工作流」分类
-
-
 
 ## [2026-10-21] ingest: 新词站复盘两则 + 小站免 Google 账号登录
 
@@ -2797,8 +2631,6 @@ source: "llm-wiki"
 
 - 去广告处理：删除向付费社群靠拢、荐书导流与自我介绍钩子，技术内容与引用来源完整保留
 
-
-
 ## [2026-10-21] ingest: 6 个开源免费 SEO 工具
 
 
@@ -2819,8 +2651,6 @@ source: "llm-wiki"
 
 - 原文除 SoPilot 自有产品条目外无推广内容，其余 5 个工具均为独立开源项目，归档未删除任何内容
 
-
-
 ## [2026-10-21] ingest: 辅导作业的认知科学第一性原理
 
 
@@ -2836,8 +2666,6 @@ source: "llm-wiki"
 - 关联既有 `concepts/ai-era-learning-paradigm`、`sources/learning-flywheel`、`sources/cognition-beyond-money`、`concepts/ai-local-brain`、`concepts/agent-token-architecture`、`patterns/ai-knowledge-workflow`
 
 - 原文不含引流与推广内容，归档未删除任何内容
-
-
 
 ## [2026-10-21] ingest: AI 编码三支柱（流程 · 知识库 · 工具）
 
@@ -2855,8 +2683,6 @@ source: "llm-wiki"
 
 - 去广告处理：删除关注引导、开发者社群二维码、代金券促销与重复抓取噪音行，技术内容完整保留
 
-
-
 ## [2026-10-21] ingest: TCP 套接字状态机与 listen 语义
 
 
@@ -2872,8 +2698,6 @@ source: "llm-wiki"
 - 关联既有 `concepts/linux-context-switch`、`concepts/mutex-evolution`、`concepts/sdio-bus`、`concepts/virtual-memory-invention`
 
 - 去广告处理：删除文末点赞转发三连、关注引导与专栏课程导流清单，技术内容完整保留
-
-
 
 ## [2026-10-21] ingest: 公众号贴图起号专题（7 篇 X 长文）
 
@@ -2905,8 +2729,6 @@ source: "llm-wiki"
 
 - 去广告处理：删除关注/点赞/收藏/私信引流、付费社群推广、99 元社群权益与自我宣传段；买粉渠道与「截图去水印后 AI 改图」洗稿做法已改写为合规表述，并补充医疗养生、情感收割、擦边凑粉、外部导流的平台规则风险提示；原文收益数字统一标注「未经独立验证」
 
-
-
 ## [2026-10-21] ingest: AI 出海建站的流量-信任-支付闭环
 
 
@@ -2920,8 +2742,6 @@ source: "llm-wiki"
 - 提炼模式页 `patterns/overseas-website-conversion-loop.md`：调研定位→让人来→让人信→让人付钱→埋点反馈，以首屏跳出、CTA 点击和完成率驱动迭代
 
 - 关联 `sources/sell-air-mvp`、`concepts/b2c-conversion`、`patterns/competitor-research-four-step` 与 `sources/template-sop`
-
-
 
 ## [2026-10-21] ingest: AI 商业七层金字塔
 
@@ -2937,8 +2757,6 @@ source: "llm-wiki"
 
 - 删除评论引导、个人背书与悉尼线下课程报名信息，并关联 `concepts/selfmedia-compound-model`、`concepts/ai-oneperson-company` 与 `patterns/ai-wealth-creation`
 
-
-
 ## [2026-10-20] ingest: Grok Bot 竞品调研自动化工作台
 
 
@@ -2953,8 +2771,6 @@ source: "llm-wiki"
 
 - 关联既有 `concepts/bot-vs-codex-context`（多 Bot 上下文机制）与 `patterns/orchestrator-pattern`。
 
-
-
 ## [2026-10-20] ingest: AI 代码视频九种实现方法
 
 
@@ -2968,8 +2784,6 @@ source: "llm-wiki"
 - 提炼模式页至 `patterns/code-video-rendering-method-matrix.md`，并关联既有 `concepts/ai-content-pipeline.md`
 
 - 内容摘要：代码视频通过帧号或时间驱动浏览器、数学引擎、地图或 3D 工具确定性绘制画面；HyperFrames、Remotion、Motion Canvas、rough.js、分层插画、水彩、Manim、地图路线、Three.js 与 Blender 分别适配不同视觉语义。归档补充选型流程、Prompt 契约、确定性约束和质量门禁。
-
-
 
 ## [2026-10-20] ingest: Ray Dalio 经济机器与债务周期
 
@@ -2987,8 +2801,6 @@ source: "llm-wiki"
 
 - 内容摘要：以交易为最小单元，信用改变支出时序，生产率增长叠加短期和长期债务周期；长期债务顶部通过紧缩、债务重组、财富再分配和货币创造完成去杠杆化。归档同时记录周期长度、量化宽松与单模型解释的适用边界。
 
-
-
 ## [2026-10-20] ingest: ZeroAgent Slash Commands
 
 
@@ -3002,8 +2814,6 @@ source: "llm-wiki"
 - 提炼模式页至 `patterns/agent-slash-command-registry.md`
 
 - 内容摘要：用带 Frontmatter 的 Markdown 保存 Prompt 命令，通过位置参数与默认值、共享解析器、全局/项目两级注册、同名覆盖、未知命令提示和 `/reload` 热重载构成可复用的 Agent 命令系统；同时区分用户触发的 Command 与模型按需加载的 Skill。
-
-
 
 ## [2026-10-20] ingest: AI 工程化安全护栏
 
@@ -3019,8 +2829,6 @@ source: "llm-wiki"
 
 - 内容摘要：以 Never Trust, Always Verify 为核心，将信息边界、工具权限、执行编排、OS 隔离、确定性门禁、回滚审计和自迭代组合为 Agent 运行时纵深防御。
 
-
-
 ## [2026-10-20] ingest: YC S26 Agent 基础设施趋势
 
 
@@ -3035,8 +2843,6 @@ source: "llm-wiki"
 
 - 内容摘要：作者认为 YC S26 的创业热点从通用 Agent 应用下沉到身份、支付、记忆、评测、调试和推理成本，并向 AI 原生服务公司、机器人和工业硬件扩散；归档明确标注其二手数据和趋势评论边界。
 
-
-
 ## [2026-10-19] archive: 视频反推提示词专业模板
 
 
@@ -3048,8 +2854,6 @@ source: "llm-wiki"
 - 内容整理：保留快速七要素版、逐镜头十八维专业版、负面提示词、五类视频专项补充和固定输出格式；删除收藏转发等引流话术，并补充不确定信息、敏感属性、模型兼容性、版权与正向质量约束边界。
 
 - 关联既有 `patterns/video-prompt-reverse-engineering.md`，不重复创建概念页。
-
-
 
 ## [2026-10-19] ingest: AI 视频提示词反推
 
@@ -3065,8 +2869,6 @@ source: "llm-wiki"
 
 - 内容摘要：通过视频切分、客观视觉观察、五层分镜规格、目标模型 Prompt 编译、候选生成与差异评估，将参考视频转化为可修改、可迭代的视频生成指令；强调反推是近似视觉规格而非原始 Prompt 还原。
 
-
-
 ## [2026-10-19] ingest: AgentTeams Dashboard
 
 
@@ -3080,8 +2882,6 @@ source: "llm-wiki"
 - 提炼产品页至 `products/agentteams-dashboard.md`
 
 - 内容摘要：AgentTeams Dashboard 是多 Agent 团队的结构化控制面，集中管理用户权限、Team/Worker、Project/Task、Skill/MCP/模型资产、多运行时以及 Qwen Code/OpenCode/Qoder 等编码 CLI 执行记录；Matrix 承载对话，Dashboard 承载治理与审计。
-
-
 
 ## [2026-10-16] ingest: Harness 重构 90 万行遗留系统
 
@@ -3097,8 +2897,6 @@ source: "llm-wiki"
 
 - 内容摘要：2 到 3 人团队将 90 万行遗留系统作为需求说明书重新实现，建立需求与设计左移、多 Agent 独立审查、红线配置防篡改、增量变异测试、人工审查上移、状态机和 L1/L2/L3 上下文分层的 Harness 工作流。
 
-
-
 ## [2026-10-16] ingest: 独立开发变现周刊第 161 期
 
 
@@ -3113,8 +2911,6 @@ source: "llm-wiki"
 
 - 内容摘要：整理 X 内容奖励、独立开发销售验证、联盟营销、UGC 冷启动、LLM 推荐获客、微型产品 MRR、AI 视频工具、Agent 营销基础设施、LiteLLM 和 ppt-master 十个案例，提炼真实付费优先、渠道资产化、窄定位和基础设施抽象四条共性。
 
-
-
 ## [2026-09-28] ingest: 知识地图萃取方法
 
 
@@ -3127,8 +2923,6 @@ source: "llm-wiki"
 
 - 关键洞察：文章本质是结构化知识体而非文字集合；知识模型非严格 DAG（保留反馈回路）才是对知识真实流动的尊重；可交互知识地图让文章从“信息”变“资产”、从“读过”变“拥有”。
 
-
-
 ## [2026-09-28] ingest: Obsidian 使用技巧
 
 
@@ -3140,8 +2934,6 @@ source: "llm-wiki"
 - 内容摘要：整理 Obsidian 核心使用技巧：①内部链接语法（页面引用/标题引用/别名引用/嵌入引用/块级引用）②Callout 呼叫框 12 种类型（note/info/tip/warning/danger 等）及语法 ③折叠与展开语法（> [!note]+）④多层嵌套支持。附 Callout 类型对照表。
 
 - 关键洞察：Obsidian 双向链接是知识网络连接的核心，Callout 让笔记层次更清晰，折叠语法控制信息密度。
-
-
 
 ## [2026-09-28] ingest: 10x 程序员工作法
 
@@ -3167,10 +2959,6 @@ source: "llm-wiki"
 
 - 关键洞察：买书最大成本不是书价而是时间；学习是站在巨人肩膀上把已被解决的问题学一遍；笔记间知识连接帮助大脑建立神经元突触式关联；写文章是系统性输出+他人反馈发现盲区。
 
-
-
-
-
 ## [2026-09-28] ingest: 学习方法-10000 小时定律
 
 
@@ -3183,12 +2971,6 @@ source: "llm-wiki"
 
 - 关键洞察：判断是否同一领域看“面对的问题和思维方式是否类似”而非工具；周末做周总结；核心写文章学、弱相关阅读即可。
 
-
-
-
-
-
-
 ## [2026-09-28] ingest: 对哥飞 SEO 方法论的个人观点
 
 
@@ -3200,8 +2982,6 @@ source: "llm-wiki"
 - 内容摘要：作者分析哥飞 SEO 商业模式，提出六点理解：①商业逻辑是“找已有流量→发现需求→快速上线→验证放大” ②本质是非创造需求而是从已有流量里接需求 ③实操存在变数，每个环节都影响结果 ④哥飞未公开项目涉及利益冲突 ⑤核心教的是方法论而非具体项目 ⑥学艺在个人，有人还没拿到结果。
 
 - 关键洞察：哥飞卖的是“从已有流量里发现需求”的方法论，这套方法适应 360 行但结果因人而异。核心项目不公开，教的是通用打法而非盈利秘密。
-
-
 
 ## [2026-09-28] ingest: DeepSeek Harness 架构深度解析
 
@@ -3239,8 +3019,6 @@ source: "llm-wiki"
 
 - 關鍵洞察：水房是賭場與賭客之間的地下暗河，賺的是匯差與手續費，但每一分手續費都沾著別人家庭的血。作者認為離開後「只是換了一艘更大、更黑的船」。
 
-
-
 ## [2026-09-28] ingest: 哥飞 SEO 为什么卖课卖社群
 
 
@@ -3252,8 +3030,6 @@ source: "llm-wiki"
 - 内容摘要：哥飞回应“SEO 这么赚钱为何还要卖课”的质疑，列出六点理由：①SEO 是通用技能不增加竞争对手 ②需求太多一人做不完靠方法扩散 ③群里比赛五花八门各有流量 ④好机会能喂饱几十人 ⑤小游戏单站等新机会让中国站长分一杯羹 ⑥培养出海人才同时获利。补充：国内一线做网站又教 SEO 的没几个，能把新人教出来就是本事。
 
 - 关键洞察：SEO 教学是“培养人才+同时获利”的双赢模式，而非零和竞争。
-
-
 
 ## [2026-09-28] ingest: Claude Code CLI 源码分析
 
@@ -3267,8 +3043,6 @@ source: "llm-wiki"
 
 - 关键洞察：Claude Code 选缓存优先路线（牺牲灵活性换极致缓存效率），OpenClaw 选组装优先（牺牲缓存换极致可定制性），两者无绝对好坏，针对不同约束最优解。
 
-
-
 ## [2026-09-28] ingest: Loop 循环工程指南
 
 
@@ -3281,8 +3055,6 @@ source: "llm-wiki"
 
 - 关键洞察：Loop Engineering 是从“自己一句句去 prompt”转到“设计一套会继续 prompt 的系统”。人的价值在意图（说清要什么）和担责（对产出负责），中间反复步骤交给循环。AI 杠杆 = 你的技能 × 你的清晰度。
 
-
-
 ## [2026-09-26] ingest: 50 元搭建一家属于自己的中转站
 
 
@@ -3292,8 +3064,6 @@ source: "llm-wiki"
 - 归档《50 元搭建一家属于自己的中转站，并且拥有国内外主流模型》至 `sources/50yuan-api-relay-setup.md`
 
 - 内容摘要：用域名（几元）+ 海外服务器 1 核 2G（十几元/月）+ Sub2Api 中转站上游，50 元成本搭建私有 API 中转站。Codex 全自动部署，支持 OpenAI 等平台，可设置渠道定价后推广使用。
-
-
 
 ## [2026-09-26] ingest: 中国色情行业调查进展（老猫牙口好）
 
@@ -3306,8 +3076,6 @@ source: "llm-wiki"
 - 下载 1 张配图至 `images/china-sex-industry-investigation/`
 
 - 内容摘要：基于潘绥铭、黄盈盈等学者的田野调查（1997-2015，23 个红灯区，1132 名受访者），揭示色情行业并非悬浮于社会之外的污秽角落，而是经济转型、企业倒闭、失业等社会问题的下游承接者。东北下岗女工平均 51.5 个月、换 4.7 份工作后才流入性产业。
-
-
 
 ## [2026-09-26] ingest: 我是如何使用 AI 创作长视频脚本的（Yihui）
 
@@ -3323,8 +3091,6 @@ source: "llm-wiki"
 
 - 内容摘要：Yihui 用 YouMind + Codex 实时语音 + 白板四步法创作长视频脚本：①YouMind 建项目倒观点 ②白板前与 AI 共创三段式大纲 ③Codex 实时语音聊出逐字稿 ④文字转语音倍速听稿打磨控时。从一天缩到 2-3 小时，B 站播放从几千破万。
 
-
-
 ## [2026-09-24] ingest: 产品出海第一步（良竹）
 
 
@@ -3336,8 +3102,6 @@ source: "llm-wiki"
 - 下载 16 张配图至 `images/liangzhu-ai-product-overseas-first/`
 
 - 内容摘要：14 年 IT 裸辞出海，2 小时用 AI 搓简陋静态页，24 小时 26 万曝光、当月 2200 美金。拆解选词（Trends + Ahrefs/Similarweb + 哥飞词根法）、极速上线（Spaceship + Cloudflare 5 刀 6 站 + Neon + AI 监控）、外链本质（公网投票 + 冷启动暴力堆 + 精细化捡漏）、四大变现方向（游戏/工具/AI/代充）与新手心法（正反馈大于一切）。
-
-
 
 ## [2026-09-24] ingest: DeepSeek DSec 论文深度解读（GrissomFI）
 
@@ -3351,8 +3115,6 @@ source: "llm-wiki"
 
 - 内容摘要：DeepSeek 生产级沙盒平台 DSec（arXiv:2609.22978，梁文锋署名）架构全景，日均支撑 300 万沙盒创建，解析 EROFS 分层叠加、3FS 按需加载、virtio-pmem 内存消重与 Rollout 脱离 GPU 机制。
 
-
-
 ## [2026-09-24] ingest: 用豆包工作搭建个人阅读系统（空格丶）
 
 
@@ -3365,10 +3127,6 @@ source: "llm-wiki"
 
 - 内容摘要：利用豆包工作定时任务采集全网资讯，以飞书文档和多维表格作为轻量数据库，搭建无前端卡片式个人阅读信息流全流程。
 
-
-
-
-
 ## [2026-09-09] ingest: 笔记系统（AngusWG blog）
 
 
@@ -3380,10 +3138,6 @@ source: "llm-wiki"
 - 核心内容：GTD 流水线（收集/处理/组织/检查/行动/回顾）+ To Do / Anki / PageNote 工具集成 + 图床选型与搜索定位技巧
 
 - 写入 `docs/md/wiki/sources/anguswg-note-system.md`
-
-
-
-
 
 ## [2026-08-26] ingest: Anthropic 官方指南：AI Native 开发手册（金色传说大聪明，编译自 Anthropic 博客）
 
@@ -3405,8 +3159,6 @@ source: "llm-wiki"
 
 - 写入 `agentic-engineer/anthropic-ai-native-sdlc-playbook.md`
 
-
-
 ## [2026-08-26] ingest: Hello Harness · Stage 1 Hello Agent 总览（一灰灰 blog）
 
 
@@ -3422,8 +3174,6 @@ source: "llm-wiki"
 - 毕业作品：Tool Calling Agent——会干活、能叫停
 
 - 写入 `agentic-engineer/hello-harness/10-stage1-hello-agent.md`
-
-
 
 ## [2026-08-25] ingest: The deepseek of DSH：过度工程，还是为自进化而建？（郑嘉 / zhenjia.dev）
 
@@ -3447,8 +3197,6 @@ source: "llm-wiki"
 
 - 写入 `agentic-engineer/deepseek-harness/16-zhenjia-dsh-overengineering-self-evolution.md`
 
-
-
 ## [2026-08-25] ingest: 全栈 AI Agent 从 0 到 1：智能播客平台开发全记录（京东科技 蔡欣彤）
 
 
@@ -3467,11 +3215,7 @@ source: "llm-wiki"
 
 - 写入 `wiki/sources/smart-podcast-platform-full-stack-agent.md`
 
-
-
 ## [2026-08-25] ingest: 本体平台总体架构：从需求到本体建模与应用生成（人月聊 IT / 何明璐）
-
-
 
 ## [2026-08-25] ingest: 10 张图详细拆解 DeepSeek Harness 设计架构（轩辕之风 O）
 
@@ -3493,8 +3237,6 @@ source: "llm-wiki"
 
 - 写入 `agentic-engineer/deepseek-harness/14-xuanyuan-dsh-architecture-deep-dive.md`
 
-
-
 ## [2026-08-25] ingest: 为什么越来越多人用 gRPC？（苏三）
 
 
@@ -3512,8 +3254,6 @@ source: "llm-wiki"
 - 短板：浏览器兼容性 / 调试难度 / 学习曲线 / K8s 长连接粘滞
 
 - 写入 `guide/dev/grpc-microservices-spring-boot-2026.md`
-
-
 
 ## [2026-08-25] ingest: 外币兑换 ≠ 结售汇：商业银行外币兑换业务（光速白眉）
 
@@ -3533,8 +3273,6 @@ source: "llm-wiki"
 
 - 写入 `wiki/sources/foreign-currency-exchange-banking.md`
 
-
-
 ## [2026-08-25] ingest: 2026 年 AI Agent 学习路线图（GrissomFI / AI-fundamentals）
 
 
@@ -3551,8 +3289,6 @@ source: "llm-wiki"
 
 - 写入 `guide/ai/ai-agent-learning-roadmap-2026.md`
 
-
-
 ## [2026-08-25] BestBlogs 早报 · 08-25（ginobefun）
 
 
@@ -3566,8 +3302,6 @@ source: "llm-wiki"
 - 补充：DFlash CPU 推测解码/DSH 规模化踩坑/Microsoft 运行时治理/Wan 3.0/FireRedTTS3/梁文锋人物稿/MedGuard/DSH vs Pi vs Codex/XMind 圈子制
 
 - 写入 `wiki/sources/bestblogs-2026-08-25.md`
-
-
 
 ## [2026-08-24] ingest: 高性能 Web 开发选 Rust？Rust+Axum Web 开发教程（小牛呼噜噜）
 
@@ -3588,8 +3322,6 @@ source: "llm-wiki"
 - 配置：YAML/JSON/TOML/INi/Cargo.toml/.env 多格式读取，`LazyLock` 全局静态配置
 
 - 写入 `guide/dev/rust-axum-web-tutorial.md`
-
-
 
 ## [2026-08-24] ingest: Omarchy 桌面 Linux 发行版有救了吗（冯若航）
 
@@ -3615,8 +3347,6 @@ source: "llm-wiki"
 
 - 写入 `guide/os/linux/omarchy-review.md`
 
-
-
 ## [2026-08-24] ingest: 我在 iPhone 上装了 DeepSeek Harness（康叔 AI）
 
 
@@ -3635,8 +3365,6 @@ source: "llm-wiki"
 
 - 写入 `deepseek-harness/13-dsh-on-iphone.md`
 
-
-
 ## [2026-09-26] ingest: 边走边看，边干边学，判断标准，在实践里找（范范）
 
 
@@ -3650,8 +3378,6 @@ source: "llm-wiki"
 - 核心：搞钱和搞流量总得有一个在干；不知道怎么提升就写公众号发推
 
 - 写入 `indie-hub/money-methods/judge-standard-in-practice.md`
-
-
 
 ## [2026-07-10] ingest: 先从工具站的热门词开始看（范范）
 
@@ -3668,8 +3394,6 @@ source: "llm-wiki"
 - KD 判断：哥飞教法，不只看工具难度分，看前排页面是否有真实工具/域名权重/专门性
 
 - 写入 `indie-hub/seo/keyword-analysis/tool-site-keyword-methodology.md`
-
-
 
 ## [2026-08-24] ingest: Hermes Agents 实战——RoomEnvision 工具站上线（范范）
 
@@ -3691,8 +3415,6 @@ source: "llm-wiki"
 
 - 写入 `ai-agent/hermes-agents-roomenvision-tutorial.md`
 
-
-
 ## [2026-08-24] ingest: Huashu-Excel 正式发布（花叔）
 
 
@@ -3711,8 +3433,6 @@ source: "llm-wiki"
 
 - 写入 `agentic-engineer/other-tools/huashu-excel.md`
 
-
-
 ## [2026-08-23] ingest: 金果月入万刀故事（哥飞社群案例）
 
 
@@ -3729,8 +3449,6 @@ source: "llm-wiki"
 
 - 写入 `indie-hub/seo/community-recap/2026-08-23-jinguo-first-dollar.md`
 
-
-
 ## [2026-08-24] ingest: 90% 的独立开发不挣钱（梁唐）
 
 
@@ -3746,8 +3464,6 @@ source: "llm-wiki"
 - 认知差 = 时间差；90% 提前设想的问题不会发生；阿甘理论
 
 - 写入 `indie-hub/money-methods/indie-dev-90-percent-no-money.md`
-
-
 
 ## [2026-08-22] ingest: Codex Harness 架构解析与应用
 
@@ -3777,8 +3493,6 @@ source: "llm-wiki"
 
 - 新建 `agentic-engineer/codex-harness/` 专栏目录，1 篇，去广告清理后入库
 
-
-
 ## [2026-08-22] ingest: DeepSeek Harness 虚拟机部署体验
 
 
@@ -3796,8 +3510,6 @@ source: "llm-wiki"
 - 12 张截图已下载，添加到 dsh-vm-deployment/ 专栏
 
 - 添加为 DSH 专栏第 12 篇
-
-
 
 ## [2026-08-21] ingest: Anthropic — Patterns and Problems in Multiagent Systems
 
@@ -3821,8 +3533,6 @@ source: "llm-wiki"
 
 - 添加为 agentic-engineer 专栏
 
-
-
 ## [2026-08-21] ingest: 从 Codex Harness 到 DSH Subagent
 
 
@@ -3842,8 +3552,6 @@ source: "llm-wiki"
 - 2 张配图（Codex 平台架构 + DSH 调用真实链路）已下载
 
 - 添加为 DSH 专栏第 11 篇
-
-
 
 ## [2026-08-21] ingest: 嘴喷 CRM S2E7 本体论 pk MCP 一番战
 
@@ -3865,8 +3573,6 @@ source: "llm-wiki"
 
 - 添加到 agentic-engineer 专栏
 
-
-
 ## [2026-08-21] ingest: 可逆不是逆向运行 — DeepSeek Harness 架构的数学本质
 
 
@@ -3885,8 +3591,6 @@ source: "llm-wiki"
 
 - 交叉引用：DSH 专栏、Nop 可逆计算、可逆计算理论
 
-
-
 ## [2026-08-21] ingest: PMaker 全站 145 篇
 
 
@@ -3903,10 +3607,6 @@ source: "llm-wiki"
 
 - 无配图（全站纯文字 + HTML 交互图，已转为纯 markdown）
 
-
-
-
-
 ## [2026-08-21] ingest: AI 时代的软件基本功——Uncle Bob 谈 Agent 编码与质量围栏
 
 
@@ -3921,10 +3621,6 @@ source: "llm-wiki"
 
 - 内容摘要：Uncle Bob 核心观点——AI 改变实现劳动成本，不改变软件复杂性。关键框架：①确定性工具（CRAP/mutation testing/架构 checker）> 长提示 Steering（lost in the middle）；②五阶段 Multi-Agent 流水线（Specifier→Coder→Cleaner→Hardener→QA），核心价值是上下文卫生；③「价值不变，纪律可变」——不将人类纪律强加给 Agent，但嵌入人类价值；④Agent 降低变更成本后，小 Story + 短反馈 > Plan-maxing；⑤Agent 擅长战术编程，战略编程（模块边界/依赖方向/质量投资）仍需人类；⑥Agent 时代软件工程五层模型（价值/架构/规格/执行/验证）
 
-
-
-
-
 ## [2026-08-21] ingest: 数据建模分层：主题域、概念、逻辑、物理模型
 
 
@@ -3934,10 +3630,6 @@ source: "llm-wiki"
 - 无配图（原文纯文字，含大量重复行已清洗）
 
 - 内容摘要：区分两条线——建模抽象层次（主题域→概念→逻辑→物理）解决「业务怎样翻译成数据结构」，数据加工层次（ODS→DWD→DWS→ADS）解决「数据怎样逐层加工」，两者非上下级。六步落地：梳理业务过程→划分主题域（围绕稳定业务对象而非组织架构）→概念模型（统一业务认知）→逻辑模型（先定粒度再区分事实维度）→物理模型（适配数据库，完成标志是表能持续稳定产出）→数仓分层。核心原则：粒度混乱导致指标重复计算，缓慢变化维是逻辑模型常见问题。反向验证：销售收入→ADS→DWS→DWD→ODS→ERP 源字段，能解释清楚才算体系。三个评价问题：业务能否解释清楚？指标能否算准？变化能否追踪影响？
-
-
-
-
 
 ## [2026-08-21] ingest: DSH Minke v0.2.0 发布
 
@@ -3953,10 +3645,6 @@ source: "llm-wiki"
 
 - 内容摘要：Minke v0.2.0 把 DSH 带进桌面应用，让电脑变成可随时访问的 Agent Host。核心架构：Cordis 插件树（Minke 通过 --patch Seam 加入，不复制 Agent Loop），minke-harness-overlay 提供 DSH 原生 /api 和 Minke 专属 /minke RPC，Tailscale 仅负责 Web Origin 传输。同一 Client 两种 Host Adapter（Electron vs 移动端 PWA），Files/Diff/Terminal 都在 Host 执行。安全：两阶段接入、DSH 仅监听 Loopback、远程功能默认关闭。附五则其他资讯：Codex Harness（早开源）、Qwen 3.8 27B、Ox Alpha（匿名推理模型）、Omarchy（DHH Linux）、DeepSeek-V4-Flash-Vision-Exp
 
-
-
-
-
 ## [2026-08-21] ingest: AI Agent Skills 大全
 
 
@@ -3966,10 +3654,6 @@ source: "llm-wiki"
 - 下载 2 张配图至 images/ai-agent-skills-collection/
 
 - 内容摘要：Claude Code Skills 全面指南——渐进式披露三层模型、精选 star 验证清单、10 分钟写第一个 skill、高级开关（调用控制/allowed-tools/子 agent/动态注入）、六条避坑清单
-
-
-
-
 
 ## [2026-08-20] ingest: Flipkart AI 搜索召回私域营销
 
@@ -4057,8 +3741,6 @@ source: "llm-wiki"
 
 - 内容摘要：从工程视角比较 DSH 与作者自研 Continuum/ACP——DSH 临时 Plugin 挂载只是 candidate 起点，要成为正式版本需补齐可信评测/正式发布链路/强隔离与最小权限/责任归属四类基础设施；Cordis 解决组件生命周期但不替代 Agent 行为正确性证明；Self-Harness 与 DGM 等自修改研究在受控基准展示了增益（最高 132% 相对增益）但未证明生产系统任意组件替换；跨组件组合具有非线性（HotpotQA 仅工具配置高于全组件）；关键判断要严格分离“提出修改 ≠ 运行 ≠ 通过检查 ≠ 成为正式版本”
 
-
-
 ## [2026-08-15] ingest: DeepSeek Harness 完全指南——浏览器优先、133 插件、config 关闭任意插件
 
 
@@ -4081,8 +3763,6 @@ source: "llm-wiki"
 
 ```
 
-
-
 ## [2026-08-18] ingest: DeepSeek Harness 是技术人自嗨炫技？
 
 
@@ -4098,8 +3778,6 @@ source: "llm-wiki"
 - 更新 wiki/index.md，新增 dsh-tech-hype-or-not 系列索引
 
 - 内容摘要：从工程视角反驳“技术人自嗨”批评——Harness 是工程系统而非产品功能；DSH 四种工作模式（标准/PTC/极简/创造）实质是同一 Harness 内加载的四份插件清单（preset）；PTC 把工具组合改成写程序调度工具；极简模式只保留 Bash+str_replace_editor 用于模型评测；创造模式让 Agent 自己组合插件创建新 preset；Cordis 插件框架（MIT，独立开源）是 DSH 自由组合的关键，DSH 把固定版本 Cordis 源码放进 vendor 目录；作者实测把“B 站 UP 主数据获取”几十次模型往返压缩为 4 次 AI 调用
-
-
 
 ## [2026-08-14] ingest: DeepSeek Harness 插件化 Agent 底盘
 
@@ -4129,8 +3807,6 @@ source: "llm-wiki"
 
 - 内容摘要：写作套路（营造氛围→提问→分析→解决→结论）、赋比兴修辞、类比是跨越已知未知鸿沟的唯一手段、文字要朗朗上口，但所有技巧都是为了内容服务的——璞玉稍加打磨就是宝石，沙砾打磨再多只是好看的石头
 
-
-
 ## [2026-08-16] ingest: 你的价值去哪儿了？
 
 
@@ -4140,8 +3816,6 @@ source: "llm-wiki"
 - 2 张配图
 
 - 内容摘要：核心价值观点——你自身的价值决定了你的人脉和资源，而不是反过来；当价值和影响力达到临界点，资源和优秀的人自然会聚集；提升个人价值的唯一路径是长年累月的有效知识积累；创作的价值远远大于混圈子
-
-
 
 ## [2026-08-16] ingest: Vibe Coding 技巧——Karpathy 三层工具组合
 
@@ -4153,8 +3827,6 @@ source: "llm-wiki"
 
 - 内容摘要：Karpathy 的 Vibe Coding 2.0 三层工作流——Cursor 自动补全(4/5 时间)→Claude/Codex(规模生成)→GPT-5 Pro(疑难救火)，核心观点“不要找万能工具，建立工具组合”，“用代码演示而非自然语言驱动模型”，“后代码稀缺时代”
 
-
-
 ## [2026-08-16] ingest: 两个月 20 多个 App——AI 开发流水线
 
 
@@ -4164,8 +3836,6 @@ source: "llm-wiki"
 - 1 张配图
 
 - 内容摘要：独立开发者 Jackie 两个月做 20+个 iOS App，30 天消耗 740 亿 Token 月支 4000-5000 元，App Factory 模式(monorepo+代码模板+Skills)实现调研→需求→原型→新建→测试→发布全自动流水线，核心瓶颈从开发转向宣发
-
-
 
 ## [2026-08-16] ingest: 升维思考，降维做事
 
@@ -4177,8 +3847,6 @@ source: "llm-wiki"
 
 - 内容摘要：升维≠想得深，升维=换牌桌；降维≠放低身段，降维=搞翻译；解释权是入场券，谁能把专业翻译成人话谁就能进场；三层金字塔（执行层→翻译层→规则层）；自媒体是工具 AI 是提效；核心是赚认知差而非辛苦钱
 
-
-
 ## [2026-08-16] ingest: Book Smart 与 Street Smart 的合流
 
 
@@ -4188,8 +3856,6 @@ source: "llm-wiki"
 - 无配图
 
 - 内容摘要：个人成长中两种“聪明”必须合流——book smart（书本智慧/逻辑推演）vs street smart（街头智慧/实战判断），作者从牛津 AI 初创的“漂浮感”到深圳团队的“接地气”经历，核心观点“看得见结构，摸得到泥土”
-
-
 
 ## [2026-08-18] ingest: 新站外链做不起来，可能因为第一步就找错了地方
 
@@ -4201,8 +3867,6 @@ source: "llm-wiki"
 
 - 内容摘要：哥飞 2025 年中分享交流会嘉宾 Ada（前 EaseUS 推广负责人）分享两条新站外链路径——PR 通稿建立品牌曝光（400 词精炼新闻稿，200 家媒体转发不等于 200 条外链，GSC 实际识别约 20-30 条）与 SERP 合作（从目标关键词搜索结果找视频/UGC/内容页作者进行 Digital PR），两条路组合使用；关键策略：PR 用于正式发布节点、SERP 合作用于锁定关键词后；100 位筛选后的编辑中 1 位回复已值得继续
 
-
-
 ## [2026-08-18] ingest: 本体论，到底在装什么逼？——我和 AI 吵了一架，终于搞懂了
 
 
@@ -4212,8 +3876,6 @@ source: "llm-wiki"
 - 无配图
 
 - 内容摘要：本体论三层含义（哲学/IT/AI），Palantir 三步落地（语义层→动力层→动态层），Function 只读不写 vs Action 改动状态，语言本身必然失真（维特根斯坦“不可说”），AI 三个死穴（无直觉、不懂意义、无法创造），核心金句“名字是用来吓人的，代码才是用来干活的”
-
-
 
 ## [2026-08-18] ingest: 从架构到 Agent 工作流，聊聊 DSH 插件该怎么选
 
@@ -4225,8 +3887,6 @@ source: "llm-wiki"
 
 - 内容摘要：DSH 插件选型指南，按四层划分（交互入口/Agent 工具/跨会话状态/调度与工作流）；推荐安装顺序 dsh-at-file→better-sidebar/TUI→Vision Toolkit→Mnemon→Automation/Workflow；核心观点“关掉以后还会留下什么”，Profile 不是安全沙箱，锁版本+留锁文件
 
-
-
 ## [2026-08-18] ingest: AI 写的代码，我从来不逐行 review：我只看它能炸多大
 
 
@@ -4236,8 +3896,6 @@ source: "llm-wiki"
 - 无配图
 
 - 内容摘要：AI 代码 review 不应逐行看，应分两层——第一关机器负责“对不对”（真启动跑集成测试，4 个动作：贴接口返回/贴日志/测试先挂再改/点名异常），第二关人负责“能炸多大”（三圈：代码引用数/老数据兼容性/发版时正在跑的数据），核心观点“AI 有全世界的知识，但没有你们公司的记忆”，附放行清单按改动类型分五档
-
-
 
 ## [2026-08-09] ingest: 遇到好 Skill 别急着装：从拆解到融合的完整实践
 
@@ -4249,8 +3907,6 @@ source: "llm-wiki"
 
 - 内容摘要：从发现 human-writing（2000 Star 通用中文写作 Skill）到深度拆解、对比自有 wechat-tech-article Skill、最终融合改进的完整过程；human-writing 6 个核心设计（材料门槛/说话位置/修辞动作禁令/正向示范/七遍改稿/量化检测），5 项具体优化（材料清点/翻案腔禁令升级/check_style.py/说话位置锚定/正向示范），处理框架：拆解→判断装还是融→保留各自壁垒
 
-
-
 ## [2026-08-18] ingest: 一个极度实用的深度思考 Prompt，帮你挖出最本质的答案
 
 
@@ -4260,8 +3916,6 @@ source: "llm-wiki"
 - 11 张配图（原推特图、Reddit 帖、评论区截图、AI 对话演示截图）
 
 - 内容摘要：从 Twitter 截图到 Reddit 原帖发现 steelman（钢人论证）概念，steelman 是 straw man（稻草人谬误）的反面——先把对方论点补完整到最强再反驳；作者设计双向钢人 Prompt（4 步：重述问题/双向钢人强化/找出关键变量/逼 AI 给明确判断），实战演示用司庆日选择案例验证效果；核心观点“AI 最大的问题依然是谄媚，钢人论证能最大程度避免”
-
-
 
 ## [2026-08-18] ingest: Pi 在做减法，DeepSeek Harness (DSH) 却想让 Agent 自己进化
 
@@ -4273,8 +3927,6 @@ source: "llm-wiki"
 
 - 内容摘要：Pi 与 DSH 两条相反路线对比——Pi 做减法（read/write/edit/bash 四工具，核心固定外围可扩展，复杂度视为负担），DSH 做加法再拆碎（模型/工具/文件系统/Agent Loop 全部插件化，几乎没有不可替换的核心，复杂度结构化驯服）；关键差异“谁来扩展 Agent"：Pi 由人写扩展→显式安装，DSH 尝试 Agent 运行时发现能力缺口→现场生成挂载工具；作者更看好 DSH 的想象力
 
-
-
 ## [2026-08-15] ingest: 用问题空间定位法认识 单身汉 DSH（DeepSeek Harness）
 
 
@@ -4285,8 +3937,6 @@ source: "llm-wiki"
 
 - 内容摘要：用“问题空间定位法”五步拆解 DSH——它解决的 3 个问题（长任务记忆丢失/并行调度胶水代码/本地数据不出机器），本质是“调度 AI 的运行时”（类比操作系统之于进程：调度+通信+权限），生态位对比（Codex/Claude 占“把代码写好”，Pi 占“省上下文”，WorkBuddy 占“分发”，DSH 占“调度+本地”），反直觉事实：DSH 能把 Codex 和 Claude Code 当插件后端调度
 
-
-
 ## [2026-08-18] ingest: Hello Harness 04
 
 
@@ -4294,8 +3944,6 @@ source: "llm-wiki"
 - 归档《Hello Harness 04 · Model Provider 抽象》至 sources/hello-harness-04-model-provider.md（微信公众号：一灰灰 blog，2026-08-18）
 
 - 纯文字，无配图，无广告
-
-
 
 ## [2026-08-21] ingest: 我用 Codex 一天提交了 80 次代码
 
@@ -4306,8 +3954,6 @@ source: "llm-wiki"
 - 纯文字，无配图，无广告
 
 - 内容摘要：ShipArt 项目 14 天半上线，8 月 4-5 日 24h 内 80 commit；订阅支付功能（48h38min/37 亿 Token/210 子 Agent/187 commit/7 批次）；两个阶段产生大规模 commit（大需求开发 + 人工验收）；Dev Flow skill 自动走流程
-
-
 
 ## [2026-08-20] ingest: DSH 是自进化 Agent 的基石
 
@@ -4320,8 +3966,6 @@ source: "llm-wiki"
 - 添加至 agentic-engineer/deepseek-harness 专栏第 08 篇
 
 - 核心：DSH 研究 Harness 可塑性（meta harness），Anthropic 研究 Harness 能力；To Developer → To Agent；Cordis 统一 hooks/MCP/subagents/loop 为一种插件机制；Creator 模式为交互式 Agent Foundry
-
-
 
 ## [2026-08-21] ingest: OpenAI 全面开源 Codex Harness
 
@@ -4341,8 +3985,6 @@ source: "llm-wiki"
 
 - 落地案例：Thrive Holdings 税务申报（7000 份/时间缩 1/3）、Cisco App Builder、Relay 物流看板
 
-
-
 ## [2026-08-21] ingest: 12 个最常用 Prompt 合集
 
 
@@ -4355,8 +3997,6 @@ source: "llm-wiki"
 
 - 内容摘要：五个场景（问清问题/学习/解决问题/决策/认识自己），12 个可独立使用的 Prompt 合集，苏格拉底提问法 + 深度思考 + 天赋挖掘机
 
-
-
 ## [2026-08-21] ingest: Hello Harness 07
 
 
@@ -4366,8 +4006,6 @@ source: "llm-wiki"
 - 纯文字，无配图，无广告
 
 - 核心：四种消息类型（system/user/assistant/tool），提议→执行→回写→再问的 Agent 节律
-
-
 
 ## [2020-07-09] ingest: 关于睡觉的技术
 
@@ -4381,8 +4019,6 @@ source: "llm-wiki"
 
 - 内容摘要：睡眠三法（主动调整睡前状态/温度控制 25 度/细节想象入睡），睡眠是大脑排出废物 + 记忆入长期存储的唯一方法
 
-
-
 ## [2016-06-20] ingest: 下班时间才决定你的未来
 
 
@@ -4394,8 +4030,6 @@ source: "llm-wiki"
 - 摘要写入 商业分析/offwork-hours-determine-future.md
 
 - 内容摘要：第三个 8 小时理论——上班 8 小时再怎么努力也只是普通人，下班后的 8 小时决定一生；「屌丝心态」的本质是觉得时间不值钱；作者 2008 年 24 岁就已厕所带设计书
-
-
 
 ## [2026-08-20] ingest: 你为什么一直努力却一直贫穷？
 
@@ -4409,8 +4043,6 @@ source: "llm-wiki"
 
 - 内容摘要：核心观点「每个人都只能赚得到和他知识相匹配的钱」；成功的两种模式（专业拔尖 vs 面面通单干）；一直穷的三个原因（重复劳动/没时间学习/思维不迭代）；一万小时原理的正确理解；每天一小时学习=月薪增加 3650 元
 
-
-
 ## [2026-08-20] ingest: 为什么你读了 15 年书却挣不到钱？
 
 
@@ -4422,8 +4054,6 @@ source: "llm-wiki"
 - 摘要写入 商业分析/why-15-years-schooling-doesnt-earn-money.md
 
 - 内容摘要：知识 ABCD 分类，A 类课本知识只能拿普通工资，C 类知识差（你知道别人不知道）才是真正值钱的；同行不知道的部分才叫利润
-
-
 
 ## [2026-08-20] ingest: 什么人可以赚大钱？
 
@@ -4437,8 +4067,6 @@ source: "llm-wiki"
 
 - 内容摘要：价值=稀缺性×迫切性的双轴模型，作者电商设计实战经验（企业站设计无迫切性→电商店铺设计有 deadline 约束，收入数倍增长）
 
-
-
 ## [2026-08-20] ingest: Harness 工程化和脚手架实践
 
 
@@ -4448,8 +4076,6 @@ source: "llm-wiki"
 - 原文含大量付费社群推广（星球限时 159 元），已去广告
 
 - 添加至 agentic-engineer/agentscope 专栏第 19 篇
-
-
 
 ## [2026-08-01] ingest: 「解决问题」不赚钱，反过来才赚钱
 
@@ -4463,8 +4089,6 @@ source: "llm-wiki"
 
 - 内容摘要：制造问题三层模型（制造标准/制造依赖/制造身份否定），案例：杀毒软件养寇自重、洗发水产品线设计、净水器滤芯、自媒体博主卖期货
 
-
-
 ## [2026-08-19] ingest: Hello Harness 专栏
 
 
@@ -4474,8 +4098,6 @@ source: "llm-wiki"
 - 纯文字，无配图，无广告
 
 - 新建 agentic-engineer 下 hello-harness/ 专栏（从 0 手写 Agent Harness 系列）
-
-
 
 ## [2026-08-19] ingest: 澎湃王侯「普通人如何上牌桌」
 
@@ -4488,8 +4110,6 @@ source: "llm-wiki"
 - 摘要写入 wiki/商业分析/penghua-putai-shangpai.md
 
 - 内容摘要：核心隐喻「小兔子与破桌子」，风口≠牌桌，生态位分化，四个实操案例（冷门自媒体/老人数字助手/接地气英语/本地维修），四条执行原则
-
-
 
 ## [2026-08-19] ingest: 新建 DeepSeek Harness 专栏
 
@@ -4519,8 +4139,6 @@ source: "llm-wiki"
 
 | 06 | Cordis vs Pi | 架构师 | 两种 Agent 架构对比 |
 
-
-
 ## [2026-08-19] ingest: DeepSeekHarness 新范式：让 Agent 为自己构建工具
 
 
@@ -4530,8 +4148,6 @@ source: "llm-wiki"
 - 纯文字，无配图
 
 - 核心：一切皆插件，Agent 现场造工具、用完即销毁。脚本 vs 插件 8 维度对比 + 五条最佳实践
-
-
 
 ## [2026-08-18] ingest: AI 资源全景地图
 
@@ -4544,8 +4160,6 @@ source: "llm-wiki"
 - 覆盖：AI 资讯、AIGC、游戏 AI、MCP、Agent 框架、编码 Agent、记忆系统、RAG、工作流编排、研究工具等
 
 - 同时新建 agentic-engineer 下 ai-resources/ 专栏，按 10 大主题索引
-
-
 
 ## [2026-08-18] ingest: 工业 AI Agent 实战派（7 篇专辑系列）
 
@@ -4576,8 +4190,6 @@ source: "llm-wiki"
 | 06 | 06-09 | [Agent 对话为什么会「失忆」？ChatMemory 三种策略对比与工业选型](./sources/agent-chat-memory-3-strategies.md) |
 
 | 07 | 06-09 | [给 Agent 一个「人设」：SystemMessage 在工业场景的设计技巧](./sources/agent-system-message-industrial-design.md) |
-
-
 
 ## [2026-08-18] ingest: Agent 生产实战笔记（11 篇专题系列）
 
@@ -4617,8 +4229,6 @@ source: "llm-wiki"
 
 | 11 | 07-27 | [从单一向量到多路召回：RAG 混合检索的工程实践](./sources/rag-hybrid-retrieval.md) |
 
-
-
 ## [2026-07-28] ingest: 把 Agent 的「经验」固化为可复用的流程：Skill 与 Workflow 引擎
 
 
@@ -4628,8 +4238,6 @@ source: "llm-wiki"
 - 1 张配图（架构图）
 
 - 内容摘要：工业 AI Agent 项目从 MVP 到生产级的架构演进——五个 Expert 各写一套重复代码，Router/Supervisor 硬编码 switch 分发，新增 Expert 要改三个文件（散弹式修改）；Step1 Skill 接口（三个方法 chat/skillName/description，Spring 自动收集 List`<Skill>` 注入，新增 Expert 零改动自动发现）；Step2 SkillTemplate 基类（PromptCompiler 运行时动态编译 System Prompt，替代 @SystemMessage 编译时固定；工具子集过滤，只给技能需要的工具不暴露全部）；Skill vs SkillTemplate（接口轻量兼容已有 Expert vs 基类动态 Prompt 编排新技能）；Workflow YAML 配置（七个节点六条边串行链：查告警→查数据→搜知识库→诊断→创建工单→审批→通知）；四种节点类型（EXPERT_CALL/TOOL_CALL/APPROVAL/NOTIFY）；引擎执行（Kahn 拓扑排序+上下文累积+审批暂停）；与 Router/Supervisor 协作（WORKFLOW 意图关键词匹配，工作流优先跳过 LLM 任务规划）；扩展方向（并行节点/条件分支/自定义 NodeExecutor/动态加载）；谁来定义 Workflow（当前手写为主，预留模型生成+人工审核端点）；核心观点「Skill 把能力模块化，Workflow 把模块流程化」
-
-
 
 ## [2026-07-29] ingest: Java AI Agent 框架横向对比
 
@@ -4641,8 +4249,6 @@ source: "llm-wiki"
 
 - 内容摘要：四框架横向对比——LangChain4j（社区驱动，8k+ Stars，AiServices+@Tool+ChatMemory，工具链优先，多 Agent 需手写 switch）、LangGraph4j（社区驱动，`<500` Stars，StateGraph+Node+ConditionalEdge，图编排优先，编译时确定拓扑）、Spring AI Alibaba（阿里云，3k+ Stars，ChatClient+@Tool+Advisor，生态绑定优先，深度绑定 DashScope）、AgentScope Java 2.0（阿里达摩院，2026.7 GA，ReActAgent+HarnessAgent+Subagent，Agent 原生优先）；11 个维度深度对比：Agent 抽象层级（AgentScope 最高，HarnessAgent 是完整运行时）、多 Agent 协作（AgentScope 双轨制 Supervisor+SubagentDeclaration）、MCP 支持（仅 AgentScope 原生声明式）、工具系统（AgentScope 显式注册表）、生产就绪度（会话持久化/记忆压缩/沙箱/事件流/工作区管理/Trace ID 六项全）、A2A 协议（仅 AgentScope 原生）、模型支持（LangChain4j 最开放 10+，AgentScope OpenAI 兼容）、错误处理（AgentScope FallbackModel+Token 窗口+工具超时+循环保护）、可测试性（AgentScope Eval Probe）、部署模式（AgentScope 自描述 workspace 包）、社区生态；选型决策树四路径（快速集成→LangChain4j，阿里云→SAA，确定性图→LangGraph4j，生产多 Agent→AgentScope）；核心观点「LangChain4j 让 Agent 能跑，AgentScope 让 Agent 能自主」；编者注补充 Spring AI Alibaba v1.1.2.0+ 已有 Supervisor/A2A 能力
 
-
-
 ## [2026-08-11] ingest: AgentScope 高级特性：MCP 协议集成与沙箱
 
 
@@ -4652,8 +4258,6 @@ source: "llm-wiki"
 - 无配图（纯文字）
 
 - 内容摘要：MCP（Model Context Protocol）作为 Agent 领域「USB 协议」，AgentScope 作为 MCP Client 通过 tools.json 声明式配置连接 MCP Server 自动发现注册远程工具；workspace 三文件机制（tools.json/AGENTS.md/MEMORY.md）；沙箱方案将工具调用隔离到 Docker 容器（readonly 只读、network none、timeout 超时），工具执行在容器中完成后销毁；会话持久化通过 AgentStateStore 插件接入 Redis，支持多实例共享会话；中间件链（Logging/RateLimiting/Timeout）；权限控制 PermissionMode.REQUIRE_CONFIRM；结构化输出 JSON→Java Record；MCP vs @Tool 选择法则「Agent 自己的手用 @Tool，共享基础设施用 MCP Server」
-
-
 
 ## [2026-08-06] ingest: AgentScope 多 Agent 协作：SubAgent 与 Supervisor 模式
 
@@ -4665,8 +4269,6 @@ source: "llm-wiki"
 
 - 内容摘要：多 Agent 协作核心模式「Agent 即工具」——通过 SubAgentConfig 将 ReActAgent 注册为 Supervisor 的 Toolkit 工具，LLM 自主决定调哪个专家；SubAgentConfig 两个字段：toolName（LLM 看到的工具名）和 description（判断依据）；Router 模式一对一分发（适合单一领域问题）vs Supervisor 模式多步协作（适合跨领域综合问题）；@Tool vs SubAgent 选择法则「调用 API 就能得到正确答案用 @Tool，需要 LLM 判断和推理用 SubAgent」；与传统微服务对比：流程控制从「代码定义」变成「LLM 理解 sysPrompt 后自主规划」；关键收益：关注点分离、LLM 自主路由（无需 switch/if-else）、可扩展（新增专家只加 SubAgent 声明）
 
-
-
 ## [2026-08-05] ingest: AgentScope 事件系统与流式输出
 
 
@@ -4676,8 +4278,6 @@ source: "llm-wiki"
 - 无配图（纯文字）
 
 - 内容摘要：streamEvents() 返回 Flux 把 Agent 整个推理过程实时推送给前端，28 种 AgentEventType 分 5 类：生命周期（AGENT_START/END/RESULT）、文本流（TEXT_BLOCK_START/DELTA/END 打字机效果）、思考过程（THINKING_BLOCK_START/DELTA/END）、工具调用（TOOL_CALL_START/ARGUMENT_DELTA/END/RESULT_START/TEXT_DELTA/DATA_DELTA/END）、交互与异常（REQUIRE_USER_CONFIRM/USER_CONFIRM_RESULT/EXTERNAL_ACTION_REQUIRED/EXCEED_MAX_ITERS/ALL_TOOLS_REJECTED）；StreamOptions 按需订阅事件类型过滤；SSE 端点桥接 Flux 和前端 EventSource，前端按事件类型渲染（打字机/工具调用面板/思考折叠区/确认弹窗）；与 LangChain4j TokenStream 对比（只有一种文本事件 vs 28 种事件）；设计价值：思考过程可视化提升用户信任、解耦 Agent 行为和 UI 渲染、天然可观察性
-
-
 
 ## [2026-08-04] ingest: AgentScope 工具系统：@Tool、@ToolParam 与 Toolkit
 
@@ -4689,8 +4289,6 @@ source: "llm-wiki"
 
 - 内容摘要：@Tool 注解两个必填字段 name 和 description（进入 LLM function calling schema）；@ToolParam 声明参数描述；工具方法规范：返回 String、public、非 static；Toolkit 注册工具并绑定 Agent，LLM 通过反射调用工具方法；工具调用流程 6 步（LLM 生成 function call → 框架反射调用 → 返回 String → 包装 ToolResult → LLM 继续推理）；五种权限模式（DEFAULT/ACCEPT_EDITS/EXPLORE/REQUIRE_CONFIRM/DENY）；工具设计三原则：description 决定用法、一个工具做一件事、返回 JSON 结构化数据而非自然语言
 
-
-
 ## [2026-08-03] ingest: AgentScope 核心概念与 ReActAgent 深度解析
 
 
@@ -4700,8 +4298,6 @@ source: "llm-wiki"
 - 无配图（纯文字）
 
 - 内容摘要：8 个核心概念（Model/ReActAgent/Tool/Toolkit/sysPrompt/Msg/RuntimeContext/AgentEvent），全部是接口非具体实现；ReAct 循环 Thought→Action→Observation→循环直到最终答案，LLM 自主决策多步推理可中断；ReActAgent.builder() 构建器参数全解：name/sysPrompt/model/toolkit/maxIters/generateOptions/middlewares，sysPrompt 四层信息（角色/工具/约束/流程）；call() 返回 Mono+Msg（含文本/图片/工具调用/工具结果）vs streamEvents() 返回 Flux 实时事件流；记忆管理「会话即记忆」模型：同一个 sessionId 共享记忆，AgentState 框架自动管理对话历史/摘要/迭代计数/工具状态，AgentStateStore 插件持久化到 Redis；与 LangChain4j ChatMemory 对比：自动摘要压缩 vs 手动选窗口大小
-
-
 
 ## [2026-07-31] ingest: 为什么我们要把 Agent 引擎从自研换成 AgentScope
 
@@ -4715,8 +4311,6 @@ source: "llm-wiki"
 
 - **补充说明**：发布后收到读者指正——Spring AI Alibaba v1.1.2.0 起以独立组件引入 Supervisor/A2A，v1.1.2.2 起深度融合 AgentScope，两者优势互补（SAA 以 Graph 为核心，AgentScope 以 Agentic 为核心），可以配合使用；读者还指出 AgentScope 特色是分布式多 Agent，技术含量不突出，Java 团队用 SAA 足够，当前业务痛点不需要分布式拆分 Agent，无状态服务+本地编排+两层 Supervisor+自定义 Graph 即可解决；AgentScope 2.0 变化大 bug 不少；作者回复「框架不是单选题，需要的时候配合使用」
 
-
-
 ## [2026-08-13] ingest: AgentScope HarnessAgent：高级封装与生产级特性
 
 
@@ -4726,8 +4320,6 @@ source: "llm-wiki"
 - 无配图（纯文字技术长文）
 
 - 内容摘要：HarnessAgent vs ReActAgent 对比——ReActAgent 是引擎（基础原语），HarnessAgent 是整车（生产级封装）；Workspace 三文件机制：tools.json（MCP 声明式工具发现，启动自动注册到 Toolkit）、AGENTS.md（Agent 能力自描述/简历，SubAgent 时被上层 LLM 参考）、MEMORY.md（长期记忆文件，注入 sysPrompt）；内建三个中间件：CompactionMiddleware（上下文压缩，60k token 阈值，保留系统消息+最近 N 条）、PlanMiddleware（任务规划，自动分解子任务，最多 5 步）、SkillMiddleware（技能管理，curated skills + skill promotion 将高频工具提升为 Skill）；SubAgent 注册（构建时/运行时），子 Agent 调用创建独立 AgentState 不污染主 Agent；生产级特性：会话持久化（DatabaseAgentStateStorage）、工具沙箱（Docker 容器隔离）、权限系统（Allow/Deny/Ask 规则）、流式输出（Flux 事件流）；选择指南：原型用 ReActAgent，生产用 HarnessAgent
-
-
 
 ## [2026-07-31] ingest: 为什么我们要把 Agent 引擎从自研换成 AgentScope
 
@@ -4739,8 +4331,6 @@ source: "llm-wiki"
 
 - 内容摘要：工业 AI Agent 项目（Java 21 + Spring Boot 3.3 + LangChain4j 1.16.3 + DeepSeek）架构决策——自研引擎 18 个文件不到 3000 行，5 个专家 Agent，Supervisor 多 Agent 协作；三个痛点：多 Agent 靠 if-else/switch、LLM 调用与 Agent 行为耦合、每新增专家要新建类；评估三框架：LangGraph4j（图编排编译时确定拓扑、Java 版 0.x 不成熟、缺 MCP/记忆/沙箱）、Spring AI Alibaba（绑定阿里云、无多 Agent 故事）、AgentScope（Java 原生、MCP+A2A+沙箱全内置、Supervisor+SubagentDeclaration 原生支持、Flux 事件流、达摩院维护）；六阶段渐进迁移策略（环境准备→单 Agent 验证→工具迁移→多 Agent 协作→清理验证→高级能力），薄封装层隔离 AgentPort 接口可回退；不选 AgentScope 的 4 种场景：单 Agent 对话、深度绑定阿里云、确定性图编排、不想引入响应式编程；核心观点“从写代码决定 Agent 怎么协作变成描述 Agent 能做什么让 LLM 决定”
 
-
-
 ## [2026-07-26] ingest: AgentScope 2.0 深度解析
 
 
@@ -4750,8 +4340,6 @@ source: "llm-wiki"
 - 6 张配图（八区域三边界概念图、Message/Event、Agent Core、Toolkit、Permission/Workspace、Agent Service）
 
 - 内容摘要：基于 AgentScope 2.0.5 源码的模块深度拆解——八区域：Message/Event/Agent Core/Toolkit/State-Memory-RAG/Permission-Workspace/Middleware-Observability/App-Service-Team；三边界：语义边界（内容 vs 过程）、执行边界（Toolkit 动作/Permission 决策/Workspace 环境）、产品边界（Agent Core 单次循环 vs App 层多租户服务）；Event 流式异步生成器把控制权从黑盒循环拿出来；Toolkit 统一注册 Tool/MCP/Skill/ToolGroup，Skill 不是工具；五种 PermissionMode 映射三档权限；Workspace 支持 Local/Docker/E2B/OpenSandbox/K8s/Daytona；Agent Service 基于 FastAPI 多租户多会话，默认拒绝跨所有者访问；核心观点”最小生产单元是事件链而非 prompt"
-
-
 
 ## [2026-08-14] ingest: 国产 AI 应用三剑客：AgentScope、WorkBuddy 和 DS-Harness
 
@@ -4763,8 +4351,6 @@ source: "llm-wiki"
 
 - 内容摘要：对比三剑客定位差异——WorkBuddy（闭源成品桌面软件，面向终端用户零代码上手，兼容 OpenClaw Skills，适合小微企业）；DS-Harness（开源轻量底座，Cordis 元框架，一切皆插件，插件加载+依赖管理+事件总线，开发者预览版有破坏性变更风险，适合中小团队验证原型）；AgentScope（阿里 Apache2.0 企业级框架，多智能体协作+分布式+沙箱+全链路追踪+审计，双模调度 AI 推理/Workflow，架构偏重，适合大型机构）；赛道展望：AI 落地分化三条路线（成品工具/轻量底座/工程框架），另有第四条折中方案（吸收架构思想自研）；核心观点“模型决定上限，运行底座决定能否落地”
 
-
-
 ## [2026-07-21] ingest: 我用阿里 AgentScope 复刻了一个 WorkBuddy
 
 
@@ -4774,8 +4360,6 @@ source: "llm-wiki"
 - 29 张配图（AgentScope 介绍、组织生态、模型管理、Toolkit 架构、权限系统、审批流程、四层工具架构等），2 张压缩（841KB→150KB、360KB→56KB）
 
 - 内容摘要：用 AgentScope 框架复刻 mini-WorkBuddy 的完整实践——AgentScope 是阿里开源的 Agent 开发框架（核心能力：模型对接、工具调用/MCP、Skill 执行、消息上下文、ReAct、多 Agent 协作、追踪调试）；AgentScope-AI 组织含 Runtime/Java/Studio/Samples 多个项目；模型配置层用 Credential+模型族，项目外层维护 workspace/models.json 管理多模型；工具层用 Toolkit 容器管理 Tool/MCP/Skill/ToolGroup 四类，显式注册六个通用工具；权限层五种模式（DEFAULT/ACCEPT_EDITS/EXPLORE/BYPASS/DONT_ASK），mini-WorkBuddy 映射为三档（默认/自动审批/完全放行）；PermissionRule 支持自定义规则（tool_name+rule_content+behavior+source）；审批流程通过 PendingApproval+ConfirmationBatch 管理；最后按四层架构整理工具体系
-
-
 
 ## [2026-08-15] ingest: 我的第一个 DSH Plugin 诞生，还推了官方 PR
 
@@ -4787,8 +4371,6 @@ source: "llm-wiki"
 
 - 内容摘要：飞书 bot 桥接 DSH Agent 的完整开发历程——选型三方案（Python SDK 桥 vs Cordis 插件 vs MCP 服务），选 Cordis 因为完整事件流同进程；6 个真实调试坑：patch 位置错、飞书 WS 被抢、环境变量污染、agents.create 漏传 meta.cwd、agent/status 是 scoped 事件、SessionId 导出包错；7 步开源管道（Contents API 绕过 git 协议）；PR#127 被 review 4 项修复后合并；6 条开源清单（README 安装流程、dsh.bundle.patch 声明、patch 不写 credentials、包名不用占位 scope、中英文 README、单行 description）
 
-
-
 ## [2026-08-16] ingest: 实体抽象 vs 规则抽象
 
 
@@ -4798,8 +4380,6 @@ source: "llm-wiki"
 - 无配图（纯文字短文）
 
 - 内容摘要：读 Cordis 论文《A Programming Paradigm for Spatiotemporal Composability》(北大+DeepSeek)的心得——拆干净的两条数学条件（时间上逆序复原、空间上依赖声明自动配好），“干净”不是物理还原而是观感等价；核心对比 pi 抽象“实体”（组装好的电脑）vs dsh 抽象“规则”（怎么组电脑），维度差一阶（下棋规则 vs 一枚棋子）；最终判断框架“维度高是可能性大不是能力大，能力=可能性×落地质量”，“够用顺手拆得开比参数好看更重要”
-
-
 
 ## [2026-08-14] ingest: 高强度用了一天 Deepseek Harness 有兴奋有悲伤
 
@@ -4811,8 +4391,6 @@ source: "llm-wiki"
 
 - 内容摘要：高强度使用 DSH 一天的体验——兴奋点：长时任务跑一天用 deepseek v4 flash 处理 6 亿 token，缓存命中 100%，opencode go 订阅月仅需 30 元（用量仅 3%），dsh 中 flash 效果可比 glm 5.2；悲伤点：同事用 WorkBuddy 发现 skill 管理分发、office 实时操作等功能齐备，感觉自己的系统白写了，随时可能被大厂功能替代；建议学通用 AI Agent 工具“学会手动档再会自动档”
 
-
-
 ## [2026-08-17] ingest: DSH 插件推荐清单
 
 
@@ -4822,8 +4400,6 @@ source: "llm-wiki"
 - 无配图（纯文字列表短文）
 
 - 内容摘要：14 个 DSH 必装插件分三梯队——第一梯队基础能力（ModLens 识图、@引用文件、粘贴拖拽、Office 读写、内嵌浏览器、桌面操作）；第二梯队体验增强（插件自动查找、任务看板全家桶、图表渲染、一键回退、消息编辑）；第三梯队进阶玩法（多 Agent 协作、跨会话记忆、模型故障切换、飞书机器人）；插件索引 github.com/topics/dsh-plugin 已收录 1000+
-
-
 
 ## [2026-08-18] ingest: [Alan の手札] Pi-vs-dsh (DeepSeek-Harness) 全方位技术对比
 
@@ -4835,8 +4411,6 @@ source: "llm-wiki"
 
 - 内容摘要：32 项技术维度全景对比——Pi 5 包 monorepo(500 文件) vs DSH 50+包(8600 文件)，Pi 固定 Agent Loop vs DSH Agent Loop 也是插件，Pi 生命周期钩子 vs Cordis 4 种类型化事件(emit/waterfall/parallel/serial)，Pi 人可读纯文本压缩 vs DSH 回放安全 surface 替换，Pi 手动清理退出 vs Cordis effect 自动逆序撤销+inject 依赖追踪，Pi 0.028 美元/任务 vs DSH 暂无基准；结论“不是替代是分化，Pi 用 Agent 干活 vs DSH 造 Agent 给别人用”
 
-
-
 ## [2026-08-18] ingest: Hello Harness 04 · Model Provider 抽象
 
 
@@ -4846,8 +4420,6 @@ source: "llm-wiki"
 - 3 张配图（架构图、运行 Demo）
 
 - 内容摘要：Hello Harness 系列第 4 章，第一次真正的架构抽象——定义与 Provider 无关的 Model 接口（generate+stream），将 OpenAI 实现收进 src/model/openai.ts，应用层 index.ts 不再 import OpenAI SDK；核心收获：可换（换 Provider 只需换实现文件）、可读（应用层干净）、可测（FakeModel 不联网跑通）、可演进（Agent Loop 挂 Model 接口上）；引入的新代价：每个 Provider 都要写样板实现、接口只有一个实现时说服力不足、错误类型仍裸着
-
-
 
 ## [2026-08-18] ingest: AI 时代对抗软件规模与复杂度的战争：救命、治病、养生（下篇）
 
@@ -4859,8 +4431,6 @@ source: "llm-wiki"
 
 - 内容摘要：茹炳晟 2023 年三段论框架在 AI 时代的重心迁移——救命：可解释性真空+配置漂移导致定位变难，AI 灭火器反而更依赖确定性裁判；治病：AI 理解是统计性非因果性，分工原则“AI 做可验证理解，人做不可验证判断”；养生：治理对象从人扩展到模型约束，新增“驾驭系统维护”预算项和“驾驭债”指标，养生份额应比 80%更高；核心警句“AI 时代复杂度治理的失守发生在’暂停养生’的决定里”
 
-
-
 ## [2026-08-18] ingest: GPT-5.6 之后，Superpowers 可以卸载了
 
 
@@ -4870,8 +4440,6 @@ source: "llm-wiki"
 - 4 张配图（封面、工作流对比图、SVG 数据图表×2）
 
 - 内容摘要：GPT-5.6 Sol 出现后 Superpowers 等通用 AI 编程 Skill 的价值下降；Comet Native 模式（0.4.0-beta.7）去掉 OpenSpec+Superpowers，仅保留 Shape/Build/Verify/Archive 四阶段，思路“过程放松结果收紧”；官方 96 次实验结果：pass@3 均 100%但 Native 总 Token 降 76.8%、成本降 75.1%、Agent 轮次减半；核心观点“通用 Skill 被模型和 Runtime 内化，垂直 Skill（私有知识/专属执行能力/业务边界）才能长期保留”
-
-
 
 ## [2026-08-03] ingest: 从进程到进程组：Linux 组调度背后的公平性重构
 
@@ -4883,8 +4451,6 @@ source: "llm-wiki"
 
 - 内容摘要：Linux 组调度解决多用户场景下进程公平≠用户公平的问题，基于 CFS 扩展 sched_entity（my_rq 指针区分进程/进程组）和 task_group（per-CPU 调度实体+运行队列），实现两层调度（组间分配→组内分配）和树形分层；核心递归逻辑 pick_next_task_fair 用 do-while 循环从根队列逐层选择直到叶子进程，CFS 核心算法零改动；机制与策略分离（内核只按组分配，用户态定义分组维度）
 
-
-
 ## [2026-08-17] ingest: Hello Harness 03 · Streaming 流式输出
 
 
@@ -4894,8 +4460,6 @@ source: "llm-wiki"
 - 4 张配图（含 2 张 GIF 转 PNG）
 
 - 内容摘要：Agent Harness 流式输出实践，将模型输出从 Promise 换成 `AsyncIterable<ModelEvent>` 异步迭代器；核心抽象 `ModelEvent` 判别联合（content 增量事件 + usage 收尾事件），是第 15 章完整 Event System 的最小种子；感知延迟从“总生成时间”降为“首 token 时间”；可观察性升级（首 token/总耗时/token 用量量化可见）；新架构引入的事件判别/错误处理/类型膨胀等问题为下一章 Model Provider 抽象铺路
-
-
 
 ## [2026-08-17] ingest: 从零搭建 Harness——三个 Skill 打造懂你的 Agent
 
@@ -4907,8 +4471,6 @@ source: "llm-wiki"
 
 - 内容摘要：SpaceZephyr 开源三个 Harness 相关 Skill——star-your-harness（从零搭建目录骨架，问四问题后生成含 CLAUDE.md/上下文/记忆/协议/工具五层结构）、better-your-harness（五层体检：安全隐私/上下文质量/工具装备/记忆学习，产出 34 项 HTML 报告+修复提示词）、view-your-harness（可视化工作台，文件按文档/代码/数据/图片分类卡片墙+Skill 管理）；核心理念——“有了属于自己的 Harness，不管换什么 Agent 都能无缝衔接”
 
-
-
 ## [2026-08-16] ingest: Web 出海之反查网站作者的其他站和 sitemap 游戏监控站
 
 
@@ -4918,8 +4480,6 @@ source: "llm-wiki"
 - 1 张配图
 
 - 内容摘要：AI Web 出海实操笔记——Pinterest 引流（精准流量、审美参考）；反查网站作者的其他站（PubSpy 通过 Adsense pub 编号反查 + sitedata 查推广历史）；游戏词跟踪 sitemap 选站（群友 humphrey 分享）
-
-
 
 ## [2026-08-16] ingest: 你以为是你在拍板——真拍板完整版
 
@@ -4931,8 +4491,6 @@ source: "llm-wiki"
 
 - 内容摘要：完整拆解三种假拍板（情绪/模型/人群），真拍板三问（依据说得清/反问扛得住/撤回条件有），做/看/不三格安置方法，20 分钟清假拍板执行流程；关键洞察——闷声发财的本质是“把拍板权攥在自己手里”
 
-
-
 ## [2026-08-16] ingest: 你以为是你在拍板——三种假拍板
 
 
@@ -4942,8 +4500,6 @@ source: "llm-wiki"
 - 无配图
 
 - 内容摘要：假拍板比不拍板更危险——情绪/模型/人群三个替签者；真拍板三问（依据说得清/反问扛得住/撤回条件有）；做/看/不三格安置；20 分钟清假拍板执行流程；作者自曝“人群拍板无法撤回”是推翻 AI 初稿后补
-
-
 
 ## [2026-08-16] ingest: AgentScope Java 2.0 Workspace——大脑外化
 
@@ -4955,8 +4511,6 @@ source: "llm-wiki"
 
 - 内容摘要：AgentScope Java 2.0 Workspace 机制深度拆解，核心范式“代码定义 Agent→文件定义 Agent"，AGENTS.md 定义人格/MEMORY.md 沉淀记忆/两层记忆架构（日记本+整理笔记）/三次 LLM 调用流水线/每轮推理重新加载文件/迭代速度从周级别到秒级别
 
-
-
 ## [2026-08-16] ingest: AI Video 产品竞品调研报告
 
 
@@ -4966,8 +4520,6 @@ source: "llm-wiki"
 - 3 张配图
 
 - 内容摘要：30+产品 AI 视频赛道全景调研，11 种产品形态拆解，“健身房模式”（无限套餐=概率生意），核心结论“模型是成本，工作流才是商品，成片才是价值”，“画布负责复杂度，Agent 负责降低复杂度，表单负责转化率”，电商复刻和 AI 短剧是最先工业化的两个场景
-
-
 
 ## [2026-08-16] ingest: 月入万刀周报
 
@@ -4979,8 +4531,6 @@ source: "llm-wiki"
 
 - 内容摘要：大厂 10 年创业 4 次的程序员辞职一人公司首月复盘，MRR 逼近 1 万美金，核心观点“正反馈>计划”、“个体开发者应从用户需求出发”、“编程已进入不看代码只看结果的奇点时代”、“套壳价值被严重低估”
 
-
-
 ## [2026-08-16] ingest: 26 年的回乡文学——关于 AI 的思考
 
 
@@ -4990,8 +4540,6 @@ source: "llm-wiki"
 - 无配图
 
 - 内容摘要：20 年互联网从业者的春节回乡冷静观察，核心观点包括“代码是日抛的但思想不是”、“编程不再是文本编辑行为”、"Agent 是过渡品终局是大厂平台内嵌“、"AI 不能替代人类思考（概率≠智慧）"、”工具不是命运“
-
-
 
 ## [2026-08-16] ingest: SEO 出海速成指南
 
@@ -5003,8 +4551,6 @@ source: "llm-wiki"
 
 - 内容摘要：15 分钟出海 SEO 速成，7 步路线图（基础准备→关键词→开发上线→三方对接→发布运维→提升排名→坐等收钱），核心公式 SEO 排名→自然流量→转化→变现，强调 AI 可替换开发环节、跑通 10-20 站即可规模化收入
 
-
-
 ## [2026-08-16] ingest: AI 创业半年复盘
 
 
@@ -5014,8 +4560,6 @@ source: "llm-wiki"
 - 3 张配图
 
 - 内容摘要：AI SaaS 独立站半年 bootstrap 复盘，MRR 从 1 万→5 万美元，团队 1→5 人，技术路径从 Agent 探索到“Agent+Workflow+控制层”智能工作流方案，行业判断“AI 创业不晚”，核心感悟“认知>技术”
-
-
 
 ## [2026-08-16] ingest: 独立开发选品避坑指南
 
@@ -5027,8 +4571,6 @@ source: "llm-wiki"
 
 - 内容摘要：创业 10 年程序员独立开发选品实战指南，三阶段路线（新热点小工具→聚合站→品牌站），案例 Nano Banana/Viddo/Medeo，强调“先活下来再谈理想”，核心目标是赚到第一个美金验证付费假设
 
-
-
 ## [2026-08-16] ingest: 如何在一天里重启你的人生
 
 
@@ -5038,8 +4580,6 @@ source: "llm-wiki"
 - 无配图
 
 - 内容摘要：从目的论心理学、控制论和心智层级三个视角拆解改变失败的根本原因，提供一套一天人生重置协议（反向审计→愿景/反愿景→目标层级与约束），核心观点“所有行为都有无意识目标，真正的改变需要先改变视角再改变行为”
-
-
 
 ## [2026-08-16] ingest: 2025 年，我在 AI 独立站出海追过的所有风口
 
@@ -5051,8 +4591,6 @@ source: "llm-wiki"
 
 - 内容摘要：AI 独立站出海从业者全年风口复盘，核心结论“风口是窗口期而非趋势”，时间线覆盖推理模型(1 月)→Sora 2(10 月)→卖课迭代(Prompt/Agent/Workflow/Skill)→Manus 被 Meta 收购，最终观点“独立站是做资产不是追概念”
 
-
-
 ## [2026-08-16] ingest: 创业半年回顾
 
 
@@ -5062,8 +4600,6 @@ source: "llm-wiki"
 - 11 张配图（8 张 JPEG，3 张 PNG）
 
 - 内容摘要：北京 10 年网赚/AI 软件从业者辞职创业半年复盘，记录了 AI 产品（聊天/音乐/数字人）市场遇冷、副业踩坑（抖音小游戏/网盟广告/小程序被割）、最终转向软件外包的心路历程
-
-
 
 ## [2026-08-11] ingest: 花 1 万积分、熬一个通宵，我整理了教育场景下所有 AI Skills
 
@@ -5075,8 +4611,6 @@ source: "llm-wiki"
 
 - 内容摘要：Skills = Agent 的动态能力，像手机 App + 标准化 SOP。作者通宵整理教育场景 100 个 Skills、11 大功能分类（备课与课程设计/课堂教学/记忆与学习科学/评估与批改/读写与学科技能/教研与论文/班级与学生身心/AI 素养/治理与决策/内容创作/学伴与通识）。实战案例：Course-designer 一句话生成 16 页数学教学设计 Word 文档，Teachany-interactive-courseware 生成生物光合作用互动网页课件
 
-
-
 ## [2026-08-11] ingest: 程序员必备的 Design Skills，不要让 UI 成为产品短板
 
 
@@ -5086,8 +4620,6 @@ source: "llm-wiki"
 - 9 张配图（全 PNG，无需压缩）
 
 - 内容摘要：程序员 UI 设计四大阶段对应 Skills：① 无设计图（Taste Skill + UI UX Pro Max）从 0 生成 ② 存量优化（UI Skills + UI Design Brain）统一规范 ③ 有设计图（Impeccable + Vercel Web Design Guidelines）提高还原度 ④ 自动化（Anthropic frontend-design + stitch-skills + Designer Skills Collection）规模化复用。按角色给出 Skill 组合建议：独立开发者/非前端工程师/初级前端/高级前端/技术负责人
-
-
 
 ## [2026-08-11] ingest: 8 个优质的设计 Skills 解决 AI 设计难题
 
@@ -5099,8 +4631,6 @@ source: "llm-wiki"
 
 - 内容摘要：8 个 Design Skills 分四大类。创意方向：Anthropic Frontend Design（95k Stars，禁止 Inter/Roboto/紫白配色，四维度思考目的/基调/约束/差异化）、Impeccable（17 个设计命令 /polish/audit/distill/enhance/refine）、Taste Skill（4 子技能：taste/redesign/output/soft，让东西看起来昂贵）。设计智能：UI UX Pro Max（43K Stars，50+ UI 风格/97 调色板/57 字体搭配/99 UX 指南/25 图表类型，无障碍第一）、UI Design Brain（60+ 组件最佳实践库，5 种设计风格，反模式库）。质量合规：UI Skills（15 个专项 skills，fixing-accessibility/fixing-metadata/fixing-motion-performance/12-principles-of-animation）。工程模式：Designer Skills（63 skills/27 命令，8 大设计领域）、UX Researcher Designer（23K Stars，用户研究方法论/可用性测试/信息架构）
 
-
-
 ## [2026-08-11] ingest: 发现一个好用的 AI 设计 Skill：baoyu-design
 
 
@@ -5110,8 +4640,6 @@ source: "llm-wiki"
 - 无配图
 
 - 内容摘要：baoyu-design 是 Agent Skill 而非网页工具，可生成 UI 设计稿/原型/线框图/落地页/Dashboard/移动 App/PPT/动画视频/自包含 HTML。核心产物是可编辑的本地文件。亮点：动画逐帧拍照导出 MP4（headless Chrome + ffmpeg），比录屏更稳定可复现。安装：npx skills add JimLiu/baoyu-design，支持指定 claude-code/cursor/codex Agent
-
-
 
 ## [2026-08-11] ingest: 逆向 Claude Design：huashu-design 深度解析
 
@@ -5123,8 +4651,6 @@ source: "llm-wiki"
 
 - 内容摘要：huashu-design（花叔 Design，Alchain）深度解析。四大核心机制：品牌资产协议（5 步硬流程，稳定性提升 5 倍）、设计方向顾问（5 流派×20 种设计哲学）、Junior Designer 工作流（4 轮迭代）、反 AI Slop 规则。源码分析：SKILL.md（56KB 规则引擎）、animations.jsx（Stage+Sprite 动画引擎）、deck_stage.js（1920×1080 Web Component）、render-video.js（Playwright 两阶段录制架构）。技术亮点：16 条动画踩坑实录、Tweaks 实时变体系统、5 维度专家评审、跨 Agent 兼容设计
 
-
-
 ## [2026-08-11] ingest: 当 AI 出图引爆设计圈，huashu-design 直接掀翻了设计交付链
 
 
@@ -5134,8 +4660,6 @@ source: "llm-wiki"
 - 8 张配图（1 PNG + 7 压缩 JPEG）
 
 - 内容摘要：huashu-design 定位为「交付型设计 skill」，HTML 作为中间层解决 4 个结构性断裂：格式断裂（直出 prototype/deck/PPTX/MP4/GIF/PDF）→ 上下文断裂（吃真实品牌资产）→ 方向断裂（先给 3 个方向再选路）→ 责任断裂（增强人的工作流而非伪装全自动）。与常见设计 AI 工具区别：结果终点从视觉结果变为工作流产物
-
-
 
 ## [2026-08-11] ingest: 网站上线前，先用这个免费工具做一次 SEO 体检
 
@@ -5147,8 +4671,6 @@ source: "llm-wiki"
 
 - 内容摘要：哥飞社群分享的 On Page SEO 体检工具 seo.web.cafe/audit/。输入 URL+关键词自动选出聚焦度最高的主关键词做体检，分三组检查：关键词覆盖（Title/Description/H1/H2/URL/开头 100 词）、页面基础项（Meta/内容质量/关键词优化/链接/图片/结构化数据/抓取）、页面状态数据（状态码/加载耗时/词数/内外链/语言）。适合页面和 pSEO 批量上线前轻量自查。支持「复制报告给 AI」让 Agent 自动改一版
 
-
-
 ## [2026-08-11] ingest: 独立开发者的网页杂活，可以交给这款免费 Agent 浏览器
 
 
@@ -5158,8 +4680,6 @@ source: "llm-wiki"
 - 4 张配图（全 PNG，无需压缩）
 
 - 内容摘要：Ego Lite（citrolabs/ego-lite）免费 Agent 浏览器工作台。基于 Chromium，可导入 Chrome 设置/Cookie/扩展/历史记录，解决 Agent 登录态问题。核心功能 Space 将人和 Agent 工作区分隔，支持并行多任务。Semantic Snapshot 压缩页面 Token。Benchmark：抓取 X 账号近 7 天主帖 81.8s vs Agent Browser 282.9s（快 3.5 倍）。适合增长动作/后台巡检/上线前检查三类场景
-
-
 
 ## [2026-08-11] ingest: 一个让独立产品更正规的免费小功能：Cloudflare 域名邮箱转发
 
@@ -5171,8 +4691,6 @@ source: "llm-wiki"
 
 - 内容摘要：Cloudflare Email Routing 免费域名邮箱转发服务。前提：有域名并在 Cloudflare 管理。Workers Free 计划免费使用。限制：每域名 200 条 routing rules、每账号 200 个 destination addresses、单封 25MiB。配置步骤：Onboard Domain → 添加 Destination Address → 验证 Gmail → 创建 routing rule → 测试。重要限制：只能收信转发，回复时发件人仍是 Gmail
 
-
-
 ## [2026-08-11] ingest: 做海外产品推广，可以先把这个外链表跑一遍
 
 
@@ -5182,8 +4700,6 @@ source: "llm-wiki"
 - 4 张配图（全 PNG，无需压缩）
 
 - 内容摘要：MkDollar（mkdollar.com）外链提交管理工具，适合出海产品/AI 工具/SaaS/工具站。整理一批可提交产品的网站，标注 DR/Traffic/Pricing/Dofollow/Account/Category。筛选支持 Free + Dofollow 组合过滤。管理功能：Dashboard 输入产品域名自动拉取信息，产品详情页跟踪外链状态（Unknown/Submitted/Approved/Rejected）
-
-
 
 ## [2026-08-11] ingest: 独立开发者必收藏：带 Prompt 的 AI 图库，省掉创意难题
 
@@ -5195,8 +4711,6 @@ source: "llm-wiki"
 
 - 内容摘要：AI 图灵感库合集（mkimage.ai/meigen.ai/gpt-image2.canghe.ai），形态：图片瀑布流+分类筛选。每张图关键信息：Prompt（可复制）、出处（可追踪）、模型信息、License 说明。CC BY 4.0 协议可商用需注明来源。meigen.ai 特色：Prompt 一键翻译中文。三步用法：找创意→拿 Prompt 微调→生成放入页面。小技巧：把候选图丢给 Coding Agent 生成预览 HTML 页面批量比对主题色
 
-
-
 ## [2026-08-11] ingest: 我把 Claude 官方教师 Skill 装进了自己的备课系统
 
 
@@ -5206,8 +4720,6 @@ source: "llm-wiki"
 - 12 张配图（7 张压缩 JPEG，5 张 PNG）
 
 - 内容摘要：Anthropic 公开 K-12 教师 Skill（k12-lesson-planning + k12-lesson-differentiation）到 GitHub。安装后在 WorkBuddy 上为七年级生物「生物与非生物」备课，一套 Skill 生成 3 份 Word（教案/学生讲义/观察模板），第二套生成 4 份（分层方案+A/B/C 三组材料），合计 7 份关联文件。三个教学判断：① AI 备课不能只靠万能模板，要按学科调用教学原则 ② 差异化应改变支持而非降低目标 ③ AI 生成材料需出厂检验
-
-
 
 ## [2026-08-11] ingest: 超详细！Matt Pocock 的 Skills 到底应该怎么用
 
@@ -5219,8 +4731,6 @@ source: "llm-wiki"
 
 - 内容摘要：Matt Pocock Skills 完整使用流程演示，以 Hermes 项目为例。覆盖 8 个核心 Skill：setup-matt-pocock-skills（配置）→ ask-matt（建议）→ teach（分课教学）→ grill-with-docs/grill-me（问答澄清需求）→ to-prd（输出需求文档）→ to-issues（拆分 Issue）→ implement（实现+测试）→ handoff（交接文档）。注意原始 to-issues Skill 会自动 commit，需删掉自动提交命令描述
 
-
-
 ## [2026-08-11] ingest: 做事的原则与决策基础
 
 
@@ -5230,8 +4740,6 @@ source: "llm-wiki"
 - 无配图
 
 - 内容摘要：两种决策依据——坚持只做正确的事（有积累有价值的长远之事）vs 做眼前利益最大的事（收割短期收益）。建议经济实力不允许时二者兼顾，财务自由后应以 80%以上精力做正确的事。强调底线不可丢，短期妥协但长期方向不能偏
-
-
 
 ## [2026-08-11] ingest: 关于努力——成长、投资与自我修养
 
@@ -5243,8 +4751,6 @@ source: "llm-wiki"
 
 - 内容摘要：关于努力、成长与自我修养的随笔集。涵盖短板理论（成就由最强能力决定，发挥程度由最弱能力决定）、外练筋骨内练一口气、战术勤奋 vs 战略懒惰、最好的投资是投资自己、深度思考比浅薄努力更重要、大学教育中的价值取向与自由选择、面子与创业的五个阶段、习惯养成与做减法
 
-
-
 ## [2026-08-11] ingest: 刘守英毕业典礼致辞
 
 
@@ -5254,8 +4760,6 @@ source: "llm-wiki"
 - 无配图
 
 - 内容摘要：以个人确定性应对世界不确定性。在自己心中藏一块高地；以机会而非成本给自己定价；对认定了的事情要较真；靠伎俩或计谋走不了太远；扩大眼界是一辈子的事情
-
-
 
 ## [2026-08-11] ingest: 学习的飞轮效应：思维模型与高效学习
 
@@ -5267,8 +4771,6 @@ source: "llm-wiki"
 
 - 内容摘要：学习即逻辑推理，知识通过深度思考和思维模型训练相互打通，形成学习促进思维模型完善、思维模型完善促进高效学习的良性飞轮效应
 
-
-
 ## [2026-08-11] ingest: 面向对象/JVM 内存/并发编程综合笔记
 
 
@@ -5279,8 +4781,6 @@ source: "llm-wiki"
 
 - 内容摘要：综合技术笔记涵盖面向对象编程思想、JVM 内存模型（堆/栈/方法区/元数据区、新生代/老年代 GC）、并发编程（线程与进程/并行与并发/同步与异步）、管程模型（MESA/Hasen/Hoare）、Lock 接口实现（AQS/CLH 队列）、ThreadLocal 原理、接口吞吐量优化方案
 
-
-
 ## [2026-08-11] ingest: 自学方法论全指南
 
 
@@ -5288,8 +4788,6 @@ source: "llm-wiki"
 - 归档《如何自学一个领域？这里有一份全指南》至 sources/self-study-guide.md
 
 - 内容摘要：系统性自学方法论，7 层框架（框架→概念→网络→主题→迁移→模型→更新），涵盖搭框架、概念澄清、知识网络构建、主题聚焦、知识迁移、模型创造、持续更新，附常见问题与建议
-
-
 
 ## [2026-08-11] ingest: 程序设计思想与思维养成
 
@@ -5305,8 +4803,6 @@ source: "llm-wiki"
 
 ---
 
-
-
 ## [2026-08-15] ingest: 陈以强 Agent Flow 到 AI Native
 
 
@@ -5316,8 +4812,6 @@ source: "llm-wiki"
 - 下载 4 张配图至 images/agent-flow-vs-general/
 
 - 内容摘要：Agent Flow（symphlo）用自然语言描述目标、LLM 生成/修改/运行 Flow 编排多个 Node（QwenWork/Codex CLI/影刀/千牛等）；核心观点：通用 Agent 不是恰当目标，用户要的是确定地、可靠地完成复杂任务；Hardcode 在 LLM 时代是美丽的（代码维护者变成 LLM，if else 比抽象工厂更容易理解）；AI Native 本质是解决问题让用户付费，不是贴 AI 皮；基建和权限要 LLM-friendly，组织链路要足够短
-
-
 
 ## [2026-08-15] ingest: 希里安 Agent Sandbox
 
@@ -5333,8 +4827,6 @@ source: "llm-wiki"
 
 ---
 
-
-
 ## [2026-08-15] ingest: Linux 中断管理概述
 
 
@@ -5348,8 +4840,6 @@ source: "llm-wiki"
 
 
 ---
-
-
 
 ## [2026-08-15] ingest: teach skill（Matt Pocock）
 
@@ -5365,8 +4855,6 @@ source: "llm-wiki"
 
 ---
 
-
-
 ## [2026-08-15] ingest: 认知债与意图债（聂晓龙）
 
 
@@ -5380,8 +4868,6 @@ source: "llm-wiki"
 
 
 ---
-
-
 
 ## [2026-08-15] ingest: 批量采集 3 篇（网络/内核/SEO）
 
@@ -5397,8 +4883,6 @@ source: "llm-wiki"
 
 ---
 
-
-
 ## [2026-08-15] ingest: AI Infra 进阶 大模型输出确定的结果
 
 
@@ -5412,8 +4896,6 @@ source: "llm-wiki"
 
 
 ---
-
-
 
 ## [2026-08-15] ingest: 批量采集 LLM/Agent 基础系列（4 篇）
 
@@ -5432,8 +4914,6 @@ source: "llm-wiki"
 
 
 ---
-
-
 
 ## [2026-08-15] ingest: 微软开源 AutoGen 多智能体框架
 
@@ -5455,8 +4935,6 @@ source: "llm-wiki"
 
 - 内容摘要：先原型后功能，原型与功能保持一致的工作流。Claude Design 产出 React 代码和 JSON，通过 git diff 追踪版本变更，Agent 参考 diff 实现功能。Baoyu-Design Skill 维护原型
 
-
-
 ## [2026-08-09] ingest: PPT Skill 7 项目实测对比
 
 
@@ -5467,8 +4945,6 @@ source: "llm-wiki"
 
 - 内容摘要：同一篇文章交给 7 个 PPT Agent Skill 并行生成，盲评 PPT Master 第一（76/80），open-kimi 第二（75/80），Bento 第三（71.5/80）。覆盖原生 PPTX、PPTD、单 HTML 三种格式
 
-
-
 ## [2026-08-09] ingest: DeerFlow Dynamic Workflow 开源复刻
 
 
@@ -5476,8 +4952,6 @@ source: "llm-wiki"
 - 归档《Harness 101：复刻 Dynamic Workflow（含代码）》飞书文档至 sources/deerflow-dynamic-workflow.md
 
 - 内容摘要：Dynamic Workflow 是模型针对当前任务临时编写的 JavaScript 脚本，结合程序稳定性与 Agent 灵活性。Deer Workflow 开源自研 TypeScript 实现，支持 Codex CLI/Claude 双 Agent Runtime，提供 Journaled Replay 断点续接
-
-
 
 ## [2026-08-09] ingest: Codex 创造力工作流
 
@@ -5489,8 +4963,6 @@ source: "llm-wiki"
 
 - 内容摘要：非设计背景作者用 Codex 一个月干完大半年活——品牌视觉统一、20 个 Skill 兵工厂、微信读书/Notion/Cubox 集成、Agent 替甲方开会、职业规划 Agent、企业管理 Agent。核心观点：Codex 让人类像边牧一样，有灵感就停不下来
 
-
-
 ## [2026-08-08] ingest: opencode-ralph-loop 插件原理
 
 
@@ -5498,8 +4970,6 @@ source: "llm-wiki"
 - 归档 GitHub 仓库 opencode-ralph-loop 原理分析文至 sources/opencode-ralph-loop.md
 
 - 内容摘要：自指完成循环（Ralph Loop）的工程实现，零依赖单文件插件。核心是 Agent 承担完成判断责任，通过 `<promise>DONE</promise>` XML 信号规约，插件只做检测信号、注入延续提示、管理状态三件事。两种激活模式（命令驱动 / ebuilder 自动检测）、JSON 状态持久化、inFlight Set 竞态保护、session_id 隔离，含 6 张 Mermaid 架构图
-
-
 
 ## [2026-08-08] ingest: AdSense 审计 Skill
 
@@ -5513,8 +4983,6 @@ source: "llm-wiki"
 
 - 新增 patterns/adsense-site-auditor.md
 
-
-
 ## [2026-08-08] ingest: Loop Engineering 深度思考
 
 
@@ -5526,8 +4994,6 @@ source: "llm-wiki"
 - 内容摘要：五代工程演进（Prompt→Context→Harness→Loop→Graph），控制论四大公理映射，吴恩达三个环，Loop 五大组件（Automations/Worktrees/Maker-Checker/Connectors/Memory），TDD 作为反馈信号，三种方法让模型说“不”（TDD/证据链/预算思维），小闭环起步原则
 
 - 新增 concepts/loop-engineering-thoughts.md
-
-
 
 ## [2026-08-08] ingest: HarnessAgent 声明式策略
 
@@ -5541,8 +5007,6 @@ source: "llm-wiki"
 
 - 新增 concepts/agentscope-harnessagent-declarative.md
 
-
-
 ## [2026-08-08] ingest: AgentScope 2.0 Managed Agents
 
 
@@ -5554,8 +5018,6 @@ source: "llm-wiki"
 - 内容摘要：Brain/Hands 分离架构，Harness 责任从业务开发者转移到平台，Anthropic 三层递进（CLI→SDK→Managed），三种 Worker 模式（Local/Cloud Sandbox/Self-hosted），控制面/数据面/Worker 三层职责，AgentScope 2.0 作为 Managed Agents 运行时底座
 
 - 新增 concepts/agentscope-managed-agents.md
-
-
 
 ## [2026-08-08] ingest: DeepSeek V4 Flash + OMP/Pi 配置
 
@@ -5569,8 +5031,6 @@ source: "llm-wiki"
 
 - 新增 concepts/deepseek-v4-omp-pi.md
 
-
-
 ## [2026-08-08] ingest: AgentScope Skills 技能系统
 
 
@@ -5582,8 +5042,6 @@ source: "llm-wiki"
 - 内容摘要：Skills = Agent 世界的动态链接器，四步加载（符号表→重定位→加载→卸载），SkillRepository 对标 LD_LIBRARY_PATH（四种来源+优先级覆盖），Tool 动态可见性，SKILL.md 文件协议，确定性协处理器（概率计算→确定性执行）
 
 - 新增 concepts/agentscope-skills.md（AgentScope 系列第 8 篇）
-
-
 
 ## [2026-08-08] ingest: 后端架构 AI Friendly
 
@@ -5597,8 +5055,6 @@ source: "llm-wiki"
 
 - 新增 concepts/ai-friendly-backend.md
 
-
-
 ## [2026-08-07] ingest: Agent 本质万字长文
 
 
@@ -5610,8 +5066,6 @@ source: "llm-wiki"
 - 内容摘要：Agent vs Workflow 核心取舍（Token 换架构简洁度），三年技术脉络（ReAct→FC→MCP→Skills），Function Calling/MCP/Skills 技术详解，ReAct 与 CoT 关系
 
 - 新增 concepts/agent-token-architecture.md
-
-
 
 ## [2026-08-07] ingest: AI Coding 方法论
 
@@ -5625,8 +5079,6 @@ source: "llm-wiki"
 
 - 新增 concepts/ai-coding-methodology.md
 
-
-
 ## [2026-08-07] ingest: 腾讯 Agent Memory
 
 
@@ -5638,8 +5090,6 @@ source: "llm-wiki"
 - 内容摘要：TencentDB Agent Memory v2.0.0，四类资产（Chat Memory/Skill/Wiki/CodeGraph），L0-L3 分层记忆，Memory Hub 治理，对接 Claude Code
 
 - 新增 concepts/tencentdb-agent-memory.md
-
-
 
 ## [2026-08-07] ingest: 阿里云 AgentLoop Skill 评估
 
@@ -5653,8 +5103,6 @@ source: "llm-wiki"
 
 - 新增 concepts/agelloop-skill.md
 
-
-
 ## [2026-08-08] ingest: CF Worker CPU Time
 
 
@@ -5666,8 +5114,6 @@ source: "llm-wiki"
 - 内容摘要：Cloudflare Workers 免费版 CPU Time 限制导致 AI 流式输出中断，排查与解决（Worker 主链路拿掉、Chunk 合并）
 
 - 新增 concepts/cf-worker-cpu-limit.md
-
-
 
 ## [2026-08-08] ingest: B2C 转化思路
 
@@ -5681,8 +5127,6 @@ source: "llm-wiki"
 
 - 新增 concepts/b2c-conversion.md
 
-
-
 ## [2026-08-08] ingest: Codex Security
 
 
@@ -5694,8 +5138,6 @@ source: "llm-wiki"
 - 内容摘要：Codex Security（原 Aardvark）开源，AI 安全研究员自动扫描漏洞/验证/补丁，三种接入方案，214 文件检出 21 个安全问题，成本与交叉扫描建议
 
 - 新增 concepts/codex-security.md
-
-
 
 ## [2026-08-08] ingest: 哥飞 SEO 关键词教程
 
@@ -5713,8 +5155,6 @@ source: "llm-wiki"
 
 ---
 
-
-
 ## [2026-08-07] ingest: AgentScope 收尾篇
 
 
@@ -5730,8 +5170,6 @@ source: "llm-wiki"
 
 
 ---
-
-
 
 ## [2026-08-07] ingest: AgentScope 多 Agent 编排
 
@@ -5749,8 +5187,6 @@ source: "llm-wiki"
 
 ---
 
-
-
 ## [2026-08-07] ingest: Agent 的本质（用 Token 换架构）
 
 
@@ -5766,8 +5202,6 @@ source: "llm-wiki"
 
 
 ---
-
-
 
 ## [2026-08-07] ingest: AgentScope 治理子系统
 
@@ -5785,8 +5219,6 @@ source: "llm-wiki"
 
 ---
 
-
-
 ## [2026-08-07] ingest: AgentScope 分层架构
 
 
@@ -5802,8 +5234,6 @@ source: "llm-wiki"
 
 
 ---
-
-
 
 ## [2026-08-07] ingest: 企业级 Agent 平台工程外壳
 
@@ -5821,8 +5251,6 @@ source: "llm-wiki"
 
 ---
 
-
-
 ## [2026-08-07] ingest: 招聘信息商业模式分析
 
 
@@ -5838,8 +5266,6 @@ source: "llm-wiki"
 
 
 ---
-
-
 
 ## [2026-08-07] ingest: SDIO 总线硬件原理
 
@@ -5857,8 +5283,6 @@ source: "llm-wiki"
 
 ---
 
-
-
 ## [2026-08-07] ingest: 互斥锁演化史
 
 
@@ -5874,8 +5298,6 @@ source: "llm-wiki"
 
 
 ---
-
-
 
 ## [2026-08-07] ingest: 循环工程实践指南
 
@@ -5893,8 +5315,6 @@ source: "llm-wiki"
 
 ---
 
-
-
 ## [2026-08-07] ingest: 哥飞 SEO 基础
 
 
@@ -5908,8 +5328,6 @@ source: "llm-wiki"
 
 
 ---
-
-
 
 ## [2026-07-23] indie-hub-gefei-keyword ingest
 
@@ -5927,8 +5345,6 @@ source: "llm-wiki"
 
 ---
 
-
-
 ## [2026-07-23] indie-hub-gefei-game-site-guide ingest
 
 
@@ -5944,8 +5360,6 @@ source: "llm-wiki"
 
 
 ---
-
-
 
 ## [2026-07-23] indie-hub-gefei-game-site-advanced ingest
 
@@ -5963,8 +5377,6 @@ source: "llm-wiki"
 
 ---
 
-
-
 ## [2026-07-23] indie-hub-gefei-game-site-phase2 ingest
 
 
@@ -5980,8 +5392,6 @@ source: "llm-wiki"
 
 
 ---
-
-
 
 ## [2026-07-23] indie-hub-seo-game-site ingest
 
@@ -5999,8 +5409,6 @@ source: "llm-wiki"
 
 ---
 
-
-
 ## [2026-07-19] indie-hub-anthropic-plugins ingest
 
 
@@ -6014,8 +5422,6 @@ source: "llm-wiki"
 
 
 ---
-
-
 
 ## [2026-07-22] indie-hub-website-launch ingest
 
@@ -6033,8 +5439,6 @@ source: "llm-wiki"
 
 ---
 
-
-
 ## [2026-07-22] indie-hub-tdd-diagnosing ingest
 
 
@@ -6050,8 +5454,6 @@ source: "llm-wiki"
 
 
 ---
-
-
 
 ## [2026-07-21] indie-hub-computer-data ingest
 
@@ -6069,8 +5471,6 @@ source: "llm-wiki"
 
 ---
 
-
-
 ## [2026-07-21] indie-hub-grill-with-docs ingest
 
 
@@ -6086,8 +5486,6 @@ source: "llm-wiki"
 
 
 ---
-
-
 
 ## [2026-07-21] indie-hub-forex-basics ingest
 
@@ -6105,8 +5503,6 @@ source: "llm-wiki"
 
 ---
 
-
-
 ## [2026-07-21] indie-hub-codex-eat-pc ingest
 
 
@@ -6122,8 +5518,6 @@ source: "llm-wiki"
 
 
 ---
-
-
 
 ## [2026-07-21] indie-hub-git-worktree ingest
 
@@ -6141,8 +5535,6 @@ source: "llm-wiki"
 
 ---
 
-
-
 ## [2026-07-20] indie-hub-dontbesilent ingest
 
 
@@ -6158,8 +5550,6 @@ source: "llm-wiki"
 
 
 ---
-
-
 
 ## [2026-07-19] indie-hub-agentic-rl ingest
 
@@ -6177,8 +5567,6 @@ source: "llm-wiki"
 
 ---
 
-
-
 ## [2026-07-19] indie-hub-d2 ingest
 
 
@@ -6195,8 +5583,6 @@ source: "llm-wiki"
 
 ---
 
-
-
 ## [2026-07-19] indie-hub-7-xhs-skills ingest
 
 
@@ -6210,8 +5596,6 @@ source: "llm-wiki"
 
 
 ---
-
-
 
 ## [2026-07-19] indie-hub-10-content-skills ingest
 
@@ -6227,8 +5611,6 @@ source: "llm-wiki"
 
 ---
 
-
-
 ## [2026-07-19] indie-hub-7-content-skills ingest
 
 
@@ -6242,8 +5624,6 @@ source: "llm-wiki"
 
 
 ---
-
-
 
 ## [2026-07-19] indie-hub-loop-engineering-pro-con ingest
 
@@ -6261,8 +5641,6 @@ source: "llm-wiki"
 
 ---
 
-
-
 ## [2026-07-19] indie-hub-two-traffic-words ingest
 
 
@@ -6278,8 +5656,6 @@ source: "llm-wiki"
 
 
 ---
-
-
 
 ## [2026-07-19] indie-hub-tech-lead-ai ingest
 
@@ -6297,8 +5673,6 @@ source: "llm-wiki"
 
 ---
 
-
-
 ## [2026-07-18] indie-hub-cowrite ingest
 
 
@@ -6314,8 +5688,6 @@ source: "llm-wiki"
 
 
 ---
-
-
 
 ## [2026-07-17] indie-hub-architecture-diagram ingest
 
@@ -6333,8 +5705,6 @@ source: "llm-wiki"
 
 ---
 
-
-
 ## [2026-07-15] indie-hub-xiaohongshu-workbench ingest
 
 
@@ -6348,8 +5718,6 @@ source: "llm-wiki"
 
 
 ---
-
-
 
 ## [2026-07-15] indie-hub-agentic-loop ingest
 
@@ -6367,8 +5735,6 @@ source: "llm-wiki"
 
 ---
 
-
-
 ## [2026-07-15] indie-hub-pm-skills-rebuild ingest
 
 
@@ -6380,8 +5746,6 @@ source: "llm-wiki"
 - **Content**: Skill 2.0 体系：Plugin/Command/Skill/Hooks 四层，pm-skills 案例，skill-plugin-architect 工具
 
 - **Patterns**: [[Skill 2.0]] [[Plugin]] [[Command]] [[Hooks]]
-
-
 
 ## [2026-07-15] indie-hub-feishu-agent-os ingest
 
@@ -6395,8 +5759,6 @@ source: "llm-wiki"
 
 - **Patterns**: [[飞书]] [[Agent 操作系统]] [[AAMP 协议]]
 
-
-
 ## [2026-07-15] indie-hub-onepod-skills ingest
 
 
@@ -6408,8 +5770,6 @@ source: "llm-wiki"
 - **Content**: OnePod 6 个 Skill 开源：youtube-feed/字幕提取/内容提炼/主控编排/口播脚本/小宇宙转文章
 
 - **Patterns**: [[OnePod]] [[播客转文字]] [[Skill 编排]] [[Loop Engineering]]
-
-
 
 ## [2026-07-15] indie-hub-loop-engineer ingest
 
@@ -6423,8 +5783,6 @@ source: "llm-wiki"
 
 - **Patterns**: [[Loop Engineering]] [[hook 机制]] [[goal 驱动]]
 
-
-
 ## [2026-07-15] indie-hub-social-media-skill ingest
 
 
@@ -6436,8 +5794,6 @@ source: "llm-wiki"
 - **Content**: 社媒监控系统 4 个 Skill：小红书账号分析/爆款搜索/公众号爆款/监控日报
 
 - **Patterns**: [[社媒监控]] [[Agent Skill]] [[内容分析]]
-
-
 
 ## [2026-07-15] indie-hub-knowledge-mgmt-skills ingest
 
@@ -6451,8 +5807,6 @@ source: "llm-wiki"
 
 - **Patterns**: [[知识管理]] [[AI 生产力]] [[Skill 系统]]
 
-
-
 ## [2026-07-15] indie-hub-obsidian-writing-skill ingest
 
 
@@ -6464,8 +5818,6 @@ source: "llm-wiki"
 - **Content**: wechat-writer（五角色写作天团）+ wechat-director（三步出图），双 Skill 系统，开源在 GitHub
 
 - **Patterns**: [[Skill 设计]] [[写作工作流]] [[多 Agent 协作]] [[checkpoint 机制]]
-
-
 
 ## [2026-07-14] indie-hub-jason-ai-blogger ingest
 
@@ -6479,8 +5831,6 @@ source: "llm-wiki"
 
 - **Patterns**: [[数字游民]] [[一人公司]] [[MCN]] [[内容变现]] [[AI 博主]]
 
-
-
 ## [2026-07-02] prompt-to-harness ingest
 
 
@@ -6493,8 +5843,6 @@ source: "llm-wiki"
 
 - **Patterns**: [[harness-engineering]] — AI 工程四次跃迁，Harness 工程 = Agent 的心脏
 
-
-
 ## [2026-06-26] codex-claude-shortcuts registered
 
 
@@ -6504,8 +5852,6 @@ source: "llm-wiki"
   - 67 条快捷指令，Win/Mac 双平台标注，支持中英文搜索过滤
 
   - 覆盖 Codex CLI 会话控制/任务代码/调试审查/沙箱文件/扩展 UI，Claude Code 斜杠命令/终端快捷键/内联快捷键/Agent 快捷方式
-
-
 
 ## [2026-06-26] loop-engineering-critique wiki-ingest
 
@@ -6519,8 +5865,6 @@ source: "llm-wiki"
 
 - **Note**: 核心洞察—看清词源，回归本质，比追逐新概念重要
 
-
-
 ## [2026-06-23] infinite-story-engine wiki-ingest
 
 
@@ -6528,8 +5872,6 @@ source: "llm-wiki"
 - **Source**: [我造了一台全自动烧 Token 的无限故事引擎](https://mp.weixin.qq.com/s/baWcDi2Q8_NNlRRuqe7zsw) (陌尘在长脑子里了)
 
 - **Note**: Multi-agent 模拟驱动的无限故事引擎，互动小说 APP
-
-
 
 ## [2026-06-27] ai-programming-structured-requirements wiki-ingest
 
@@ -6539,8 +5881,6 @@ source: "llm-wiki"
 
 - **核心洞察**: 需求颗粒度要大、结构化四要素、原型不可缺少、AI 反讲验证
 
-
-
 ## [2026-06-27] seo-7-google-signals wiki-ingest
 
 
@@ -6548,8 +5888,6 @@ source: "llm-wiki"
 - **Source**: [Google SEO 7 大排名信号](https://mp.weixin.qq.com/s/MxKBpXCoEs1pwRX1Ti5sqg) (SlowGrowth)
 
 - **归档**: indie-hub 专栏 — Google 已确认 7 大排名信号：反向链接/搜索意图/新鲜度/HTTPS/移动友好/加载速度/侵入广告
-
-
 
 ## [2026-06-26] ai-cross-border-ecommerce-research wiki-ingest
 
@@ -6559,23 +5897,17 @@ source: "llm-wiki"
 
 - **归档**: indie-hub 专栏 — 市场/用户/竞品/趋势四大研究框架，AI 整合多平台商业情报
 
-
-
 ## [2026-06-25] skill-symlink-management 新增
 
 
 
 - **Pattern**: [[skill-symlink-management]] — Skills 极客管理方式：软链接工作流，项目内安装而非全局，三步操作让 Agent 帮你干
 
-
-
 ## [2026-06-25] codex-content-creation-workflow 新增
 
 
 
 - **Pattern**: [[codex-content-creation-workflow]] — Codex 中文内容创作者 10 个顶级 Skills，按内容生产线排序：选题/调研/写作/去 AI 味/封面/卡片/信息图/HTML
-
-
 
 ## [2026-06-25] content-arbitrage-pattern 新增
 
@@ -6585,8 +5917,6 @@ source: "llm-wiki"
 
 - **归档**: indie-hub 专栏
 
-
-
 ## [2026-06-22] ai-productivity-not-website wiki-ingest
 
 
@@ -6594,8 +5924,6 @@ source: "llm-wiki"
 - **Source**: [核心不是网站而是利用 AI](https://mp.weixin.qq.com/s/SMeBQGzKviWWKFL-Ccmi1w) (zlbigger)
 
 - **Pattern**: [[ai-productivity-tool-not-the-goal]] - AI 是生产力工具，替换工作流，更快验证
-
-
 
 ## [2026-06-22] ai-website-passive-income wiki-ingest
 
@@ -6605,8 +5933,6 @@ source: "llm-wiki"
 
 - **Pattern**: [[ai-agent-content-farm]] - AI Agent 内容农场，躺赚模式
 
-
-
 ## [2026-06-21] hidden-asset-inheritance wiki-ingest
 
 
@@ -6614,8 +5940,6 @@ source: "llm-wiki"
 - **Source**: [隐性资产传承](https://) (小鹅劳斯)
 
 - **Pattern**: [[hidden-asset-inheritance]] - 金钱工具论、机会准备论、城市杠杆、隐性资产传承
-
-
 
 ## [2026-06-21] first-bucket-consumer-to-producer wiki-ingest
 
@@ -6625,8 +5949,6 @@ source: "llm-wiki"
 
 - **Pattern**: [[first-bucket-consumer-to-producer]] - 第一桶金来自消费到生产的转变，任何一端形成优势实现套利
 
-
-
 ## [2026-06-21] ajie-money-not-important wiki-ingest
 
 
@@ -6634,8 +5956,6 @@ source: "llm-wiki"
 - **Source**: [对话阿杰|30 岁以前，挣钱不重要](https://mp.weixin.qq.com/s/KbF1g3W0KF616jDaAfbUxQ) (小鹅/阿杰)
 
 - **Pattern**: [[ajie-money-not-important]] - 信息来源>资金，项目选择三维，优秀创业者三特质
-
-
 
 ## [2026-06-21] five-days-near-dropout wiki-ingest
 
@@ -6645,8 +5965,6 @@ source: "llm-wiki"
 
 - **Pattern**: [[five-days-near-dropout]] - 重大决策前多问，预见极端风险，短线思维的危害
 
-
-
 ## [2026-06-21] city-second-birth wiki-ingest
 
 
@@ -6654,8 +5972,6 @@ source: "llm-wiki"
 - **Source**: [换个城市，相当于二次投胎](https://mp.weixin.qq.com/s/oMY2FWh-ztDDLX-7Jd9QbA) (小鹅)
 
 - **Pattern**: [[city-second-birth]] - 换个城市逃脱原生家庭惯性，选择新的人生算法
-
-
 
 ## [2026-06-21] private-domain-arrogance wiki-ingest
 
@@ -6665,8 +5981,6 @@ source: "llm-wiki"
 
 - **Pattern**: [[private-domain-arrogance]] - 私域傲慢 vs 微商偏见，做好私域+社群的触达率和终身价值
 
-
-
 ## [2026-06-21] knowledge-payment-value wiki-ingest
 
 
@@ -6674,8 +5988,6 @@ source: "llm-wiki"
 - **Source**: [花了五千块学做公众号，感觉被套路了…](https://mp.weixin.qq.com/s/PtcJHya5nJg5N2VwLcktTA) (小鹅劳斯)
 
 - **Pattern**: [[knowledge-payment-value]] - 知识付费三目的三坑，选课三层自我审视
-
-
 
 ## [2026-06-21] refutation-personality wiki-ingest
 
@@ -6685,8 +5997,6 @@ source: "llm-wiki"
 
 - **Pattern**: [[refutation-personality]] - 反驳性人格注定贫穷，先听逻辑再判断，保持空杯心态
 
-
-
 ## [2026-06-21] question-reveals-tier wiki-ingest
 
 
@@ -6694,8 +6004,6 @@ source: "llm-wiki"
 - **Source**: [问的每个问题，其实都在暴露你的段位](https://mp.weixin.qq.com/s/2abGj6OnqJAUGZGN66LMrQ) (小鹅劳斯)
 
 - **Pattern**: [[question-reveals-tier]] - 结构化提问体现逻辑能力，问对问题比找到答案更重要
-
-
 
 ## [2026-06-21] ninth-month-recap wiki-ingest
 
@@ -6705,8 +6013,6 @@ source: "llm-wiki"
 
 - **Pattern**: [[ninth-month-recap]] - 解决问题的能力决定命运，超级个体必须学会外放
 
-
-
 ## [2026-06-21] social-intro-and-king-of-oneself wiki-ingest
 
 
@@ -6714,8 +6020,6 @@ source: "llm-wiki"
 - **Source**: [士为知己者死（上）](https://mp.weixin.qq.com/s/7nx6_Ga0JmDw1lfj_nXzrA) (小鹅劳斯)
 
 - **Pattern**: [[social-intro-and-king-of-oneself]] - 向上社交艺术，自我介绍是关键，够用指数，多种种子
-
-
 
 ## [2026-06-21] income-structure-four-certainties wiki-ingest
 
@@ -6725,8 +6029,6 @@ source: "llm-wiki"
 
 - **Pattern**: [[income-structure-four-certainties]] - 收入结构要健康，四个确定性判断项目，望闻问切防坑
 
-
-
 ## [2026-06-21] money-shame-and-ai-tool wiki-ingest
 
 
@@ -6734,8 +6036,6 @@ source: "llm-wiki"
 - **Source**: [对话虎牙：年轻人，拒绝谈钱羞耻](https://mp.weixin.qq.com/s/uiiIYhAHyboBde9c1u4Zew) (小鹅劳斯对话虎牙)
 
 - **Pattern**: [[money-shame-and-ai-tool]] - 拒绝谈钱羞耻，AI 是工具不能神化，创业趁早试错成本低
-
-
 
 ## [2026-06-21] four-layer-filter wiki-ingest
 
@@ -6745,8 +6045,6 @@ source: "llm-wiki"
 
 - **Pattern**: [[four-layer-filter]] - 看见→相信→动手→坚持，市场奖励通过四层筛选的人
 
-
-
 ## [2026-06-21] ai-writing-micro-business wiki-ingest
 
 
@@ -6754,8 +6052,6 @@ source: "llm-wiki"
 - **Source**: [最适合互联网新手的小项目——AI 写作](https://mp.weixin.qq.com/s/2BC2eE1R-m-d_snkvz8wKA) (小鹅劳斯)
 
 - **Pattern**: [[ai-writing-micro-business]] - AI 写作市场洞察+知识付费筛选原则
-
-
 
 ## [2026-06-21] cannot-play-beyond-character wiki-ingest
 
@@ -6765,8 +6061,6 @@ source: "llm-wiki"
 
 - **Pattern**: [[cannot-play-beyond-character]] - 具体问题都是性格投射，真正稀缺的是穿过性格那道坎
 
-
-
 ## [2026-06-21] investment-taste wiki-ingest
 
 
@@ -6774,8 +6068,6 @@ source: "llm-wiki"
 - **Source**: [投资中的品味&人的品性](https://mp.weixin.qq.com/s/Blv18YQ4oYsTYioS8JR5Dg) (张秋兴)
 
 - **Pattern**: [[investment-taste]] - 品性>能力，靠谱是投资前置条件，大道至简
-
-
 
 ## [2026-06-21] single-threaded-imagination wiki-ingest
 
@@ -6785,8 +6077,6 @@ source: "llm-wiki"
 
 - **Pattern**: [[single-threaded-imagination]] - 单线程想象的未来经不起推敲，真正的生活远比想象复杂
 
-
-
 ## [2026-06-21] principles-are-cheap wiki-ingest
 
 
@@ -6794,8 +6084,6 @@ source: "llm-wiki"
 - **Source**: [道理重要，还是赚钱重要？](https://mp.weixin.qq.com/s/iynfTqFzUmfm2p5NkQz1Nw) (王紫菜)
 
 - **Pattern**: [[principles-are-cheap]] - 道理在哪都是最廉价的，赢了道理输了感情
-
-
 
 ## [2026-06-21] trust-quantifiable wiki-ingest
 
@@ -6805,8 +6093,6 @@ source: "llm-wiki"
 
 - **Pattern**: [[trust-quantifiable]] - 信任可以量化，有衡量标准，有极强的复利
 
-
-
 ## [2026-06-21] cognition-outside-money wiki-ingest
 
 
@@ -6814,8 +6100,6 @@ source: "llm-wiki"
 - **Source**: [认知外的钱](https://mp.weixin.qq.com/s/uGiNnlw6ykNQQaRi4Itbjw) (王紫菜)
 
 - **Pattern**: [[cognition-outside-money]] - 无法赚到认知以外的钱，面对看不懂的机会先别急着下结论
-
-
 
 ## [2026-06-21] below-iceberg wiki-ingest
 
@@ -6825,8 +6109,6 @@ source: "llm-wiki"
 
 - **Pattern**: [[below-iceberg-thinking]] - 冰山之下是底层逻辑，认知差比执行更重要，信任是核心资产
 
-
-
 ## [2026-06-21] shenzhen-tennis-court wiki-ingest
 
 
@@ -6835,8 +6117,6 @@ source: "llm-wiki"
 
 - **Pattern**: [[execution-speed-trust]] - 执行速度，信任破裂立即切割，世界奖励积极主动的人
 
-
-
 ## [2026-06-21] no-mate-worship wiki-ingest
 
 
@@ -6844,8 +6124,6 @@ source: "llm-wiki"
 - **Source**: [不要乱拜码头](https://mp.weixin.qq.com/s/-K13EeWEDv0W5929txa3mA) (王紫菜)
 
 - **Pattern**: [[deep-trust-relationship]] - 信任稀缺性，克制让人脉发挥最大作用，10 倍比 2 倍更容易
-
-
 
 ## [2026-06-21] wiki-ingest: no-partner-startup + luck-and-mysticism
 
@@ -6863,8 +6141,6 @@ source: "llm-wiki"
 
   - [[life-anti-fragility]] - 多重支点，时间周期拉长运气归零，吃透 vs 浅尝辄止
 
-
-
 ## [2026-06-19] agent-reach registered
 
 
@@ -6879,8 +6155,6 @@ source: "llm-wiki"
 
   - ⚠️ 微信公众号支持：需从 v1.3.0 手动复制 wechat.py 到 v1.5.0
 
-
-
 ## [2026-06-17] ai-basic-concepts wiki-ingest
 
 
@@ -6892,8 +6166,6 @@ source: "llm-wiki"
 - **Patterns**: [[ai-concepts-map]] - AI 概念关系图谱：LLM→Agent→Skill→RAG→Harness
 
 - **Note**: 大部分概念已有，文章主要是梳理关系
-
-
 
 ## [2026-06-16] saas-payment-methods wiki-ingest
 
@@ -6907,8 +6179,6 @@ source: "llm-wiki"
 
 - **Products**: [[creem]], [[paypal]], [[wise]]
 
-
-
 ## [2026-06-16] WeChat archives completed
 
 
@@ -6921,8 +6191,6 @@ source: "llm-wiki"
 
 - **Note**: 两篇微信文章均无外部图片（微信内置图），无需本地化
 
-
-
 ## [2026-06-14] llm-for-i-report registered
 
 
@@ -6933,8 +6201,6 @@ source: "llm-wiki"
 
   - 专为 i 人设计的低阻力碎片化记录与智能汇报工具，命令行记录 Done/Todo，LLM 一键生成日/周/月报
 
-
-
 ## [2026-06-14] one-job-one-resume registered
 
 
@@ -6944,8 +6210,6 @@ source: "llm-wiki"
   - 10 Stars, Python
 
   - 一岗一件定制化简历，帮助应届生精准展示与目标职位匹配度
-
-
 
 ## [2026-06-14] legado registered
 
@@ -6959,8 +6223,6 @@ source: "llm-wiki"
 
   - 用户 fork: FountainChan/legado
 
-
-
 ## [2026-06-14] tgo registered
 
 
@@ -6973,8 +6235,6 @@ source: "llm-wiki"
 
   - 核心提取：Web Widget + RAG 知识库 + MCP 工具 → 可作为网站智能客服
 
-
-
 ## [2026-06-13] More sources processed
 
 
@@ -6984,8 +6244,6 @@ source: "llm-wiki"
 - **go-stock.md** → product: [[go-stock]]
 
 - **ai-website-cloner-template.md** → patterns: [[ai-website-cloning]], [[parallel-agent-build]]
-
-
 
 ## [2026-06-13] Bulk processing
 
@@ -7001,8 +6259,6 @@ source: "llm-wiki"
 
 - **claude-prompt-strategies.md** → patterns: [[structured-prompt]], [[first-principles-reasoning]], [[multi-perspective-validation]]
 
-
-
 ## [2026-06-13] ai-agent-team-9-stages
 
 
@@ -7016,8 +6272,6 @@ source: "llm-wiki"
 - **Products**: Anthropic-Claude (编排器用 Opus, 子 Agent 用 Sonnet/Haiku)
 
 - **Concepts**: multi-agent-architecture, agent-team
-
-
 
 ## [2026-06-13] ai-local-brain
 
@@ -7033,8 +6287,6 @@ source: "llm-wiki"
 
 - **Fix**: date 格式修正 (2026 年 6 月 1 日 10:00 → 2026-06-01)
 
-
-
 ## [2026-06-13] agent-skill-iterative-writing
 
 
@@ -7048,8 +6300,6 @@ source: "llm-wiki"
 - **Products**: skill-creator, skill-judge, skills-sh, Claude-Skills, Agent-Skills, Cursor, OpenCode, Qoder, LangGraph, ReAct
 
 - **Concepts**: agent-skill
-
-
 
 ## [2026-05-29] init: 初始化 wiki 结构
 
@@ -7067,8 +6317,6 @@ source: "llm-wiki"
 
 - 后续来源：公众号抓取、skill 蒸馏、HV 分析报告
 
-
-
 ## [2026-06-03] ingest: Pensieve 知识库归档
 
 
@@ -7080,8 +6328,6 @@ source: "llm-wiki"
 - Pensieve 四层架构：sources/（原始原文）、summaries/（精读摘要）、concepts/（知识页）、artifacts/（产出物）
 
 - 更新 wiki/index.md 分类索引
-
-
 
 ## [2026-06-01] ingest: 让 AI 站在我全部数据上
 
@@ -7099,8 +6345,6 @@ source: "llm-wiki"
 
 - 注：sources/ = 原始原文（不可变），summaries/ = 精读摘要（LLM 重写），concepts/ = 提炼知识页
 
-
-
 ## [2026-06-04] ingest: Auto-PPT Harness 分析
 
 
@@ -7111,8 +6355,6 @@ source: "llm-wiki"
 
 - 分类：products/
 
-
-
 ## [2026-06-04] ingest: Claude Cookbooks 官方菜谱集
 
 
@@ -7122,8 +6364,6 @@ source: "llm-wiki"
 - 内容摘要：Anthropic 官方 Claude 使用菜谱，Jupyter Notebook 示例，44.9k Stars，涵盖 Tool Use、RAG、Multi-modal、Prompt Caching 等
 
 - 分类：resources/
-
-
 
 ## [2026-06-04] ingest: AI 研发自动化 Wiki+Skill 包
 
@@ -7141,8 +6381,6 @@ source: "llm-wiki"
 
 - AGENTS.md 同步新增“稍后读”流程规范（触发词/文件/格式/反例）
 
-
-
 ## [2026-06-04] ingest: 40 种顶级思维模型
 
 
@@ -7155,8 +6393,6 @@ source: "llm-wiki"
 
 - 分类：思维模型/
 
-
-
 ## [2026-06-04] fix: sidebar.js extractTitle 读取 frontmatter title
 
 
@@ -7166,8 +6402,6 @@ source: "llm-wiki"
 - 影响：22/47 个无 H1 文件的侧边栏标题立刻显示 frontmatter 工整标题（如 `(第二章 抽象）.md` → `(第二章 抽象）`）
 
 - 待办：P1 清理 4 组同名重复文件 + P2 命名规范化
-
-
 
 ## [2026-06-04] ingest: MyCC AI 研究机器（四层架构）
 
@@ -7179,8 +6413,6 @@ source: "llm-wiki"
 
 - 分类：patterns/
 
-
-
 ## [2026-06-04] ingest: COSS UI + HeroUI 组件库对比
 
 
@@ -7190,8 +6422,6 @@ source: "llm-wiki"
 - 内容摘要：COSS UI（Base UI，简洁考究，484 Particles）+ HeroUI（React Aria，色彩鲜艳，theme 丰富，MCP + Agent Skills）
 
 - 分类：products/
-
-
 
 ## [2026-06-04] ingest: LLM Wiki 产品深入分析
 
@@ -7205,8 +6435,6 @@ source: "llm-wiki"
 
 - 10.3k Stars，1.3k Forks，v0.4.19
 
-
-
 ## [2026-06-04] ingest: GenericAgent 自我进化 Agent 框架
 
 
@@ -7216,8 +6444,6 @@ source: "llm-wiki"
 - 内容摘要：3K 行种子代码，9 原子工具，~100 行 Agent Loop，5 层记忆系统，自主固化为 Skill，6x Token 节省，12.5k Stars
 
 - 分类：concepts/
-
-
 
 ## [2026-06-04] ingest: DDD Harness Microservices 样板
 
@@ -7229,8 +6455,6 @@ source: "llm-wiki"
 
 - 分类：patterns/
 
-
-
 ## [2026-06-04] ingest: Yao Open Skills 公开 Skill 合集
 
 
@@ -7240,8 +6464,6 @@ source: "llm-wiki"
 - 内容摘要：OpenYao Skill 合集，1.1k Stars，yao-expert-skill（行业学习）、yao-crux-skill（主次矛盾）、yao-bayesian-skill（贝叶斯决策）等
 
 - 分类：patterns/
-
-
 
 ## [2026-06-04] ingest: ky-design-to-html 视觉还原 Skill
 
@@ -7253,8 +6475,6 @@ source: "llm-wiki"
 
 - 分类：patterns/
 
-
-
 ## [2026-06-04] ingest: weread-exporter 微信读书全本导出
 
 
@@ -7264,8 +6484,6 @@ source: "llm-wiki"
 - 内容摘要：Playwright + Canvas fillText Hook 提取微信读书全本正文（含付费书），输出 Markdown，47 Stars
 
 - 分类：products/
-
-
 
 ## [2026-06-04] ingest: 5 个 AI UI 设计 Skill
 
@@ -7285,8 +6503,6 @@ source: "llm-wiki"
 
 - 分类：patterns/
 
-
-
 ## [2026-06-04] ingest: guizang-social-card-skill 小红书图文/公众号封面对
 
 
@@ -7296,8 +6512,6 @@ source: "llm-wiki"
 - 内容摘要：Claude Code / Codex 小红书图文 + 公众号封面对生成，Editorial × Swiss 双视觉系统，28 版式骨架，10 主题预设，3k Stars
 
 - 分类：patterns/
-
-
 
 ## [2026-06-04] ingest: skillshare 跨平台 Skills 同步管理
 
@@ -7309,8 +6523,6 @@ source: "llm-wiki"
 
 - 分类：patterns/
 
-
-
 ## [2026-06-04] ingest: ai-website-cloner-template AI 网站克隆模板
 
 
@@ -7320,8 +6532,6 @@ source: "llm-wiki"
 - 内容摘要：输入 URL 用 AI 克隆网站为 Next.js 代码，/clone-website 单命令，Reconnaissance→Component Specs→Parallel Build→QA，16.4k Stars
 
 - 分类：patterns/
-
-
 
 ## [2026-06-04] ingest: go-stock AI 赋能股票分析工具
 
@@ -7333,8 +6543,6 @@ source: "llm-wiki"
 
 - 分类：products/
 
-
-
 ## [2026-06-04] ingest: AiToEarn AI 全自动自媒体内容变现平台
 
 
@@ -7344,8 +6552,6 @@ source: "llm-wiki"
 - 内容摘要：AI 内容生产 + 全平台分发（抖音/小红书/B 站/TikTok 等）+ 自动互动运营 + CPS/CPM 变现，Monetize/Publish/Engage/Create 四大 Agent，18.2k Stars
 
 - 分类：products/
-
-
 
 ## [2026-06-04] ingest: geju（格局）Skill，专治 Codex 过度谨慎
 
@@ -7357,8 +6563,6 @@ source: "llm-wiki"
 
 - 分类：patterns/
 
-
-
 ## [2026-06-04] ingest: flipbook-app，点击探索 AI 生成知识树
 
 
@@ -7368,8 +6572,6 @@ source: "llm-wiki"
 - 内容摘要：长按图片任意位置，系统联网搜索相关内容，生成带标注的子图，层层递进，无限探索；支持 OpenAI/Nano Banana/Seedream 多图生引擎，语音叙事，静态网站导出，142 Stars
 
 - 分类：products/
-
-
 
 ## [2026-06-06] ingest: Serenity 白发女股神 Skill 合集（7 个仓库）
 
@@ -7395,8 +6597,6 @@ source: "llm-wiki"
 
 - 分类：patterns/
 
-
-
 ## [2026-06-06] ingest: muxuuu/serenity-skill，第 8 个 Serenity Skill，356 Stars（Stars 最多版）
 
 
@@ -7406,8 +6606,6 @@ source: "llm-wiki"
 - 内容摘要：Serenity 式供应链卡点股票研究 Agent Skill，中文优先，356 Stars，支持 Codex/Claude Code/Hermes/OpenClaw 等，从热点拆解产业链到优先研究清单，完整研究流水线
 
 - 分类：patterns/
-
-
 
 ## [2026-06-06] ingest: ComposioHQ/awesome-codex-skills，Codex Skills 精选列表，13k Stars
 
@@ -7419,8 +6617,6 @@ source: "llm-wiki"
 
 - 分类：patterns/
 
-
-
 ## [2026-06-06] ingest: cclank/cell-architecture-studio，3D 细胞结构交互画廊
 
 
@@ -7431,8 +6627,6 @@ source: "llm-wiki"
 
 - 分类：products/
 
-
-
 ## [2026-06-07] ingest: 广州工业品店群实战文章
 
 
@@ -7442,8 +6636,6 @@ source: "llm-wiki"
 - 内容摘要：广州工业品店群实战，采集+代发+工厂场景，从“出租屋一周没咨询”到“一个人管 20 个店”，番禺农机/花都工程材料/白云小型机械供应链路由
 
 - 分类：patterns/
-
-
 
 ## [2026-06-07] report: 一件代发（Dropshipping）商业模式横纵分析报告
 
@@ -7457,8 +6649,6 @@ source: "llm-wiki"
 
 - 分类：商业分析/
 
-
-
 ## [2026-06-08] ingest: jackwener/wx-cli，微信本地数据 CLI
 
 
@@ -7468,8 +6658,6 @@ source: "llm-wiki"
 - 内容摘要：微信本地数据 CLI 工具，Rust 实现，内存扫描提取 SQLCipher 4 密钥解密，支持会话/聊天记录/搜索/联系人/群成员/朋友圈/公众号文章/收藏/统计/导出，零依赖跨平台，3.3k Stars，AI Agent Skill 支持
 
 - 分类：products/
-
-
 
 ## [2026-06-08] ingest: bingshuoguo/linus-torvalds-skills，Linus 式工程品味 Skill
 
@@ -7481,8 +6669,6 @@ source: "llm-wiki"
 
 - 分类：patterns/
 
-
-
 ## [2026-06-08] ingest: inhai-wiki/video-highlight-skill，AI 视频高光剪辑 Skill
 
 
@@ -7492,8 +6678,6 @@ source: "llm-wiki"
 - 内容摘要：AI 视频高光 Skill，FFmpeg 剪辑 + SRT 字幕 + YouTube 风格回顾页，支持会议/课程/直播/短视频，7 Stars
 
 - 分类：products/
-
-
 
 ## [2026-06-08] wiki-ingest: claude-skills
 
@@ -7505,8 +6689,6 @@ source: "llm-wiki"
 
 - 更新 index.md 新增 claude-skills 条目
 
-
-
 ## [2026-06-08] ingest: Code X LOF 基金套利实战
 
 
@@ -7516,8 +6698,6 @@ source: "llm-wiki"
 - 内容摘要：被裁程序员用 AI 工具（Code X）9 分钟完成全栈 LOF 基金溢价率监控工具，揭示 AI 对初级开发者的替代威胁，提出 AI 失业基金会等社会解决方案
 
 - 分类：vibe-coding/
-
-
 
 ## [2026-06-08] wiki-ingest: ai-finance-tool-dev
 
@@ -7529,8 +6709,6 @@ source: "llm-wiki"
 
 - 更新 index.md 新增 ai-finance-tool-dev 条目
 
-
-
 ## [2026-06-08] ingest: 企业级知识库检索优化
 
 
@@ -7540,8 +6718,6 @@ source: "llm-wiki"
 - 内容摘要：企业非结构化数据检索痛点，从传统 RAG 到 Graph RAG 的演进方案，含数据清洗、索引构建、查询精排全流程
 
 - 分类：intelligent-customer-service/
-
-
 
 ## [2026-06-08] ingest: 用 Claude Code 建站
 
@@ -7553,8 +6729,6 @@ source: "llm-wiki"
 
 - 分类：vibe-coding/
 
-
-
 ## [2026-06-08] wiki-ingest: claude-code-build-site
 
 
@@ -7564,8 +6738,6 @@ source: "llm-wiki"
 - 核心概念：用 Claude Code 建站，非程序员 6 小时完成 SEO 建站全流程
 
 - 更新 index.md 新增 claude-code-build-site 条目
-
-
 
 ## [2026-06-11] ingest: meigen.ai 出海建站案例
 
@@ -7577,8 +6749,6 @@ source: "llm-wiki"
 
 - 内容摘要：meigen.ai 月访 576 万，SSR + 积分制 + 程序化 SEO，T3 国家市场策略，推客矩阵驱动自然增长
 
-
-
 ## [2026-06-11] ingest: Hermes Agent + Obsidian 知识库
 
 
@@ -7588,8 +6758,6 @@ source: "llm-wiki"
 - 下载 1 张配图至 images/hermes-obsidian-knowledge-base/
 
 - 内容摘要：Obsidian 做底座，Hermes Agent 做执行层。Source→Topic→Draft→Published 四步流转链路，知识库从仓库变生产线
-
-
 
 ## [2026-06-11] ingest: Claude 100 个提示策略
 
@@ -7601,8 +6769,6 @@ source: "llm-wiki"
 
 - 内容摘要：10 大场景分类（结构化提示、推理框架、内容创作等），思维框架比模型版本更重要
 
-
-
 ## [2026-06-11] ingest: 9 个 API 平台出海
 
 
@@ -7612,8 +6778,6 @@ source: "llm-wiki"
 - 下载 3 张配图至 images/ai-api-platforms-overseas/
 
 - 内容摘要：9 个常用 API 平台（语言/图片/视频/地图），API 组合是普通人出海产品的加速器
-
-
 
 ## [2026-06-11] ingest: Harness 工程化实践
 
@@ -7625,8 +6789,6 @@ source: "llm-wiki"
 
 - 内容摘要：harness 四阶段演进、三层加载架构、19 节点链路、G1-G8 门禁、7 维评测体系
 
-
-
 ## [2026-06-11] wiki-ingest: harness-engineering
 
 
@@ -7637,8 +6799,6 @@ source: "llm-wiki"
 
 - 新增 sources/harness-engineering-practice 为关联来源
 
-
-
 ## [2026-06-11] ingest: 野生小虎出海 SEO 100 万 UV（降级为稍后读）
 
 
@@ -7646,8 +6806,6 @@ source: "llm-wiki"
 - X 帖子嵌入文章需登录访问，无法抓图归档
 
 - 降级为稍后读，保留链接待后续采集
-
-
 
 ## [2026-06-11] ingest: AI 时代造富效应 + Agent 团队 9 阶段
 
@@ -7659,8 +6817,6 @@ source: "llm-wiki"
 
 - 内容摘要：造富公式/三路径/四赛道 + Agent 团队三层九阶段架构
 
-
-
 ## [2026-06-11] wiki-ingest: ai-era-wealth-creation + ai-agent-team-9-stages
 
 
@@ -7670,8 +6826,6 @@ source: "llm-wiki"
 - 新建 patterns/multi-agent-architecture.md（多智能体架构 9 阶段）
 
 - 关联 sources → patterns 双向引用
-
-
 
 ## [2026-06-11] wiki-ingest: claude-prompt-strategies + hermes-obsidian + meigen-ai
 
@@ -7684,8 +6838,6 @@ source: "llm-wiki"
 - 新建 patterns/ai-product-seo-launch.md（AI 产品 SEO 冷启动）
 
 - 关联 sources → patterns 双向引用
-
-
 
 ## [2026-06-11] wiki-ingest: ai-api-platforms + flipbook-app + go-stock + guangzhou-ecommerce
 
@@ -7701,8 +6853,6 @@ source: "llm-wiki"
 
 - 关联 sources → patterns/products 双向引用
 
-
-
 ## [2026-06-11] wiki-ingest: aitoearn + agent-reach + ai-local-brain + 40-thinking-models
 
 
@@ -7716,8 +6866,6 @@ source: "llm-wiki"
 - 新建 patterns/thinking-models.md（40 种思维模型）
 
 - 关联 sources → patterns/products 双向引用
-
-
 
 ## [2026-06-11] wiki-ingest: codex-skills + magic-slide + vibe-coding + ai-unemployment
 
@@ -7739,8 +6887,6 @@ source: "llm-wiki"
 
 - 关联 sources → patterns/products 双向引用
 
-
-
 ## [2026-06-11] wiki-ingest: serenity + ui-polish + geju + open-design + social-card + design-to-html
 
 
@@ -7759,8 +6905,6 @@ source: "llm-wiki"
 
 - 关联 sources → patterns/products 双向引用
 
-
-
 ## [2026-06-11] wiki-ingest: claude-skills-ui-ux + weread-exporter + awesome-design-md
 
 
@@ -7772,8 +6916,6 @@ source: "llm-wiki"
 - 新建 products/awesome-design-md.md（72+品牌设计系统文档集合）
 
 - 关联 sources → patterns/products 双向引用
-
-
 
 ## [2026-06-11] wiki-ingest: auto-ppt + ddd-harness + video-highlight
 
@@ -7787,8 +6929,6 @@ source: "llm-wiki"
 
 - 关联 sources → patterns/products 双向引用
 
-
-
 ## [2026-06-11] wiki-ingest: ai-rd-automation + skillshare + cell-architecture
 
 
@@ -7800,8 +6940,6 @@ source: "llm-wiki"
 - 新建 products/cell-architecture-studio.md（3D 细胞结构交互画廊）
 
 - 关联 sources → patterns/products 双向引用
-
-
 
 ## [2026-06-11] wiki-ingest: tolaria + obsidian-hermes + openai-plugins
 
@@ -7815,8 +6953,6 @@ source: "llm-wiki"
 
 - 关联 sources → patterns/products 双向引用
 
-
-
 ## [2026-06-11] wiki-ingest: gstack-skills + ai-website-cloner + generic-agent
 
 
@@ -7829,8 +6965,6 @@ source: "llm-wiki"
 
 - 关联 sources → patterns/products 双向引用
 
-
-
 ## [2026-06-11] wiki-ingest: claude-cookbooks + google-skills + serenity-stock-trading
 
 
@@ -7842,8 +6976,6 @@ source: "llm-wiki"
 - 新建 patterns/serenity-stock-trading.md（三人合议制投资框架）
 
 - 关联 sources → patterns/products 双向引用
-
-
 
 ## [2026-06-11] wiki-ingest: serenity-skill family consolidation
 
@@ -7858,8 +6990,6 @@ source: "llm-wiki"
 - 新建 products/serenity-skill-zad.md（ZadAnthony 版本）
 
 - 关联 sources → concepts/products 双向引用
-
-
 
 ## [2026-06-11] wiki-ingest: serenity-cross-market + serenity-aleabitoreddit-skill + career-ops + last30days + pm-skills
 
@@ -7877,8 +7007,6 @@ source: "llm-wiki"
 
 - 关联 sources → products 双向引用
 
-
-
 ## [2026-06-11] wiki-ingest: web-designer + turbovec + meigen-ai
 
 
@@ -7890,8 +7018,6 @@ source: "llm-wiki"
 - 新建 products/meigen-ai.md（AI 生图平台）
 
 - 关联 sources → products 双向引用
-
-
 
 ## [2026-06-11] wiki-ingest: multi-agent-architecture + prompt-engineering + harness-engineering-practice
 
@@ -7905,8 +7031,6 @@ source: "llm-wiki"
 
 - 关联 sources → patterns 双向引用
 
-
-
 ## [2026-06-11] wiki-ingest: ai-era-wealth-creation
 
 
@@ -7914,8 +7038,6 @@ source: "llm-wiki"
 - 更新 patterns/ai-wealth-creation.md（AI 时代造富效应）
 
 - 关联 sources → patterns 双向引用
-
-
 
 ## [2026-06-11] wiki-ingest: ai-api-platforms + guangzhou-ecommerce + react-component-libraries
 
@@ -7929,8 +7051,6 @@ source: "llm-wiki"
 
 - 关联 sources → patterns 双向引用
 
-
-
 ## [2026-06-11] wiki-ingest: mycc-research-machine + llm-wiki-product
 
 
@@ -7940,8 +7060,6 @@ source: "llm-wiki"
 - 新建 products/llm-wiki-product.md（LLM Wiki 知识管理产品化实现）
 
 - 关联 sources → patterns/products 双向引用
-
-
 
 ## [2026-06-15] ingest: Claude Code 18 款 UI/UX 设计 Skill 指南
 
@@ -7955,8 +7073,6 @@ source: "llm-wiki"
 
 - 分类：products/design-skills
 
-
-
 ## [2026-06-15] ingest: Claude Design 10 个高级提示词
 
 
@@ -7968,8 +7084,6 @@ source: "llm-wiki"
 - 内容摘要：10 个可直接复制粘贴的实战提示词（信息架构师、零预算用户研究员、设计系统、微文案、引导设计师、可用性审计师、数据看板、无障碍专家、表单设计师、原型测试员），按角色/上下文/约束/输出格式参数化
 
 - 分类：products/design-skills
-
-
 
 ## [2026-06-16] ingest: 8 个优质设计 Skills 解决 Vibe Coding 设计难题
 
@@ -7983,8 +7097,6 @@ source: "llm-wiki"
 
 - 分类：products/design-skills
 
-
-
 ## [2026-06-16] ingest: Taste Skill 实测 - 从能看变成能商用
 
 
@@ -7997,8 +7109,6 @@ source: "llm-wiki"
 
 - 分类：products/design-skills
 
-
-
 ## [2026-06-16] ingest: RAG 准确率翻倍的优化实践
 
 
@@ -8010,8 +7120,6 @@ source: "llm-wiki"
 - 内容摘要：从文档解析到生成的全链路优化（文档清洗→切分策略→混合检索→Rerank→Prompt 打磨），包含 Java 生产级实现代码和效果评估指标
 
 - 分类：guide/ai/intelligent-customer-service
-
-
 
 ## [2026-06-16] ingest: 程序员的底层思维 - 16 种底层思维能力
 
@@ -8027,8 +7135,6 @@ source: "llm-wiki"
 
 - 新增认知专栏：创建 columns/cognition/index.md，更新 columns/index.md
 
-
-
 ## [2026-06-29] ingest: Vibe Coding 必备的两个 Prompt
 
 
@@ -8040,8 +7146,6 @@ source: "llm-wiki"
 - 内容摘要：数字生命卡兹克近一年 Vibe Coding 实践最高频的两个 Prompt——**第一性原理**（生成端，强制 AI 跳脱类比推理回到问题本质）和**对抗式审查**（验证端，多 Agent 并发模拟恶意用户找 BUG），构成完整闭环。适用范围远超 Vibe Coding，可用于文章审查、商业方案审视、人生决策。配真实案例（AIHOT 飞书推送 BUG / OOM 死循环 / 未来时间污染）
 
 - 分类：sources（vibe-coding / prompt-engineering / first-principles / adversarial-review）
-
-
 
 ## [2026-06-29] ingest: AI 美女账号 9.4 万粉月入 2.8 万 - Ina 案例
 
@@ -8055,8 +7159,6 @@ source: "llm-wiki"
 
 - 分类：sources（ai-virtual-influencer / subscription-model / private-domain-monetization / content-matrix）
 
-
-
 ## [2026-06-29] ingest: 闲鱼导流实操手册 - 从 0 到 1 全攻略
 
 
@@ -8069,8 +7171,6 @@ source: "llm-wiki"
 
 - 分类：sources（private-domain / customer-acquisition / xianyu / e-commerce）
 
-
-
 ## [2026-06-29] archive: OpenSpec + Superpowers 工作流
 
 
@@ -8080,8 +7180,6 @@ source: "llm-wiki"
 - 内容：公司内推的 AI 辅助开发工作流整合——OpenSpec 管规格/记忆，Superpowers 管设计/执行。6 步闭环：① 提案（/opsx:propose）→ ② 人工审查 → ③ 设计（brainstorming + writing-plans）→ ④ 构建（TDD + 子代理读 specs/）→ ⑤ 交付（verification）→ ⑥ 归档（/opsx:archive）。**核心价值：解决 AI 开发的两个最大痛点——缺记忆 + 缺纪律**
 
 - 分类：concepts（ai-workflow / spec-driven-development / multi-agent）
-
-
 
 ## [2026-06-29] archive: 独立 App 实战手册（Adam Lyttle 88 集整理）
 
@@ -8099,8 +7197,6 @@ source: "llm-wiki"
 
 - 分类：columns/indie-hub（indie-app / app-store-optimization / mvp / cold-start / growth-loop）
 
-
-
 ## [2026-06-30] ingest: Codex 零基础小白上手指南
 
 
@@ -8113,8 +7209,6 @@ source: "llm-wiki"
 
 - 分类：sources/tools（codex / ai-coding-agent / beginner-guide）
 
-
-
 ## [2026-06-30] ingest: Codex 视频制作 6 个 GitHub Skills
 
 
@@ -8124,8 +7218,6 @@ source: "llm-wiki"
 - 内容摘要：整理 Codex 做视频的 6 个 GitHub Skills：HyperFrames（动效视频）、video-use（剪辑）、Remotion Skills（批量视频）、Generative Media Skills（AI 生成工具箱）、videocut-skills（中文剪辑）、seedance2-skill（即梦提示词）。含推荐搭配方案。
 
 - 分类：sources/tools（codex / video-production / github-skills）
-
-
 
 ## [2026-06-30] ingest: GPT-Image 2 提示词模板开源
 
@@ -8138,8 +7230,6 @@ source: "llm-wiki"
 - 内容摘要：苍何逆向 329 个 GPT-Image 2 案例为 Prompt-as-Code 结构化模板，开源在 GitHub（freestylefly/awesome-gpt-image-2），支持 Agent 自动化调用。覆盖直播画面/手绘地图/海报/拆解图/技术详解/朋友圈截图/个人网页/诗词图/长卷图等场景。核心创新：原子化 Schema 注入 + 零配置工作流 + 多维决策矩阵。
 
 - 分类：sources/tools（ai-image-generation / gpt-image / prompt-engineering）
-
-
 
 ## [2026-07-02] ingest: Codex App 从 0 到 1 完整入门教程
 
@@ -8155,8 +7245,6 @@ source: "llm-wiki"
 
 - 分类：sources/tools + concepts（codex / desktop-ai-agent / beginner-tutorial / openai）
 
-
-
 ## [2026-07-02] ingest: AI 全自动生成图书号短视频
 
 
@@ -8170,8 +7258,6 @@ source: "llm-wiki"
 - 新增概念页 [[concept-ai-content-pipeline]]：AI 内容工厂流水线——把内容生产从一次性生成变成可复用工程，人负责挑选微调，AI 跑完全流程。
 
 - 分类：sources/tools + concepts（ai-content-pipeline / short-video / automation / codex / hyperframes / voxcpm / ffmpeg）
-
-
 
 ## [2026-07-02] ingest: Claude 能做到这一切（16 个 Power Features + 4 角色 Prompt）
 
@@ -8187,8 +7273,6 @@ source: "llm-wiki"
 
 - 分类：sources/tools + concepts（claude / power-features / role-prompts / cbt-framework）
 
-
-
 ## [2026-07-02] ingest: 月入 23w 复盘（自媒体复利模型）
 
 
@@ -8202,8 +7286,6 @@ source: "llm-wiki"
 - 新增概念页 [[concept-selfmedia-compound-model]]：自媒体复利模型——4 层变现漏斗（流量→信任→真需求→收入闭环），复利 vs 体力劳动 6 个判断标准，自媒体变现 4 阶段路径。
 
 - 分类：sources/tools + concepts（selfmedia / content-business / compound-thinking / growth-hacking）
-
-
 
 ## [2026-07-02] ingest: AI 产品沉思录（流量先行 + 小产品/工具）
 
@@ -8219,8 +7301,6 @@ source: "llm-wiki"
 
 - 分类：sources/indie-hub + concepts（ai-product / one-person-company / indie-business / pmb-2-sop）
 
-
-
 ## [2026-07-02] ingest: 利用 AI 给自己做个网站给养老吧（裸晒项目实操）
 
 
@@ -8234,8 +7314,6 @@ source: "llm-wiki"
 - 新增概念页 [[concept-ai-lay-flat-income]]：AI 躺赚多语种站——选流量主题 + 6 AI 打工人分工 + JSON 多语种输出 + 定时任务调度 + 全球被动收入。核心："AI 加成普通 CMS，不是做 AI 应用”。
 
 - 分类：sources/indie-hub + concepts（ai-stie-builder / lay-flat-income / multi-lang-cms / passive-income / seo-pipeline）
-
-
 
 ## [2026-07-02] ingest: 我借助小龙虾把『做个网站养老吧』升级了（Agent 自主调度）
 
@@ -8253,8 +7331,6 @@ source: "llm-wiki"
 
 - 分类：sources/indie-hub + concepts（agent-autonomous / ai-oneperson-company / remote-trigger / three-stage-pipeline）
 
-
-
 ## [2026-07-02] ingest: 用 AI 来做一个高质量行业信息站（细分付费）
 
 
@@ -8270,8 +7346,6 @@ source: "llm-wiki"
 - indie-hub 专栏同步归档 columns/indie-hub/ai-report-info-station-zlbigger.md
 
 - 分类：sources/indie-hub（ai-report-station / info-station / content-subscription / passive-income / vertical-niche）
-
-
 
 ## [2026-07-02] ingest: 像更新文章一样创建 AI 小应用（占位符 prompt 模板）
 
@@ -8289,8 +7363,6 @@ source: "llm-wiki"
 
 - 分类：sources/indie-hub + concepts（ai-template / placeholder-prompt / mini-app-creation / indie-tool / prompt-as-code）
 
-
-
 ## [2026-07-02] ingest: 写给普通人的 AI 工具使用指南（5 大类工具地图）
 
 
@@ -8306,8 +7378,6 @@ source: "llm-wiki"
 - indie-hub 专栏同步归档 columns/indie-hub/ai-free-tools-guide-zlbigger.md
 
 - 分类：sources/indie-hub + concepts（ai-tools / free-quota / tool-catalog / indie-tool / arbitrage）
-
-
 
 ## [2026-07-13] ingest: 出海一周年稳定万刀——12 模块 200+ 篇实战文章方法论地图
 
@@ -8353,8 +7423,6 @@ source: "llm-wiki"
 
 - TODO.md 对应 5 条状态从 pending 改为 done，附归档链接
 
-
-
 ## [2026-07-13] ingest: 借力才能赚大钱（indie-hub-leverage-thinking）
 
 
@@ -8368,8 +7436,6 @@ source: "llm-wiki"
 - 关键洞察：Agent 和 Skill 是 AI 时代的新型人才杠杆；四杠杆层层递进不可跳过
 
 - 关联到 [[40-thinking-models]]、[[ai-era-wealth-creation]]
-
-
 
 ## [2026-07-13] ingest: 周报 #107 - Multica + Impeccable 双工具工作流
 
@@ -8469,8 +7535,6 @@ source: "llm-wiki"
 
 - 分类：indie-hub + vibe-writing + title-skill + 公众号 + AI-创作 + creator-buddy
 
-
-
 ## [2026-07-17] X 推文批量采集（7 条）
 
 
@@ -8511,8 +7575,6 @@ source: "llm-wiki"
 
 - 分类：ai-tools + AI-Coding + video + prompt + 循环 + 工作流
 
-
-
 ## [2026-07-17] Docker MySQL 教程归档
 
 
@@ -8524,8 +7586,6 @@ source: "llm-wiki"
 - **核心**：Volume 挂载实现数据持久化，my.cnf 配置 utf8mb4
 
 - 分类：devops + docker + mysql + 数据库
-
-
 
 ## [2026-07-20] 空格丶《50 Skills AI 创作系统》
 
@@ -8547,8 +7607,6 @@ source: "llm-wiki"
 
 - 分类：indie-hub + AI-创作 + skill 系统 + 内容工厂 + 四层架构
 
-
-
 ## [2026-07-20] 采集《简单聊聊 Agent 自进化》
 
 - **来源**：微信公众号
@@ -8560,10 +7618,6 @@ source: "llm-wiki"
 - **摘要**：从 Model、Harness、Artifact 三个维度解析 Agent 自进化，将自进化分为产物迭代优化、Harness 系统进化、模型学习三类，提出判断自进化的三个问题
 
 - **图片**：6 张（已下载到 wiki/images/guard-model-evolution/）
-
-
-
-
 
 ## [2026-07-20] skill-system-prompt-design
 
@@ -8581,8 +7635,6 @@ source: "llm-wiki"
 
 ---
 
-
-
 ## [2026-07-20] feat(search): enable local search on Vercel
 
 
@@ -8599,8 +7651,6 @@ source: "llm-wiki"
 
 ---
 
-
-
 ## [2026-07-20] top10-agent-skills-for-frontend-product-ui
 
 
@@ -8614,8 +7664,6 @@ source: "llm-wiki"
 - **安装状态**：9/10 已安装到 `.claude/skills/`（frontend-skill 在 OpenAI 仓库中不存在）
 
 - **来源仓库**：openai/skills、anthropics/skills、vercel-labs/agent-skills
-
-
 
 ## [2026-07-21] Ahrefs SEO 系统教程采集
 
@@ -8655,8 +7703,6 @@ source: "llm-wiki"
 
 **更新**：seo/index.md 增加系统教程板块
 
-
-
 ## [2026-07-22] spec-superflow-intro 采集
 
 
@@ -8669,8 +7715,6 @@ source: "llm-wiki"
 
 **摘要**：Matt Pocock 开源 agent skills 以 small/composable 理念提供 /grill-me、/tdd 等独立 skill，适合个人项目和英文生态；spec-superflow 通过 8 状态路由和 execution-contract 硬约束强制「Spec First」，适合中文团队和大项目。作者建议小需求用 Matt 快速过，大功能走 spec-superflow。
 
-
-
 ## [2026-07-27] Linux 上使用 Draw.io Desktop 命令行功能
 
 
@@ -8680,8 +7724,6 @@ source: "llm-wiki"
 **位置**：`sources/linux-drawio-desktop-cli.md`
 
 **内容**：5 种安装方式（Snap / AppImage / DEB / Flatpak / Docker），drawio CLI 导出命令示例，rlespinasse/drawio-cli 已废弃提示
-
-
 
 ## [2026-07-30] ingest: Matt Pocock wayfinder + handoff
 
@@ -8694,8 +7736,6 @@ source: "llm-wiki"
 **图片**：4 张已下载到 `images/h1httNlFmRqN9jyOAO380A/`
 
 **内容摘要**：Matt Pocock 的 wayfinder（多会话共享地图）与 handoff（会话边界交接）接力协议解析。smart zone vs dumb zone 机制（~120K tokens 阈值），三场景选择框架（main flow / handoff / wayfinder），5 次会话接力真实案例，setup-matt-pocock-skills 地基说明
-
-
 
 ## [2026-07-28] ingest: 林一 Cloudflare Zero Trust Access ingest: 林一 Cloudflare Zero Trust Access
 
@@ -8719,8 +7759,6 @@ source: "llm-wiki"
 
 **内容摘要**：Matt Pocock 的 wayfinder（多会话共享地图）与 handoff（会话边界交接）接力协议解析。smart zone vs dumb zone 机制（~120K tokens 阈值），三场景选择框架（main flow / handoff / wayfinder），5 次会话接力真实案例，setup-matt-pocock-skills 地基说明
 
-
-
 ## [2026-07-31] ingest: OpenCodex 统一管理 Codex 模型切换
 
 
@@ -8733,8 +7771,6 @@ source: "llm-wiki"
 
 **内容摘要**：OpenCodex 本地代理层解决 Codex 多模型切换痛点——以前换模型需开工具改配置重启 Codex 导致 session 丢失，现在 Codex 固定指向本地 OpenCodex（127.0.0.1:10100），所有上游 provider 在 OpenCodex 统一管理，session 不丢失
 
-
-
 ## [2026-07-31] ingest: Matt Pocock 三类 on-ramp 分流
 
 
@@ -8746,8 +7782,6 @@ source: "llm-wiki"
 **图片**：5 张已下载到 `images/Obn3th61vpLSsi7eZs-DKg/`
 
 **内容摘要**：Matt Pocock 三类 on-ramp 输入分类器：/triage（别人提的 issue）、/diagnosing-bugs（突然变红的回归 bug）、/wayfinder（模糊新模块）。按输入来源分类，不是按优先级。判断依据是来源和形态，不是工作量大小。
-
-
 
 ## [2026-07-31] ingest: MCP 为什么不用 RPC 协议
 
@@ -8765,8 +7799,6 @@ source: "llm-wiki"
 
 ---
 
-
-
 ## [2026-07-31] ingest: MCP 新版本无状态可缓存可扩展
 
 
@@ -8782,8 +7814,6 @@ source: "llm-wiki"
 
 
 ---
-
-
 
 ## [2026-07-31] ingest: Linux 内核进程上下文切换
 
@@ -8801,8 +7831,6 @@ source: "llm-wiki"
 
 ---
 
-
-
 ## [2026-07-31] ingest: 数字产品副业
 
 
@@ -8818,8 +7846,6 @@ source: "llm-wiki"
 
 
 ---
-
-
 
 ## [2026-07-31] ingest: Mission Driver Loop Engineering
 
@@ -8837,8 +7863,6 @@ source: "llm-wiki"
 
 ---
 
-
-
 ## [2026-08-04] ingest: AI 资产地图
 
 
@@ -8854,8 +7878,6 @@ source: "llm-wiki"
 
 
 ---
-
-
 
 ## [2026-08-05] ingest: Milvus 3.0 官宣开源
 
@@ -8873,8 +7895,6 @@ source: "llm-wiki"
 
 ---
 
-
-
 ## [2026-08-05] ingest: Linux 火焰图
 
 
@@ -8890,8 +7910,6 @@ source: "llm-wiki"
 
 
 ---
-
-
 
 ## [2026-08-06] ingest: 独立开发者赚钱方法拆解
 
@@ -8909,8 +7927,6 @@ source: "llm-wiki"
 
 ---
 
-
-
 ## [2026-08-06] ingest: setup-matt-pocock-skills 深度解析
 
 
@@ -8927,8 +7943,6 @@ source: "llm-wiki"
 
 ---
 
-
-
 ## [2026-08-06] ingest: FFmpeg 9.0 Lei 版
 
 
@@ -8944,8 +7958,6 @@ source: "llm-wiki"
 
 
 ---
-
-
 
 ## [2026-08-06] ingest: 复杂业务团队的 AI Coding 交付实践
 
@@ -8965,8 +7977,6 @@ source: "llm-wiki"
 
 ---
 
-
-
 ## [2026-08-06] ingest: LLM 缓存机制详解
 
 
@@ -8985,8 +7995,6 @@ source: "llm-wiki"
 
 ---
 
-
-
 ## [2026-08-06] ingest: 医疗知识图谱智能问答机器人
 
 
@@ -9004,8 +8012,6 @@ source: "llm-wiki"
 
 
 ---
-
-
 
 ## [2026-08-06] ingest: 虚拟内存发明历程
 
@@ -9036,8 +8042,6 @@ source: "llm-wiki"
 |------|------|------|------|------|
 
 | 2026-08-22 12:20 | [Mozilla Public Suffix List](https://publicsuffix.org/list/public_suffix_list.dat) | Public Suffix List (公共后缀列表) | https://publicsuffix.org/list/public_suffix_list.dat | 技术参考 |
-
-
 
 ## [2026-08-08] ingest: 哥飞 AdSense 系列文章 5 篇
 
@@ -9081,8 +8085,6 @@ source: "llm-wiki"
 
 - **Concepts**: [[adsense-english-site-guide]]
 
-
-
 ## [2026-08-11] ingest: 程序员的数学修养
 
 
@@ -9090,8 +8092,6 @@ source: "llm-wiki"
 - 归档 Evernote 笔记《程序员的数学修养》(李烨) 至 sources/programmer-math-cultivation.md
 
 - 内容摘要：讨论程序员是否需要数学、AI 是否依赖数学、数学的碎片化学习特征、AI 技术岗必需的数学知识清单（微积分/概率统计/线性代数/最优化方法）、以人为轴和手脑并用的学习方法、数学思维的训练方法。包含主动学习 vs 被动学习理论、数学符号系统、桶排序/栈/优先级队列等算法示例。
-
-
 
 ## [2026-08-11] ingest: 程序员能力层次与思考力三要素
 
@@ -9103,8 +8103,6 @@ source: "llm-wiki"
 
 - 内容摘要：程序员能力四层次（软能力/模式和思想/语言和平台/框架和库），四个常见误区，思考力三要素（大小/方向/作用点）
 
-
-
 ## [2026-08-11] ingest: 珍藏许久的短句——50 句治愈语录
 
 
@@ -9114,8 +8112,6 @@ source: "llm-wiki"
 - 无配图
 
 - 内容摘要：50 句经典名言语录合集，涵盖村上春树、莎士比亚、泰戈尔、尼采、木心等中外名家，以及人生感悟、现代人崩溃无声等独立段落。来源为作文纸条/微博。
-
-
 
 ## [2026-08-11] ingest: 关于代码编写习惯与设计思想
 
@@ -9151,8 +8147,6 @@ source: "llm-wiki"
 
 - 交叉引用：[[concepts/llm-wiki]]、[[concepts/ai-rd-automation-wiki-skill]]、[[concepts/harness-engineering]]
 
-
-
 ## [2026-08-12] ingest: Harness 工程理论溯源
 
 
@@ -9165,8 +8159,6 @@ source: "llm-wiki"
 
 >>>>>>> 4aac4d05 (prompt: 采集 Harness 工程理论溯源文章)
 
-
-
 ## [2026-08-12] ingest: Coding Agent 项目记忆五步法
 
 
@@ -9176,8 +8168,6 @@ source: "llm-wiki"
 - 下载 6 张配图至 images/coding-agent-project-memory-five-steps/（5 张压缩为 JPEG）
 
 - 内容摘要：Better Harness 框架下的 Agent Work Loop 五步法——AGENTS.md 项目地图、核心文档知识路由、Skill 提炼、CLI/MCP 工程接口、经验闭环沉淀
-
-
 
 ## [2026-08-12] ingest: 得物复合检索 Agent 系统设计
 
@@ -9189,8 +8179,6 @@ source: "llm-wiki"
 
 - 内容摘要：基于 AgentScope 2.0 HarnessAgent 架构的复合检索系统——四源融合检索（知识库+飞书文档/消息/妙记）、三阶段质量 Pipeline（FastPass→Reranker→LLM Grading）、Agent 自主决策+Middleware 兜底、多模态截图即提问、多实例 SSE 断点续传
 
-
-
 ## [2026-08-12] ingest: 设备树本质解读
 
 
@@ -9200,8 +8188,6 @@ source: "llm-wiki"
 - 下载 2 张配图至 images/device-tree-essentials/（001 压缩为 JPEG）
 
 - 内容摘要：设备树原理入门——硬件描述与驱动逻辑分离、compatible 匹配机制、reg/interrupts/status 字段、.dtsi 与 .dts 分层
-
-
 
 ## [2026-08-12] ingest: 虚拟内存发明演进史
 
@@ -9213,8 +8199,6 @@ source: "llm-wiki"
 
 - 内容摘要：分九步推演虚拟内存的诞生——物理内存直操 → 多程序冲突 → 地址重定位 → 覆盖技术 → 虚拟地址假象（MMU）→ 分页页表 → 缺页中断 → TLB 加速 → 隔离/大空间/碎片化三大好处
 
-
-
 ## [2026-08-13] ingest: Multica 深读
 
 
@@ -9224,8 +8208,6 @@ source: "llm-wiki"
 - 下载 5 张配图至 images/multica-deep-dive/
 
 - 内容摘要：开源 Managed Agents 平台 Multica 架构深读——不造循环只做控制面、三段式架构（前端+Go 后端+本机 Daemon）、一个 Backend 接口封装现成 CLI、一次性流式 vs 持续 stdio 会话、ResumeSessionID 跨 run 恢复、技能/Squads/Autopilot
-
-
 
 ## [2026-08-13] ingest: Codex + OpenKnowledge + Teach 教学链路
 
@@ -9237,8 +8219,6 @@ source: "llm-wiki"
 
 - 内容摘要：用 Codex（运行层）+ OpenKnowledge CRDT 知识库（存储层）+ teach 技能（教学法层）搭互动教学链路——五环：Codex 配置、OK MCP 集成、URL 抓取、三层知识库门控、teach 合意困难教学，合并享反馈回路自更新
 
-
-
 ## [2026-08-13] ingest: AI 编码会话边界决策树
 
 
@@ -9248,8 +8228,6 @@ source: "llm-wiki"
 - 下载 5 张配图至 images/ai-coding-phase-boundaries/（全部压缩为 JPEG，未用 005 已删除）
 
 - 内容摘要：解构 Matt Pocock PHASE-BOUNDARIES.md 五问决策树——6 处 phase boundary 走查、五选项成立条件、一手 vs 二手损耗交换模型、Context Rot 退化来自长度、顺序即逻辑、四个选错反例。核心：能继续就继续，/clear 上下文无关，/handoff 有东西旅行，subagent 能 AFK，/compact 兜底垫底
-
-
 
 ## [2026-08-13] ingest: ForceInjection Skill 项目周报
 
@@ -9261,8 +8239,6 @@ source: "llm-wiki"
 
 - 内容摘要：ForceInjection 四个仓库周更新——awesome-skills 中英双语化+质量治理流程化、DDD 技能验证覆盖补全+子模块→文本引用、OpenSpec-practise 升级 v1.7.0+版本锁定、ai-native-devops 范式综合+案例沉淀
 
-
-
 ## [2026-08-13] ingest: Pi Agent 接入 DeepSeek-V4-Pro 到 Codex
 
 
@@ -9272,8 +8248,6 @@ source: "llm-wiki"
 - 下载 15 张配图至 images/pi-agent-deepseek-v4-pro-codex/（011 压缩为 JPEG）
 
 - 内容摘要：Pi Agent（做减法 Harness，千 token 级提示词）+ codex-host 项目嫁接 Codex GUI 与 DeepSeek-V4-Pro，实测前端与 Qwen3.8 相当，工具调用好，性价比极高（1.3 千万 tokens 两块多）
-
-
 
 ## [2026-08-13] ingest: DSH DeepSeek Harness 与 V4 Pro
 
@@ -9285,8 +8259,6 @@ source: "llm-wiki"
 
 - 内容摘要：DeepSeek 三层架构——V4 Pro 模型层（Terminal Bench 87.9/DeepSWE 62.7）、Responses API 协议层（无状态、接入 Codex）、DSH 运行时层（插件式 Cordis 架构、4 种模式、会话事件日志、seam 接缝）、价格切换高峰/非高峰
 
-
-
 ## [2026-08-13] ingest: 渐进式探索源代码逆向工程 Skill
 
 
@@ -9296,8 +8268,6 @@ source: "llm-wiki"
 - 下载 1 张配图至 images/harness-progressive-exploration-reverse-engineering/
 
 - 内容摘要：九阶段逆向工程 Skill——从“总结报告”到“可导航元模型”（可导航/可钻取/可更新/可验证），三个原则（先地图后细节/先索引后展开/先稳定后可变），六个落地机制（入口索引/深度三档/完成标准/进度检查点/最小上下文/增量重扫），证据分级（事实/推断/假设）对抗记忆漂移，一致性校验 0 ERROR
-
-
 
 ## [2026-08-14] ingest: /goal 命令实现原理
 
@@ -9309,8 +8279,6 @@ source: "llm-wiki"
 
 - 内容摘要：/goal 核心原理——在 Stop 事件上插入完成判定，Haiku 小模型读会话记录判断（证据而非感觉），Codex 版（线程内状态+预算+状态机）vs Claude Code 版（Stop 钩子封装），好目标四要素（终态/验证面/约束/受阻兜底）
 
-
-
 ## [2026-08-14] ingest: DeepSeek Harness 架构分析
 
 
@@ -9320,8 +8288,6 @@ source: "llm-wiki"
 - 下载 2 张配图至 images/deepseek-harness-agent-runtime-architecture/
 
 - 内容摘要：DSH 无特权核心架构、append-only session log 事件流、Seam 三角色设计、Profile+Bundle+Patch 三层组合、turn/step 两级生命周期
-
-
 
 ## [2026-08-14] ingest: DSH Agent 蒸馏
 
@@ -9333,8 +8299,6 @@ source: "llm-wiki"
 
 - 内容摘要：DSH append-only 事件流天然产出完整 ReAct 轨迹，headless 批量跑任务→JSONL 导出蒸馏数据，session fork 扩充样本多样性，pre-step 钩子过滤脏数据
 
-
-
 ## [2026-08-14] ingest: 架构文档四段式写法
 
 
@@ -9344,8 +8308,6 @@ source: "llm-wiki"
 - 1 张配图至 images/architecture-document-four-section-framework/
 
 - 内容摘要：四段式架构文档（总体方案/详细设计/部署方案/演进规划），每段写法和 Agent 平台案例，强调“决策密度”和“不选什么”
-
-
 
 ## [2026-08-14] ingest: 技术方案五步法
 
@@ -9357,8 +8319,6 @@ source: "llm-wiki"
 
 - 内容摘要：五步法（需求介绍→需求分析→复杂度分析→备选方案→360 度环评），以企业 Agent 管理平台为贯穿案例，强调数据推导替代拍脑袋
 
-
-
 ## [2026-08-14] ingest: DSH 插件运行机制深度解析
 
 
@@ -9368,8 +8328,6 @@ source: "llm-wiki"
 - 4 张配图至 images/deepseek-harness-plugin-architecture-deep-dive/
 
 - 内容摘要：DSH 四层架构（装配层→Cordis 运行时→Agent 控制层→能力生态层），Cordis 插件机制（Context/Service/Event/Effect），Agent Loop Turn/Step 生命周期，8 大核心能力插件化实现
-
-
 
 ## [2026-08-14] ingest: BFF 架构实践指南
 
@@ -9381,8 +8339,6 @@ source: "llm-wiki"
 
 - 内容摘要：BFF vs API 网关区别、数据聚合（CompletableFuture/Reactor）两种方式、避坑指南、落地约束、拆分方案、Trade-off 讨论
 
-
-
 ## [2026-08-14] ingest: AI Native 团队协同重构
 
 
@@ -9392,8 +8348,6 @@ source: "llm-wiki"
 - 2 张配图至 images/ai-native-team-collaboration-rethink/（006.jpg 压缩 596KB→112KB，010.png 127KB）
 
 - 内容摘要：消费侧 vs 生产侧分析，串联者从人→Agent，AI Native 三层形态（知识底座+Agent+人），软件是被固化的知识，存量业务知识底座三道坎
-
-
 
 ## [2026-08-14] ingest: 批量上站 30 站仅赚 30 美金
 
@@ -9405,8 +8359,6 @@ source: "llm-wiki"
 
 - 内容摘要：用 AI Skills 批量上站 30 个出海游戏网站，有流量但收入仅 30 美金，反思自动化是放大器而非印钞机，先跑通 0~1 更重要
 
-
-
 ## [2026-08-14] ingest: Cloudflare 部署游戏站指南
 
 
@@ -9416,8 +8368,6 @@ source: "llm-wiki"
 - 无配图（35 张均为 Cloudflare UI 操作截图，已清理）
 
 - 内容摘要：CF 添加域名→切换 Nameserver→GitHub 提交代码→CF Pages 部署→绑定自定义域名，全程免费
-
-
 
 ## [2026-08-14] ingest: 出海游戏站简单指南
 
@@ -9429,8 +8379,6 @@ source: "llm-wiki"
 
 - 内容摘要：开发游戏站≠开发游戏，通过 iframe 嵌入 HTML5 游戏，三种实现方式（纯静态/NextJS/WordPress）
 
-
-
 ## [2026-08-14] ingest: Pi AI 编程 Agent 解析
 
 
@@ -9440,8 +8388,6 @@ source: "llm-wiki"
 - 2 张配图至 images/pi-ai-coding-agent-popularity/（webp 误标→重命名为 jpg）
 
 - 内容摘要：Pi 由 libGDX 创始人 Mario Zechner 开源，200 Token 系统提示词+4 原语工具，99.93% 缓存命中率，不锁模型支持 15+ 供应商，兼容 Claude Code Skill/AGENTS.md，MIT 开源
-
-
 
 ## [2026-08-14] ingest: 数据治理五大概念辨析
 
@@ -9453,8 +8399,6 @@ source: "llm-wiki"
 
 - 内容摘要：系统辨析元数据、数据元、元模型、数据字典、数据模型五个概念的定义、区别和实际治理中的联动关系
 
-
-
 ## [2026-08-14] ingest: 闲置域名做游戏站
 
 
@@ -9464,8 +8408,6 @@ source: "llm-wiki"
 - 1 张配图至 images/idle-domain-game-site/
 
 - 内容摘要：利用闲置域名通过九游 CPS 搭建游戏站，手动搬运游戏和资讯内容实现域名价值变现
-
-
 
 ## [2026-08-14] ingest: 游戏养站系统工具
 
@@ -9477,8 +8419,6 @@ source: "llm-wiki"
 
 - 内容摘要：一套面向入门 SEO 站长的游戏养站系统，集成 400 套模板、CPS 接口、自动文章更新、蜘蛛池、友链部署等功能
 
-
-
 ## [2026-08-14] ingest: 游戏下载站成本核算
 
 
@@ -9488,8 +8428,6 @@ source: "llm-wiki"
 - 无配图（纯文字成本计算）
 
 - 内容摘要：30 个游戏下载站年成本约 6090 元（域名 1590 + 服务器 2500 + 技术支持 2000），回收单个小站约 5000-8000 元
-
-
 
 ## [2026-08-14] ingest: 游戏下载行业入门指南
 
@@ -9501,8 +8439,6 @@ source: "llm-wiki"
 
 - 内容摘要：三步入门游戏下载行业——找高权重站参考内容、接入游戏 CPS 后台、保持日常更新
 
-
-
 ## [2026-08-14] ingest: 下载站小站模式
 
 
@@ -9512,8 +8448,6 @@ source: "llm-wiki"
 - 1 张配图至 images/small-station-model/
 
 - 内容摘要：分享小站模式五大要点——只选下载行业、COM 域名优先、首页收录是前提、外链接要多、注重出站历史价值
-
-
 
 ## [2026-08-14] ingest: DeepSeek Harness 开源解析
 
@@ -9527,8 +8461,6 @@ source: "llm-wiki"
 
 - 内容摘要：DeepSeek 开源 DeepSeek Harness（dsh），提出 Agent = Model + Harness 公式，一切皆插件架构、极简模式、可追溯会话日志、开源定地基圈生态
 
-
-
 ## [2026-08-15] ingest: BestBlogs 早报
 
 
@@ -9539,8 +8471,6 @@ source: "llm-wiki"
 
 - 内容摘要：三篇精讲——GLM-5.3 编程/网络安全能力迁移（Terminal-Bench 4.6→28.3）、Addy Osmani 实用循环工程（goal vs loop + 执行验证分离）、大淘宝 AI Native 团队（编码≠交付，三层结构+知识底座）；速览含开放模型观察、DeepTutor 34K Star、dLLM、LTX-2.5 等
 
-
-
 ## [2026-08-15] archive: OpenKnowledge
 
 
@@ -9550,8 +8480,6 @@ source: "llm-wiki"
 - 无配图（GitHub 项目页）
 
 - 内容摘要：Inkeep 开源 AI 原生 Markdown IDE 和 LLM Wiki 工具，3458 Stars，GPL-3.0，关联 llm-wiki-karpathy、pkm、second-brain 等概念，与本站 LLM Wiki 实践方向一致
-
-
 
 ## [2026-08-15] ingest: 流动摩擦概念
 
@@ -9565,8 +8493,6 @@ source: "llm-wiki"
 
 - 内容摘要：AI 将开发变成最快环节后，需求/设计/Review/测试之间的节奏不匹配成为真正的瓶颈；三种摩擦表现（上游饥饿+下游拥堵、歧义固化成代码、并行开发增加共有成本）+ 设计流动摩擦六节点
 
-
-
 ## [2026-08-15] ingest: Mission Driver 补充说明
 
 
@@ -9578,8 +8504,6 @@ source: "llm-wiki"
 - 1 张配图至 images/mission-driver-supplement/
 
 - 内容摘要：AGE 吸引子引导工程体系（状态空间/吸引子/轨迹/控制四概念）、与 Harness 和 Loop Engineering 的层级关系、Mission Driver 与普通工作流引擎的三大根本区别、与 LoopX 的对比、三层“AI 全自动”定义、nop-app-erp 22 天案例、关键命题“不是让 Agent 记住项目，而是让项目本身不再遗忘自己”
-
-
 
 ## [2026-08-15] ingest: DeepSeek + Pi 王炸组合
 
@@ -9593,10 +8517,6 @@ source: "llm-wiki"
 
 - 内容摘要：Composio 用 DeepSeek V4 Flash 在 8 种 Harness 中跑 30 项高难度任务，Pi Agent 66.7% 成功率第一（$0.028/任务，Claude Code $0.195）；Harness 乘数效应，干净 Harness 胜率逻辑；DeepSeek 前缀缓存机制（Reasonix 五原则 + pi-deepseek-cache 三层设计），成本降幅 98-99%；DeepSeek 官方 Harness 即将发布
 
-
-
-
-
 ## [2026-08-15] ingest: 我做了个「一键生成学习网站」的 skill
 
 
@@ -9606,10 +8526,6 @@ source: "llm-wiki"
 - 8 张配图（课程设计模板、Trae 操作界面、网站开发过程、成功案例）
 
 - 内容摘要：作者将课程设计→教学设计→互动网站全流程打包为 student-learning-website-builder skill，用 Trae 辅助开发，十天压缩到十分钟。核心亮点：8 模块互动学习网站、AI 苏格拉底式学习伙伴、四维素养雷达图、纯 HTML 零框架双击即开，比 PPT 多出了动手能力、AI 交互和进度追踪
-
-
-
-
 
 ## [2026-08-15] ingest: 如何半小时上线一个小游戏网站
 
@@ -9621,10 +8537,6 @@ source: "llm-wiki"
 
 - 内容摘要：以 MemoryTest.io 为例，演示从选域名到 Vercel 部署的完整流程：域名注册 → Cloudflare DNS 迁移 → GitHub 创建仓库 → Claude 生成 game.html → Vercel Import 部署 → 自定义域名 + SSL（Cloudflare 完全严格模式）→ Claude 生成 SEO 落地页。核心结论：半小时可上线一个小游戏站，一小时含写文章讲解
 
-
-
-
-
 ## [2026-08-15] ingest: 刘小排 5 分钟做个网站
 
 
@@ -9634,10 +8546,6 @@ source: "llm-wiki"
 - 11 张配图（Bolt.new 生成界面、生成效果、代码结构、clicktest.me 案例、变现说明、部署截图等）
 
 - 内容摘要：用 Bolt.new + Claude 五步 Prompt 5 分钟生成运势网站。核心观点：语文功底 > 技术能力。推荐付费测试产品方向（MBTI、智商测试），变现三步走（流量→广告→付费），流量流派（SEO/投放/大 V/自传播）
-
-
-
-
 
 ## [2026-08-15] ingest: Cordis 到底解决了什么
 
@@ -9649,10 +8557,6 @@ source: "llm-wiki"
 
 - 内容摘要：Cordis（@deepseek-ai/cordis@4.0.1）是 DSH 的插件生命周期管理器。Pi 把清理交给扩展作者（session_shutdown/session_start），DSH 借 Cordis 把跨插件关系记进运行时。Cordis 回答三个问题：系统想让谁运行（Loader）、资源由谁撤销（Fiber+effect）、依赖失效影响谁（Service+inject）。DSH 有两条 Provider 变化路径：注册表路径（轻，调用时取当前）和 Service 拓扑路径（重，让旧 Consumer 退出）。所有权规则：谁通过 ctx.effect() 登记副作用，撤销责任就跟着谁。生成器 effect 支持半途失败回滚
 
-
-
-
-
 ## [2026-08-15] ingest: Day 90 收官 出海工具站全路径清单
 
 
@@ -9662,10 +8566,6 @@ source: "llm-wiki"
 - 无配图
 
 - 内容摘要：90 天出海工具站系列收官，六阶段全路径清单（启动期 Day1-15→流量期 Day16-30→变现期 Day31-45→规模化期 Day46-60→进阶技术期 Day61-80→搜索型出海 Day81-90），三条贯穿教训（标题案例钩子/新词>热词/止损线），一页纸可贴显示器执行清单
-
-
-
-
 
 ## [2026-08-15] ingest: 外贸独立站避开内卷 纯血小语种策略
 
@@ -9677,10 +8577,6 @@ source: "llm-wiki"
 
 - 内容摘要：外贸工厂英语市场内卷严重，建议转向纯血小语种独立站。核心三要素：100%本土化（.de/.fr/.jp 域名+本地服务器）、SEM/Ahrefs 挖真实搜索量关键词、AI 原生创作而非机器翻译。全渠道优势：SEO 竞争 1/3、广告点击成本低 30%、品牌信任高、生成式搜索红利
 
-
-
-
-
 ## [2026-08-15] ingest: 前端 Skill 驱动的团队 AI Coding 实践
 
 
@@ -9690,10 +8586,6 @@ source: "llm-wiki"
 - 14 张配图（封面、技术债、认知转变、五维结构、样板、案例图表、国际化对比、R2C 流程、结语动画）
 
 - 内容摘要：把前端规范做成 Skill 前置到 AI 写代码前，解决全员 AI Coding 下的风格漂移/技术栈错配/自创轮子问题。an-frontend-skill 五维结构：When(触发场景)/What(选型矩阵)/Don't+Why(8 条硬约束)/How(4 套样板)/Map(设计+国际化)。落地四案例：Status 看板 3 周/CFD 升级 3 天(原 1-2 周)/AIOps 设计直码复用率 70-80%/国际化三平台 2 周(原 2 月)。R2C 需求转代码 8 阶段全链路。核心观点：能力沉淀>个人提效，Skill 是把底线抬高而非让强者更快
-
-
-
-
 
 ## [2026-08-15] ingest: Node 搭 Agent 实战 LangChain.js v1 公众号流水线
 
@@ -9705,10 +8597,6 @@ source: "llm-wiki"
 
 - 内容摘要：七步搭 Agent 流水线（接 DeepSeek/MCP/Skill 排版/SubAgent 写作/ReActAgent/Harness 外壳/跑通日志）。LangChain.js v1 + LangGraph.js v1.4.9 选型理由。DeepSeek V4 双模型分工（flash 主控编排/pro 写作）。8 个避坑（模型名/API 弃用/MCP peer 依赖/doocs/md 装不来/MemorySaver 双重挂等）。核心观点：Agent = 一个会调工具的循环 + 一层会打回重做的外壳
 
-
-
-
-
 ## [2026-08-15] ingest: 多 Agent 系统的设计哲学
 
 
@@ -9719,10 +8607,6 @@ source: "llm-wiki"
 
 - 内容摘要：多 Agent 六层架构（任务/编排/Agent/工具/记忆/评估）；单 Agent 四天花板（上下文/角色冲突/缺乏对抗/无法并行）；五种角色（Manager/Explorer/Developer/Reviewer/Tester）；三种协作模式（中心化/流水线/对等协商）；四种通信方式（结构化输出/Manager 中转/共享文件/环境变量）；七项生产难点（可观测/可恢复/权限/成本/冲突/人工/验证）；五实践五反模式；七判断标准
 
-
-
-
-
 ## [2026-08-21] ingest: 哥飞 SEO Agent 对 Mulan.pro 的 SEO 诊断报告
 
 
@@ -9732,12 +8616,6 @@ source: "llm-wiki"
 - 无配图（原文纯文字）
 
 - 内容摘要：哥飞 SEO Agent 对 Mulan.pro（AI 视频工作流产品）进行完整 SEO 诊断，发现八个问题：纯前端渲染（首 HTML 仅 2.4KB 空壳）、根目录按浏览器语言跳转、robots/sitemap 被跳回首页、不存在 URL 返回 200（soft 404）、测试环境被 Google 收录、无 canonical/hreflang、无 H1/内链/OG/JSON-LD、关键词全为品牌词。修复顺序：① SSR/SSG 渲染 + 稳定根目录 ② 补齐 robots/sitemap + 错误状态 ③ 隔离测试环境 ④ 完善页面信号和关键词入口。核心观点：团队从一开始就没把 SEO 放进网站建设流程，先让 Google 拿到正确页面，再谈关键词建设
-
-
-
-
-
-
 
 ## [2026-08-21] ingest: QwenPaw 2.1.0 Checkpoint 功能展示
 
@@ -9751,10 +8629,6 @@ source: "llm-wiki"
 
 - 内容摘要：QwenPaw 2.1.0 新增 Checkpoint 功能（类似游戏存档点）。三种节点：命名快照（手动，不参与 GC）/ 自动检查点（按数量时间规则清理）/ 恢复前安全点（恢复前自动创建）。恢复范围：当前会话（默认含）/ 长期记忆（默认不含）/ 工作区文件（预览后选）。七条魔法命令：/checkpoint、auto、snapshot、timeline、restore、gc、reset。关键参数：--dry-run 预览 / --confirm 确认 / --include-memory / --include-files / --files / --all-sessions / --compact。与项目 .git/ 分离，恢复后形成新时间线分支。核心价值：Agent 走偏时提供可靠返回点
 
-
-
-
-
 ## [2026-08-15] ingest: Agent Sandbox K8s SIG 项目
 
 
@@ -9765,8 +8639,6 @@ source: "llm-wiki"
 
 - 内容摘要：Kubernetes SIG 项目 kubernetes-sigs/agent-sandbox，在 K8s 上用声明式 API 管单实例、有状态、得隔离的沙箱运行时。核心 CRD：Sandbox（稳定身份+持久存储+生命周期）、SandboxTemplate、SandboxWarmPool（预热池）、SandboxClaim。真正强隔离交给 RuntimeClass 背后的 gVisor/Kata。Agent 链路中只管执行环境层（跑代码/装依赖/落文件/联网），不管推理规划和工具协议。四个值得关注的理由：Workload 形态在变/安全默认升档/冷启动体验/可编程消费
 
-
-
 ## [2026-08-23] ingest: 产品开发好了，域名怎么买？
 
 
@@ -9776,8 +8648,6 @@ source: "llm-wiki"
 - 归档《产品开发好了，域名怎么买？》至 sources/weixin-domain-guide.md
 
 - 3 张配图已下载至 images/weixin-domain-guide/
-
-
 
 ## [2026-08-27] ingest: 从 ReAct 到 Ralph Loop：AI Agent 的持续迭代范式（阿里云云原生 / 丹坤）
 
@@ -9801,8 +8671,6 @@ source: "llm-wiki"
 
 - 内容摘要：面向独立开发者的域名购买入门指南。覆盖：localhost 笑点解读、国内/海外注册商对比（Porkbun/Dynadot/Namecheap 支持支付宝）、ICP 备案规则与流程（7~15 个工作日）、域名后缀选择（.com/.io/.ai/.dev 适用场景）、.ai 域名与安圭拉国家的有趣故事
 
-
-
 ## [2026-09-07] ingest: 为什么工业不能照搬 Palantir Ontology + AI Agent 时代语义层
 
 
@@ -9819,8 +8687,6 @@ source: "llm-wiki"
 
   - 核心观点：UnifiedModel 用 Set+Link+Field 三原语构建对象图语义层，让 Agent 按对象读数、沿关系定位根因；DataAgentBench 实验旗舰模型提升 10-20pp
 
-
-
 ## [2026-09-07] ingest: 技术栈推荐：围绕 AI 反馈闭环做选型
 
 
@@ -9830,8 +8696,6 @@ source: "llm-wiki"
 - 下载 2 张配图至 images/ai-feedback-closed-loop-tech-stack/
 
 - 内容摘要：lencx 分享围绕 AI agent 反馈闭环的技术栈选型——pnpm v12 + TS v7 + Vite v8 + Oxlint/Oxfmt + React/Astryx，配合 lencx/skills 和 Matt Pocock Skills 实现架构治理与开发约束的自动化
-
-
 
 ## [2026-09-08] ingest: Agent 长记忆落地——摘要+检索+衰减三层方案
 
@@ -9843,8 +8707,6 @@ source: "llm-wiki"
 
 - 内容摘要：作者实践总结 Agent 长记忆分层方案——滚动摘要压缩旧对话、向量检索召回相关记忆、时间衰减淘汰过期条目；全量塞上下文导致 Token 账单爆炸，三层架构压缩率 93%，回答质量反升
 
-
-
 ## [2026-09-08] ingest: OpenKnowledge —— 让 Claude、Codex、Cursor 共用一套知识库的 Markdown IDE
 
 
@@ -9855,8 +8717,6 @@ source: "llm-wiki"
 
 - 内容摘要：Inkeep 团队开源的 Markdown IDE，人用可视化编辑器写文档，Agent 通过 MCP/Skills 读取；同一批文件多人协作，Git 记录版本，解决 Claude、Codex、Cursor 各自重复理解背景的问题
 
-
-
 ## [2026-09-08] ingest: 太好说话的人，为什么更穷？
 
 
@@ -9864,8 +8724,6 @@ source: "llm-wiki"
 - 归档至 sources/nice-vs-kind-agreeableness.md
 
 - 内容摘要：心理学论文《好人垫底》揭示随和与财富的反向关系；Adam Grant 区分“门垫式给予者”与“不随和的给予者”；核心建议：动机上给予，外壳上有边界，区分 nice（让人舒服）和 kind（对人好）
-
-
 
 ## [2026-09-08] ingest: 手机电脑无缝衔接跑任务——Vibecoding 的完全体
 
@@ -9877,8 +8735,6 @@ source: "llm-wiki"
 
 - 内容摘要：作者分享 Vibecoding 工作流——通过 UU 远程在手机查看 Codex/GPT 任务进度，实现多任务并发（网页、工具、测试同时进行），突破必须在电脑前等待确认的限制
 
-
-
 ## [2026-09-08] ingest: 词太小上不去？从已验证的页面往上下游挖，比找新词稳
 
 
@@ -9887,8 +8743,6 @@ source: "llm-wiki"
 
 - 内容摘要：SEO 方法教程——利用 GSC 找出「门口词」（有展示、排名 8-30、CTR 低），往下游走长尾变体（限定词/疑问词/格式对），往上探边界词，落回页面三种方式（扩标题/加章节/新开页），形成可循环的挖矿流程
 
-
-
 ## [2026-09-09] ingest: 企业级 MultiAgent Plan 模式
 
 
@@ -9896,8 +8750,6 @@ source: "llm-wiki"
 - 归档《企业级 MultiAgent 落地：Plan 模式与主子 Agent 协作》微信公众号至 sources/dewu-multiagent-plan-subagent.md
 
 - 内容摘要：基于 AgentScope Java 的企业级 MultiAgent 平台设计，介绍 Plan 全生命周期、主/子 Agent 协作、A2A 跨服务协议及多租户隔离、全链路追踪等企业级能力保障
-
-
 
 ## [2026-09-11] ingest: GA4 探索报告完整指南（微信公众号 Haran）
 
@@ -9908,8 +8760,6 @@ source: "llm-wiki"
 - 下载 6 张配图至 images/ga4-exploration-guide/
 
 - 内容摘要：GA4 探索报告 7 种核心分析方法详解——自由形式、漏斗、路径、细分重叠、用户分层、同类群组、用户生命周期，以及细分/对比项/筛选条件的区别
-
-
 
 ## [2026-09-14] ingest: 哥飞 SEO 作业竞品分析 SOP（微信公众号·刘辣可 AI 出海）
 
@@ -9927,8 +8777,6 @@ source: "llm-wiki"
 
 - 下载 20 张配图至 `images/g2jn-opi-zyuJqB9HombnMIA/`
 
-
-
 ## [2026-09-15] ingest: Codex + Hypit 视频复刻工作流
 
 
@@ -9940,8 +8788,6 @@ source: "llm-wiki"
 - 新增精读摘要 summaries/hypit-agent-video-workflow.md，并更新 concepts/ai-content-pipeline.md
 
 - 内容摘要：Hypit 把人物、台词、字幕、B-roll 和特效绑定到文字与叙事事件，而非绝对时间点，使 Codex 等 Agent 能把一次视频复刻沉淀为可局部修改、换人换语言和批量生成的视频工作流
-
-
 
 ## [2026-09-15] ingest: Stripe 香港个人账户注册 + X 创作者收益教程三件套
 
@@ -9963,8 +8809,6 @@ source: "llm-wiki"
 
 - 内容摘要：nemo 详解 Stripe 香港 Individual 个人账户注册全流程，护照 KYC，美元结算账户降低汇损；AYi 完整拆解 X 创作者收益开通七步（资格门槛→环境伪装→身份验证→Wise/港卡→W-8BEN→审核），核心铁律是姓名一致性；苍何补充 X 认证 + Stripe 绑定的四步闭环实操，众安银行优先于汇丰
 
-
-
 ## [2026-09-16] ingest: 2026 Google SEO 排名因素专家调查
 
 
@@ -9977,11 +8821,7 @@ source: "llm-wiki"
 
 - 内容摘要：Zyppy Cyrus & Dawn Shepard 联合 131 位一线 SEO 专家完成 2026 年最大规模 Google 排名因素调研，13,665 数据点：相关性/外链/内容质量仍前三；用户信号（Navboost）大幅跃升成板上钉钉；AI 内容无原罪，规模化灌水才是问题；品牌搜索量 = 新的外链
 
-
-
 ## [2026-09-15] ingest: Codex + Hypit 视频复刻工作流
-
-
 
 ## [2026-09-16] ingest: Stripe 收款全链路指南 × 2 + Stripe Agent Toolkit 动态
 
@@ -9998,8 +8838,6 @@ source: "llm-wiki"
 - 新增精读摘要 summaries/stripe-noahduck283-guide.md、summaries/stripe-sitinme-guide.md
 
 - 内容摘要：诺鸭船长以 7 大章节覆盖 Stripe 全链路——Payment Links/Invoice/Checkout 选型、Billing 订阅管理、Tax vs MoR 责任划分、费用与 payout 现金流、Webhook 安全设计、中国开发者主体路径（Atlas/MoR/Stripe 阶段表）；sitin 补充 Stripe CLI 本地测试 Webhook、受限 API Key、常见坑（验签 secret 搞混/金额单位/优惠码）的实操视角；同期 Stripe 宣布 Agent Toolkit（github.com/stripe/ai），允许 AI 代理通过函数调用实现支付链接生成、发票开具、虚拟卡发行等财务能力
-
-
 
 ## [2026-09-16] ingest: Multica 系列（知乎/CSDN/it235）+ 内网穿透 frp + 知识库选型
 
@@ -10031,8 +8869,6 @@ source: "llm-wiki"
 
 - 内容摘要：Multica 系列系统剖析了编码 Agent 控制面理念、Managed Agents 标准解耦（大脑/双手/记忆）、Docker/K8s 私有化部署与产研看板协同（Issue/Squad 闭环）；内网穿透详尽评测主流工具并给出高可用 frp 自建方案；知识库选型深度拆解 LLM Wiki 编译复利模型与 RAG 检索的优劣势场景与系统工程闭环
 
-
-
 ## [2026-09-20] ingest: X 帖子两篇（AIGC 带货流水线 / 验证码自动转发）
 
 
@@ -10049,8 +8885,6 @@ source: "llm-wiki"
 
 - 内容摘要：①单人调度 590 位博主拿下 26 亿播放的 AIGC 流水线，0 项目经理 / 0 文案 / 0 数据分析师；前 3 秒钩子缺失则播放平均暴跌 4.2 倍（统一开场 12,333 vs 自由发挥 2,921）；13 万条真实买家评价喂 AI，禁止策划凭空写；按开场骨架而非话题分类；附 3 个可直接跑的中文 Prompt 模版。②iPhone 快捷指令两条个人自动化把备用机短信验证码自动送进邮箱：方案一被动转发（信息 → 关键词 → 邮箱，关键坑点：必须再点变量选「内容」取出纯文本）、方案二主动查询（邮件标题触发 → 查未读短信合并回发并标记已读）；零第三方、零月费。
 
-
-
 ## [2026-09-20] ingest: X 帖子（Codex 做小红书 2 天涨 1000 粉）
 
 
@@ -10062,8 +8896,6 @@ source: "llm-wiki"
 - 新增精读摘要 summaries/andyl5cc-xiaohongshu-codex-workflow.md
 
 - 内容摘要：AI 时代做内容不要从 0 构思——先找到已跑出来的内容模型，拆成选题/流量/视觉三层，再用 Codex 批量复刻同一套路；Andy 在小红书 2 天涨 1000 粉、累计 105 万曝光 18 万观看、封面点击 17.9%；本人只做定方向+审核，选题到排版全丢 Codex；选题硬标准 = 必须有「信息差」，看到答案后没有「原来这东西还有名字」感觉的不做；核心方法论：发现 → 拆解 → 模仿 → 迭代
-
-
 
 ## [2026-09-20] ingest: X 帖子（WorkBuddy + SRT 做 HTML 视频）
 
@@ -10079,8 +8911,6 @@ source: "llm-wiki"
 
 - 内容摘要：用 WorkBuddy（Codex/Claude Code 同款 AI Agent）+ HyperFrames 把口播稿批量做成 HTML 动画视频；核心创新是把 SRT 字幕直接当「画面排期表」喂给 AI，解决传统 AI 视频配音与画面不同步的痛点；四步流水线（写口播稿→录音频→导出 SRT→丢给 Agent 渲染）；HTML 模板完整保留后后续视频只换 mp3+srt 就能复用同款视觉风格；适合知识讲解/产品介绍/不露脸口播
 
-
-
 ## [2026-09-20] ingest: X 帖子（Sandbox 入门——AI 的工作间）
 
 
@@ -10093,8 +8923,6 @@ source: "llm-wiki"
 
 - 内容摘要：Sandbox 不是 Docker 也不是 VM 而是一套「控制程序能力 + 缩小爆炸半径」的方法论；六类受限资源（文件系统/进程/网络/身份凭据/计算资源/生命周期）；进程必须跟随整棵进程树限制；凭据最佳做法是「代办窗口」不把真 Token 放进 Sandbox；预分配 + 使用时拦截双层防御；三道防线（创建时少给/操作前规则检查/运行时强制执行）；7 问自检表判断 Sandbox 真伪；面向 AI Agent 新增要求——系统要用机器可理解的方式说明「为什么被拒、允许范围、下一步怎么安全继续」
 
-
-
 ## [2026-09-20] ingest: X 帖子（闲鱼虚拟资料自动化）
 
 
@@ -10106,8 +8934,6 @@ source: "llm-wiki"
 - 新增精读摘要 summaries/dongqingai-xianyu-virtual-product-automation.md
 
 - 内容摘要：闲鱼虚拟资料自动化赚钱公式 = 找到付费需求→快速做成产品→持续上架→自动交付；执行链路 = AI 选品（goofish-cli 闲鱼 MCP）→ AI 写资料（同时出上架素材）→ 百度网盘 MCP 上传（stdio 模式）→ 闲鱼 MCP 批量上架（限流风控）→ 自动发货（易店现成方案或 xianyu-auto-reply 开源自建）；人只剩定方向 + 质量检查 + 处理异常三件事；卖的是「整理效率」不是文件本身；放大方式是持续增加有效商品 + 持续淘汰无效商品；网盘 MCP 本地上传必须 stdio 模式是易踩坑
-
-
 
 ## [2026-09-20] ingest: X 帖子（Jev 模型从 0 到 1 小白教程）
 
@@ -10123,8 +8949,6 @@ source: "llm-wiki"
 
 - 内容摘要：Jev 是 TypeSafe AI 2026-09-15 发布的 System-1 决策模型（前 OpenAI 研究员 Diogo Almeida 创办）；核心创新 = 把「问答」变成「填表」，返回答案格式数学上锁死不可能跑出表格外；每个答案自带 confidence 字段，支持「高把握自动处理 / 中把握请求确认 / 低把握转人工」分级兜底；快 200 倍、便宜 400 倍（70-500ms 响应）；三种问题形式（单选/评级 0-N 分/判断 0-1 概率）可并行同步问，官方鼓励「能多问就多问」；典型场景：客服分流/内容审核分级/招聘打分/LLM 质检/大数据打标签
 
-
-
 ## [2026-09-21] ingest: X 帖子（Inference Engineering 书精读）
 
 
@@ -10136,8 +8960,6 @@ source: "llm-wiki"
 - 新增精读摘要 summaries/shao-meng-inference-engineering-prefill-decode-cuda.md
 
 - 内容摘要：Baseten 出品的推理工程书系统化讲「自建推理怎么跑得快/省/稳」，覆盖 CUDA 内核到 Kubernetes 全栈；核心分析工具是「算力受限 vs 带宽受限」（H100 ops:byte ≈ 295）— prefill 算力受限、decode 带宽受限、视频生成算力受限；优化即权衡管理（NFL 球员类比）；选模型是最大性能决策、TTFT+TPS 是两大核心指标、P90/P99 才是真相；三大引擎 vLLM/SGLang/TensorRT-LLM 各有侧重；五大加速手段（量化/投机解码/缓存/并行/分离部署）按组合评估；MoE 稀疏性红利在批量生产里会打折需 EP 挽回；故障是常态（约每 5 万 GPU 小时一次）；所有单点优化过不了基础设施这关就没有意义
-
-
 
 ## [2026-09-21] ingest: X 帖子（WorkBuddy+飞书搭公众号内容飞轮）
 
@@ -10153,8 +8975,6 @@ source: "llm-wiki"
 
 - 内容摘要：公众号创作时间黑洞不是写稿是「搬运+排版+推送」这些窗口切换；WorkBuddy（腾讯自研 AI 智能体桌面工作台）连接飞书后把链路压成三环飞轮 — 飞轮第一环（多维表格当选题库 + WorkBuddy 自动写入选题）、飞轮第二环（状态从「待定」改「选中」触发 WorkBuddy 读选题+历史文风 → 出初稿）、飞轮第三环（排版 skill + 公众号 API 推草稿箱 + 自动封面）；公众号开放能力 5 分钟搞定（扫码登录→我的业务→AppID+AppSecret→IP 白名单）；多维表格「备注栏」是 prompt 决定质量的真正抓手；WorkBuddy 不抢判断的活，AI 只干搬运+排版这些机械劳动；偏理论/情感/时事 AI 可打底、教程类 AI 写不了
 
-
-
 ## [2026-09-21] ingest: X 帖子（WorkBuddy 加两个自建 skill 公众号自由）
 
 
@@ -10166,8 +8986,6 @@ source: "llm-wiki"
 - 新增精读摘要 summaries/zhouluobo-workbuddy-skill-wechat-article-pipeline.md
 
 - 内容摘要：「公众号自由」真意不是甩手，是把排版/配图/传草稿这些体力活外包给 Agent；萝卜哥续篇在 WorkBuddy+飞书飞轮基础上自建两个 skill（**文章排版**+**文章视觉**）上架开放平台专攻「写完到进草稿箱」这一段；公众号开发信息是平台官方能力绝对安全；跑通一次推送后让 WorkBuddy 流程固化成一个 skill 下次免输密钥 = 「一次性操作→可复用资产」关键一步；「去 AI 味」用某大佬开源的 283 万字语料训练的 skill 效果显著；对话式扩展能力（一句话让 WorkBuddy 继续干）；自动发布绝对不碰 — AI 送进草稿箱就行，封号风险没必要冒
-
-
 
 ## [2026-09-21] ingest: X 帖子（流量套利到底怎么赚钱）
 
@@ -10185,8 +9003,6 @@ source: "llm-wiki"
 
 | 2026-09-26 | 《销售羞耻症克服指南》 | 采集 + 1 张图 | sources/sales-shame-guide.md |
 
-
-
 ## [2026-10-05] ingest: Agent Sandbox 调研与选型
 
 
@@ -10196,8 +9012,6 @@ source: "llm-wiki"
 - 下载 4 张配图至 images/agent-sandbox-survey/（架构图、六层分层图、训练解耦图、选型矩阵）
 
 - 内容摘要：深入梳理 Agent Sandbox 六层基础设施架构（从多智能体协作到底层隔离运行时），横向对比 Google AX、Agent Substrate、DeepSeek DSec、OpenSandbox、K8s SIG Agent Sandbox、OpenKruise Agents、CubeSandbox、E2B Runtime、BoxLite 九大主流方案，给出企业分阶段落地选型建议——当前推荐 OpenSandbox + K8s SIG Agent Sandbox / OpenKruise + gVisor/Kata 路线
-
-
 
 ## [2026-10-08] ingest: Marc Lou 卖身体广告
 
@@ -10239,8 +9053,6 @@ source: "llm-wiki"
 
 - 内容摘要：本批次涵盖 AI 工具使用（Grok Bot/Cursor/SpaceXSI 订阅）、小红书选品方法论、AI 自动化开发工作流（magpie 项目）、AI 写作风格分析等主题
 
-
-
 ## [2026-10-14] ingest: 9 条 X 推文知识页提炼
 
 
@@ -10252,8 +9064,6 @@ source: "llm-wiki"
   - **模式页（3 个）**：`patterns/error-notebook-pattern`、`patterns/agent-router-table`、`patterns/viral-content-monitoring`
 
 - 新增交叉引用：Grok Bot multi-bots → [[concepts/bot-vs-codex-context]]、magpie agent dev → [[patterns/error-notebook-pattern]] + [[patterns/agent-router-table]]
-
-
 
 ## [2026-10-14] ingest: 夏林果出海 56 个实战工具清单
 
@@ -10271,8 +9081,6 @@ source: "llm-wiki"
 
 - 内容摘要：把出海流程拆成 7 大核心方向，整理 56 个经过实战验证的工具，覆盖建站、获客、支付、增长运营，强调工具是手段、变现才是目标。
 
-
-
 ## [2026-10-14] ingest: ChatGPT 代充副业指南
 
 
@@ -10282,8 +9090,6 @@ source: "llm-wiki"
 - 归档《ChatGPT 代充副业新手完整指南》至 `sources/0xraco-gpt-proxy-recharge-guide.md`
 
 - 内容摘要：原文明确标注“纯教程文，无任何价值导向”，涵盖代充原理（区域差价利润）、充值方式（session 获取/卡密兑换/直充）、长期经营建议、各平台获客策略。作者 7 天日均访客 10w 后关站。仅归档原始来源，未提炼知识页。
-
-
 
 ## [2026-10-14] ingest: ChatGPT 代充副业知识页提炼
 
@@ -10296,8 +9102,6 @@ source: "llm-wiki"
   - **模式页**：`patterns/gray-market-customer-acquisition`（各平台获客与风控博弈策略）
 
 - 内容摘要：提炼了区域差价套利机制、技术实现要点（session 提取）、平台获客风险与策略。
-
-
 
 ## [2026-10-15] ingest: 三篇公众号批量采集与知识页提炼
 
@@ -10323,8 +9127,6 @@ source: "llm-wiki"
 
 - 内容摘要：本批次聚焦 Agent 工程化核心问题——输入归属裁决机制、Vibe Coding 的工程化升级路径、多 Agent 协作的 Unix 管道架构
 
-
-
 ## [2026-11-11] ingest: Google Ads API 免费查关键词精确搜索量
 
 
@@ -10334,8 +9136,6 @@ source: "llm-wiki"
 - 归档《Niko：10 分钟搞定 Google Ads API，免费查关键词精确搜索量》至 `sources/guishou-google-ads-api-keyword-volume.md`
 
 - 内容摘要：申请 Google Ads API Explorer（秒批）→ 品牌信息发布为正式版 → 验证/发布品牌 → 申请 Basic 访问级别（每天 15,000 次）→ 建桌面 OAuth 客户端 → 交给 AI 写代码调用关键词规划接口，免费获取关键词精确搜索量。引用其上一条推文：停止投放后关键词规划工具只显示区间不显示具体搜索量。未提炼知识页。
-
-
 
 ## [2026-11-11] ingest: Google Ads 关键词规划工具停投后只显示区间
 
@@ -10347,8 +9147,6 @@ source: "llm-wiki"
 
 - 内容摘要：停止投放后关键词规划工具只显示区间、不显示精确搜索量。解决方案：①开每天几美元的小搜索广告跑几天 ②用正在投放的 MCC 经理账户查 ③用第三方工具（作者原本选 DataForSEO，后续改用 Google Ads API，见 `sources/guishou-google-ads-api-keyword-volume.md`）。未提炼知识页。
 
-
-
 ## [2026-11-11] ingest: AI 产品 2 个月 10 万访问量——只靠 SEO 和社媒
 
 
@@ -10358,8 +9156,6 @@ source: "llm-wiki"
 - 归档《AI 产品 2 个月 10 万访问量｜只靠 SEO 和社媒拿到大结果》至 `sources/kkkeric-ai-100k-visits-seo-social.md`（X Article / 长文，24 张配图本地化）
 
 - 内容摘要：BeatAPI 运营第 2 个月访问量 10 万+。方法论：增长=曝光→注册→激活→付费全流程；出海增长 4 条路（SEO/GEO、社媒、红人、广告）及小白优先级；SEO & GEO 上千个页面策略（competitor comparison 页效果最好、GEO 与 SEO 一起做、专门的 SEO 体检 Bot 巡检）；社媒 5 种语言 20+ 渠道一渠道一 Bot（找对标→拆对标→扒真实痛点→换成自己产品重写）；开源项目反哺产品（DR dofollow 外链、开发者获客）；附 SEO 体检提示词（已去广告、改为中性接口描述）和社媒 Bot 开工包思路。文末 BeatGTM 社群推广与产品 CTA 已删除，推广链接已去。未提炼知识页。
-
-
 
 ## [2026-11-11] ingest: X 工程团队重写 x.com Web 应用（blog.x.com）
 
@@ -10372,8 +9168,6 @@ source: "llm-wiki"
 - 采集方式：原站被 Cloudflare 拦截（403），经 Wayback Machine（2026-11-10 快照）取正文；7 张架构图从 Sanity CDN 下载本地化（SVG）
 
 - 内容摘要：X 用 AI 编码代理 6 个月重写 x.com Web：rweb 浏览器渲染 + rweb SSR + Jetfuel SSR 三个服务器合并为一个（React + Relay + Fastify / Platformatic Watt + Rust 链接预览图服务），慢速连接首帖展示 23.9s→2.7s；先服务登出流量与爬虫，再按国家放量登录用户；含回滚预案与后续性能工作（JS 在 stylesheet 加载后才启动等）。未提炼知识页。
-
-
 
 ## [2026-11-11] ingest: 7 篇 X 推文批量采集
 
@@ -10395,8 +9189,6 @@ source: "llm-wiki"
 
 - 共 8 篇（含 X Blog），未提炼知识页。
 
-
-
 ## [2026-11-11] ingest: 三条 X 推文（Magpie 省额度玩法 / Agent 记忆系统 / DeepSeek Harness 自媒体工作台）
 
 
@@ -10406,8 +9198,6 @@ source: "llm-wiki"
 - `sources/suercha-agent-memory-system-design.md` — 苏茶：Agent 记忆系统设计框架——记什么/怎么存/怎么用三问 + 9 项工程约束（何时记、记什么、存哪里、冲突一致性、生命周期、何时读、检索、注入、安全隐私与权限）。
 
 - `sources/goan-deepseek-harness-media-desk.md` — G 哥：DeepSeek Harness 开源自媒体工作台 dsh-media-desk（github.com/woniuniuniu/dsh-media-desk）：灵感→脚本→封面→资产库→排期→复盘流水线；引用其上一条 Fable 5.2 零素材生成 CF like 游戏（550 美元）；视频封面已本地化为 001.jpg。
-
-
 
 ## [2026-11-11] ingest: kejun skills 审计代码验证成熟度
 
@@ -10419,8 +9209,6 @@ source: "llm-wiki"
 
 - 内容摘要：skills 审计新增代码验证层成熟度模型——8 个风险维度 + 21 类验证方法（skill：github.com/kejun/squad 的 audit-verification-maturity 目录）；引用上一条推文：重新认识「代码验证」（配套站点 kejun.github.io/code-verification-atlas）。配图本地化 1 张。未提炼知识页。
 
-
-
 ## [2026-11-11] ingest: 微信视频号下载工具 wx_channels_download
 
 
@@ -10430,8 +9218,6 @@ source: "llm-wiki"
 - 归档至 `sources/0xgky-wx-channels-download.md`
 
 - 内容摘要：开源工具 wx_channels_download（github.com/ltaoo/wx_channels_download，10.5K star）：PC 微信视频底部自动出现下载按钮、可选画质；覆盖公众号视频/视频号原始视频/B 站/快手/YouTube/直播，支持 MCP 让 AI Agent 建下载任务；Windows/Linux/macOS。配图本地化 1 张。未提炼知识页。
-
-
 
 ## [2026-11-11] ingest: 三条 X 推文（Fable 5.2 做 SEO / Nouplo 小语种工具站 / GPT 推荐不出单）
 
@@ -10443,8 +9229,6 @@ source: "llm-wiki"
 
 - `sources/qianshuixia-gpt-recommend-conversion-fix.md` — 浅水虾：新站被 GPT 推荐带来流量、谷歌曝光，却零开单；请教哥飞后按渠道分组（GPT/其他）调整积分规则；顺带分享其自研多会话终端管理工具。
 
-
-
 ## [2026-11-11] ingest: AI 10 分钟写完代码，你 2 小时还在验？——验收 Agent
 
 
@@ -10454,8 +9238,6 @@ source: "llm-wiki"
 - 归档至 `sources/tencent-ai-code-acceptance-agent.md`，配图 17 张本地化
 
 - 内容摘要：医疗业务研发团队 OPT（One Person Team，CodeBuddy 等 CLI 为运行时）给 AI 代码生成补上后端验收 Agent——AI 真实调用接口，结合接口返回/业务状态/日志/DB 逐层验证需求是否真正实现。主流程 5 阶段：变更接口分析→编译发布与接口验证→Gherkin 测试→TAPD 预测试→验收结果输出（证据链）；效果：人工投入减少 80%、问题前置、验收能力复用；“看代码”走向“看结果”。去掉关注/入群/代金券等引流内容。未提炼知识页。
-
-
 
 ## [2026-11-17] ingest: 生姜 Iris《大厂高薪毒药》——从字节离职后的白金螺丝钉观察
 
@@ -10469,8 +9251,6 @@ source: "llm-wiki"
 
 - 内容摘要：前字节 3 开头职级员工的离职观察——大厂之所以是「高薪毒药」，不在钱少而在高薪同时买走了「眼里有光」与对单块业务的 ownership。根因链：一年被迫换三次业务线 → ownership 缺失；季度 OKR 自上而下 data-driven 且无 blueprint 权限；分工过细导致上通下达沟通成本过高，「很多人也就没意识去思考全局了——或者说，本来也没有权限去思考」。结果是除战略部门外所有人都是执行方、高职级者也只是「漂亮的白金螺丝钉」；3 开头同时观察 2/4 开头后「没觉得谁更自由」。作者诚实收尾：2025 年 2 月起就在思考自己的 passion，至今仍迷茫。
 
-
-
 ## [2026-11-17] ingest: droidHZ《让 AI 每天帮我盯 SERP》——双频次 SERP 定时监控
 
 
@@ -10482,8 +9262,6 @@ source: "llm-wiki"
 - 提炼知识页：`summaries/hezhiyan7-serp-monitor-ai-cron.md`（精读摘要：双频次方法论拆解 + 两条可复用提示词 + AI Overview 引用格局 + 成本核算 + 适用边界）
 
 - 内容摘要：用 AI 定时任务盯 SERP——**自己的词每天跑（告警：新站冒头、自己掉出前 10、AI Overview 换引用），大词每周跑（趋势：看 Google 方向与 AI Overview 偏好引用什么样的页面）**。第三方 SERP API（glasser）一个 key 接进 Claude Code，按次付费免订阅，$0.002/词、每月约 $0.09；定时也交给 Claude Code 跑。提示词必须显式点名 SERP 模块（AI Overview / 视频 / Reddit）且两次查询要有可比基线（冷启动用历史 SERP 快照兜底）。作者实测 5 个 AI 视频/图片大词（Google 美国站）发现 **Canva 被 4 个词的 AI Overview 引用、Adobe 3 个、YouTube 视频 3 个**，HeyGen / Magic Hour / Higgsfield / VEED / Picsart 各 2 个——这张引用表比“排名第几”更能说明 AI Overview 偏好什么样的页面。作者诚实指出局限：**大词风向单周变化太小，需要持续观察数月才有意义**。已去掉社群优惠码等导流内容。
-
-
 
 ## [2026-11-17] ingest: 23 条 X 推文（Roland ChainEpic 系列 12 篇 + Viking / 赵纯想 / 卡兹克 / 九江月 / jexchan / Levi 卧云 等）
 
@@ -10545,8 +9323,6 @@ source: "llm-wiki"
 
 - 内容摘要：本批次覆盖四条主线——① **出海变现的全景框架**：Roland 的万字长文 + 10 篇案例拆解（五大赛道 × 三大套利逻辑，AdSense/老牌 SEO/比价 AFF/垂直数据/数字商品），配启动资金表与见效周期；② **Roland 的个人线理**：离职 14 个月准则（不纯聊天、不劝说不一个频道的人、零物欲）、邮件 Outreach 工作流、对 AFF 的自我觉察（别人发过你再去是捡剩下的）；③ **Agent 时代的工作方式**：Viking 保持专注的三法、赵纯想的「提示词的时代结束 / 让 AI 自主 loop 到 9 分」、卡兹克的 10 句 Agent 高频提示词、jexchan 推荐的 AI 时代软件工程手册（从写代码转向定义需求/架构/测试证据）；④ **视觉与设计**：Levi 卧云的 100 种色卡配色方案（做成 Claude Skill）。索引与日志均已更新；去广告已执行；_sandbox 临时产物已清理。
 
-
-
 ## [2026-11-17] ingest: 海拉鲁编程客《Codex 还原 UI 程度很高》——/goal 截图对比到不差即可
 
 
@@ -10557,8 +9333,6 @@ source: "llm-wiki"
 
 - 内容摘要：Codex 还原 UI 程度很高，秘诀也只有一句——「`/goal` 每次修改后截图，用 python 和原图比对，直到界面和图片差距不大即可」；其实用 Claude Code 也会发现它爱这么做，只是你不需要把上面那句话提出来。（延伸出价值：这与 [[patterns/agent-iteration-environment]]「人是环境的产物、Agent 也是」的环境论一致——给 Agent 一张截图作为可量化的验收信号，它会自主迭代至合格。）
 
-
-
 ## [2026-11-19] ingest: 天不生邹子Zihan《CCSwitch严父：Magpie 全网最全教学》——本地网关 + 全可视化
 
 
@@ -10568,8 +9342,6 @@ source: "llm-wiki"
 - 归档至 `sources/zihan-magpie-llm-gateway.md`（X Article，9 张配图已本地化）
 
 - 内容摘要：Magpie（github.com/yetone/magpie）把各家供应商的模型汇成一张清单反代给任意 Agent——Claude Code 里跑 GPT、Codex 里跑 GLM 都行，只改 base_url 指向 127.0.0.1:3425 即可；订阅即供应商（ChatGPT / Claude / Copilot / Gemini / Grok / Antigravity 都能挂多个账号），路由组提供 smart / order / rotate / usage / pace 五种策略，另有每日预热与意图路由两个细节；真正的差异点是把「看不见的地方」全可视化——每次调用的费用与 token 构成、上下文占比（实测 83% 是工具定义、真实会话仅 2%）、会话评分与跨 Agent 接力、资源库（MCP 服务器与技能直接落到每个 Agent 目录、RTK 命令行输出瘦身）、识图/生图/生视频统一入口。与 CC Switch 的取舍也讲得实在：API key 为主选 CC Switch，订阅多且要看清 token 去向、跨 Agent 接力则选 Magpie。第八节还复盘了那场推特骂战的关键机制——LESSONS.md 错题本 + 「事不过三」升级为硬规则，版本数从一天 168 个降到每天 15-26 个（与 [[patterns/error-notebook-pattern]] 同源），并点出真正的争议已从「AI 能不能写软件」转向「如何给全自动 AI 开发建立质量保障体系」。
-
-
 
 ## [2026-11-20] ingest: 微信公众号两篇——Codex Sandbox 权限设计 + 出海 10 赛道
 
@@ -10589,8 +9361,6 @@ source: "llm-wiki"
 
 - 去广告：两篇的引流段（关注 / 星标 / 看在 / 朋友圈 / 技术群微信 / 社群入场券 / 点击文末领取）已删除，作者身份与版权申明保留。
 
-
-
 ## [2026-11-20] ingest: 微信公众号两篇——B2B 站不建后台拿询盘 + Schwartz 欲望推导
 
 
@@ -10609,8 +9379,6 @@ source: "llm-wiki"
 
 - 处理：微信抓取器把正文压平、并把同一内容输出两遍（合并版 + 拆分版），已按「列表项/表格单元格保留拆分版、被分号切开的同一句保留合并版、纯文本标题让位给 ## 标题」的规则去重与还原；表格、两个列表、Prompt 块均已重建。
 
-
-
 ## [2026-11-20] ingest: 白杨SEO《流量在平台，钱在出海里》——平台有流量，官网才是自己的渠道
 
 
@@ -10622,8 +9390,6 @@ source: "llm-wiki"
 - 内容摘要：作者把话分成两半——**流量在平台，钱在出海里**。① 「流量在平台」有两层意思：流量都握在平台手里（得研究平台规则做流量），以及流量在平台手里就更要建品牌、把自己的渠道拿回来。他用线下「集市」的比喻讲流量聚集与迁移：门户 → 搜索引擎（电商游戏影市在成为平台之前也是从搜索买流量）→ 微信拿到移动互联网第一张船票、各 APP 成孤岛、搜索引擎抓不动别的平台 → 短视频与小红书崛起 → 如今豆包这类 AI 工具分流，传统搜索流量江河日下，叠加人口流量红利消失，平台从「睁一只眼闭一只眼」变成存量严管（公众号现在连描述里带微信号都会被提示）。作者用「盘石网盟崩盘」作反例：这家当年号称与百度联盟、阿里妈妈并列的三巨头，靠百度流量起家、自建网盟却没有自己的流量壁垒，用户进移动互联网后流量转向微信抖音小红书，据说只能反过来向它们买流量——本质是流量中间商。结论是**企业自己的渠道是官网，平台店铺和平台账号不是**；有品牌才有议价权，才不会把命脉完全交在别人手里，AI 时代官网更重要。② 「钱在出海里」指三点：同样赚一块钱，美元汇率至少 6 倍；同样赚一块钱（哪怕是美元），投入成本没有国内 6 倍；不论品牌方还是服务方都比在国内卷好一些。③ 作者自述履历：2011 年进维库做 SeekIC 平台电话销售，第一次了解搜索排名原理是谷歌；后来转 SEO 做外链建设，2015-2017 带团队做日本市场流量（B2B、B2C、开店运营都做过），2018 年起写公众号、建付费 SEO 圈与知识星球，海外业务则一直以企业顾问方式在做。末尾还怼了两种极端：没深入就发爆论、以及为了流量互踩的营销方式。
 
 - 去广告：出海群限时免费进群、社群成员收益截图（9 张）、星标关注话术、自家旧文推荐与服务介绍页均已删除；作者身份与经历保留。
-
-
 
 ## [2026-11-20] ingest: 为本批 6 篇来源补齐 summaries 与 concepts 两层
 
@@ -10663,8 +9429,6 @@ source: "llm-wiki"
 
 - 校验：12 篇新页面的 wikilink 全部可解析（0 悬空），frontmatter / 图片引用 / HTML 标签检查全过。
 
-
-
 ## [2026-11-20] ingest: X 推文批量采集 18 条（Agent 工程 / 出海 / 商业）
 
 
@@ -10683,8 +9447,6 @@ source: "llm-wiki"
 
 - 索引：wiki/index.md 追加 18 行；sources 计数 436→454。
 
-
-
 ## [2026-11-24] ingest: X 推文批量采集 10 条（工具清单 / 多模型协同 / 出海 SEO / 生意模式）
 
 
@@ -10699,8 +9461,6 @@ source: "llm-wiki"
 
 - 校验：10 篇 × 4 项 pre-commit 检查全过，wikilink 0 悬空；sources 计数 454→464。
 
-
-
 ## [2026-11-24] ingest: X 推文 2 条（赚钱九步法 / Antigravity 指挥 Codex）
 
 
@@ -10711,8 +9471,6 @@ source: "llm-wiki"
 
 - 处理：2 条 t.co 短链还原（GitHub 仓库 + 原推）；日期按 snowflake 反算；远程图残留 0；sources 计数 464→466。
 
-
-
 ## [2026-11-24] ingest: 公众号长文 1 篇 + X 推文 6 条（思维体系 / Agent 协作 / 出海案例）
 
 
@@ -10722,8 +9480,6 @@ source: "llm-wiki"
 - X 批次：`sources/tao-antigravity-teamwork-multi-agent.md`（`/teamwork` 多 Agent 协作：协调者 + 独立 worktree 并行的 Workers + 独立验证互审）；`sources/rachid-cross-border-ecommerce-agent-toolkit.md`（38 页跨境运营 SOP 拆成 7 个 AI 员工，约 1.2k Star）；`sources/alinsees-glority-19-apps-case.md`（杭州睿琪 200 人 19 个小 App 年入 1.68 亿美元）；`sources/shenxian-ai-agent-book.md`（开源《深入理解 AI Agent》54k Star）；`sources/dongqing-cps-rebate-bot-0-to-1.md`（返利 CPS 机器人 0 到 1，封号风险与收益爬坡的实话）；`sources/victor-uwerr-in-product-survey-user-persona.md`（等待任务时弹 5 题问卷：自由职业者占七成、AI 聊天机器人来源 31%——画像别靠猜）。
 
 - 处理：3 条 t.co 短链还原（GitHub 仓库 × 2 + 原推）；日期按 snowflake 反算；公众号 28 张配图本地化并补 alt；7 篇检查全过、wikilink 0 悬空；sources 计数 466→473。
-
-
 
 ## [2026-11-24] ingest: X 推文 5 条（手机自动化 / 卖货 / shipwords / B站 Toy / Muse 起号）
 
@@ -10741,8 +9497,6 @@ source: "llm-wiki"
 
 - 处理：3 条 t.co 短链还原（Agent-Reach / social-auto-upload / shipwords 官网）；日期按 snowflake 反算；远程图残留 0；12 篇检查全过、wikilink 0 悬空；sources 计数 473→478。
 
-
-
 ## [2026-11-24] ingest: Barret《创业成功的秘诀》
 
 
@@ -10750,8 +9504,6 @@ source: "llm-wiki"
 - `sources/barret-entrepreneur-optimism-supply-demand.md` —— 三条：① 极乐观且恢复极快（几小时走出低落，随即冷静复盘：哪里好/不好、问题出在哪、谁能改、要不要坚持）；② 靠观察找创业目标——流量本质是发现并满足用户需求，关注需求自然思考供需关系，不怕失败愿意试；③ 找到供需机会后研究行业 Top 1，以平起平坐或超越为目标：「只要资源和能力全部到位，就没理由干不过对方」。失败正常，重要的是快速走出来。
 
 - 处理：无外部短链与配图；日期按 snowflake 反算；检查全过、wikilink 0 悬空；sources 计数 478→479。
-
-
 
 ## [2026-11-24] ingest: Zachary《全自动 AI 编程工作流（Cindy / T3 Code）》
 
@@ -10761,8 +9513,6 @@ source: "llm-wiki"
 
 - 处理：1 张配图本地化；结尾 `## Thread` 外壳由流水线自动剥离；日期按 snowflake 反算；检查全过、wikilink 0 悬空；sources 计数 479→480。
 
-
-
 ## [2026-11-25] ingest: 桃子《Cobalt 素材库工作流》
 
 
@@ -10770,8 +9520,6 @@ source: "llm-wiki"
 - `sources/taozi-cobalt-ai-selfmedia-material-pipeline.md` —— 爆款不靠灵感靠素材：GitHub 开源工具 Cobalt（4.6 万+ Star）可下载 YouTube/TikTok/X/Instagram/B 站公开视频，免费、免注册。工作流：刷到爆款收进素材库 → AI 分析（选题/开头/脚本/镜头/转发点）→ 结合自身定位重创作。分工：工具找素材、AI 拆解、人判断与创造。
 
 - 处理：2 条 t.co 短链还原（GitHub 仓库 + 官网）；1 张配图本地化；日期按 snowflake 反算；检查全过、wikilink 0 悬空；sources 计数 480→481。
-
-
 
 ## [2026-11-25] ingest: X 推文 2 条（需求生长树 + 千元文章拆解）
 
@@ -10782,8 +9530,6 @@ source: "llm-wiki"
 - `sources/aichuhai-raphael-1000-yuan-article-teardown.md` —— 对 1000 元卖了 150 份的 Raphael 文章的冷水拆解：三段增长（差异化曝光→养权重打磨→权重到位后极致自动化；域名权重低别用极致自动化）+「付了钱你也成不了」的三件事（坚持两年、外链不是一切、别迷信自动化外链）。
 
 - 处理：2 条 t.co 短链还原（GitHub 仓库 + X Article）；4 张配图本地化；日期按 snowflake 反算；检查全过、wikilink 0 悬空；sources 计数 481→483。
-
-
 
 ## [2026-11-25] ingest: X 推文 3 条（大一统工具链 / C端用户提示词 / 发财 20 因）
 
@@ -10797,8 +9543,6 @@ source: "llm-wiki"
 
 - 处理：2 条 t.co 短链还原（DSH Go / phone-dsh 仓库）；日期按 snowflake 反算；检查全过、wikilink 0 悬空；sources 计数 483→486。
 
-
-
 ## [2026-11-25] ingest: Stanley《虚拟软装服务出口》
 
 
@@ -10806,8 +9550,6 @@ source: "llm-wiki"
 - `sources/stanley-virtual-staging-service-export.md` —— 佛山 8 年家具设计师裁员后给澳洲房产中介做虚拟软装：AI 生成家具布置 + 人工按当地审美修图，一张图 25 美元、一套房约 150 美元；小中介每月十几套、维护几个客户月营收四五千美元。核心洞察：技术/电脑/地点都没变，唯一变的是付钱的人；**中国被低估的专业人才 × 海外不值得养全职员工的零碎需求 = 生意**，佛山懂家具的人也能做服务出口。
 
 - 处理：无外部短链与配图；日期按 snowflake 反算；检查全过、wikilink 0 悬空；sources 计数 486→487。
-
-
 
 ## [2026-11-25] ingest: X 推文 3 条（新词数据工具化 / 无正反馈阶段 / 创业三种题型）
 
@@ -10821,8 +9563,6 @@ source: "llm-wiki"
 
 - 处理：无外部短链与配图；日期按 snowflake 反算；检查全过、wikilink 0 悬空；sources 计数 487→490。
 
-
-
 ## [2026-11-25] ingest: lbang《谷歌开源 gemini-api-cli》
 
 
@@ -10830,8 +9570,6 @@ source: "llm-wiki"
 - `sources/lbang-gemini-api-cli-go-tool.md` —— 纯 Go、零依赖、单文件，让 Claude Code / Codex 顺手调 Gemini；生图、啃 PDF、后台调研都是一行命令，不切窗口、不换客户端、不重讲上下文。附 google-gemini/gemini-api-cli 仓库。
 
 - 处理：1 条 t.co 短链还原（GitHub 仓库）；日期按 snowflake 反算；检查全过、wikilink 0 悬空；sources 计数 490→491。
-
-
 
 ## [2026-11-25] ingest: X 推文 6 条（Entity SEO 长文 / 知识工厂 / 新词信号 / 反馈环路 / 两类人 / GSC 技巧）
 
@@ -10851,8 +9589,6 @@ source: "llm-wiki"
 
 - 处理：2 条 t.co 短链还原（X Article + 原文文章）；22 张配图本地化、全部 <500KB；日期按 snowflake 反算；6 篇检查全过、wikilink 0 悬空；sources 计数 491→497。
 
-
-
 ## [2026-11-25] ingest: X 推文 4 条（自媒体放大器 / AI 视频模板平台 / SkillOpt 自优化）
 
 
@@ -10866,8 +9602,6 @@ source: "llm-wiki"
 - `sources/huahuazo-microsoft-skillopt-skill-auto-optimization.md` —— 微软开源 SkillOpt：Agent 自己跑、评、改 Skill；从轨迹挑改进点、不超基准打回、不绑模型可迁移；1 张配图。
 
 - 处理：1 条 t.co 短链还原（microsoft/SkillOpt）；日期按 snowflake 反算；检查全过、wikilink 0 悬空；sources 计数 497→501。
-
-
 
 ## [2026-11-26] wiki-ingest: Jackie《月订阅费 8000 块，一台手机同时管 9 台电脑、6 个 Agent》
 
@@ -10890,8 +9624,6 @@ source: "llm-wiki"
 - 去广告：删除 Vibe42 邀请链接与 3 天/7 天试用返利话术；作者署名保留。
 
 - 校验：3 篇 × 4 项检查全过、wikilink 0 悬空；sources 计数 501→502。
-
-
 
 ## [2026-11-27] ingest: X 推文 9 条（矩阵评估提示词 / 验收瓶颈 / 垂类 Agent / 去 Staging / 多智能体路线）
 
@@ -10917,8 +9649,6 @@ source: "llm-wiki"
 
 - 处理：16 条 t.co 短链全部还原（技术文章/官方文档/GitHub/原推）；日期按 snowflake 反算；1 张配图本地化；9 篇检查全过、wikilink 0 悬空；sources 计数 502→511。
 
-
-
 ## [2026-11-27] ingest: Yangyi《为什么聪明人反而赚不到钱》
 
 
@@ -10926,8 +9656,6 @@ source: "llm-wiki"
 - `sources/yangyi-high-cognition-poor-choose-too-much.md` —— 高认知穷人源于选择多：号贩子、卖 API 中转这类朴实机会看不上，偏要做 personal agent 被大厂卷；失业者没别的路反而只能做自媒体、更聚焦。
 
 - 处理：无短链配图；日期按 snowflake 反算；检查全过、wikilink 0 悬空；sources 计数 511→512。
-
-
 
 ## [2026-11-27] ingest: Zachary《让 AI 写出干净界面的前端规范》
 
@@ -10937,8 +9665,6 @@ source: "llm-wiki"
 
 - 处理：无短链；6 张配图本地化全部 <500KB；日期按 snowflake 反算；检查全过、wikilink 0 悬空；sources 计数 512→513。
 
-
-
 ## [2026-11-27] ingest: 刘小排《一个人如何管理几十个AI程序员？之二：当前最优解》
 
 
@@ -10946,8 +9672,6 @@ source: "llm-wiki"
 - `sources/liuxiaopai-orca-worktree-first.md` —— 7 月那篇的续集。痛点：Claude Code / Codex / OpenCode 自动建 Worktree，一个项目默默攒了 37 个隐藏僵尸目录，界面根本看不清。核心解法：Orca 把 Worktree 做成一等公民，一级导航定死「机器 → 项目 → Worktree」，对话降级成 Worktree 里的标签页；切过去就是整套独立现场（专属目录/独立分支/多 Agent/终端分屏/行级 Diff 批注/内置浏览器预览），干完一键提 PR 清理现场。两大惊喜：Orca Bots（11/19 上线）用自有订阅跑 24 小时后台任务、接 Slack/Linear/GitHub、SOUL.md/MEMORY.md 明文可改、卡点集中到 Needs you；手机端国内普通网络下飞快，替掉大半 UU 远程。MIT 开源免费、通吃 34+ CLI Agent。两个坑：用 orca.yaml 共享依赖 + .worktreeinclude 同步 .env 防硬盘爆；Worktree 只隔离代码文件、不隔离网络/SSH 密钥/线上环境变量，生产项目关掉默认跳过权限。
 
 - 处理：8 张配图本地化（3 张 GIF 按规矩提首帧转 PNG）；H2 压平段重建；排版规范化；检查全过、wikilink 0 悬空；sources 计数 513→514。
-
-
 
 ## [2026-11-28] ingest: X 推文 2 条（架构降熵 /goal 提示词 / 赚大钱三重筛选）
 
@@ -10960,4 +9684,3 @@ source: "llm-wiki"
 - `patterns/wealthy-problem-solution-triad.md` —— 从三重筛选提炼的方向选择层框架：与四层筛选（行动漏斗）、认知天花板、时代赔率公式、AI 商业七层（交付升级）的分工对照表。
 
 - 处理：无短链；日期按 snowflake 反算；检查全过、wikilink 0 悬空；sources 计数 514→516。
-
