@@ -5444,3 +5444,11 @@ source: "llm-wiki"
 - `sources/zhibin-survival-first-three-cuts.md` —— 保命优先：自我价值与工作切割、真实需求与消费主义切割；绝不用不可逆健康换微薄工资。
 - `sources/stanley-20-high-energy-rules.md` —— 20 条高能量心法四组：身体底层 / 大脑防漏电 / 情绪止损 / 环境赋能。
 - 处理：3 条 t.co 还原（原推 × 2 + Grok Bot 页面）；3 张配图本地化；日期按 snowflake 反算；6 篇检查全过、wikilink 0 悬空；sources 计数 514→520。
+
+## [2026-12-01] ingest: X 推文 4 条（AFF 实战清单 / Cua+ego lite / pstack 排障 / 独立开发播客）
+
+- `sources/chainepic-aff-3000-2026-project-list.md` —— 黑五 AFF 赚 3000 美金；一条推文 48 小时拿 1140 元佣金；AFF 产品 vs 联盟区别、三种收款基建（Wise/PayPal/Payoneer）、7 大赛道项目清单；8 张配图。
+- `sources/gkxspace-cua-ego-lite-toolkit.md` —— 转述 Pluvio 实测：Cua 后台按控件操作桌面、ego lite 带登录态独立 Space 浏览器；附 OKX onchainos-skills 用 HTTP 402 给 Agent 按次付费、私钥放 TEE；5 条短链还原、2 张配图。
+- `sources/qihui-pstack-feature-bugfix-playbook.md` —— pstack 单任务流程：Feature 四关（/architect 定边界、4 项吞吐检查点、写审分离、有序提交对抗审查）+ Bug fix 科学排障（真实表面复现、二分定位、回滚假设改动、真实产物证明）；1 张配图。
+- `sources/pennyjoly-indie-dev-ai-product-podcast.md` —— 客座瑜伽姐播客：裸辞/gap/AI 出海/创业/增长/外贸。
+- 处理：6 条 t.co 还原（X Article / 官方文档 / GitHub / 播客）；日期按 snowflake 反算；9 张配图本地化；检查全过、wikilink 0 悬空。

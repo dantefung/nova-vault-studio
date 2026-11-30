@@ -1112,3 +1112,7 @@ wiki/
 | [eeakz-late-realizations-personal-operating-system](/md/wiki/sources/eeakz-late-realizations-personal-operating-system) | EeAkk：一生中太晚明白的道理——进攻型人格、熵与利益视角、摆脱社会发条 | X/Twitter |
 | [zhibin-survival-first-three-cuts](/md/wiki/sources/zhibin-survival-first-three-cuts) | Zhibin：保命优先——三次切割反击畸形内卷 | X/Twitter |
 | [stanley-20-high-energy-rules](/md/wiki/sources/stanley-20-high-energy-rules) | Stanley：20 条高能量心法——拼到最后拼的是精力管理 | X/Twitter |
+| [chainepic-aff-3000-2026-project-list](/md/wiki/sources/chainepic-aff-3000-2026-project-list) | ChainEpic：黑五 AFF 赚了 3000 美金——2026 出海 AFF 实战项目清单 | X/Twitter |
+| [gkxspace-cua-ego-lite-toolkit](/md/wiki/sources/gkxspace-cua-ego-lite-toolkit) | gkxspace：无论 T3 Code / Orca / Conductor，都建议配上 Cua 和 ego lite | X/Twitter |
+| [qihui-pstack-feature-bugfix-playbook](/md/wiki/sources/qihui-pstack-feature-bugfix-playbook) | 奇惠：从编译通过到证明能跑——pstack 的单任务开发与排障流程 | X/Twitter |
+| [pennyjoly-indie-dev-ai-product-podcast](/md/wiki/sources/pennyjoly-indie-dev-ai-product-podcast) | Penny Joly：客座瑜伽姐播客——独立开发者如何用 AI 做产品、获客和出海 | X/Twitter |
