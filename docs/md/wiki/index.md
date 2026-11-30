@@ -2263,3 +2263,9 @@ wiki/
 | [eeakz-late-realizations-personal-operating-system](/md/wiki/sources/eeakz-late-realizations-personal-operating-system) | EeAkk：一生中太晚明白的道理——进攻型人格、熵与利益视角、摆脱社会发条 | X/Twitter |
 | [zhibin-survival-first-three-cuts](/md/wiki/sources/zhibin-survival-first-three-cuts) | Zhibin：保命优先——三次切割反击畸形内卷 | X/Twitter |
 | [stanley-20-high-energy-rules](/md/wiki/sources/stanley-20-high-energy-rules) | Stanley：20 条高能量心法——拼到最后拼的是精力管理 | X/Twitter |
+| [copperforge-orca-10-advanced-plays](/md/wiki/sources/copperforge-orca-10-advanced-plays) | 铜匠（@CopperForgeAI）：Orca 的 10 个进阶玩法——从多开终端到一人 AI 作战室 | X/Twitter |
+| [jamesda-orca-with-ego-lite-cua](/md/wiki/sources/jamesda-orca-with-ego-lite-cua) | James Da：Orca 负责调度，外挂 ego lite + Cua 才能让 Agent 真正碰电脑软件与已登录网站 | X/Twitter |
+| [wohsj110-orca-graph-engineering](/md/wiki/sources/wohsj110-orca-graph-engineering) | wohsj110：我是如何用 Orca 做 Graph Engineering——真机验收、改图权与反脆弱系统 | X/Twitter |
+| [niallxyoung-orca-autopilot-async-delivery](/md/wiki/sources/niallxyoung-orca-autopilot-async-delivery) | Niall Young：从盯着终端到异步交付——Orca Autopilot 开源实践 | X/Twitter |
+| [meow-t3-code-vs-orca-orchestration](/md/wiki/sources/meow-t3-code-vs-orca-orchestration) | meow：T3 Code 与 Orca 如何实现多 Agent 无缝协作——MCP 委派 vs CLI 协议 | X/Twitter |
+| [guansi-orca-mobile-agent-dispatch](/md/wiki/sources/guansi-orca-mobile-agent-dispatch) | 管四（@guansi）：Orca 试用半天——PC 端仍离不开 VS Code，但移动端看到了「大副」式调度方向 | X/Twitter |

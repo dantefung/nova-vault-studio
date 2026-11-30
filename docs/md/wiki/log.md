@@ -9716,3 +9716,18 @@ source: "llm-wiki"
 - `sources/zhibin-survival-first-three-cuts.md` —— 保命优先：自我价值与工作切割、真实需求与消费主义切割；绝不用不可逆健康换微薄工资。
 - `sources/stanley-20-high-energy-rules.md` —— 20 条高能量心法四组：身体底层 / 大脑防漏电 / 情绪止损 / 环境赋能。
 - 处理：3 条 t.co 还原（原推 × 2 + Grok Bot 页面）；3 张配图本地化；日期按 snowflake 反算；6 篇检查全过、wikilink 0 悬空；sources 计数 514→520。
+
+## [2026-11-30] ingest: 6 条 X 推文（Orca 进阶玩法 / Graph Engineering / Autopilot / 编排架构对比 / 双工具 / 移动端调度）
+
+- 抓取与归档：通过 `scripts/x-pipeline.py` 完整跑通 `fetch → images → build → normalize → check`
+- **查重跳过 2 条**：`https://x.com/Pluvio9yte/status/2127198427104874707`（已归档为 `sources/pluvio-orca-with-cua-ego-lite.md`）；`https://x.com/meow2149/status/2126570504559689870`（已归档为 `sources/meow-orca-multi-agent-orchestration-architecture.md`）。用户重复粘贴的 CopperForgeAI 同一条也只收一次
+- 配图本地化并转 WebP：`images/copperforge-orca-10-advanced-plays/`（7）、`images/wohsj110-orca-graph-engineering/`（15）、`images/niallxyoung-orca-autopilot-async-delivery/`（7）、`images/meow-t3-code-vs-orca-orchestration/`（1）
+- 去重处理：`sources/meow-t3-code-vs-orca-orchestration.md` 内联的引用长文（Subagent 到 Swarm）已单独归档为 `sources/meow-multi-agent-codex-claude-antigravity.md`，正文删去副本改为 wikilink 指针，避免一份内容存两份
+- 归档列表（6 篇，均为 X/Twitter）：
+  1. `sources/copperforge-orca-10-advanced-plays.md`（铜匠：Orca 10 个进阶玩法——远程服务器/Tailscale、原生直连 Antigravity、编排 Skill V3 四层状态机、Bots 常驻、移动端、后台 Computer Use；7 图）
+  2. `sources/jamesda-orca-with-ego-lite-cua.md`（James Da：Orca 调度 + ego lite 登录态浏览器 + Cua 后台桌面操控，与 Pluvio 那条同主题的独立推荐）
+  3. `sources/wohsj110-orca-graph-engineering.md`（Graph Engineering 实战：100+ 任务、570 条运行记录；真机 agent-device 拦下「后端已就绪」假前提，orchestrator 补节点重连依赖；图/eval/改图权三者缺一不可；15 图）
+  4. `sources/niallxyoung-orca-autopilot-async-delivery.md`（Orca Autopilot 开源实践：一句话需求生成 Issue → Worktree 并发 Worker + 独立 Reviewer → 自动 PR/CI/Squash Merge；人只把守起点定义与异常决策；7 图）
+  5. `sources/meow-t3-code-vs-orca-orchestration.md`（T3 Code MCP 委派 + 事件驱动 vs Orca CLI 协议 + Mailbox；Coordinator/Orchestrator 分工、AppThread/ProviderThread 上下文交接、Run/Task/Dispatch/Worker 四实体防过期回报；类比面向 Agent 的操作系统）
+  6. `sources/guansi-orca-mobile-agent-dispatch.md`（管四试用半天：手机 PC 同步与额度可见性满意、PC 端仍不如 VS Code；观察写代码方式已变为「给 Agent 分任务、审结果、处理异常」，称自动调度者为「大副」）
+- 内容摘要：本批 6 篇几乎全部围绕 Orca 生态，覆盖四个层次——① **产品能力全景**：铜匠的 10 个进阶玩法（远程服务器、Antigravity 直连、编排 Skill V3、Bots、移动端、后台 Computer Use）；② **底层编排机制**：meow 对 T3 Code 与 Orca 两条技术路线的源码级对比，得出「越来越像面向 Agent 的操作系统」；③ **实战方法论**：wohsj110 的 Graph Engineering（图要长出来不是画出来、eval 拦假前提、改图权决定能否拐回来）与 Niall Young 的 Autopilot 异步交付闭环；④ **人机分工与终端体验**：James Da / Pluvio 的 ego lite + Cua 双工具补全、管四的「大副」观察。索引与日志已更新；sources 计数 1141→1147；6 篇 hooks 全过、wikilink 0 悬空；临时产物已清理。
