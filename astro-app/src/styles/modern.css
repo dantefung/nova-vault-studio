@@ -162,16 +162,14 @@ body {
 .vp-sidebar-list { margin-left: 10px; border-left: 1px solid var(--vp-c-divider); padding-left: 4px; }
 
 /* ── 正文：编辑式排版 ───────────────────────────────────── */
-.vp-doc { max-width: 760px; }
+.vp-doc { max-width: 740px; }
 .vp-doc-title {
   font-family: var(--ui-font);
-  font-size: clamp(30px, 4vw, 42px);
+  font-size: clamp(28px, 3.2vw, 36px);
   font-weight: 700;
-  line-height: 1.25;
+  line-height: 1.3;
   letter-spacing: -0.02em;
-  background: linear-gradient(120deg, var(--vp-c-text-1) 30%, var(--ui-accent-ink));
-  -webkit-background-clip: text;
-  background-clip: text;
+  color: var(--vp-c-text-1);
 }
 .vp-doc-hero {
   border-bottom: 1px solid var(--vp-c-divider);

@@ -11,14 +11,16 @@
 
 .vp-doc .vp-doc-content {
   font-size: 16.5px;
-  line-height: 1.85;
+  line-height: 1.75;
   color: var(--vp-c-text-1);
   letter-spacing: 0.01em;
 }
 
-/* 段落呼吸感：段间距 > 行距，避免糊成一团 */
-.vp-doc .vp-doc-content p {
-  margin: 1.15em 0;
+/* 中文书卷式段落：首行缩进两格，段间距克制，读起来成段不散 */
+.vp-doc .vp-doc-content > p {
+  margin: 0.6em 0;
+  text-indent: 2em;
+  color: var(--vp-c-text-1);
 }
 
 /* 标题层级：字号递减、字重区分、上方留白下方收紧 */
@@ -32,7 +34,9 @@
   color: var(--vp-c-text-1);
   scroll-margin-top: 76px;
 }
-.vp-doc .vp-doc-content h1 { font-size: 1.9em; margin: 2em 0 0.8em; }
+.vp-doc .vp-doc-content h1 { font-size: 1.9em; margin: 1.4em 0 0.7em; }
+/* DocMeta 已经渲染了大标题，正文里重复的 H1 不再显示 */
+.vp-doc-hero + .vp-doc-content > h1:first-child { display: none; }
 .vp-doc .vp-doc-content h2 {
   font-size: 1.5em;
   margin: 2.2em 0 0.9em;
