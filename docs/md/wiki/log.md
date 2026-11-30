@@ -5434,3 +5434,13 @@ source: "llm-wiki"
 
 - `sources/liuxiaopai-orca-worktree-first.md` —— 7 月那篇的续集。痛点：Claude Code / Codex / OpenCode 自动建 Worktree，一个项目默默攒了 37 个隐藏僵尸目录，界面根本看不清。核心解法：Orca 把 Worktree 做成一等公民，一级导航定死「机器 → 项目 → Worktree」，对话降级成 Worktree 里的标签页；切过去就是整套独立现场（专属目录/独立分支/多 Agent/终端分屏/行级 Diff 批注/内置浏览器预览），干完一键提 PR 清理现场。两大惊喜：Orca Bots（11/19 上线）用自有订阅跑 24 小时后台任务、接 Slack/Linear/GitHub、SOUL.md/MEMORY.md 明文可改、卡点集中到 Needs you；手机端国内普通网络下飞快，替掉大半 UU 远程。MIT 开源免费、通吃 34+ CLI Agent。两个坑：用 orca.yaml 共享依赖 + .worktreeinclude 同步 .env 防硬盘爆；Worktree 只隔离代码文件、不隔离网络/SSH 密钥/线上环境变量，生产项目关掉默认跳过权限。
 - 处理：8 张配图本地化（3 张 GIF 按规矩提首帧转 PNG）；H2 压平段重建；排版规范化；检查全过、wikilink 0 悬空；sources 计数 513→514。
+
+## [2026-11-30] ingest: X 推文 6 条（微信小游戏认证 / Grokbot 听直播 / Orca 双工具 / 人生认知 / 精力管理）
+
+- `sources/x6n2s-wechat-minigame-verify-300-yuan.md` —— 公司主体公众号 300 元认证后复用认证注册小程序，每月 5 个、关联 10 个可循环，省下每账号认证费；2 张截图。
+- `sources/keke-grokbot-listening-live-notes.md` —— 让 Grokbot 听龙门客栈直播、保存 PPT 并做笔记。
+- `sources/pluvio-orca-with-cua-ego-lite.md` —— Orca 调度 + Cua 后台电脑操控（按控件不猜坐标、一次一串动作）+ ego lite 带登录态浏览器（不掉 cookie）。
+- `sources/eeakz-late-realizations-personal-operating-system.md` —— 20 条人生认知：进攻型人格、欲望、熵与利益视角、异化与环境设计、摆脱社会发条、替代法改习惯。
+- `sources/zhibin-survival-first-three-cuts.md` —— 保命优先：自我价值与工作切割、真实需求与消费主义切割；绝不用不可逆健康换微薄工资。
+- `sources/stanley-20-high-energy-rules.md` —— 20 条高能量心法四组：身体底层 / 大脑防漏电 / 情绪止损 / 环境赋能。
+- 处理：3 条 t.co 还原（原推 × 2 + Grok Bot 页面）；3 张配图本地化；日期按 snowflake 反算；6 篇检查全过、wikilink 0 悬空；sources 计数 514→520。

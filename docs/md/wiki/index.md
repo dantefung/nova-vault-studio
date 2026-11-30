@@ -1106,3 +1106,9 @@ wiki/
 | [yangyi-high-cognition-poor-choose-too-much](/md/wiki/sources/yangyi-high-cognition-poor-choose-too-much) | Yangyi：高认知穷人——选择太多、看不上朴实机会 | X/Twitter |
 | [zachary-ai-frontend-design-rules](/md/wiki/sources/zachary-ai-frontend-design-rules) | Zachary：让 AI 写出干净界面的前端规范——5 模块 + 完整文件 | X/Twitter |
 | [liuxiaopai-orca-worktree-first](/md/wiki/sources/liuxiaopai-orca-worktree-first) | 刘小排：一个人管几十个 AI 程序员之二——Worktree 是一等公民，Orca 是当前最优解 | 微信公众号 |
+| [x6n2s-wechat-minigame-verify-300-yuan](/md/wiki/sources/x6n2s-wechat-minigame-verify-300-yuan) | x6n2s：微信小游戏认证的省钱骚操作——300 元认证 50~100 个游戏 | X/Twitter |
+| [keke-grokbot-listening-live-notes](/md/wiki/sources/keke-grokbot-listening-live-notes) | 蛋挞：让 Grokbot 去听龙门客栈直播、保存 PPT 并做笔记 | X/Twitter |
+| [pluvio-orca-with-cua-ego-lite](/md/wiki/sources/pluvio-orca-with-cua-ego-lite) | Pluvio：深度用 Orca 一周，必须搭配 Cua 与 ego lite 两个工具 | X/Twitter |
+| [eeakz-late-realizations-personal-operating-system](/md/wiki/sources/eeakz-late-realizations-personal-operating-system) | EeAkk：一生中太晚明白的道理——进攻型人格、熵与利益视角、摆脱社会发条 | X/Twitter |
+| [zhibin-survival-first-three-cuts](/md/wiki/sources/zhibin-survival-first-three-cuts) | Zhibin：保命优先——三次切割反击畸形内卷 | X/Twitter |
+| [stanley-20-high-energy-rules](/md/wiki/sources/stanley-20-high-energy-rules) | Stanley：20 条高能量心法——拼到最后拼的是精力管理 | X/Twitter |
