@@ -2257,3 +2257,9 @@ wiki/
 | [chunxiang-earning-inflection-points-and-stable-execution](/md/wiki/sources/chunxiang-earning-inflection-points-and-stable-execution) | 赵纯想：赚钱折线的拐点与支撑力——无心之举的运气敬畏与稳定可控的执行力 | X/Twitter |
 | [jimohuoshan-xianyu-three-open-source-automation-tools](/md/wiki/sources/jimohuoshan-xianyu-three-open-source-automation-tools) | 寂寞火山：闲鱼网店自动化躺赚三件套——商品监控、AI 客服与多账号管理开源工具链 | X/Twitter |
 | [goocarlos-product-definition-division-constraint-space](/md/wiki/sources/goocarlos-product-definition-division-constraint-space) | Luyu Zhang：做产品本质上是一道除法题——组合是乘法，约束是除法与产品的定义空间 | X/Twitter |
+| [x6n2s-wechat-minigame-verify-300-yuan](/md/wiki/sources/x6n2s-wechat-minigame-verify-300-yuan) | x6n2s：微信小游戏认证的省钱骚操作——300 元认证 50~100 个游戏 | X/Twitter |
+| [keke-grokbot-listening-live-notes](/md/wiki/sources/keke-grokbot-listening-live-notes) | 蛋挞：让 Grokbot 去听龙门客栈直播、保存 PPT 并做笔记 | X/Twitter |
+| [pluvio-orca-with-cua-ego-lite](/md/wiki/sources/pluvio-orca-with-cua-ego-lite) | Pluvio：深度用 Orca 一周，必须搭配 Cua 与 ego lite 两个工具 | X/Twitter |
+| [eeakz-late-realizations-personal-operating-system](/md/wiki/sources/eeakz-late-realizations-personal-operating-system) | EeAkk：一生中太晚明白的道理——进攻型人格、熵与利益视角、摆脱社会发条 | X/Twitter |
+| [zhibin-survival-first-three-cuts](/md/wiki/sources/zhibin-survival-first-three-cuts) | Zhibin：保命优先——三次切割反击畸形内卷 | X/Twitter |
+| [stanley-20-high-energy-rules](/md/wiki/sources/stanley-20-high-energy-rules) | Stanley：20 条高能量心法——拼到最后拼的是精力管理 | X/Twitter |

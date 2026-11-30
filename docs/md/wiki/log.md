@@ -9706,3 +9706,13 @@ source: "llm-wiki"
 - `patterns/wealthy-problem-solution-triad.md` —— 从三重筛选提炼的方向选择层框架：与四层筛选（行动漏斗）、认知天花板、时代赔率公式、AI 商业七层（交付升级）的分工对照表。
 
 - 处理：无短链；日期按 snowflake 反算；检查全过、wikilink 0 悬空；sources 计数 514→516。
+
+## [2026-11-30] ingest: X 推文 6 条（微信小游戏认证 / Grokbot 听直播 / Orca 双工具 / 人生认知 / 精力管理）
+
+- `sources/x6n2s-wechat-minigame-verify-300-yuan.md` —— 公司主体公众号 300 元认证后复用认证注册小程序，每月 5 个、关联 10 个可循环，省下每账号认证费；2 张截图。
+- `sources/keke-grokbot-listening-live-notes.md` —— 让 Grokbot 听龙门客栈直播、保存 PPT 并做笔记。
+- `sources/pluvio-orca-with-cua-ego-lite.md` —— Orca 调度 + Cua 后台电脑操控（按控件不猜坐标、一次一串动作）+ ego lite 带登录态浏览器（不掉 cookie）。
+- `sources/eeakz-late-realizations-personal-operating-system.md` —— 20 条人生认知：进攻型人格、欲望、熵与利益视角、异化与环境设计、摆脱社会发条、替代法改习惯。
+- `sources/zhibin-survival-first-three-cuts.md` —— 保命优先：自我价值与工作切割、真实需求与消费主义切割；绝不用不可逆健康换微薄工资。
+- `sources/stanley-20-high-energy-rules.md` —— 20 条高能量心法四组：身体底层 / 大脑防漏电 / 情绪止损 / 环境赋能。
+- 处理：3 条 t.co 还原（原推 × 2 + Grok Bot 页面）；3 张配图本地化；日期按 snowflake 反算；6 篇检查全过、wikilink 0 悬空；sources 计数 514→520。
