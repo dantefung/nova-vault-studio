@@ -5452,3 +5452,10 @@ source: "llm-wiki"
 - `sources/qihui-pstack-feature-bugfix-playbook.md` —— pstack 单任务流程：Feature 四关（/architect 定边界、4 项吞吐检查点、写审分离、有序提交对抗审查）+ Bug fix 科学排障（真实表面复现、二分定位、回滚假设改动、真实产物证明）；1 张配图。
 - `sources/pennyjoly-indie-dev-ai-product-podcast.md` —— 客座瑜伽姐播客：裸辞/gap/AI 出海/创业/增长/外贸。
 - 处理：6 条 t.co 还原（X Article / 官方文档 / GitHub / 播客）；日期按 snowflake 反算；9 张配图本地化；检查全过、wikilink 0 悬空。
+
+## [2026-12-01] ingest: X 推文 3 条（程序员出路：卖产品 / 出来卖 / 把自己当产品）
+
+- `sources/imwsl90-reason-doesnt-work.md` —— 卫斯理：别用长久确定的事解决短期问题；追求短平快是某阶段必须做的事。
+- `sources/xiubing567-sell-is-start-of-business.md` —— 修兵：把产品做到 80 分是懦弱，好好出来卖才是商业的开端；引用卫斯理原推。
+- `sources/pandatalk8-self-as-product-content.md` —— 5 条 thread：被 AI 干掉后最佳转型是运营社媒、把自己当产品；引纳瓦尔「数字产品/软件/媒体内容」，反对用 AI 制造垃圾内容。
+- 处理：三条同主题互为 related；日期按 snowflake 反算（均 2026-11-30）；无短链无配图；检查全过、wikilink 0 悬空。
