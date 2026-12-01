@@ -1124,3 +1124,6 @@ wiki/
 | [cellinlab-addictive-storytelling-5-steps](/md/wiki/sources/cellinlab-addictive-storytelling-5-steps) | Cell 细胞译介：40 亿播放背后的叙事心理学——让人停不下来的 5 步框架 | X/Twitter |
 | [lengs4189-post-layoff-multi-income-freedom](/md/wiki/sources/lengs4189-post-layoff-multi-income-freedom) | 冷斯：大龄程序员离职两个月——多重收入与自由的生活实验 | X/Twitter |
 | [ksziqgg-10-ways-avoid-life-chaos](/md/wiki/sources/ksziqgg-10-ways-avoid-life-chaos) | Ksziqgg：普通人如何不让自己的生活陷入混乱——10 条 | X/Twitter |
+| [shibstellara-fitness-bliss-point](/md/wiki/sources/shibstellara-fitness-bliss-point) | 为什么很多人不健身——因为他们从未到达「爽点」 | X/Twitter |
+| [songbnc-ai-content-arbitrage-overseas](/md/wiki/sources/songbnc-ai-content-arbitrage-overseas) | 灰产从业者视角：同样的 AI 批量内容，换到海外池子捞美金 | X/Twitter |
+| [markbai-agent-cognitive-surrender-critical-thinking](/md/wiki/sources/markbai-agent-cognitive-surrender-critical-thinking) | MarkBai 译介：当 Agent 替你工作时，如何保持独立思考？ | X/Twitter |
