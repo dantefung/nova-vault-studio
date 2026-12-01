@@ -1122,3 +1122,4 @@ wiki/
 | [cu30rry-pstack-10-essential-commands](/md/wiki/sources/cu30rry-pstack-10-essential-commands) | cu30rry：pstack 中最该做的 10 件事（日文） | X/Twitter |
 | [zachary-lody-autonomous-ai-coding-workflow](/md/wiki/sources/zachary-lody-autonomous-ai-coding-workflow) | Zachary：在 Lody 中复刻全自动 AI 开发工作流（advisor + reviewer + 主 Agent） | X/Twitter |
 | [cellinlab-addictive-storytelling-5-steps](/md/wiki/sources/cellinlab-addictive-storytelling-5-steps) | Cell 细胞译介：40 亿播放背后的叙事心理学——让人停不下来的 5 步框架 | X/Twitter |
+| [lengs4189-post-layoff-multi-income-freedom](/md/wiki/sources/lengs4189-post-layoff-multi-income-freedom) | 冷斯：大龄程序员离职两个月——多重收入与自由的生活实验 | X/Twitter |

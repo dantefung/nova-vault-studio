@@ -5470,3 +5470,8 @@ source: "llm-wiki"
 
 - `sources/cellinlab-addictive-storytelling-5-steps.md` —— 译介 Tuan Le：Stop / Stay / Feel / Finish / Send 五步框架；形式借用、单纯曝光效应、预测加工、信息缺口理论、叙事传输与神经耦合、契诃夫之枪、「但是/因此」法则、6 种情绪弧线、社交货币与高唤醒情绪。
 - 处理：删除末尾「关注原作者 / 造物矩阵专栏 / 专栏封面截图」三处导流；18 张配图本地化（最大 144KB）；日期按 snowflake 反算（2026-11-30）；检查全过、wikilink 0 悬空。
+
+## [2026-12-01] ingest: X 短文（大龄程序员离职两个月的多重收入与自由）
+
+- `sources/lengs4189-post-layoff-multi-income-freedom.md` —— 离职后靠 X 分成、失业金、U 卡、香港开户返佣、VPS、AI 代充等拼出多重收入；存款不多但自由，带笔记本旅居、低物欲。
+- 处理：related 指向「把自己当产品」与「道理讲不通」；日期按 snowflake 反算（2026-11-30）；无短链无配图；检查全过、wikilink 0 悬空。
