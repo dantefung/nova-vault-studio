@@ -1116,3 +1116,6 @@ wiki/
 | [gkxspace-cua-ego-lite-toolkit](/md/wiki/sources/gkxspace-cua-ego-lite-toolkit) | gkxspace：无论 T3 Code / Orca / Conductor，都建议配上 Cua 和 ego lite | X/Twitter |
 | [qihui-pstack-feature-bugfix-playbook](/md/wiki/sources/qihui-pstack-feature-bugfix-playbook) | 奇惠：从编译通过到证明能跑——pstack 的单任务开发与排障流程 | X/Twitter |
 | [pennyjoly-indie-dev-ai-product-podcast](/md/wiki/sources/pennyjoly-indie-dev-ai-product-podcast) | Penny Joly：客座瑜伽姐播客——独立开发者如何用 AI 做产品、获客和出海 | X/Twitter |
+| [imwsl90-reason-doesnt-work](/md/wiki/sources/imwsl90-reason-doesnt-work) | 卫斯理：道理是讲不通的——别用长久确定的事解决短期问题 | X/Twitter |
+| [xiubing567-sell-is-start-of-business](/md/wiki/sources/xiubing567-sell-is-start-of-business) | 修兵：好好出来卖才是商业的开端——把产品做到 80 分是懦弱 | X/Twitter |
+| [pandatalk8-self-as-product-content](/md/wiki/sources/pandatalk8-self-as-product-content) | PandaTalk8：程序员被 AI 干掉后的最佳转型——把自己当产品、做优质内容 | X/Twitter |
