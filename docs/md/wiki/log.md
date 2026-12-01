@@ -5487,3 +5487,11 @@ source: "llm-wiki"
 - `sources/songbnc-ai-content-arbitrage-overseas.md` —— 灰产从业者对比：国内拉群收 52 元 vs 海外挂拉新链接每注册 2–5 美金；仅作原文归档，不构成操作建议。
 - `sources/markbai-agent-cognitive-surrender-critical-thinking.md` —— 译介 Addy Osmani：认知外包/判断让渡/认知缴械三层滑坡、认知债与理解债、自问清单与验证习惯；3 条短链还原、删 3 处引流话术、1 张封面图。
 - 处理：日期按 snowflake 反算（均 2026-11-30）；2 张配图本地化；检查全过、wikilink 0 悬空。
+
+## [2026-12-01] ingest: X 推文 4 条（早起谎言 / 大学精力分配 / 销售 vs 写代码 / 舒适区心态）
+
+- `sources/qitiankeaiduola-5am-lie-focus-first.md` —— 转述 JA Westenberg：早起不重要、无人打扰才重要；7 论点是「前一晚定好唯一一件最难的事、最清醒时先做完」。
+- `sources/cdng-college-focus-long-term.md` —— 大学少争辩、少内耗，把精力押在赚钱/健身/投资/自媒体/创业等长期有价值的事。
+- `sources/imwsl90-sales-year-vs-code-decade.md` —— 卫斯理：做销售一年比写代码十年更懂社会；引用修饼「出来卖才是商业开端」。
+- `sources/gefei55-comfort-zone-mindset.md` —— 哥飞：跳出舒适区都会遇到困难，心态决定成败；1 张配图。
+- 处理：2 条短链还原（登录墙 X Article / 自身推文）；日期按 snowflake 反算；1 张配图本地化；检查全过、wikilink 0 悬空、短链残留 0。

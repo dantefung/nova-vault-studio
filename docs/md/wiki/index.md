@@ -1127,3 +1127,7 @@ wiki/
 | [shibstellara-fitness-bliss-point](/md/wiki/sources/shibstellara-fitness-bliss-point) | 为什么很多人不健身——因为他们从未到达「爽点」 | X/Twitter |
 | [songbnc-ai-content-arbitrage-overseas](/md/wiki/sources/songbnc-ai-content-arbitrage-overseas) | 灰产从业者视角：同样的 AI 批量内容，换到海外池子捞美金 | X/Twitter |
 | [markbai-agent-cognitive-surrender-critical-thinking](/md/wiki/sources/markbai-agent-cognitive-surrender-critical-thinking) | MarkBai 译介：当 Agent 替你工作时，如何保持独立思考？ | X/Twitter |
+| [qitiankeaiduola-5am-lie-focus-first](/md/wiki/sources/qitiankeaiduola-5am-lie-focus-first) | 七添转述：5 点起床的谎言——高手不早起，他们先做最难的事 | X/Twitter |
+| [cdng-college-focus-long-term](/md/wiki/sources/cdng-college-focus-long-term) | 大学时期把精力押在长期有价值的事上 | X/Twitter |
+| [imwsl90-sales-year-vs-code-decade](/md/wiki/sources/imwsl90-sales-year-vs-code-decade) | 卫斯理：做销售的一年，比写代码十年对社会的理解更深刻 | X/Twitter |
+| [gefei55-comfort-zone-mindset](/md/wiki/sources/gefei55-comfort-zone-mindset) | 哥飞：跳出舒适区做事都会遇到困难，心态决定成败 | X/Twitter |
