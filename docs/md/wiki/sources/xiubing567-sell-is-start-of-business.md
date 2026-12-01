@@ -3,7 +3,7 @@ title: "修兵：好好出来卖才是商业的开端——把产品做到 80 �
 date: "2026-11-30"
 source: "X/Twitter"
 author: "@xiubing567"
-url: "https://x.com/2127270157634728447/status/2127270157634728447"
+url: "https://x.com/xiubing567/status/2127270157634728447"
 ---
 
 # 修兵：好好出来卖才是商业的开端——把产品做到 80 分是懦弱

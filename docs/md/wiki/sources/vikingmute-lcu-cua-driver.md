@@ -3,7 +3,7 @@ title: "Viking：Antigravity 没有 computer use 的两个开源替代——Lcu 
 date: "2026-11-26"
 source: "X/Twitter"
 author: "@vikingmute"
-url: "https://x.com/2125951128550740035/status/2125951128550740035"
+url: "https://x.com/vikingmute/status/2125951128550740035"
 ---
 
 # Viking：Antigravity 没有 computer use 的两个开源替代——Lcu 与 Cua driver

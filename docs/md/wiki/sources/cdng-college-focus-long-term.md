@@ -3,7 +3,7 @@ title: "大学时期把精力押在长期有价值的事上"
 date: "2026-12-01"
 source: "X/Twitter"
 author: "@cDnG27jmadRGZmW"
-url: "https://x.com/2127560036239151337/status/2127560036239151337"
+url: "https://x.com/cDnG27jmadRGZmW/status/2127560036239151337"
 ---
 
 # 大学时期把精力押在长期有价值的事上

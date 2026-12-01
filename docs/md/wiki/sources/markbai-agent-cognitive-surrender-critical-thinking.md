@@ -3,7 +3,7 @@ title: "MarkBai 译介：当 Agent 替你工作时，如何保持独立思考？
 date: "2026-11-30"
 source: "X/Twitter"
 author: "@MarkBaii（译）/ @addyosmani（原作者）"
-url: "https://x.com/2127214025541050517/status/2127214025541050517"
+url: "https://x.com/MarkBaii/status/2127214025541050517"
 coverImage: "../images/markbai-agent-cognitive-surrender-critical-thinking/001.jpg"
 ---
 

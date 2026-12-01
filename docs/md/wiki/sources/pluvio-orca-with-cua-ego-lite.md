@@ -3,7 +3,7 @@ title: "Pluvio：深度用 Orca 一周，必须搭配 Cua 与 ego lite 两个工
 date: "2026-11-30"
 source: "X/Twitter"
 author: "@Pluvio9yte"
-url: "https://x.com/2127198427104874707/status/2127198427104874707"
+url: "https://x.com/Pluvio9yte/status/2127198427104874707"
 coverImage: "../images/pluvio-orca-with-cua-ego-lite/001.jpg"
 ---
 

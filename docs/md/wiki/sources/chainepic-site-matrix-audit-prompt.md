@@ -3,7 +3,7 @@ title: "ChainEpic：公开商业级多站点矩阵业务评估提示词"
 date: "2026-11-26"
 source: "X/Twitter"
 author: "@ChainEpic"
-url: "https://x.com/2125770506435764497/status/2125770506435764497"
+url: "https://x.com/ChainEpic/status/2125770506435764497"
 coverImage: "../images/chainepic-site-matrix-audit-prompt/001.jpg"
 ---
 

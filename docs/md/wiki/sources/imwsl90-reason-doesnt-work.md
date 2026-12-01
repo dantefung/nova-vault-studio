@@ -3,7 +3,7 @@ title: "卫斯理：道理是讲不通的——别用长久确定的事解决短
 date: "2026-11-30"
 source: "X/Twitter"
 author: "@imwsl90"
-url: "https://x.com/2127218913557836147/status/2127218913557836147"
+url: "https://x.com/imwsl90/status/2127218913557836147"
 ---
 
 # 卫斯理：道理是讲不通的——别用长久确定的事解决短期问题

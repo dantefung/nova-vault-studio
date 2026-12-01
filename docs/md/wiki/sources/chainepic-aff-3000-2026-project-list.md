@@ -3,7 +3,7 @@ title: "ChainEpic：黑五 AFF 赚了 3000 美金——2026 出海 AFF 实战项
 date: "2026-11-30"
 source: "X/Twitter"
 author: "@ChainEpic"
-url: "https://x.com/2127238318341619756/status/2127238318341619756"
+url: "https://x.com/ChainEpic/status/2127238318341619756"
 coverImage: "../images/chainepic-aff-3000-2026-project-list/001.jpg"
 ---
 

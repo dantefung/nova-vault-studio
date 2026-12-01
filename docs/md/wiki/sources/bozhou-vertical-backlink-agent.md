@@ -3,7 +3,7 @@ title: "bozhou：基于 Pi 搓专用外链 Agent——垂类 agent 比通用 Age
 date: "2026-11-26"
 source: "X/Twitter"
 author: "@bozhou_ai"
-url: "https://x.com/2125999750000591147/status/2125999750000591147"
+url: "https://x.com/bozhou_ai/status/2125999750000591147"
 coverImage: "../images/bozhou-vertical-backlink-agent/001.jpg"
 ---
 

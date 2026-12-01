@@ -3,7 +3,7 @@ title: "烟花老师：去 Staging / 生产验证 / 高频合入——必读深�
 date: "2026-11-26"
 source: "X/Twitter"
 author: "@teach_fireworks"
-url: "https://x.com/2125980705230573895/status/2125980705230573895"
+url: "https://x.com/teach_fireworks/status/2125980705230573895"
 ---
 
 # 烟花老师：去 Staging / 生产验证 / 高频合入——必读深度文章清单

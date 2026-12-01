@@ -3,7 +3,7 @@ title: "奇惠：从编译通过到证明能跑——pstack 的单任务开发�
 date: "2026-11-30"
 source: "X/Twitter"
 author: "@qiwihuix"
-url: "https://x.com/2127219264948191246/status/2127219264948191246"
+url: "https://x.com/qiwihuix/status/2127219264948191246"
 coverImage: "../images/qihui-pstack-feature-bugfix-playbook/001.jpg"
 ---
 

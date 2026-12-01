@@ -3,7 +3,7 @@ title: "哥飞：跳出舒适区做事都会遇到困难，心态决定成败"
 date: "2026-11-30"
 source: "X/Twitter"
 author: "@gefei55"
-url: "https://x.com/2127311702178030063/status/2127311702178030063"
+url: "https://x.com/gefei55/status/2127311702178030063"
 coverImage: "../images/gefei55-comfort-zone-mindset/001.jpg"
 ---
 

@@ -3,7 +3,7 @@ title: "为什么很多人不健身——因为他们从未到达「爽点」"
 date: "2026-11-30"
 source: "X/Twitter"
 author: "@shibstellara"
-url: "https://x.com/2127492707249705086/status/2127492707249705086"
+url: "https://x.com/shibstellara/status/2127492707249705086"
 ---
 
 # 为什么很多人不健身——因为他们从未到达「爽点」

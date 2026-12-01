@@ -3,7 +3,7 @@ title: "蛋挞：让 Grokbot 去听龙门客栈直播、保存 PPT 并做笔记"
 date: "2026-11-29"
 source: "X/Twitter"
 author: "@keke202106"
-url: "https://x.com/2127080154505875499/status/2127080154505875499"
+url: "https://x.com/keke202106/status/2127080154505875499"
 ---
 
 # 蛋挞：让 Grokbot 去听龙门客栈直播、保存 PPT 并做笔记

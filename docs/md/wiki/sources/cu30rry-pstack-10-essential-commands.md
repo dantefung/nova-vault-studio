@@ -3,7 +3,7 @@ title: "cu30rry：pstack 中最该做的 10 件事（日文）"
 date: "2026-11-30"
 source: "X/Twitter"
 author: "@cu30rry_"
-url: "https://x.com/2127305592855523369/status/2127305592855523369"
+url: "https://x.com/cu30rry_/status/2127305592855523369"
 ---
 
 # cu30rry：pstack 中最该做的 10 件事（日文）

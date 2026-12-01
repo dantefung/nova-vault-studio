@@ -3,7 +3,7 @@ title: "凡凯：Paseo 模型组合排行——Gemini 4 Neon 升第二主力，D
 date: "2026-11-26"
 source: "X/Twitter"
 author: "@fankaishuoai"
-url: "https://x.com/2125915602707788119/status/2125915602707788119"
+url: "https://x.com/fankaishuoai/status/2125915602707788119"
 coverImage: "../images/fankai-paseo-model-ranking/001.jpg"
 ---
 

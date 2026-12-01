@@ -3,7 +3,7 @@ title: "Penny Joly：客座瑜伽姐播客——独立开发者如何用 AI 做�
 date: "2026-11-30"
 source: "X/Twitter"
 author: "@PennyJoly"
-url: "https://x.com/2127260321090089350/status/2127260321090089350"
+url: "https://x.com/PennyJoly/status/2127260321090089350"
 ---
 
 # Penny Joly：客座瑜伽姐播客——独立开发者如何用 AI 做产品、获客和出海
