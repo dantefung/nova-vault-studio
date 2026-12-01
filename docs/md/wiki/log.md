@@ -5480,3 +5480,10 @@ source: "llm-wiki"
 
 - `sources/ksziqgg-10-ways-avoid-life-chaos.md` —— 自我投资、只做变强的事、识别弱者忙乱与目标空转、建立秩序与边界、摆脱内耗、过好自己的日子。
 - 处理：日期按 snowflake 反算（2026-11-30）；无短链无配图；检查全过、wikilink 0 悬空。
+
+## [2026-12-01] ingest: X 推文 3 条（健身爽点 / AI 内容海外套利 / Agent 时代独立思考）
+
+- `sources/shibstellara-fitness-bliss-point.md` —— 为什么多数人不健身：没到「爽点」就放弃；附 16 天逐步加量跑到爽点的入门法。
+- `sources/songbnc-ai-content-arbitrage-overseas.md` —— 灰产从业者对比：国内拉群收 52 元 vs 海外挂拉新链接每注册 2–5 美金；仅作原文归档，不构成操作建议。
+- `sources/markbai-agent-cognitive-surrender-critical-thinking.md` —— 译介 Addy Osmani：认知外包/判断让渡/认知缴械三层滑坡、认知债与理解债、自问清单与验证习惯；3 条短链还原、删 3 处引流话术、1 张封面图。
+- 处理：日期按 snowflake 反算（均 2026-11-30）；2 张配图本地化；检查全过、wikilink 0 悬空。
