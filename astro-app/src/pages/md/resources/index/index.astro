@@ -5,14 +5,19 @@
  * 对应 VitePress 时期的 ResourceNavLayout.vue。
  * 数据来自 scripts/build-resource-nav.js 生成的 resource-nav.json，
  * 与 VitePress 时期同源。
+ *
+ * 搜索只过滤本页资源：卡片的 textContent 就是索引，不重复维护一份数据。
  */
 import BaseLayout from '../../../../layouts/BaseLayout.astro'
-import SearchBox from '../../../../components/SearchBox.astro'
 import resourceNav from '@generated/resource-nav.json'
 
 const nav = resourceNav as any
 const categories = nav.categories ?? []
-const stats = nav.stats ?? { categories: categories.length, items: 0 }
+// 用实际渲染的条目数，避免 stats 口径漂移导致两处数字打架
+const totalItems = categories.reduce(
+  (sum: number, c: any) => sum + (c.groups ?? []).reduce((s: number, g: any) => s + (g.items ?? []).length, 0),
+  0,
+)
 ---
 
 <BaseLayout
@@ -22,14 +27,43 @@ const stats = nav.stats ?? { categories: categories.length, items: 0 }
   landingSwitcher
   bodyClass="vp-blog-page vp-resource-page"
 >
-  <main class="vp-blog-main">
-    <section class="vp-blog-hero">
+  <main class="vp-blog-main vp-res-main">
+    <section class="vp-blog-hero vp-res-hero">
       <h1>资源导航</h1>
       <p class="vp-blog-lead">
-        共 {stats.items ?? 0} 个资源，分布在 {stats.categories ?? categories.length} 个分类。
+        共 {totalItems} 个资源，分布在 {categories.length} 个分类。
       </p>
-      <SearchBox variant="hero" />
+
+      <div class="vp-res-searchbar">
+        <svg class="vp-res-search-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" />
+          <path d="m20 20-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <input
+          id="res-search"
+          type="search"
+          placeholder="搜索资源名称、描述或标签…"
+          aria-label="搜索本页资源"
+          autocomplete="off"
+        />
+        <kbd class="vp-res-hint">/</kbd>
+        <span id="res-count" class="vp-res-count" aria-live="polite"></span>
+      </div>
+
+      <div id="res-empty" class="vp-res-empty" hidden>
+        没有匹配的资源，换个关键词试试。
+      </div>
     </section>
+
+    <nav class="vp-res-jump" aria-label="分类快捷导航">
+      {
+        categories.map((category: any) => (
+          <a href={`#cat-${category.slug}`} data-cat={category.slug}>
+            {category.title} <span>{category.count}</span>
+          </a>
+        ))
+      }
+    </nav>
 
     <nav class="vp-blog-views" aria-label="资源视图">
       <a href="/md/guide/ai/ai-programming-resources" class="is-active">AI 编程资源</a>
@@ -37,30 +71,107 @@ const stats = nav.stats ?? { categories: categories.length, items: 0 }
       <a href="/md/blog/">博客</a>
     </nav>
 
-    {
-      categories.map((category: any) => (
-        <section class="vp-blog-section" id={`cat-${category.slug}`}>
-          <h2 class="vp-blog-section-title">
-            {category.title} <small>({category.count})</small>
-          </h2>
-          {(category.groups ?? []).map((group: any) => (
-            <div class="vp-resource-group">
-              <h3 class="vp-resource-group-title">{group.title}</h3>
-              <ul class="vp-resource-list">
-                {(group.items ?? []).map((item: any) => (
-                  <li>
-                    <a href={item.href} target={item.external ? '_blank' : undefined} rel={item.external ? 'noreferrer' : undefined}>
-                      {item.title}
-                    </a>
-                    {item.desc && <span class="vp-resource-desc">{item.desc}</span>}
-                    {item.tag && <span class="vp-resource-tag">{item.tag}</span>}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </section>
-      ))
-    }
+    <div id="res-root">
+      {
+        categories.map((category: any) => (
+          <section class="vp-blog-section vp-res-section" id={`cat-${category.slug}`} data-cat={category.slug}>
+            <h2 class="vp-blog-section-title">
+              {category.title} <small>({category.count})</small>
+            </h2>
+            {(category.groups ?? []).map((group: any) => (
+              <div class="vp-resource-group">
+                <h3 class="vp-resource-group-title">{group.title}</h3>
+                <ul class="vp-resource-list">
+                  {(group.items ?? []).map((item: any) => (
+                    <li class="vp-res-item">
+                      <a
+                        class="vp-res-card"
+                        href={item.href}
+                        target={item.external ? '_blank' : undefined}
+                        rel={item.external ? 'noreferrer' : undefined}
+                      >
+                        <span class="vp-res-card-title">
+                          <span>{item.title}</span>
+                          <svg class="vp-res-card-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                            <path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                          </svg>
+                        </span>
+                        {item.desc && <span class="vp-res-card-desc">{item.desc}</span>}
+                        {item.tag && <span class="vp-res-card-tag">{item.tag}</span>}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </section>
+        ))
+      }
+    </div>
   </main>
 </BaseLayout>
+
+<script>
+  const input = document.querySelector<HTMLInputElement>('#res-search')
+  const countEl = document.querySelector<HTMLElement>('#res-count')
+  const emptyEl = document.querySelector<HTMLElement>('#res-empty')
+  const sections = [...document.querySelectorAll<HTMLElement>('.vp-res-section')]
+  const chips = [...document.querySelectorAll<HTMLElement>('.vp-res-jump a')]
+
+  if (input && countEl && emptyEl) {
+    // 卡片的可见文本就是搜索索引，不另建数据副本
+    const total = document.querySelectorAll('.vp-res-item').length
+    countEl.textContent = `${total} 个资源`
+
+    const apply = () => {
+      const q = input.value.trim().toLowerCase()
+      let visible = 0
+
+      sections.forEach((section) => {
+        let sectionHits = 0
+        section.querySelectorAll<HTMLElement>('.vp-resource-group').forEach((group) => {
+          let groupHits = 0
+          group.querySelectorAll<HTMLElement>('.vp-res-item').forEach((item) => {
+            const hit = !q || (item.textContent ?? '').toLowerCase().includes(q)
+            item.hidden = !hit
+            if (hit) { groupHits++; sectionHits++; visible++ }
+          })
+          group.hidden = groupHits === 0
+        })
+        section.hidden = sectionHits === 0
+      })
+
+      // 分类 chips 跟着过滤结果走，避免点到空分类
+      chips.forEach((chip) => {
+        const section = document.getElementById(`cat-${chip.dataset.cat}`)
+        chip.hidden = !!section?.hidden
+      })
+
+      countEl.textContent = q ? `${visible} / ${total}` : `${total} 个资源`
+      emptyEl.hidden = visible > 0
+    }
+
+    let timer: ReturnType<typeof setTimeout> | undefined
+    input.addEventListener('input', () => {
+      if (timer) clearTimeout(timer)
+      timer = setTimeout(apply, 100)
+    })
+
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        input.value = ''
+        apply()
+        input.blur()
+      }
+    })
+
+    // 按 / 聚焦搜索框
+    document.addEventListener('keydown', (e) => {
+      const target = e.target as HTMLElement
+      if (e.key === '/' && target.tagName !== 'INPUT' && target.tagName !== 'TEXTAREA') {
+        e.preventDefault()
+        input.focus()
+      }
+    })
+  }
+</script>
