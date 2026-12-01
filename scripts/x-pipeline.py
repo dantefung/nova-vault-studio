@@ -79,7 +79,16 @@ def normalize_script():
 
 
 def read_manifest(path):
-    return json.loads(Path(path).read_text(encoding='utf-8'))
+    data = json.loads(Path(path).read_text(encoding='utf-8'))
+    for item in data:
+        # 防呆：x-to-markdown/<handle>/<tweet-id>/... 里 split('/')[2] 是 tweet ID，不是 handle
+        m = re.match(r'https://x\.com/([^/]+)/status/', item.get('url', ''))
+        if m and m.group(1).isdigit():
+            raise ValueError(
+                f"{item.get('slug')}: url 的 handle 是纯数字（{m.group(1)}），"
+                f"可能把 tweet ID 当成了 handle，请修正 manifest"
+            )
+    return data
 
 
 def collect_urls(text):
