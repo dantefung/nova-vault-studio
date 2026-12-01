@@ -132,3 +132,7 @@ x-to-markdown/
 
 # 采集临时工作目录（AGENTS.md：完成后必须清理）
 _sandbox/
+
+# Astro 构建产物（Astro 源码在 feat/astro-rebuild 分支）
+.astro/
+astro-app/public/pdf.worker.min.mjs
