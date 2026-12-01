@@ -5465,3 +5465,8 @@ source: "llm-wiki"
 - `sources/cu30rry-pstack-10-essential-commands.md` —— 日文：pstack 最常用 10 个操作（复述任务、专家 prompt、验证 Skill、状态图、arena/swarm、how/why/teach、technical-writing、poteto-help、ketchup）；引用 codeartz 提问。
 - `sources/zachary-lody-autonomous-ai-coding-workflow.md` —— 把 Cindy/T3 Code 全自动工作流搬到 Lody：advisor（4 个咨询时刻）+ reviewer（对抗审查、两种结论）+ 主 Agent（TASKS.md 逐条实现）三个角色的完整 prompt 与执行规则原文；4 张配置截图。
 - 处理：related 指向已有 pstack / Cindy 原贴；日期按 snowflake 反算（均 2026-11-30）；4 张配图本地化；检查全过、wikilink 0 悬空。
+
+## [2026-12-01] ingest: X 译介长文（40 亿播放背后的 5 步叙事框架）
+
+- `sources/cellinlab-addictive-storytelling-5-steps.md` —— 译介 Tuan Le：Stop / Stay / Feel / Finish / Send 五步框架；形式借用、单纯曝光效应、预测加工、信息缺口理论、叙事传输与神经耦合、契诃夫之枪、「但是/因此」法则、6 种情绪弧线、社交货币与高唤醒情绪。
+- 处理：删除末尾「关注原作者 / 造物矩阵专栏 / 专栏封面截图」三处导流；18 张配图本地化（最大 144KB）；日期按 snowflake 反算（2026-11-30）；检查全过、wikilink 0 悬空。
