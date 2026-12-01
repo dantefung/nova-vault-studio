@@ -1119,3 +1119,5 @@ wiki/
 | [imwsl90-reason-doesnt-work](/md/wiki/sources/imwsl90-reason-doesnt-work) | 卫斯理：道理是讲不通的——别用长久确定的事解决短期问题 | X/Twitter |
 | [xiubing567-sell-is-start-of-business](/md/wiki/sources/xiubing567-sell-is-start-of-business) | 修兵：好好出来卖才是商业的开端——把产品做到 80 分是懦弱 | X/Twitter |
 | [pandatalk8-self-as-product-content](/md/wiki/sources/pandatalk8-self-as-product-content) | PandaTalk8：程序员被 AI 干掉后的最佳转型——把自己当产品、做优质内容 | X/Twitter |
+| [cu30rry-pstack-10-essential-commands](/md/wiki/sources/cu30rry-pstack-10-essential-commands) | cu30rry：pstack 中最该做的 10 件事（日文） | X/Twitter |
+| [zachary-lody-autonomous-ai-coding-workflow](/md/wiki/sources/zachary-lody-autonomous-ai-coding-workflow) | Zachary：在 Lody 中复刻全自动 AI 开发工作流（advisor + reviewer + 主 Agent） | X/Twitter |

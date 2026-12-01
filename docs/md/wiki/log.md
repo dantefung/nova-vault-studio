@@ -5459,3 +5459,9 @@ source: "llm-wiki"
 - `sources/xiubing567-sell-is-start-of-business.md` —— 修兵：把产品做到 80 分是懦弱，好好出来卖才是商业的开端；引用卫斯理原推。
 - `sources/pandatalk8-self-as-product-content.md` —— 5 条 thread：被 AI 干掉后最佳转型是运营社媒、把自己当产品；引纳瓦尔「数字产品/软件/媒体内容」，反对用 AI 制造垃圾内容。
 - 处理：三条同主题互为 related；日期按 snowflake 反算（均 2026-11-30）；无短链无配图；检查全过、wikilink 0 悬空。
+
+## [2026-12-01] ingest: X 推文 2 条（pstack 10 选 / Lody 全自动工作流）
+
+- `sources/cu30rry-pstack-10-essential-commands.md` —— 日文：pstack 最常用 10 个操作（复述任务、专家 prompt、验证 Skill、状态图、arena/swarm、how/why/teach、technical-writing、poteto-help、ketchup）；引用 codeartz 提问。
+- `sources/zachary-lody-autonomous-ai-coding-workflow.md` —— 把 Cindy/T3 Code 全自动工作流搬到 Lody：advisor（4 个咨询时刻）+ reviewer（对抗审查、两种结论）+ 主 Agent（TASKS.md 逐条实现）三个角色的完整 prompt 与执行规则原文；4 张配置截图。
+- 处理：related 指向已有 pstack / Cindy 原贴；日期按 snowflake 反算（均 2026-11-30）；4 张配图本地化；检查全过、wikilink 0 悬空。
