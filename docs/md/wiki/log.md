@@ -5475,3 +5475,8 @@ source: "llm-wiki"
 
 - `sources/lengs4189-post-layoff-multi-income-freedom.md` —— 离职后靠 X 分成、失业金、U 卡、香港开户返佣、VPS、AI 代充等拼出多重收入；存款不多但自由，带笔记本旅居、低物欲。
 - 处理：related 指向「把自己当产品」与「道理讲不通」；日期按 snowflake 反算（2026-11-30）；无短链无配图；检查全过、wikilink 0 悬空。
+
+## [2026-12-01] ingest: X 短文（普通人如何不让生活陷入混乱 10 条）
+
+- `sources/ksziqgg-10-ways-avoid-life-chaos.md` —— 自我投资、只做变强的事、识别弱者忙乱与目标空转、建立秩序与边界、摆脱内耗、过好自己的日子。
+- 处理：日期按 snowflake 反算（2026-11-30）；无短链无配图；检查全过、wikilink 0 悬空。
