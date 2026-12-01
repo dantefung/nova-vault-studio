@@ -301,3 +301,69 @@ html[data-zen] .vp-zen-toggle:hover { opacity: 1; transform: scale(1.06); }
   ::view-transition-old(root),
   ::view-transition-new(root) { animation: none; }
 }
+
+/* ── 移动端文章正文 ─────────────────────────────────────────
+   本文件在 site.css 之后加载，三列栅格会盖掉 site.css 里的移动端单列规则，
+   结果手机上侧栏/大纲虽然隐藏、列却还占着位置，正文被挤成 258px。这里抢回来。 */
+@media (max-width: 768px) {
+  .vp-shell.has-sidebar {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .vp-main {
+    padding: 20px 0 72px;
+  }
+
+  /* 长中文标题在窄屏不再撑成 5 行 */
+  .vp-doc-title {
+    font-size: 26px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .vp-doc-lead {
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .vp-doc .vp-doc-content {
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* 窄屏取消首行缩进，一个字都不浪费 */
+  .vp-doc .vp-doc-content > p {
+    text-indent: 0;
+    margin: 0.7em 0;
+  }
+
+  /* 开头的长摘要别占满首屏 */
+  .vp-doc .vp-doc-content blockquote {
+    font-size: 14px;
+    line-height: 1.6;
+    padding: 10px 12px;
+    margin: 14px 0;
+  }
+
+  .vp-doc .vp-doc-content h2 {
+    font-size: 1.32em;
+    margin: 1.8em 0 0.7em;
+  }
+
+  .vp-doc .vp-doc-content h3 {
+    font-size: 1.14em;
+  }
+
+  .vp-doc-content img {
+    margin: 1.2em auto;
+  }
+
+  /* 工具条缩小并让出正文 */
+  .vp-float-tools {
+    right: 12px;
+    bottom: 12px;
+    gap: 6px;
+    opacity: 0.9;
+  }
+}
