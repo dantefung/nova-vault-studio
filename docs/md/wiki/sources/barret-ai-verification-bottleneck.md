@@ -3,7 +3,7 @@ title: "Barret：AI 编码提效十倍，瓶颈转移到验收端"
 date: "2026-11-26"
 source: "X/Twitter"
 author: "@Barret_China"
-url: "https://x.com/2125777600677335099/status/2125777600677335099"
+url: "https://x.com/Barret_China/status/2125777600677335099"
 ---
 
 # Barret：AI 编码提效十倍，瓶颈转移到验收端

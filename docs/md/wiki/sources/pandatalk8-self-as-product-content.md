@@ -3,7 +3,7 @@ title: "PandaTalk8：程序员被 AI 干掉后的最佳转型——把自己当�
 date: "2026-11-30"
 source: "X/Twitter"
 author: "@PandaTalk8"
-url: "https://x.com/2127222439054905448/status/2127222439054905448"
+url: "https://x.com/PandaTalk8/status/2127222439054905448"
 ---
 
 # PandaTalk8：程序员被 AI 干掉后的最佳转型——把自己当产品、做优质内容

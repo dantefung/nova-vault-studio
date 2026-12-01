@@ -3,7 +3,7 @@ title: "卫斯理：做销售的一年，比写代码十年对社会的理解更
 date: "2026-11-30"
 source: "X/Twitter"
 author: "@imwsl90"
-url: "https://x.com/2127273101402804673/status/2127273101402804673"
+url: "https://x.com/imwsl90/status/2127273101402804673"
 ---
 
 # 卫斯理：做销售的一年，比写代码十年对社会的理解更深刻

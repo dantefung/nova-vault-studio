@@ -3,7 +3,7 @@ title: "fiapp：Opus 按我的工作流推荐土豆姐的四个 skill"
 date: "2026-11-26"
 source: "X/Twitter"
 author: "@fiapp_pro"
-url: "https://x.com/2125793175751258119/status/2125793175751258119"
+url: "https://x.com/fiapp_pro/status/2125793175751258119"
 ---
 
 # fiapp：Opus 按我的工作流推荐土豆姐的四个 skill

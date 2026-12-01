@@ -3,7 +3,7 @@ title: "meow：从 Subagent 到 Swarm——三条多智能体协作路线对比"
 date: "2026-11-26"
 source: "X/Twitter"
 author: "@meow2149"
-url: "https://x.com/2125846119620227335/status/2125846119620227335"
+url: "https://x.com/meow2149/status/2125846119620227335"
 coverImage: "../images/meow-multi-agent-codex-claude-antigravity/001.jpg"
 ---
 

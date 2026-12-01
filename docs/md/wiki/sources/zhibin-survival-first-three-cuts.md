@@ -3,7 +3,7 @@ title: "Zhibin：保命优先——三次切割反击畸形内卷"
 date: "2026-11-28"
 source: "X/Twitter"
 author: "@Zhibin992"
-url: "https://x.com/2126637033300922715/status/2126637033300922715"
+url: "https://x.com/Zhibin992/status/2126637033300922715"
 ---
 
 # Zhibin：保命优先——三次切割反击畸形内卷

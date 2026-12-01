@@ -3,7 +3,7 @@ title: "七添转述：5 点起床的谎言——高手不早起，他们先做�
 date: "2026-11-30"
 source: "X/Twitter"
 author: "@Qitiankeaiduola（转述）/ @jawestenberg（原文）"
-url: "https://x.com/2127426542209016138/status/2127426542209016138"
+url: "https://x.com/Qitiankeaiduola/status/2127426542209016138"
 ---
 
 # 七添转述：5 点起床的谎言——高手不早起，他们先做最难的事

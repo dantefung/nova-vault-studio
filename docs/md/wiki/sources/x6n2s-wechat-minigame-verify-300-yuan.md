@@ -3,7 +3,7 @@ title: "x6n2s：微信小游戏认证的省钱骚操作——300 元认证 50~10
 date: "2026-11-29"
 source: "X/Twitter"
 author: "@x6n2s"
-url: "https://x.com/2126943965425406313/status/2126943965425406313"
+url: "https://x.com/x6n2s/status/2126943965425406313"
 coverImage: "../images/x6n2s-wechat-minigame-verify-300-yuan/001.jpg"
 ---
 

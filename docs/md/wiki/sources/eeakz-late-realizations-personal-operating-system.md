@@ -3,7 +3,7 @@ title: "EeAkk：一生中太晚明白的道理——进攻型人格、熵与利�
 date: "2026-11-29"
 source: "X/Twitter"
 author: "@EeAkkzdtv"
-url: "https://x.com/2126992436555558981/status/2126992436555558981"
+url: "https://x.com/EeAkkzdtv/status/2126992436555558981"
 ---
 
 # EeAkk：一生中太晚明白的道理——进攻型人格、熵与利益视角、摆脱社会发条

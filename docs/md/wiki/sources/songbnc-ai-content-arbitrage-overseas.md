@@ -3,7 +3,7 @@ title: "灰产从业者视角：同样的 AI 批量内容，换到海外池子�
 date: "2026-11-30"
 source: "X/Twitter"
 author: "@songbnc"
-url: "https://x.com/2127268168972595369/status/2127268168972595369"
+url: "https://x.com/songbnc/status/2127268168972595369"
 coverImage: "../images/songbnc-ai-content-arbitrage-overseas/001.jpg"
 ---
 

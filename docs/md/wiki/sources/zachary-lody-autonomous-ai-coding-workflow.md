@@ -3,7 +3,7 @@ title: "Zachary：在 Lody 中复刻全自动 AI 开发工作流（advisor + rev
 date: "2026-11-30"
 source: "X/Twitter"
 author: "@ZacharyZhang"
-url: "https://x.com/2127227760422846743/status/2127227760422846743"
+url: "https://x.com/ZacharyZhang/status/2127227760422846743"
 coverImage: "../images/zachary-lody-autonomous-ai-coding-workflow/001.jpg"
 ---
 

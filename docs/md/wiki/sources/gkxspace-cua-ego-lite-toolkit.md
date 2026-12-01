@@ -3,7 +3,7 @@ title: "gkxspace：无论 T3 Code / Orca / Conductor，都建议配上 Cua 和 e
 date: "2026-11-30"
 source: "X/Twitter"
 author: "@gkxspace"
-url: "https://x.com/2127375467552587921/status/2127375467552587921"
+url: "https://x.com/gkxspace/status/2127375467552587921"
 coverImage: "../images/gkxspace-cua-ego-lite-toolkit/001.jpg"
 ---
 
