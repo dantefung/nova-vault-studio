@@ -188,6 +188,7 @@ wiki/
 | [xianyu-auto-agent](/md/wiki/entities/xianyu-auto-agent) | shaxiu/XianyuAutoAgent：闲鱼 7×24 智能值守，上下文感知对话 + 阶梯降价议价 + 多专家路由 | GitHub |
 | [ai-goofish-monitor](/md/wiki/entities/ai-goofish-monitor) | Usagi-org/ai-goofish-monitor：Playwright + AI 闲鱼多任务监控，按价格/区域/AI 标准捡漏秒拍 | GitHub |
 | [xianyu-auto-reply-fix](/md/wiki/entities/xianyu-auto-reply-fix) | GuDong2003/xianyu-auto-reply-fix：闲鱼多账号管理、AI 自动回复与自动发货确认 | GitHub |
+| [frontend-skills-catalog](/md/wiki/concepts/frontend-skills-catalog) | 前端与 UI 设计 Skills 全景地图：五大能力分类 + 场景推荐组合（本机已安装核验版） | 本地盘点 |
 
 ### 学习路径 (Learning Paths)
 
