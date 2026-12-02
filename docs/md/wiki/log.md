@@ -5510,3 +5510,14 @@ source: "llm-wiki"
 
 - `sources/interestxy-put-yourself-first-life.md` —— 段闲云：调整睡眠、照顾身体、关心情绪；减少外界目光与过度使命感，去晒太阳、吃喜欢的食物、见想见的人、去想去的地方，带着健康身体与平静内心享受生活。
 - 处理：日期按 snowflake 反算（2026-11-30）；无短链无配图；related 指向生活秩序、保命优先与 Agent 记忆相关页面；检查全过、wikilink 0 悬空。
+
+## [2026-12-02] ingest: X 推文 7 条（多 Agent 编排架构 / Vibe Coding 范式 / pstack 实测 / Code Review / 生活方式 / 内容印钞机）
+
+- `sources/edison-aware-multi-agent-orchestration-architecture.md` —— 译介多 Agent 编排工具四层架构：能力注入（MCP vs CLI+Skill）、通信（RPC vs Mailbox）、状态容错（Outbox + Task/Dispatch）、上下文交接（双层会话表）；7 张配图。
+- `sources/cyancould-vibe-coding-paradigm-shifts.md` —— 五点范式变化：Pstack 兴起、代码即事实、不写注释、Loop 即信任、模型排序。
+- `sources/fiapp-pstack-reframe-sharpen-experience.md` —— reframe 系统性分析模糊需求 + sharpen 转专家语言。
+- `sources/xicilion-no-ai-code-review-verify-by-running.md` —— 不做纯看代码的 AI Review，改为审设计 + Computer Use 实跑验收。
+- `sources/cu30rry-pstack-arena-swarm-interrogate.md` —— 日文：pstack 并行三剑客 /arena /swarm /interrogate 用法。
+- `sources/yinhongyanma-ideal-lifestyle-list.md` —— 理想生活清单。
+- `sources/huangyun-7x24-content-money-printer-loop.md` —— YouTube 信息差→ASR→Agent Loop 打磨→课程上架→SEO 的全自动内容流水线。
+- 处理：2 个 t.co 还原（自身推文 / 登录墙 X Article，均属 Edison 批次）；删除翻译宣传与导流话术；日期按 snowflake 反算；7 张配图本地化；检查全过、URL handle 非纯数字、wikilink 0 悬空。
