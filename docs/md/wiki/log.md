@@ -5495,3 +5495,8 @@ source: "llm-wiki"
 - `sources/imwsl90-sales-year-vs-code-decade.md` —— 卫斯理：做销售一年比写代码十年更懂社会；引用修饼「出来卖才是商业开端」。
 - `sources/gefei55-comfort-zone-mindset.md` —— 哥飞：跳出舒适区都会遇到困难，心态决定成败；1 张配图。
 - 处理：2 条短链还原（登录墙 X Article / 自身推文）；日期按 snowflake 反算；1 张配图本地化；检查全过、wikilink 0 悬空、短链残留 0。
+
+## [2026-12-02] synthesize: 前端与 UI 设计 Skills 全景地图
+
+- `concepts/frontend-skills-catalog.md` —— 将本机已安装的前端与 UI 相关 Skills 按「前端实现与框架、视觉设计与风格预设、可访问性/SEO/质量审查、浏览器自动化测试、原型与设计资产工具」五大类整理成对照表，并给出 11 类常见前端场景组合。
+- 核验：逐一比对磁盘已安装 Skill 目录，剔除前轮口述中不存在或重复的条目（`rapid-ui`、`vast-ui-auditor`、重复 `premium`），修正显示名与实际 Skill ID 差异（`soft-skill`、`image-to-code-skill`、`vast-agent-skill-reviewer`、`vast-skill-review`），补齐 `anthropic-frontend-design`、`gpt-tasteskill`、`minimalist-skill`、`stitch-skill` 等实体条目；更新 `wiki/index.md` 与 `concepts/index.md`。

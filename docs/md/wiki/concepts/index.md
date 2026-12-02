@@ -18,3 +18,4 @@ date: "2026-05-09"
 - [[b2b-inquiry-site-minimal-stack]] — 极简 B2B 询盘站技术栈：不做后台也能拿到询盘
 - [[overseas-niche-selection-map]] — 出海赛道选择地图：10 条赛道按「你能控制什么」排序
 - [[multi-agent-remote-control-layers]] — 多机多 Agent 远程控制：人控机与机连机分层，四款方案实测取舍
+- [[frontend-skills-catalog]] — 前端与 UI 设计 Skills 全景地图：实现框架、视觉风格、审查规范、浏览器测试与场景组合
