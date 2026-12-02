@@ -5500,3 +5500,13 @@ source: "llm-wiki"
 
 - `concepts/frontend-skills-catalog.md` —— 将本机已安装的前端与 UI 相关 Skills 按「前端实现与框架、视觉设计与风格预设、可访问性/SEO/质量审查、浏览器自动化测试、原型与设计资产工具」五大类整理成对照表，并给出 11 类常见前端场景组合。
 - 核验：逐一比对磁盘已安装 Skill 目录，剔除前轮口述中不存在或重复的条目（`rapid-ui`、`vast-ui-auditor`、重复 `premium`），修正显示名与实际 Skill ID 差异（`soft-skill`、`image-to-code-skill`、`vast-agent-skill-reviewer`、`vast-skill-review`），补齐 `anthropic-frontend-design`、`gpt-tasteskill`、`minimalist-skill`、`stitch-skill` 等实体条目；更新 `wiki/index.md` 与 `concepts/index.md`。
+
+## [2026-12-02] ingest: X 长文（Loops and Graphs：Agent 编排的 Loop / Graph 分层）
+
+- `sources/hanakoxbt-loops-graphs-agent-orchestration.md` —— Loop 是节点内部的 produce/check/correct/repeat 闭环；Graph 是节点之间的拆分、并行、依赖、合并与回流。拆解 splitter/worker/code node/gate 四类节点，强调确定性转换不要交给模型；人类只在高后果、低可逆的位置审批最终 merge。
+- 处理：删除课程站点、私信、关注与 Telegram 导流；5 张配图本地化；日期按 snowflake 反算（2026-08-23）；related 指向 Loop Engineering、shared task list、agentic architectures；检查全过、wikilink 0 悬空。
+
+## [2026-12-02] ingest: X 短文（请尽快把自己放在第一位）
+
+- `sources/interestxy-put-yourself-first-life.md` —— 段闲云：调整睡眠、照顾身体、关心情绪；减少外界目光与过度使命感，去晒太阳、吃喜欢的食物、见想见的人、去想去的地方，带着健康身体与平静内心享受生活。
+- 处理：日期按 snowflake 反算（2026-11-30）；无短链无配图；related 指向生活秩序、保命优先与 Agent 记忆相关页面；检查全过、wikilink 0 悬空。

@@ -1131,4 +1131,6 @@ wiki/
 | [qitiankeaiduola-5am-lie-focus-first](/md/wiki/sources/qitiankeaiduola-5am-lie-focus-first) | 七添转述：5 点起床的谎言——高手不早起，他们先做最难的事 | X/Twitter |
 | [cdng-college-focus-long-term](/md/wiki/sources/cdng-college-focus-long-term) | 大学时期把精力押在长期有价值的事上 | X/Twitter |
 | [imwsl90-sales-year-vs-code-decade](/md/wiki/sources/imwsl90-sales-year-vs-code-decade) | 卫斯理：做销售的一年，比写代码十年对社会的理解更深刻 | X/Twitter |
+| [hanakoxbt-loops-graphs-agent-orchestration](/md/wiki/sources/hanakoxbt-loops-graphs-agent-orchestration) | Hanako：Loops and Graphs——让 Agent 自我纠错，只在最后一步审批 | X/Twitter |
+| [interestxy-put-yourself-first-life](/md/wiki/sources/interestxy-put-yourself-first-life) | 段闲云：请尽快把自己放在第一位 | X/Twitter |
 | [gefei55-comfort-zone-mindset](/md/wiki/sources/gefei55-comfort-zone-mindset) | 哥飞：跳出舒适区做事都会遇到困难，心态决定成败 | X/Twitter |
