@@ -1133,4 +1133,11 @@ wiki/
 | [imwsl90-sales-year-vs-code-decade](/md/wiki/sources/imwsl90-sales-year-vs-code-decade) | 卫斯理：做销售的一年，比写代码十年对社会的理解更深刻 | X/Twitter |
 | [hanakoxbt-loops-graphs-agent-orchestration](/md/wiki/sources/hanakoxbt-loops-graphs-agent-orchestration) | Hanako：Loops and Graphs——让 Agent 自我纠错，只在最后一步审批 | X/Twitter |
 | [interestxy-put-yourself-first-life](/md/wiki/sources/interestxy-put-yourself-first-life) | 段闲云：请尽快把自己放在第一位 | X/Twitter |
+| [edison-aware-multi-agent-orchestration-architecture](/md/wiki/sources/edison-aware-multi-agent-orchestration-architecture) | Edison：从零设计多 Agent 编排工具——核心架构与工程取舍 | X/Twitter |
+| [cyancould-vibe-coding-paradigm-shifts](/md/wiki/sources/cyancould-vibe-coding-paradigm-shifts) | 云辰 Cyan：近期 Vibe Coding 范式的几个变化 | X/Twitter |
+| [fiapp-pstack-reframe-sharpen-experience](/md/wiki/sources/fiapp-pstack-reframe-sharpen-experience) | 索螺丝：pstack 的 reframe + sharpen 实测体验 | X/Twitter |
+| [xicilion-no-ai-code-review-verify-by-running](/md/wiki/sources/xicilion-no-ai-code-review-verify-by-running) | 响马：我不再用 AI 审查代码——改为审设计 + 跑起来验收 | X/Twitter |
+| [cu30rry-pstack-arena-swarm-interrogate](/md/wiki/sources/cu30rry-pstack-arena-swarm-interrogate) | cu30rry：pstack 并行三剑客 /arena /swarm /interrogate 用法 | X/Twitter |
+| [yinhongyanma-ideal-lifestyle-list](/md/wiki/sources/yinhongyanma-ideal-lifestyle-list) | 香港万佬：现在最爽的生活方式清单 | X/Twitter |
+| [huangyun-7x24-content-money-printer-loop](/md/wiki/sources/huangyun-7x24-content-money-printer-loop) | 黄赟：7x24 内容印钞机——从 YouTube 信息差到 SEO 全自动 Loop | X/Twitter |
 | [gefei55-comfort-zone-mindset](/md/wiki/sources/gefei55-comfort-zone-mindset) | 哥飞：跳出舒适区做事都会遇到困难，心态决定成败 | X/Twitter |
