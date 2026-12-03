@@ -1140,4 +1140,12 @@ wiki/
 | [cu30rry-pstack-arena-swarm-interrogate](/md/wiki/sources/cu30rry-pstack-arena-swarm-interrogate) | cu30rry：pstack 并行三剑客 /arena /swarm /interrogate 用法 | X/Twitter |
 | [yinhongyanma-ideal-lifestyle-list](/md/wiki/sources/yinhongyanma-ideal-lifestyle-list) | 香港万佬：现在最爽的生活方式清单 | X/Twitter |
 | [huangyun-7x24-content-money-printer-loop](/md/wiki/sources/huangyun-7x24-content-money-printer-loop) | 黄赟：7x24 内容印钞机——从 YouTube 信息差到 SEO 全自动 Loop | X/Twitter |
+| [alan-nestcore-cloudflare-email-routing-infinite-alias](/md/wiki/sources/alan-nestcore-cloudflare-email-routing-infinite-alias) | Alan：自有域名 + Cloudflare Email Routing 无限邮箱别名 | X/Twitter |
+| [alan-nestcore-cloudflare-email-routing-infinite-alias](/md/wiki/sources/alan-nestcore-cloudflare-email-routing-infinite-alias) | Alan：用自有域名 + Cloudflare Email Routing 搭一套长期可用的无限邮箱别名 | X/Twitter |
+| [watreejane-overseas-web-monthly-40k-journey](/md/wiki/sources/watreejane-overseas-web-monthly-40k-journey) | 小耳朵（watreejane）：摸索一年走上出海 Web，月入 4 万刀万字复盘 | X/Twitter |
+| [qizong007-paseo-vs-herdr-orca-t3code-selection](/md/wiki/sources/qizong007-paseo-vs-herdr-orca-t3code-selection) | qizong007：Herdr / Orca / T3 Code / Paseo 横向实测，最终选 Paseo | X/Twitter |
+| [zachary-ui-continuity-animation-guide](/md/wiki/sources/zachary-ui-continuity-animation-guide) | Zachary：桌面端、网页与 iOS 应用连续过渡动画优化教程 | X/Twitter |
+| [khazix-ai-management-3000-agents](/md/wiki/sources/khazix-ai-management-3000-agents) | 卡兹克：Prompt 和 Skill 之后，我们可能都得学一点「AI 管理学」 | X/Twitter |
+| [retiredxu-investing-basics-open-source](/md/wiki/sources/retiredxu-investing-basics-open-source) | 徐冲浪：GitHub 5.6k Stars 的「投资入门指南」开源并建站永久免费 | X/Twitter |
+| [anti-inflammation-18-habit-notes](/md/wiki/sources/anti-inflammation-18-habit-notes) | 降低身体炎症的 18 条生活习惯笔记 | X/Twitter |
 | [gefei55-comfort-zone-mindset](/md/wiki/sources/gefei55-comfort-zone-mindset) | 哥飞：跳出舒适区做事都会遇到困难，心态决定成败 | X/Twitter |
