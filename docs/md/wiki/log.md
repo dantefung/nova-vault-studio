@@ -5569,3 +5569,8 @@ source: "llm-wiki"
 
 - `sources/ksziqgg-20-life-changing-micro-habits.md` —— Ksziqgg 20 条生活微习惯：作息、饮食、运动、情绪边界与松弛感。
 - 处理：日期按 snowflake 反算（2026-12-02）；无短链无配图；related 指向 Stanley 30 习惯、抗炎 18 条、把自己放第一位、理想生活清单；检查全过、wikilink 0 悬空。按抽取阈值不单独建概念页。
+
+## [2026-12-03] ingest: X 短文（pstack + /grill-me 写清 done 条件）
+
+- `sources/vikingmute-pstack-grill-me-done-condition.md` —— Viking：pstack 傻瓜式——给 Agent 明确目标 + 可判定验收标准自验；入口只 /poteto-mode；关键是把 done 条件写详细，用 matt 的 /grill-me 反复提问把模糊想法变清晰计划。
+- 处理：用户重复发同一链接三次（参数不同、推文 ID 相同），查重后只抓一次；日期按 snowflake 反算（2026-12-03）；无短链无配图；related 指向 pstack 工程体系与守护上下文窗口概念页；检查全过、wikilink 0 悬空。
