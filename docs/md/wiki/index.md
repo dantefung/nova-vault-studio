@@ -1154,4 +1154,5 @@ wiki/
 | [hongyan-18-profitable-industries-by-human-nature](/md/wiki/sources/hongyan-18-profitable-industries-by-human-nature) | Hongyan：中国 18 个暴利行业清单——按人性分类 | X/Twitter |
 | [zerebom-pstack-skill-dependency-visualization](/md/wiki/sources/zerebom-pstack-skill-dependency-visualization) | ひぐ：把 pstack 各 Skill 的依赖关系可视化 | X/Twitter |
 | [cu30rry-pstack-two-design-principles-poteto-router](/md/wiki/sources/cu30rry-pstack-two-design-principles-poteto-router) | cu30rry：pstack 的两条设计原则与 /poteto-mode 路由架构 | X/Twitter |
+| [stanley-30-health-micro-habits](/md/wiki/sources/stanley-30-health-micro-habits) | Stanley：30 个高回报健康微习惯清单 | X/Twitter |
 | [gefei55-comfort-zone-mindset](/md/wiki/sources/gefei55-comfort-zone-mindset) | 哥飞：跳出舒适区做事都会遇到困难，心态决定成败 | X/Twitter |
