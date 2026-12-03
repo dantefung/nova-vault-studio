@@ -5556,3 +5556,11 @@ source: "llm-wiki"
 
 - `sources/stanley-30-health-micro-habits.md` —— Stanley 四类 30 条健康微习惯：饮食喝水、睡眠昼夜节律、姿态微运动、环境与情绪边界；强调把小习惯变成肌肉记忆。
 - 处理：日期按 snowflake 反算；无短链无配图；related 指向抗炎笔记、把自己放第一位、理想生活清单；检查全过、wikilink 0 悬空。
+
+## [2026-12-03] wiki-ingest: pstack 工程体系与守护上下文窗口
+
+**Source**: 最近采集的 3 篇 X 推文（zerebom 依赖可视化 / cu30rry 两条设计原则 / Stanley 健康习惯）+ 历史 8 篇 pstack sources
+**New pages**: `concepts/guard-the-context-window.md`、`concepts/pstack-engineering.md`
+**Updated pages**: `patterns/context-engineering.md`、`concepts/agent-skill.md`、`concepts/index.md`、`wiki/index.md`
+**New cross-references**: 新两页互相引用，并链接到 context-engineering / context-window-public-area / progressive-disclosure / agent-skill / isolated-sub-agent / agent-loop / negative-constraint-with-alternative；context-engineering 与 agent-skill 反向引用新页。
+**Note**: Stanley 健康微习惯属一次性清单、不会被其他页引用，按抽取阈值不单独成页。

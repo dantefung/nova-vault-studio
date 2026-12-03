@@ -56,3 +56,4 @@ skill 就是给 agent 准备的业务 SOP 大礼包，涵盖：
 - 简单任务（直接用基础提示词即可）
 - 流程完全确定性（写代码自动化更合适）
 - agent 职责高度单一
+- [[pstack-engineering]] — pstack 把工作方法固化为 Skill/Playbook/Principle 的工程体系

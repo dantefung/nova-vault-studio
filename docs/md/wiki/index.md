@@ -104,6 +104,8 @@ wiki/
 | [ai-free-quota-rotation](/md/wiki/concepts/ai-free-quota-rotation) | AI 工具免费额度轮换——信息差 + 多供应商永久免费循环 + 工具目录变现 | 公众号 |
 | [codex-claude-shortcuts](https://shangtianqiang.github.io/codex-claude-shortcuts/) | Codex/Claude 67 条快捷指令速查表，Win/Mac 双平台，搜索过滤 | 网站 |
 | [claude-skills](/md/wiki/concepts/claude-skills) | Claude 生态扩展机制，渐进式加载、可执行代码、跨平台移植 | 文章 |
+| [guard-the-context-window](/md/wiki/concepts/guard-the-context-window) | 守护上下文窗口：Skill 紧凑 + 按需加载 + 薄 Router（pstack 原则） | pstack 采集整合 |
+| [pstack-engineering](/md/wiki/concepts/pstack-engineering) | pstack 工程体系：两条原则 + /poteto-mode 路由 + 写审分离/验证/对抗审查/安全合入 | 8 篇 pstack 采集整合 |
 | [claude-code-setup](/md/columns/vibe-coding/14-claude-code-setup-plugin) | 官方插件，扫描代码库推荐自动化配置 | 插件 |
 | [opencode-cc-adapter](https://github.com/VastFuture/opencode-cc-adapter) | 桥接 Claude Code 生态到 OpenCode | 插件 |
 | [opencodex](/md/wiki/concepts/opencodex) | Codex 本地模型路由层，统一管理多 provider 切换，session 不丢失 | 公众号 |

@@ -19,3 +19,6 @@ date: "2026-05-09"
 - [[overseas-niche-selection-map]] — 出海赛道选择地图：10 条赛道按「你能控制什么」排序
 - [[multi-agent-remote-control-layers]] — 多机多 Agent 远程控制：人控机与机连机分层，四款方案实测取舍
 - [[frontend-skills-catalog]] — 前端与 UI 设计 Skills 全景地图：实现框架、视觉风格、审查规范、浏览器测试与场景组合
+- [[guard-the-context-window]] — 守护上下文窗口：Skill 紧凑、按需加载、整合型 Skill 薄定义（pstack 原则）
+- [[pstack-engineering]] — pstack 工程体系：两条设计原则 + /poteto-mode 薄路由 + 写审分离/验证/对抗审查/安全合入
+
