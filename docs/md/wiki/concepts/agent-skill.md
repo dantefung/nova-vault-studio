@@ -20,7 +20,7 @@ url: "https://mp.weixin.qq.com/s/59Z2eVOg914_bpRD6-WsYg"
 
 ## 与 MCP 的关系
 
-如果说 MCP 为 agent 提供了"手"来操作工具，那么 skill 就是"操作手册"，教 agent 怎么用这些工具。
+如果说 MCP 为 agent 提供了“手”来操作工具，那么 skill 就是“操作手册”，教 agent 怎么用这些工具。
 
 ## 时间线
 
@@ -56,3 +56,4 @@ skill 就是给 agent 准备的业务 SOP 大礼包，涵盖：
 - 简单任务（直接用基础提示词即可）
 - 流程完全确定性（写代码自动化更合适）
 - agent 职责高度单一
+- [[pstack-engineering]] — pstack 把工作方法固化为 Skill/Playbook/Principle 的工程体系
