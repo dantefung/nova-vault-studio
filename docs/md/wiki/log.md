@@ -5587,3 +5587,8 @@ source: "llm-wiki"
 **Updated pages**: `sources/marchliu-ai-performance-optimization-course.md`、`concepts/index.md`、`wiki/index.md`
 **New cross-references**: 概念页链接到课程 source、context-engineering、agent-loop；source 反向引用概念页。
 **Note**: 课程文档信息量远大于推文短文，按「会被引用才独立成页」阈值提炼为独立概念页；Core 内容含六级演进表、客户端/瓶颈分析、Speed is not free 代价权衡、算术编码与背推附录。
+
+## [2026-12-03] ingest: X 短文（Agent 团队管理：大总管 + worktree）
+
+- `sources/supezen-agent-team-management-workflow.md` —— ZEN：Agent 大总管按职责建工作 Agent、按任务类型建话题、拆分分配跟进、每任务新开 worktree、冲突由工作 Agent 自助解决；todos.dev 开箱即用；1 张配图。
+- 处理：2 个短链还原（todos.dev / 自身推文）；日期按 snowflake 反算（2026-12-03）；1 张配图本地化；检查全过、wikilink 0 悬空。
