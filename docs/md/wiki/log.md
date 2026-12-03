@@ -5521,3 +5521,19 @@ source: "llm-wiki"
 - `sources/yinhongyanma-ideal-lifestyle-list.md` —— 理想生活清单。
 - `sources/huangyun-7x24-content-money-printer-loop.md` —— YouTube 信息差→ASR→Agent Loop 打磨→课程上架→SEO 的全自动内容流水线。
 - 处理：2 个 t.co 还原（自身推文 / 登录墙 X Article，均属 Edison 批次）；删除翻译宣传与导流话术；日期按 snowflake 反算；7 张配图本地化；检查全过、URL handle 非纯数字、wikilink 0 悬空。
+
+## [2026-12-02] ingest: X 实操（自有域名 + Cloudflare Email Routing 无限邮箱别名）
+
+- `sources/alan-nestcore-cloudflare-email-routing-infinite-alias.md` —— 买域名接 Cloudflare Email Routing + Catch-all，实现免费、无限、可溯源、稳定的注册/收码邮箱别名；含 5 步实操、发信方案、优缺点与其他方案对比；8 张配图。
+- 处理：日期按 snowflake 反算（2026-12-02）；无短链；8 张配图本地化且均 < 500KB；检查全过、wikilink 0 悬空。
+
+## [2026-12-02] ingest: X 推文 7 条（域名邮箱 / 出海 Web 复盘 / Agent 客户端选型 / 连续性动画 / AI 管理学 / 投资指南开源 / 抗炎笔记）
+
+- `sources/alan-nestcore-cloudflare-email-routing-infinite-alias.md` —— 自有域名 + Cloudflare Email Routing + Catch-all 做无限邮箱别名，8 张配图。
+- `sources/watreejane-overseas-web-monthly-40k-journey.md` —— 1.38 万字出海 AI Web 实战复盘：选需求、产品三原则、破首单搞流量、SEO/Ads、付费转化；14 张配图。
+- `sources/qizong007-paseo-vs-herdr-orca-t3code-selection.md` —— Herdr/Orca/T3 Code/Paseo 横向实测，8 痒点选 Paseo、Herdr 太 geek 但最精要。
+- `sources/zachary-ui-continuity-animation-guide.md` —— 连续过渡动画六大规则模块 + 完整合并版 Prompt，跨 Web/iOS/Android/Flutter/桌面，1 张配图。
+- `sources/khazix-ai-management-3000-agents.md` —— 「AI 管理学」六种能力：定义问题、系统抽象、建立真值、配置智能、判断编译成制度、价值治理；1 张配图，删三连导流。
+- `sources/retiredxu-investing-basics-open-source.md` —— GitHub 5.6k Stars 投资入门指南建站永久免费开源。
+- `sources/anti-inflammation-18-habit-notes.md` —— 降低身体炎症的 18 条生活习惯。
+- 处理：短链还原（retiredxu 投资指南网站）；删导流话术；日期按 snowflake 反算；24 张配图本地化；检查全过、URL handle 非纯数字、wikilink 0 悬空。
