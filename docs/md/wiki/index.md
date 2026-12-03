@@ -1159,4 +1159,5 @@ wiki/
 | [stanley-30-health-micro-habits](/md/wiki/sources/stanley-30-health-micro-habits) | Stanley：30 个高回报健康微习惯清单 | X/Twitter |
 | [ksziqgg-20-life-changing-micro-habits](/md/wiki/sources/ksziqgg-20-life-changing-micro-habits) | Ksziqgg：改变生活的 20 个小习惯 | X/Twitter |
 | [vikingmute-pstack-grill-me-done-condition](/md/wiki/sources/vikingmute-pstack-grill-me-done-condition) | Viking：用 /grill-me 把 done 条件写清楚，再配 pstack 执行 | X/Twitter |
+| [marchliu-ai-performance-optimization-course](/md/wiki/sources/marchliu-ai-performance-optimization-course) | 刘鑫：基于真实生产事故设计的 AI 性能优化课程 | X/Twitter |
 | [gefei55-comfort-zone-mindset](/md/wiki/sources/gefei55-comfort-zone-mindset) | 哥飞：跳出舒适区做事都会遇到困难，心态决定成败 | X/Twitter |
