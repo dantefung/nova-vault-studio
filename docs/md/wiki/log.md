@@ -5537,3 +5537,11 @@ source: "llm-wiki"
 - `sources/retiredxu-investing-basics-open-source.md` —— GitHub 5.6k Stars 投资入门指南建站永久免费开源。
 - `sources/anti-inflammation-18-habit-notes.md` —— 降低身体炎症的 18 条生活习惯。
 - 处理：短链还原（retiredxu 投资指南网站）；删导流话术；日期按 snowflake 反算；24 张配图本地化；检查全过、URL handle 非纯数字、wikilink 0 悬空。
+
+## [2026-12-02] ingest: X 推文 4 条（pstack 收官 / 抛弃愧疚 / ast-grep 上下文 / 暴利行业）
+
+- `sources/qihui-pstack-autonomous-shipping-crossplatform.md` —— pstack 无人值守（退出谓词 + 心跳迭代 + 红线 + 晨间审计）、安全合入（非作者 verdict + patch-id 防漂移 + 读回确认）、跨平台适配器；1 张配图。
+- `sources/interestxy-drop-guilt-stand-by-yourself.md` —— 抛弃愧疚心/牺牲精神，学博弈与边界维护，坚定站自己这边。
+- `sources/chasen-liao-ast-grep-skill-context-slimming.md` —— ast-grep + outline 两个 Skill，实测上下文字符 -85.1%、Token -60%、耗时 -38%；2 张配图。
+- `sources/hongyan-18-profitable-industries-by-human-nature.md` —— 按情绪/人口红利/信息差/卖希望四类归纳 18 个行业。
+- 处理：短链还原（Chasen-Skills GitHub）；日期按 snowflake 反算；3 张配图本地化；检查全过、URL handle 非纯数字、wikilink 0 悬空。

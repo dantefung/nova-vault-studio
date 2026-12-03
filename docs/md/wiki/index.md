@@ -1148,4 +1148,8 @@ wiki/
 | [khazix-ai-management-3000-agents](/md/wiki/sources/khazix-ai-management-3000-agents) | 卡兹克：Prompt 和 Skill 之后，我们可能都得学一点「AI 管理学」 | X/Twitter |
 | [retiredxu-investing-basics-open-source](/md/wiki/sources/retiredxu-investing-basics-open-source) | 徐冲浪：GitHub 5.6k Stars 的「投资入门指南」开源并建站永久免费 | X/Twitter |
 | [anti-inflammation-18-habit-notes](/md/wiki/sources/anti-inflammation-18-habit-notes) | 降低身体炎症的 18 条生活习惯笔记 | X/Twitter |
+| [qihui-pstack-autonomous-shipping-crossplatform](/md/wiki/sources/qihui-pstack-autonomous-shipping-crossplatform) | 奇惠：pstack 工程化收官——无人值守、安全合入与跨平台适配 | X/Twitter |
+| [interestxy-drop-guilt-stand-by-yourself](/md/wiki/sources/interestxy-drop-guilt-stand-by-yourself) | 段闲云：为了心理健康，尽快抛弃泛滥的愧疚心 | X/Twitter |
+| [chasen-liao-ast-grep-skill-context-slimming](/md/wiki/sources/chasen-liao-ast-grep-skill-context-slimming) | Chasen Liao：用 ast-grep Skill 把 Agent 工具上下文砍掉 85% | X/Twitter |
+| [hongyan-18-profitable-industries-by-human-nature](/md/wiki/sources/hongyan-18-profitable-industries-by-human-nature) | Hongyan：中国 18 个暴利行业清单——按人性分类 | X/Twitter |
 | [gefei55-comfort-zone-mindset](/md/wiki/sources/gefei55-comfort-zone-mindset) | 哥飞：跳出舒适区做事都会遇到困难，心态决定成败 | X/Twitter |
