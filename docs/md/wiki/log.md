@@ -5564,3 +5564,8 @@ source: "llm-wiki"
 **Updated pages**: `patterns/context-engineering.md`、`concepts/agent-skill.md`、`concepts/index.md`、`wiki/index.md`
 **New cross-references**: 新两页互相引用，并链接到 context-engineering / context-window-public-area / progressive-disclosure / agent-skill / isolated-sub-agent / agent-loop / negative-constraint-with-alternative；context-engineering 与 agent-skill 反向引用新页。
 **Note**: Stanley 健康微习惯属一次性清单、不会被其他页引用，按抽取阈值不单独成页。
+
+## [2026-12-03] ingest: X 短文（改变生活的 20 个小习惯）
+
+- `sources/ksziqgg-20-life-changing-micro-habits.md` —— Ksziqgg 20 条生活微习惯：作息、饮食、运动、情绪边界与松弛感。
+- 处理：日期按 snowflake 反算（2026-12-02）；无短链无配图；related 指向 Stanley 30 习惯、抗炎 18 条、把自己放第一位、理想生活清单；检查全过、wikilink 0 悬空。按抽取阈值不单独建概念页。
