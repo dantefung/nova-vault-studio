@@ -105,6 +105,7 @@ wiki/
 | [codex-claude-shortcuts](https://shangtianqiang.github.io/codex-claude-shortcuts/) | Codex/Claude 67 条快捷指令速查表，Win/Mac 双平台，搜索过滤 | 网站 |
 | [claude-skills](/md/wiki/concepts/claude-skills) | Claude 生态扩展机制，渐进式加载、可执行代码、跨平台移植 | 文章 |
 | [guard-the-context-window](/md/wiki/concepts/guard-the-context-window) | 守护上下文窗口：Skill 紧凑 + 按需加载 + 薄 Router（pstack 原则） | pstack 采集整合 |
+| [performance-optimization-seat-reservation](/md/wiki/concepts/performance-optimization-seat-reservation) | 抢座系统性能优化六级演进：从缓存到 LCG，以及 Speed is not free | GitHub 课程整合 |
 | [pstack-engineering](/md/wiki/concepts/pstack-engineering) | pstack 工程体系：两条原则 + /poteto-mode 路由 + 写审分离/验证/对抗审查/安全合入 | 8 篇 pstack 采集整合 |
 | [claude-code-setup](/md/columns/vibe-coding/14-claude-code-setup-plugin) | 官方插件，扫描代码库推荐自动化配置 | 插件 |
 | [opencode-cc-adapter](https://github.com/VastFuture/opencode-cc-adapter) | 桥接 Claude Code 生态到 OpenCode | 插件 |
@@ -1159,4 +1160,5 @@ wiki/
 | [stanley-30-health-micro-habits](/md/wiki/sources/stanley-30-health-micro-habits) | Stanley：30 个高回报健康微习惯清单 | X/Twitter |
 | [ksziqgg-20-life-changing-micro-habits](/md/wiki/sources/ksziqgg-20-life-changing-micro-habits) | Ksziqgg：改变生活的 20 个小习惯 | X/Twitter |
 | [vikingmute-pstack-grill-me-done-condition](/md/wiki/sources/vikingmute-pstack-grill-me-done-condition) | Viking：用 /grill-me 把 done 条件写清楚，再配 pstack 执行 | X/Twitter |
+| [marchliu-ai-performance-optimization-course](/md/wiki/sources/marchliu-ai-performance-optimization-course) | 刘鑫：基于真实生产事故设计的 AI 性能优化课程 | X/Twitter |
 | [gefei55-comfort-zone-mindset](/md/wiki/sources/gefei55-comfort-zone-mindset) | 哥飞：跳出舒适区做事都会遇到困难，心态决定成败 | X/Twitter |

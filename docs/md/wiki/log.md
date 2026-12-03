@@ -5574,3 +5574,16 @@ source: "llm-wiki"
 
 - `sources/vikingmute-pstack-grill-me-done-condition.md` —— Viking：pstack 傻瓜式——给 Agent 明确目标 + 可判定验收标准自验；入口只 /poteto-mode；关键是把 done 条件写详细，用 matt 的 /grill-me 反复提问把模糊想法变清晰计划。
 - 处理：用户重复发同一链接三次（参数不同、推文 ID 相同），查重后只抓一次；日期按 snowflake 反算（2026-12-03）；无短链无配图；related 指向 pstack 工程体系与守护上下文窗口概念页；检查全过、wikilink 0 悬空。
+
+## [2026-12-03] ingest: X 短文（AI 性能优化课程：从崩溃到 3 亿用户）
+
+- `sources/marchliu-ai-performance-optimization-course.md` —— 刘鑫：根据真实生产事故设计的性能优化课程，在 AI 帮助下把 300 用户就崩的系统演进到 5 分钟 2000 万 / 1 小时 3 亿用户。
+- 处理：短链还原（GitHub speed-is-not-free.md）；日期按 snowflake 反算（2026-12-03）；无配图；检查全过、wikilink 0 悬空。
+
+## [2026-12-03] wiki-ingest: 抢座系统性能优化的演进路径
+
+**Source**: `sources/marchliu-ai-performance-optimization-course.md` 指向的 GitHub 课程文档 `speed-is-not-free.md`（全文 476 行）
+**New pages**: `concepts/performance-optimization-seat-reservation.md`
+**Updated pages**: `sources/marchliu-ai-performance-optimization-course.md`、`concepts/index.md`、`wiki/index.md`
+**New cross-references**: 概念页链接到课程 source、context-engineering、agent-loop；source 反向引用概念页。
+**Note**: 课程文档信息量远大于推文短文，按「会被引用才独立成页」阈值提炼为独立概念页；Core 内容含六级演进表、客户端/瓶颈分析、Speed is not free 代价权衡、算术编码与背推附录。
