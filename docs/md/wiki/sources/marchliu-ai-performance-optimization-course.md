@@ -20,4 +20,6 @@ https://github.com/MarchLiu/seat-distribution/blob/main/exercise/speed-is-not-fr
 
 ## 相关页面
 
+## 相关页面
 
+- [[performance-optimization-seat-reservation]] — 本推文指向的课程文档提炼出的完整优化演进路径

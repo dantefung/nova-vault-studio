@@ -21,4 +21,5 @@ date: "2026-05-09"
 - [[frontend-skills-catalog]] — 前端与 UI 设计 Skills 全景地图：实现框架、视觉风格、审查规范、浏览器测试与场景组合
 - [[guard-the-context-window]] — 守护上下文窗口：Skill 紧凑、按需加载、整合型 Skill 薄定义（pstack 原则）
 - [[pstack-engineering]] — pstack 工程体系：两条设计原则 + /poteto-mode 薄路由 + 写审分离/验证/对抗审查/安全合入
+- [[performance-optimization-seat-reservation]] — 抢座系统优化六级演进：缓存/bitmap/TTL/票沓/LCG，以及「Speed is not free」的代价权衡
 
