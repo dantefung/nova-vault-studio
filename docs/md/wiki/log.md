@@ -5545,3 +5545,14 @@ source: "llm-wiki"
 - `sources/chasen-liao-ast-grep-skill-context-slimming.md` —— ast-grep + outline 两个 Skill，实测上下文字符 -85.1%、Token -60%、耗时 -38%；2 张配图。
 - `sources/hongyan-18-profitable-industries-by-human-nature.md` —— 按情绪/人口红利/信息差/卖希望四类归纳 18 个行业。
 - 处理：短链还原（Chasen-Skills GitHub）；日期按 snowflake 反算；3 张配图本地化；检查全过、URL handle 非纯数字、wikilink 0 悬空。
+
+## [2026-12-02] ingest: X 推文 2 条（pstack Skill 依赖可视化 / 两条设计原则）
+
+- `sources/zerebom-pstack-skill-dependency-visualization.md` —— ひぐ：把 pstack 各 Skill 依赖关系可视化，发现小 Skill 间相互引用很多；1 张配图。
+- `sources/cu30rry-pstack-two-design-principles-poteto-router.md` —— cu30rry：pstack 两条设计原则（定义高质量工作流程、Guard the Context Window），/poteto-mode 作为 Router 选择 Playbook，Skill 紧凑且不全量加载，浓密与轻薄平衡。
+- 处理：短链还原（引用 zerebom 可视化推文）；日期按 snowflake 反算；1 张配图本地化；检查全过、wikilink 0 悬空。
+
+## [2026-12-02] ingest: X 短文（30 个高回报健康微习惯）
+
+- `sources/stanley-30-health-micro-habits.md` —— Stanley 四类 30 条健康微习惯：饮食喝水、睡眠昼夜节律、姿态微运动、环境与情绪边界；强调把小习惯变成肌肉记忆。
+- 处理：日期按 snowflake 反算；无短链无配图；related 指向抗炎笔记、把自己放第一位、理想生活清单；检查全过、wikilink 0 悬空。

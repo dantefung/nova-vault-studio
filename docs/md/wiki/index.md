@@ -1152,4 +1152,7 @@ wiki/
 | [interestxy-drop-guilt-stand-by-yourself](/md/wiki/sources/interestxy-drop-guilt-stand-by-yourself) | 段闲云：为了心理健康，尽快抛弃泛滥的愧疚心 | X/Twitter |
 | [chasen-liao-ast-grep-skill-context-slimming](/md/wiki/sources/chasen-liao-ast-grep-skill-context-slimming) | Chasen Liao：用 ast-grep Skill 把 Agent 工具上下文砍掉 85% | X/Twitter |
 | [hongyan-18-profitable-industries-by-human-nature](/md/wiki/sources/hongyan-18-profitable-industries-by-human-nature) | Hongyan：中国 18 个暴利行业清单——按人性分类 | X/Twitter |
+| [zerebom-pstack-skill-dependency-visualization](/md/wiki/sources/zerebom-pstack-skill-dependency-visualization) | ひぐ：把 pstack 各 Skill 的依赖关系可视化 | X/Twitter |
+| [cu30rry-pstack-two-design-principles-poteto-router](/md/wiki/sources/cu30rry-pstack-two-design-principles-poteto-router) | cu30rry：pstack 的两条设计原则与 /poteto-mode 路由架构 | X/Twitter |
+| [stanley-30-health-micro-habits](/md/wiki/sources/stanley-30-health-micro-habits) | Stanley：30 个高回报健康微习惯清单 | X/Twitter |
 | [gefei55-comfort-zone-mindset](/md/wiki/sources/gefei55-comfort-zone-mindset) | 哥飞：跳出舒适区做事都会遇到困难，心态决定成败 | X/Twitter |
