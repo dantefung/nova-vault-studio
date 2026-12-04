@@ -5597,3 +5597,11 @@ source: "llm-wiki"
 
 - `sources/chencheng-how-i-work-with-agents.md` —— 不挑模型/Agent，只关心结果与决策点；Herdr core 驱动 + Mayoi 编辑器（任务执行与 UI 解耦）；研发模式分场景（直接/analyze-then-impl/design）+ worktree + 分场景 review + /loop 盯 PR；每项目配 coordinator + relay server 串多设备。
 - 处理：日期按 snowflake 反算（2026-12-03）；无短链无配图；related 指向作者 Mayoi 原文、多机远程控制、Agent 客户端选型、agentic architectures；检查全过、wikilink 0 悬空。
+
+## [2026-12-05] wiki-ingest: Agent 工作流工程
+
+**Source**: `sources/chencheng-how-i-work-with-agents.md`（陈成 How I work with Agents）
+**New pages**: `concepts/agent-workflow-engineering.md`
+**Updated pages**: `sources/chencheng-how-i-work-with-agents.md`、`concepts/index.md`、`wiki/index.md`
+**New cross-references**: 概念页链接回原文、agentic-architectures、multi-agent-remote-control-layers、orchestrator-pattern、parallel-agent-build、agent-team-handoff-model；原文反向引用概念页。
+**Note**: 提炼的是「从提任务到自动合并」的通用工作流范式（coordinator/分场景研发模式/worktree/分层 review/relay 多设备），与既有 agentic-architectures、orchestrator-pattern 互补而非重复。

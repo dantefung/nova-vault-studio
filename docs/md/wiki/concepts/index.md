@@ -22,4 +22,5 @@ date: "2026-05-09"
 - [[guard-the-context-window]] — 守护上下文窗口：Skill 紧凑、按需加载、整合型 Skill 薄定义（pstack 原则）
 - [[pstack-engineering]] — pstack 工程体系：两条设计原则 + /poteto-mode 薄路由 + 写审分离/验证/对抗审查/安全合入
 - [[performance-optimization-seat-reservation]] — 抢座系统优化六级演进：缓存/bitmap/TTL/票沓/LCG，以及「Speed is not free」的代价权衡
+- [[agent-workflow-engineering]] — 从提任务到自动合并：coordinator + 分场景研发模式 + worktree + 分层 review + relay 多设备
 
