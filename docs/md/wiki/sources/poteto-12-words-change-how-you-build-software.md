@@ -36,3 +36,7 @@ list by @poteto https://x.com/vineerpasam/status/2128435023389081741
 ## 相关页面
 
 - [[patterns/progressive-disclosure]]
+
+## 相关页面
+
+- [[twelve-design-words]] — 两篇 12 词来源整合出的概念页

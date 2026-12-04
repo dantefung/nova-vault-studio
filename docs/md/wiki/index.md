@@ -107,6 +107,7 @@ wiki/
 | [guard-the-context-window](/md/wiki/concepts/guard-the-context-window) | 守护上下文窗口：Skill 紧凑 + 按需加载 + 薄 Router（pstack 原则） | pstack 采集整合 |
 | [performance-optimization-seat-reservation](/md/wiki/concepts/performance-optimization-seat-reservation) | 抢座系统性能优化六级演进：从缓存到 LCG，以及 Speed is not free | GitHub 课程整合 |
 | [agent-workflow-engineering](/md/wiki/concepts/agent-workflow-engineering) | Agent 工作流工程：提任务→自动合并，coordinator + 分场景研发 + worktree + relay | 陈成长文提炼 |
+| [twelve-design-words](/md/wiki/concepts/twelve-design-words) | 12 个改变软件设计的词：游戏手感/界面体验/系统可靠，叫得出名字才要得到 | poteto + dotey 整合 |
 | [pstack-engineering](/md/wiki/concepts/pstack-engineering) | pstack 工程体系：两条原则 + /poteto-mode 路由 + 写审分离/验证/对抗审查/安全合入 | 8 篇 pstack 采集整合 |
 | [claude-code-setup](/md/columns/vibe-coding/14-claude-code-setup-plugin) | 官方插件，扫描代码库推荐自动化配置 | 插件 |
 | [opencode-cc-adapter](https://github.com/VastFuture/opencode-cc-adapter) | 桥接 Claude Code 生态到 OpenCode | 插件 |
@@ -1166,4 +1167,8 @@ wiki/
 | [chencheng-how-i-work-with-agents](/md/wiki/sources/chencheng-how-i-work-with-agents) | 陈成：How I work with Agents——AI 编程与工作方法 | X/Twitter |
 | [poteto-12-words-change-how-you-build-software](/md/wiki/sources/poteto-12-words-change-how-you-build-software) | 土豆姐：改变你构建软件的 12 个词 | X/Twitter |
 | [dotey-12-words-explained-by-name-you-can-ask](/md/wiki/sources/dotey-12-words-explained-by-name-you-can-ask) | dotey：12 个设计词逐个拆——叫得出名字才要得到 | X/Twitter |
+| [chunxiangai-tla-ambitious-prompt-hidden-state-machines](/md/wiki/sources/chunxiangai-tla-ambitious-prompt-hidden-state-machines) | 赵纯想：TLA 野心提示词——找出隐式状态机并数学验证漏洞 | X/Twitter |
+| [norax-overcome-fear-by-doing](/md/wiki/sources/norax-overcome-fear-by-doing) | Nora X：畏手畏脚时反复读的一句话 | X/Twitter |
+| [x-sanjin-creatorhub-local-multiplatform-panel](/md/wiki/sources/x-sanjin-creatorhub-local-multiplatform-panel) | 熊三金：CreatorHub——本地多平台短视频监控与发布面板 | X/Twitter |
+| [kobinflow-2026-top-prompts-antislop-trends](/md/wiki/sources/kobinflow-2026-top-prompts-antislop-trends) | Kobin：2026 X 顶级提示词年度盘点——反 AI 味与神贴天梯图 | X/Twitter |
 | [gefei55-comfort-zone-mindset](/md/wiki/sources/gefei55-comfort-zone-mindset) | 哥飞：跳出舒适区做事都会遇到困难，心态决定成败 | X/Twitter |

@@ -5615,3 +5615,12 @@ source: "llm-wiki"
 
 - `sources/dotey-12-words-explained-by-name-you-can-ask.md` —— dotey 转述 poteto 12 词并做逐词讲解视频：每词讲是什么/出处 + 一句能对 AI 说的需求；回答「为何学术语、要不要死记」，结论「好体验早有名字，叫得出才要得到」。
 - 处理：日期按 snowflake 反算（2026-12-03）；无短链；related 指向同源 poteto 12 词清单与 progressive-disclosure；检查全过、wikilink 0 悬空。
+
+## [2026-12-05] ingest: X 推文 4 条（TLA 野心提示词 / 克服畏惧 / CreatorHub / 2026 顶级提示词盘点）+ wiki-ingest
+
+- `sources/chunxiangai-tla-ambitious-prompt-hidden-state-machines.md` —— Shopify CEO「提示词野心不足」+ TLA 验证隐式状态机的野心提示词。
+- `sources/norax-overcome-fear-by-doing.md` —— 担忧源于想象，真正去做才发现快乐。
+- `sources/x-sanjin-creatorhub-local-multiplatform-panel.md` —— CreatorHub 本地 11 平台短视频监控发布面板（4500+ 星），版权需自行把关；1 张配图。
+- `sources/kobinflow-2026-top-prompts-antislop-trends.md` —— 2026 X 四大神贴提示词 + 3 个百万星 Skills 仓 + Google 前端 5 库流水线；8 条短链还原；1 张配图。
+- **wiki-ingest**：`concepts/twelve-design-words.md` —— 整合 poteto 12 词清单与 dotey 逐词解读，按游戏手感/界面体验/系统可靠三类整理，并回答「为什么还要学术语」；两篇 source 反向引用、concepts/index、wiki/index 更新。
+- 处理：日期按 snowflake 反算；12 条短链全部还原；2 张配图本地化；检查全过、wikilink 0 悬空。

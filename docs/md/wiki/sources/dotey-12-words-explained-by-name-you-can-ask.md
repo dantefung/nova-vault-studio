@@ -58,3 +58,7 @@ learn new words. you can only ask for what you can imagine
 
 - [[sources/poteto-12-words-change-how-you-build-software]]
 - [[patterns/progressive-disclosure]]
+
+## 相关页面
+
+- [[twelve-design-words]] — 两篇 12 词来源整合出的概念页
