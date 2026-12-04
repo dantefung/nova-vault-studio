@@ -1171,4 +1171,21 @@ wiki/
 | [norax-overcome-fear-by-doing](/md/wiki/sources/norax-overcome-fear-by-doing) | Nora X：畏手畏脚时反复读的一句话 | X/Twitter |
 | [x-sanjin-creatorhub-local-multiplatform-panel](/md/wiki/sources/x-sanjin-creatorhub-local-multiplatform-panel) | 熊三金：CreatorHub——本地多平台短视频监控与发布面板 | X/Twitter |
 | [kobinflow-2026-top-prompts-antislop-trends](/md/wiki/sources/kobinflow-2026-top-prompts-antislop-trends) | Kobin：2026 X 顶级提示词年度盘点——反 AI 味与神贴天梯图 | X/Twitter |
+| [harries-outsea-doing-over-learning](/md/wiki/sources/harries-outsea-doing-over-learning) | Harries：做出海，做起来比想明白更重要 | X/Twitter |
+| [shenxiankk-qwen-nsfw-pose-skill](/md/wiki/sources/shenxiankk-qwen-nsfw-pose-skill) | shenxiankk：Qwen-Image 2.1 + ComfyUI 的姿态控制绘图 Skill | X/Twitter |
+| [huangyun-05-after-agents-md-engineering](/md/wiki/sources/huangyun-05-after-agents-md-engineering) | 黄赟：05 后用一整套 AGENTS.md 工程化驱动 Agent | X/Twitter |
+| [yhslgg-douyin-cli-12-agent-playbooks](/md/wiki/sources/yhslgg-douyin-cli-12-agent-playbooks) | 老杨：抖音官方 CLI 的 12 种 AI Agent 拼法 | X/Twitter |
+| [timojoy-dangerously-good-with-ai-agents-guide](/md/wiki/sources/timojoy-dangerously-good-with-ai-agents-guide) | Greg Isenberg：把 AI 智能体用到让人害怕的程度（七部分指南） | X/Twitter |
+| [xuanwo-ambition-neon-100x-performance](/md/wiki/sources/xuanwo-ambition-neon-100x-performance) | xuanwo：用 ambition 提示词让 neon 把性能提升最高 81 倍 | X/Twitter |
+| [copperforge-orca-ceo-tiger-philosophy](/md/wiki/sources/copperforge-orca-ceo-tiger-philosophy) | Orca CEO 梁津晶：从 5 窗口失控到 400 任务并行的「虎鲸哲学」 | X/Twitter |
+| [danta-overseas-renovation-leads-saas-case](/md/wiki/sources/danta-overseas-renovation-leads-saas-case) | danta：潮汕姑娘用「找翻新需求」工具做到 1850 份订阅的真实案例 | X/Twitter |
+| [uping-nine-agent-frameworks-control-design](/md/wiki/sources/uping-nine-agent-frameworks-control-design) | UPing：九个 Agent 框架真正比拼的是「控制权设计」 | X/Twitter |
+| [yiqiangchen-poteto-audit-unstructured-agent-text](/md/wiki/sources/yiqiangchen-poteto-audit-unstructured-agent-text) | yiqiangchen：审计并裁剪 Agent -facing 的非结构化文本 | X/Twitter |
+| [yinhongyanma-anti-internal-friction-5-rules](/md/wiki/sources/yinhongyanma-anti-internal-friction-5-rules) | 香港万佬：反内耗行动指南五条 | X/Twitter |
+| [qitian-xiaohongshu-diandian-find-virtual-product-demand](/md/wiki/sources/qitian-xiaohongshu-diandian-find-virtual-product-demand) | 七添：用小红书点点找虚拟产品需求，别先搭工作流 | X/Twitter |
+| [kongge-use-ai-build-and-sell-software-2026](/md/wiki/sources/kongge-use-ai-build-and-sell-software-2026) | 空格：2026 最该做的事——用 AI 开发软件并销售 | X/Twitter |
+| [jamesda-orca-ssh-worktree-design-mode-tips](/md/wiki/sources/jamesda-orca-ssh-worktree-design-mode-tips) | JamesDa：Orca 里几个用了才知道以前多浪费的功能 | X/Twitter |
+| [hyhongyu-10-info-arbitrage-cases](/md/wiki/sources/hyhongyu-10-info-arbitrage-cases) | HYhongyu：10 个信息差赚钱案例 | X/Twitter |
+| [lawrence-gemini-neon-ambition-prompt-100x](/md/wiki/sources/lawrence-gemini-neon-ambition-prompt-100x) | 劳伦斯：Gemini Neon + 妄想式提示词带来 100 倍性能提升 | X/Twitter |
+| [jojoco-hongkong-one-day-global-connection-guide](/md/wiki/sources/jojoco-hongkong-one-day-global-connection-guide) | jojoco：广东人去香港的「一日游」攻略——办正事 + 连接世界 | X/Twitter |
 | [gefei55-comfort-zone-mindset](/md/wiki/sources/gefei55-comfort-zone-mindset) | 哥飞：跳出舒适区做事都会遇到困难，心态决定成败 | X/Twitter |
