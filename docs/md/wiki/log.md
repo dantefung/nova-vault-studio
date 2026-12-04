@@ -5592,3 +5592,8 @@ source: "llm-wiki"
 
 - `sources/supezen-agent-team-management-workflow.md` —— ZEN：Agent 大总管按职责建工作 Agent、按任务类型建话题、拆分分配跟进、每任务新开 worktree、冲突由工作 Agent 自助解决；todos.dev 开箱即用；1 张配图。
 - 处理：2 个短链还原（todos.dev / 自身推文）；日期按 snowflake 反算（2026-12-03）；1 张配图本地化；检查全过、wikilink 0 悬空。
+
+## [2026-12-03] ingest: X 长文（How I work with Agents——陈成的 AI 编程方法）
+
+- `sources/chencheng-how-i-work-with-agents.md` —— 不挑模型/Agent，只关心结果与决策点；Herdr core 驱动 + Mayoi 编辑器（任务执行与 UI 解耦）；研发模式分场景（直接/analyze-then-impl/design）+ worktree + 分场景 review + /loop 盯 PR；每项目配 coordinator + relay server 串多设备。
+- 处理：日期按 snowflake 反算（2026-12-03）；无短链无配图；related 指向作者 Mayoi 原文、多机远程控制、Agent 客户端选型、agentic architectures；检查全过、wikilink 0 悬空。
