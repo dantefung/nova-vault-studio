@@ -42,3 +42,7 @@ review 也区分场景。自己 vibe coding 的项目不过 review；正式项�
 - [[concepts/multi-agent-remote-control-layers]]
 - [[sources/qizong007-paseo-vs-herdr-orca-t3code-selection]]
 - [[concepts/agentic-architectures]]
+
+## 相关页面
+
+- [[agent-workflow-engineering]] — 本长文提炼出的 Agent 工作流工程概念页

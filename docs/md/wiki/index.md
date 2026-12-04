@@ -106,6 +106,7 @@ wiki/
 | [claude-skills](/md/wiki/concepts/claude-skills) | Claude 生态扩展机制，渐进式加载、可执行代码、跨平台移植 | 文章 |
 | [guard-the-context-window](/md/wiki/concepts/guard-the-context-window) | 守护上下文窗口：Skill 紧凑 + 按需加载 + 薄 Router（pstack 原则） | pstack 采集整合 |
 | [performance-optimization-seat-reservation](/md/wiki/concepts/performance-optimization-seat-reservation) | 抢座系统性能优化六级演进：从缓存到 LCG，以及 Speed is not free | GitHub 课程整合 |
+| [agent-workflow-engineering](/md/wiki/concepts/agent-workflow-engineering) | Agent 工作流工程：提任务→自动合并，coordinator + 分场景研发 + worktree + relay | 陈成长文提炼 |
 | [pstack-engineering](/md/wiki/concepts/pstack-engineering) | pstack 工程体系：两条原则 + /poteto-mode 路由 + 写审分离/验证/对抗审查/安全合入 | 8 篇 pstack 采集整合 |
 | [claude-code-setup](/md/columns/vibe-coding/14-claude-code-setup-plugin) | 官方插件，扫描代码库推荐自动化配置 | 插件 |
 | [opencode-cc-adapter](https://github.com/VastFuture/opencode-cc-adapter) | 桥接 Claude Code 生态到 OpenCode | 插件 |
