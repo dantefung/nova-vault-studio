@@ -1162,4 +1162,5 @@ wiki/
 | [vikingmute-pstack-grill-me-done-condition](/md/wiki/sources/vikingmute-pstack-grill-me-done-condition) | Viking：用 /grill-me 把 done 条件写清楚，再配 pstack 执行 | X/Twitter |
 | [marchliu-ai-performance-optimization-course](/md/wiki/sources/marchliu-ai-performance-optimization-course) | 刘鑫：基于真实生产事故设计的 AI 性能优化课程 | X/Twitter |
 | [supezen-agent-team-management-workflow](/md/wiki/sources/supezen-agent-team-management-workflow) | ZEN：Agent 团队管理——大总管 + worktree + 自助解冲突 | X/Twitter |
+| [chencheng-how-i-work-with-agents](/md/wiki/sources/chencheng-how-i-work-with-agents) | 陈成：How I work with Agents——AI 编程与工作方法 | X/Twitter |
 | [gefei55-comfort-zone-mindset](/md/wiki/sources/gefei55-comfort-zone-mindset) | 哥飞：跳出舒适区做事都会遇到困难，心态决定成败 | X/Twitter |
