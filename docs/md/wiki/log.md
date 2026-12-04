@@ -5624,3 +5624,24 @@ source: "llm-wiki"
 - `sources/kobinflow-2026-top-prompts-antislop-trends.md` —— 2026 X 四大神贴提示词 + 3 个百万星 Skills 仓 + Google 前端 5 库流水线；8 条短链还原；1 张配图。
 - **wiki-ingest**：`concepts/twelve-design-words.md` —— 整合 poteto 12 词清单与 dotey 逐词解读，按游戏手感/界面体验/系统可靠三类整理，并回答「为什么还要学术语」；两篇 source 反向引用、concepts/index、wiki/index 更新。
 - 处理：日期按 snowflake 反算；12 条短链全部还原；2 张配图本地化；检查全过、wikilink 0 悬空。
+
+## [2026-12-05] ingest: X 推文 17 条（Agent 工程 / 提示词实测 / 出海赚钱 / Orca / 香港连接世界）
+
+- `harries-outsea-doing-over-learning` —— 做出海，做起来比想明白更重要。
+- `shenxiankk-qwen-nsfw-pose-skill` —— Qwen-Image 2.1 + ComfyUI 姿态控制绘图 Skill（成人向，仅原文归档，肖像授权风险）。
+- `huangyun-05-after-agents-md-engineering` —— 05 后用整套 AGENTS.md + Git 管理 + 测试用例驱动 Agent。
+- `yhslgg-douyin-cli-12-agent-playbooks` —— 抖音官方 CLI 的 12 种 Agent 拼法（盯爆款/拆爆款/挖需求/管号）。
+- `timojoy-dangerously-good-with-ai-agents-guide` —— Greg Isenberg 七部分指南：记忆/skill/evals/并行；5 张配图。
+- `xuanwo-ambition-neon-100x-performance` —— 妄想式提示词让 neon 性能提升最高 81 倍；2 张配图。
+- `copperforge-orca-ceo-tiger-philosophy` —— Orca CEO 梁津晶：做 ADE 不做 Harness，5→400 任务并行；5 张配图。
+- `danta-overseas-renovation-leads-saas-case` —— 潮汕姑娘用找翻新需求工具做到 1850 订阅、月流水 70 万+。
+- `uping-nine-agent-frameworks-control-design` —— 九个 Agent 框架真正比拼控制权设计。
+- `yiqiangchen-poteto-audit-unstructured-agent-text` —— 土豆姐审计提示词：把 agent-facing 非结构化文本转成代码/lint/测试。
+- `yinhongyanma-anti-internal-friction-5-rules` —— 反内耗五条。
+- `qitian-xiaohongshu-diandian-find-virtual-product-demand` —— 用小红书点点找虚拟产品需求，别先搭工作流；3 张配图。
+- `kongge-use-ai-build-and-sell-software-2026` —— 2026 用 AI 开发并销售软件。
+- `jamesda-orca-ssh-worktree-design-mode-tips` —— Orca 的 SSH 云端算力/5 路 Worktree/Design Mode。
+- `hyhongyu-10-info-arbitrage-cases` —— 10 个信息差赚钱案例（含灰产/擦边，仅原文归档，有合规风险）。
+- `lawrence-gemini-neon-ambition-prompt-100x` —— Gemini Neon + 妄想式提示词 100 倍提升。
+- `jojoco-hongkong-one-day-global-connection-guide` —— 广东人香港一日游：办账户/连接世界，非购物。
+- 处理：12 条短链还原；15 张配图本地化；日期按 snowflake 反算；检查全过、URL handle 非纯数字、wikilink 0 悬空。
