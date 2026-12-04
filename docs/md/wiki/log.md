@@ -5610,3 +5610,8 @@ source: "llm-wiki"
 
 - `sources/poteto-12-words-change-how-you-build-software.md` —— 土豆姐 @poteto 的 12 词清单：Coyote Time / Hitstop / Impact Frame / Perceived Latency / Optimistic UI / Graceful Degradation / Progressive Disclosure / Information Scent / Liveness / Deadlock Freedom / Linearizability / Vacuously True；跨 UX 与分布式系统。
 - 处理：短链还原（vineerpasam 原推）；日期按 snowflake 反算（2026-12-04）；无配图；related 指向 progressive-disclosure；检查全过、wikilink 0 悬空。
+
+## [2026-12-03] ingest: X 短文（12 个设计词逐个拆——叫得出名字才要得到）
+
+- `sources/dotey-12-words-explained-by-name-you-can-ask.md` —— dotey 转述 poteto 12 词并做逐词讲解视频：每词讲是什么/出处 + 一句能对 AI 说的需求；回答「为何学术语、要不要死记」，结论「好体验早有名字，叫得出才要得到」。
+- 处理：日期按 snowflake 反算（2026-12-03）；无短链；related 指向同源 poteto 12 词清单与 progressive-disclosure；检查全过、wikilink 0 悬空。

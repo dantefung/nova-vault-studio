@@ -1165,4 +1165,5 @@ wiki/
 | [supezen-agent-team-management-workflow](/md/wiki/sources/supezen-agent-team-management-workflow) | ZEN：Agent 团队管理——大总管 + worktree + 自助解冲突 | X/Twitter |
 | [chencheng-how-i-work-with-agents](/md/wiki/sources/chencheng-how-i-work-with-agents) | 陈成：How I work with Agents——AI 编程与工作方法 | X/Twitter |
 | [poteto-12-words-change-how-you-build-software](/md/wiki/sources/poteto-12-words-change-how-you-build-software) | 土豆姐：改变你构建软件的 12 个词 | X/Twitter |
+| [dotey-12-words-explained-by-name-you-can-ask](/md/wiki/sources/dotey-12-words-explained-by-name-you-can-ask) | dotey：12 个设计词逐个拆——叫得出名字才要得到 | X/Twitter |
 | [gefei55-comfort-zone-mindset](/md/wiki/sources/gefei55-comfort-zone-mindset) | 哥飞：跳出舒适区做事都会遇到困难，心态决定成败 | X/Twitter |
