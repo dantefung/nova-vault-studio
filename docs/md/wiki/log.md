@@ -5605,3 +5605,8 @@ source: "llm-wiki"
 **Updated pages**: `sources/chencheng-how-i-work-with-agents.md`、`concepts/index.md`、`wiki/index.md`
 **New cross-references**: 概念页链接回原文、agentic-architectures、multi-agent-remote-control-layers、orchestrator-pattern、parallel-agent-build、agent-team-handoff-model；原文反向引用概念页。
 **Note**: 提炼的是「从提任务到自动合并」的通用工作流范式（coordinator/分场景研发模式/worktree/分层 review/relay 多设备），与既有 agentic-architectures、orchestrator-pattern 互补而非重复。
+
+## [2026-12-04] ingest: X 短文（改变软件设计的 12 个词）
+
+- `sources/poteto-12-words-change-how-you-build-software.md` —— 土豆姐 @poteto 的 12 词清单：Coyote Time / Hitstop / Impact Frame / Perceived Latency / Optimistic UI / Graceful Degradation / Progressive Disclosure / Information Scent / Liveness / Deadlock Freedom / Linearizability / Vacuously True；跨 UX 与分布式系统。
+- 处理：短链还原（vineerpasam 原推）；日期按 snowflake 反算（2026-12-04）；无配图；related 指向 progressive-disclosure；检查全过、wikilink 0 悬空。
