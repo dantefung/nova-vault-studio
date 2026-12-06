@@ -5725,3 +5725,8 @@ source: "llm-wiki"
 - `sources/tanghulu-story-studio-video-skill-open-source.md` —— Story Studio 全自动视频号带货开源 Skill；20 图。
 - `sources/interestxy-drop-guilt-fight-for-self.md` —— 丢掉愧疚感、培养斗争精神。
 - 处理：6 短链还原；44 张配图本地化；日期 snowflake；HTML 裸标签已修；检查全过、wikilink 0 悬空。
+
+## [2026-12-06] ingest: X 短文（pstack /no-prose 的安全用法）
+
+- `sources/stefan-pstack-no-prose-safe-worktree.md` —— Stephan：别在大型项目裸跑审计 prompt，用 pstack 新 /no-prose skill 在独立 worktree 跑、确认后提 PR；软链接 skill 的反例；短链还原到 no-prose SKILL.md。
+- 处理：日期按 snowflake 反算（2026-12-06）；无配图；related 指向审计文本三篇与 pstack 概念页；检查全过、wikilink 0 悬空。
