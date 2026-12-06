@@ -5699,3 +5699,9 @@ source: "llm-wiki"
 - `sources/pluvio-orca-zero-to-one-tutorial.md` —— 万字 Orca 从 0 到 1；31 图。
 - `sources/imwsl90-life-safety-rules.md` —— 卫斯理保命准则 + 幸福者退让原则。
 - 处理：短链还原（14 条）；51 张配图本地化；日期 snowflake；检查全过、wikilink 0 悬空。
+
+## [2026-12-06] ingest: X 推文 2 条（19 篇平台教程索引 / 36 件好物）
+
+- `sources/dawang-19-platform-tutorials-index.md` —— 抖音/小红书/抖店/闲鱼 19 篇保姆级教程索引 + 使用建议；1 图。
+- `sources/hitw93-36-good-things-2026.md` —— Tw93 2026 年买到的 36 件好物（电子设备/生活/吃喝/穿鞋/书籍）；2 图。
+- 处理：2 条 t.co 还原（登录墙 X Article）；日期 snowflake；3 张配图本地化；检查全过、wikilink 0 悬空。

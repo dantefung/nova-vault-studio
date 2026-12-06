@@ -1214,4 +1214,6 @@ wiki/
 | [gengda-egolite-cua-agent-desktop-framework](/md/wiki/sources/gengda-egolite-cua-agent-desktop-framework) | 逸尘：Ego-Lite + CUA 构建 Agent 桌面底层操作系统 | X/Twitter |
 | [pluvio-orca-zero-to-one-tutorial](/md/wiki/sources/pluvio-orca-zero-to-one-tutorial) | 雪踏乌云：Orca 保姆级从 0 到 1 教程（万字） | X/Twitter |
 | [imwsl90-life-safety-rules](/md/wiki/sources/imwsl90-life-safety-rules) | 卫斯理：我很早就遵循的保命准则 | X/Twitter |
+| [dawang-19-platform-tutorials-index](/md/wiki/sources/dawang-19-platform-tutorials-index) | 大王：抖音/小红书/抖店/闲鱼 19 篇保姆级教程索引 | X/Twitter |
+| [hitw93-36-good-things-2026](/md/wiki/sources/hitw93-36-good-things-2026) | Tw93：2026 年我买到的 36 件好东西 | X/Twitter |
 | [gefei55-comfort-zone-mindset](/md/wiki/sources/gefei55-comfort-zone-mindset) | 哥飞：跳出舒适区做事都会遇到困难，心态决定成败 | X/Twitter |
