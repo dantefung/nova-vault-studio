@@ -1202,4 +1202,5 @@ wiki/
 | [poteto-12-words-original-with-reframe](/md/wiki/sources/poteto-12-words-original-with-reframe) | 土豆姐：学点新词——你只能要你想象得到的东西（12 词原推） | X/Twitter |
 | [soragoto-ripgrep-internals-literal-optimization](/md/wiki/sources/soragoto-ripgrep-internals-literal-optimization) | soragoto：ripgrep 的狠活——字面量优化与 SIMD 预筛选 | X/Twitter |
 | [huaping-25-social-truths](/md/wiki/sources/huaping-25-social-truths) | 花屏：社会的 25 条实际真相 | X/Twitter |
+| [wuc436-new-word-vs-demand-niche-shift](/md/wiki/sources/wuc436-new-word-vs-demand-niche-shift) | Wu：从追新词到先找需求——新词太短、老词太慢之间找稳定 Niche | X/Twitter |
 | [gefei55-comfort-zone-mindset](/md/wiki/sources/gefei55-comfort-zone-mindset) | 哥飞：跳出舒适区做事都会遇到困难，心态决定成败 | X/Twitter |
