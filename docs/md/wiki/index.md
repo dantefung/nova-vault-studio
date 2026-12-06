@@ -1188,4 +1188,5 @@ wiki/
 | [hyhongyu-10-info-arbitrage-cases](/md/wiki/sources/hyhongyu-10-info-arbitrage-cases) | HYhongyu：10 个信息差赚钱案例 | X/Twitter |
 | [lawrence-gemini-neon-ambition-prompt-100x](/md/wiki/sources/lawrence-gemini-neon-ambition-prompt-100x) | 劳伦斯：Gemini Neon + 妄想式提示词带来 100 倍性能提升 | X/Twitter |
 | [jojoco-hongkong-one-day-global-connection-guide](/md/wiki/sources/jojoco-hongkong-one-day-global-connection-guide) | jojoco：广东人去香港的「一日游」攻略——办正事 + 连接世界 | X/Twitter |
+| [wuc436-opportunity-is-prepared-meeting-demand](/md/wiki/sources/wuc436-opportunity-is-prepared-meeting-demand) | Wu：机缘不是运气——之前攒的能力刚好碰上需求 | X/Twitter |
 | [gefei55-comfort-zone-mindset](/md/wiki/sources/gefei55-comfort-zone-mindset) | 哥飞：跳出舒适区做事都会遇到困难，心态决定成败 | X/Twitter |

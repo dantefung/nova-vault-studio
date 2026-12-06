@@ -5645,3 +5645,8 @@ source: "llm-wiki"
 - `lawrence-gemini-neon-ambition-prompt-100x` —— Gemini Neon + 妄想式提示词 100 倍提升。
 - `jojoco-hongkong-one-day-global-connection-guide` —— 广东人香港一日游：办账户/连接世界，非购物。
 - 处理：12 条短链还原；15 张配图本地化；日期按 snowflake 反算；检查全过、URL handle 非纯数字、wikilink 0 悬空。
+
+## [2026-12-06] ingest: X 短文（机缘不是运气——攒的能力碰上需求）
+
+- `sources/wuc436-opportunity-is-prepared-meeting-demand.md` —— Wu：小排「相信能赚钱就不着急，学会等待机缘」；用自己的 TikTok meme 站经历解释机缘=之前做 YouTube shorts 手搓 ffmpeg 切镜工作流攒的能力刚好碰上需求，出单率 100%；与其问别人做什么，不如问自己已经会什么。
+- 处理：日期按 snowflake 反算（2026-12-05）；无短链无配图；related 指向出海 Web 复盘/做起来比想明白重要/翻新需求案例；检查全过、wikilink 0 悬空。
