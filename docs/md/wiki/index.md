@@ -1189,4 +1189,7 @@ wiki/
 | [lawrence-gemini-neon-ambition-prompt-100x](/md/wiki/sources/lawrence-gemini-neon-ambition-prompt-100x) | 劳伦斯：Gemini Neon + 妄想式提示词带来 100 倍性能提升 | X/Twitter |
 | [jojoco-hongkong-one-day-global-connection-guide](/md/wiki/sources/jojoco-hongkong-one-day-global-connection-guide) | jojoco：广东人去香港的「一日游」攻略——办正事 + 连接世界 | X/Twitter |
 | [wuc436-opportunity-is-prepared-meeting-demand](/md/wiki/sources/wuc436-opportunity-is-prepared-meeting-demand) | Wu：机缘不是运气——之前攒的能力刚好碰上需求 | X/Twitter |
+| [chrisslacker-10-ai-money-making-models](/md/wiki/sources/chrisslacker-10-ai-money-making-models) | 科技混子Chris：普通人用 AI 赚钱的 10 种商业模式（图卡） | X/Twitter |
+| [longmen-inn-88-outsea-qa-lower](/md/wiki/sources/longmen-inn-88-outsea-qa-lower) | 龙门客栈 S01E05（下）：「不晚」的 88 个出海实战问答——找词、排名、外链与转化率 | 微信公众号 |
+| [rchen-ambition-wish-programming-10-prompts](/md/wiki/sources/rchen-ambition-wish-programming-10-prompts) | rchen：土豆姐「许愿式编程」的 10 条提示词 | X/Twitter |
 | [gefei55-comfort-zone-mindset](/md/wiki/sources/gefei55-comfort-zone-mindset) | 哥飞：跳出舒适区做事都会遇到困难，心态决定成败 | X/Twitter |

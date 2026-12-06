@@ -5650,3 +5650,10 @@ source: "llm-wiki"
 
 - `sources/wuc436-opportunity-is-prepared-meeting-demand.md` —— Wu：小排「相信能赚钱就不着急，学会等待机缘」；用自己的 TikTok meme 站经历解释机缘=之前做 YouTube shorts 手搓 ffmpeg 切镜工作流攒的能力刚好碰上需求，出单率 100%；与其问别人做什么，不如问自己已经会什么。
 - 处理：日期按 snowflake 反算（2026-12-05）；无短链无配图；related 指向出海 Web 复盘/做起来比想明白重要/翻新需求案例；检查全过、wikilink 0 悬空。
+
+## [2026-12-06] ingest: 3 条（10 种 AI 赚钱图卡 / 龙门客栈 88 问答下 / 许愿式编程 10 提示词）
+
+- `sources/chrisslacker-10-ai-money-making-models.md` —— 科技混子 Chris：10 种 AI 赚钱商业模式图卡，10 张配图。
+- `sources/longmen-inn-88-outsea-qa-lower.md` —— 龙门客栈 S01E05 下：「不晚」88 个出海实战问答（找词/排名/外链/转化率），装内核后公众号正文抓取成功；无配图。
+- `sources/rchen-ambition-wish-programming-10-prompts.md` —— rchen 实测土豆姐许愿式编程，总结 10 条野心提示词。
+- 处理：1 条 t.co 还原（指向自身）；10 张配图本地化；日期 snowflake；检查全过、wikilink 0 悬空。
