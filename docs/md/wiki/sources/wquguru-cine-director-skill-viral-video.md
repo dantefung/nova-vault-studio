@@ -76,7 +76,7 @@ John 在 12-01 用 MAGI-2 复刻过一次螃蟹蹲，跑出 27.4 万浏览，他
 
 引用推文：WquGuru (@wquguru)
 
-再来一条，MAGI-2 无敌了👇 https://t.co/3NfpwhvlPv
+再来一条，MAGI-2 无敌了👇 https://x.com/wquguru/status/2128492957636678118
 
 https://x.com/wquguru/status/2128492957636678118
 
