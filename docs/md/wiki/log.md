@@ -5705,3 +5705,8 @@ source: "llm-wiki"
 - `sources/dawang-19-platform-tutorials-index.md` —— 抖音/小红书/抖店/闲鱼 19 篇保姆级教程索引 + 使用建议；1 图。
 - `sources/hitw93-36-good-things-2026.md` —— Tw93 2026 年买到的 36 件好物（电子设备/生活/吃喝/穿鞋/书籍）；2 图。
 - 处理：2 条 t.co 还原（登录墙 X Article）；日期 snowflake；3 张配图本地化；检查全过、wikilink 0 悬空。
+
+## [2026-12-06] ingest: X 长文（243 个工程师买到的好东西 2025）
+
+- `sources/hitw93-243-engineers-good-things-2025.md` —— Tw93 收集 243 位工程师回复、整理 130 条好物推荐；与 2026 年 36 件好物篇互为对照；2 张配图。
+- 处理：短链还原（指向可视化比赛推文）；日期按 snowflake 反算（2026-01-24）；检查全过、wikilink 0 悬空。
