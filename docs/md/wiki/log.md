@@ -5675,3 +5675,8 @@ source: "llm-wiki"
 - `sources/soragoto-ripgrep-internals-literal-optimization.md` —— rg 字面量优化：字节频率表挑罕见字节 + SIMD 预筛选（性能劣化时自动关闭）+ 字面量先行再跑正则；2 条短链还原（BurntSushi 资料）。
 - `sources/huaping-25-social-truths.md` —— 25 条社会与人性观察清单。
 - 处理：日期按 snowflake 反算；无配图；检查全过、wikilink 0 悬空。
+
+## [2026-12-06] ingest: X 短文（从追新词到先找需求）
+
+- `sources/wuc436-new-word-vs-demand-niche-shift.md` —— Wu 一万刀后反思：基建与出单无直接关系；新词周期短浮躁、老词见效慢，要在两者间找稳定 Niche；思路从「新词=需求」转向「先找需求，词数据只是切入参考」。
+- 处理：日期按 snowflake 反算（2026-12-05）；无短链无配图；related 指向 Wuc 机缘篇、出海 8 课、龙门客栈 88 问答；检查全过、wikilink 0 悬空。
