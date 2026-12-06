@@ -1206,4 +1206,12 @@ wiki/
 | [chunxiangai-agent-loop-24h-log-monitoring](/md/wiki/sources/chunxiangai-agent-loop-24h-log-monitoring) | 赵纯想：Agent loop 24 小时监控日志与崩溃报告，自修复热滚动 | X/Twitter |
 | [vikingmute-skills-shrink-as-models-grow](/md/wiki/sources/vikingmute-skills-shrink-as-models-grow) | Viking：模型越强，Skill 越要精简——定期清理、学思路而非堆上下文 | X/Twitter |
 | [jace-spidoodle-uiux-vocabulary-list](/md/wiki/sources/jace-spidoodle-uiux-vocabulary-list) | Jace Spidoodle：UI/UX 专业词汇表——把术语放进提示词 | X/Twitter |
+| [shadouyoua-gemini-neon-8-step-agent-army](/md/wiki/sources/shadouyoua-gemini-neon-8-step-agent-army) | Movez：Gemini 4 Neon 八步搭建 AI Agent 战队完全实战手册 | X/Twitter |
+| [zachary-cindy-prompt-shrink-workflow-update](/md/wiki/sources/zachary-cindy-prompt-shrink-workflow-update) | Zachary：Cindy 大幅缩减 Prompt 长度，新版工作流不再需要 Goal 模式 | X/Twitter |
+| [zachary-cindy-t3code-full-auto-coding-workflow-prompt](/md/wiki/sources/zachary-cindy-t3code-full-auto-coding-workflow-prompt) | Zachary：全自动 AI 编程工作流——Cindy / T3 Code 完整 Prompt | X/Twitter |
+| [chainepic-uprc-personal-ip-guide](/md/wiki/sources/chainepic-uprc-personal-ip-guide) | Roland：个人 IP 打造指南——UPRC 理论 | X/Twitter |
+| [linlin-12-opening-12-middle-editing-techniques](/md/wiki/sources/linlin-12-opening-12-middle-editing-techniques) | AI 产品普洱：短视频开头 12 种 + 中段 12 种剪法 | X/Twitter |
+| [gengda-egolite-cua-agent-desktop-framework](/md/wiki/sources/gengda-egolite-cua-agent-desktop-framework) | 逸尘：Ego-Lite + CUA 构建 Agent 桌面底层操作系统 | X/Twitter |
+| [pluvio-orca-zero-to-one-tutorial](/md/wiki/sources/pluvio-orca-zero-to-one-tutorial) | 雪踏乌云：Orca 保姆级从 0 到 1 教程（万字） | X/Twitter |
+| [imwsl90-life-safety-rules](/md/wiki/sources/imwsl90-life-safety-rules) | 卫斯理：我很早就遵循的保命准则 | X/Twitter |
 | [gefei55-comfort-zone-mindset](/md/wiki/sources/gefei55-comfort-zone-mindset) | 哥飞：跳出舒适区做事都会遇到困难，心态决定成败 | X/Twitter |
