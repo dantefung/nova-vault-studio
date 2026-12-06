@@ -145,12 +145,12 @@ your-repo/
     │   ├── verifier.md
     │   └── motion-designer.md
     ├── rules/*.md
-    ├── skills/<name>/SKILL.md
+    ├── skills/`<name>`/SKILL.md
     ├── hooks.json
     └── mcp_config.json
 ```
 
-Antigravity 默认向下扫描一层；如果某个子代理需要自带辅助文件，也可以建成 .agents/agents/<name>/agent.md。
+Antigravity 默认向下扫描一层；如果某个子代理需要自带辅助文件，也可以建成 .agents/agents/`<name>`/agent.md。
 
 ### 面向蜂群写 AGENTS.md，别按给人看的文档写
 
@@ -495,7 +495,7 @@ naming the file and line. Never write "looks good".
 ### 5. 工人标准简报模板
 
 ```
-You are @<name>. You own: <paths>. You must not touch: <paths>.
+You are @`<name>`. You own: `<paths>`. You must not touch: `<paths>`.
 Task: <one sentence>. Done when: <command> passes and <observable result>.
 When finished, post "@verifier [done]" with: files changed, commands run with last 10 lines of output,
 anything you could not verify marked "not measured". If blocked for more than 2 attempts, tag @coordinator.
