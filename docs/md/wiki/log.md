@@ -5680,3 +5680,10 @@ source: "llm-wiki"
 
 - `sources/wuc436-new-word-vs-demand-niche-shift.md` —— Wu 一万刀后反思：基建与出单无直接关系；新词周期短浮躁、老词见效慢，要在两者间找稳定 Niche；思路从「新词=需求」转向「先找需求，词数据只是切入参考」。
 - 处理：日期按 snowflake 反算（2026-12-05）；无短链无配图；related 指向 Wuc 机缘篇、出海 8 课、龙门客栈 88 问答；检查全过、wikilink 0 悬空。
+
+## [2026-12-06] ingest: X 推文 3 条（Agent 24h 监控 / Skill 精简 / UIUX 词汇表）
+
+- `sources/chunxiangai-agent-loop-24h-log-monitoring.md` —— Agent loop 24h 监控日志+崩溃报告，日志改造成 AI 友好格式，夜间值班边界不靠破坏性功能修复。
+- `sources/vikingmute-skills-shrink-as-models-grow.md` —— 模型越强 skill 越要精简，定时清理、学思路而非堆上下文。
+- `sources/jace-spidoodle-uiux-vocabulary-list.md` —— 受土豆姐启发整理的 UI/UX 专业词汇表，10 大类近 70 词。
+- 处理：日期按 snowflake 反算；无短链无配图；检查全过、wikilink 0 悬空。

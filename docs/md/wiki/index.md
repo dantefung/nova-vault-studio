@@ -1203,4 +1203,7 @@ wiki/
 | [soragoto-ripgrep-internals-literal-optimization](/md/wiki/sources/soragoto-ripgrep-internals-literal-optimization) | soragoto：ripgrep 的狠活——字面量优化与 SIMD 预筛选 | X/Twitter |
 | [huaping-25-social-truths](/md/wiki/sources/huaping-25-social-truths) | 花屏：社会的 25 条实际真相 | X/Twitter |
 | [wuc436-new-word-vs-demand-niche-shift](/md/wiki/sources/wuc436-new-word-vs-demand-niche-shift) | Wu：从追新词到先找需求——新词太短、老词太慢之间找稳定 Niche | X/Twitter |
+| [chunxiangai-agent-loop-24h-log-monitoring](/md/wiki/sources/chunxiangai-agent-loop-24h-log-monitoring) | 赵纯想：Agent loop 24 小时监控日志与崩溃报告，自修复热滚动 | X/Twitter |
+| [vikingmute-skills-shrink-as-models-grow](/md/wiki/sources/vikingmute-skills-shrink-as-models-grow) | Viking：模型越强，Skill 越要精简——定期清理、学思路而非堆上下文 | X/Twitter |
+| [jace-spidoodle-uiux-vocabulary-list](/md/wiki/sources/jace-spidoodle-uiux-vocabulary-list) | Jace Spidoodle：UI/UX 专业词汇表——把术语放进提示词 | X/Twitter |
 | [gefei55-comfort-zone-mindset](/md/wiki/sources/gefei55-comfort-zone-mindset) | 哥飞：跳出舒适区做事都会遇到困难，心态决定成败 | X/Twitter |
