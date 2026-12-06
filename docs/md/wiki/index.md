@@ -1192,4 +1192,12 @@ wiki/
 | [chrisslacker-10-ai-money-making-models](/md/wiki/sources/chrisslacker-10-ai-money-making-models) | 科技混子Chris：普通人用 AI 赚钱的 10 种商业模式（图卡） | X/Twitter |
 | [longmen-inn-88-outsea-qa-lower](/md/wiki/sources/longmen-inn-88-outsea-qa-lower) | 龙门客栈 S01E05（下）：「不晚」的 88 个出海实战问答——找词、排名、外链与转化率 | 微信公众号 |
 | [rchen-ambition-wish-programming-10-prompts](/md/wiki/sources/rchen-ambition-wish-programming-10-prompts) | rchen：土豆姐「许愿式编程」的 10 条提示词 | X/Twitter |
+| [guojifanbill-web-outsea-8-lessons-business-thinking](/md/wiki/sources/guojifanbill-web-outsea-8-lessons-business-thinking) | guojifanbill：做了十几个站还是赚不到钱——重新理解 Web 出海的 8 点收获 | X/Twitter |
+| [indie-maker-fox-audit-agent-text-empirical](/md/wiki/sources/indie-maker-fox-audit-agent-text-empirical) | 独立开发者狐狸：审计 Agent-facing 文档的实践反馈 | X/Twitter |
+| [poteto-audit-unstructured-text-prompt](/md/wiki/sources/poteto-audit-unstructured-text-prompt) | 土豆姐：审计并裁剪 Agent-facing 非结构化文本的提示词（原文） | X/Twitter |
+| [chainepic-x-longform-scoring-system-52](/md/wiki/sources/chainepic-x-longform-scoring-system-52) | ChainEpic：X 长文 80% 是垃圾——多维度打分系统，自己只拿 52 分 | X/Twitter |
+| [awefar-ambition-wish-programming-5-prompts](/md/wiki/sources/awefar-ambition-wish-programming-5-prompts) | awefar：土豆姐许愿式编程 5 条提示词实测 | X/Twitter |
+| [9hills-ai-coding-patterns-and-antipatterns](/md/wiki/sources/9hills-ai-coding-patterns-and-antipatterns) | 9hills：新时代 AI Coding 的模式与反模式六条 | X/Twitter |
+| [wquguru-cine-director-skill-viral-video](/md/wiki/sources/wquguru-cine-director-skill-viral-video) | WquGuru：驯服视频 Agent——顶级创意工作者的 SKILL（cine-director） | X/Twitter |
+| [poteto-12-words-original-with-reframe](/md/wiki/sources/poteto-12-words-original-with-reframe) | 土豆姐：学点新词——你只能要你想象得到的东西（12 词原推） | X/Twitter |
 | [gefei55-comfort-zone-mindset](/md/wiki/sources/gefei55-comfort-zone-mindset) | 哥飞：跳出舒适区做事都会遇到困难，心态决定成败 | X/Twitter |

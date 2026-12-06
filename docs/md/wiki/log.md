@@ -5657,3 +5657,15 @@ source: "llm-wiki"
 - `sources/longmen-inn-88-outsea-qa-lower.md` —— 龙门客栈 S01E05 下：「不晚」88 个出海实战问答（找词/排名/外链/转化率），装内核后公众号正文抓取成功；无配图。
 - `sources/rchen-ambition-wish-programming-10-prompts.md` —— rchen 实测土豆姐许愿式编程，总结 10 条野心提示词。
 - 处理：1 条 t.co 还原（指向自身）；10 张配图本地化；日期 snowflake；检查全过、wikilink 0 悬空。
+
+## [2026-12-06] ingest: X 推文 8 条（出海 8 课 / 审计文本实践 / 长文打分 / 许愿编程 / AI Coding 模式 / 视频 Skill）
+
+- `sources/guojifanbill-web-outsea-8-lessons-business-thinking.md` —— 做十几个站仍不赚钱的 8 点复盘：从做网站切换到做生意、找词本质是找需求。
+- `sources/indie-maker-fox-audit-agent-text-empirical.md` —— 审计 agent-facing 文本实践：代码即真相，只留 ADR；1 图。
+- `sources/poteto-audit-unstructured-text-prompt.md` —— 土豆姐审计提示词原文（两条 thread 合并）。
+- `sources/chainepic-x-longform-scoring-system-52.md` —— X 长文多维度打分系统，5 秒评分，自己文章只 52 分；5 图。
+- `sources/awefar-ambition-wish-programming-5-prompts.md` —— 许愿式编程 5 条实测；2 图。
+- `sources/9hills-ai-coding-patterns-and-antipatterns.md` —— AI Coding 六条模式/反模式（线性>嵌套、内聚>拆分、代码>注释等）。
+- `sources/wquguru-cine-director-skill-viral-video.md` —— cine-director 视频 Agent Skill：表演因果 + 参考图试金石，25 套提示词；8 图。
+- `sources/poteto-12-words-original-with-reframe.md` —— 12 词原推 + /reframe 学习提示（AlchainHust 转推同内容并入）。
+- 处理：8 条 t.co 还原；15 张配图本地化；日期 snowflake；检查全过、wikilink 0 悬空。
