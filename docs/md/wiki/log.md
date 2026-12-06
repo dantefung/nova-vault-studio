@@ -5687,3 +5687,15 @@ source: "llm-wiki"
 - `sources/vikingmute-skills-shrink-as-models-grow.md` —— 模型越强 skill 越要精简，定时清理、学思路而非堆上下文。
 - `sources/jace-spidoodle-uiux-vocabulary-list.md` —— 受土豆姐启发整理的 UI/UX 专业词汇表，10 大类近 70 词。
 - 处理：日期按 snowflake 反算；无短链无配图；检查全过、wikilink 0 悬空。
+
+## [2026-12-06] ingest: X 推文 8 条（Gemini 战队 / Cindy 工作流 / UPRC / 剪辑 / Ego-Lite / Orca 教程 / 保命准则）
+
+- `sources/shadouyoua-gemini-neon-8-step-agent-army.md` —— Movez 8 步搭 Gemini 4 Neon Orchestrator 战队；17 图。
+- `sources/zachary-cindy-prompt-shrink-workflow-update.md` —— Cindy 缩减 Prompt，新版取消 Goal 模式。
+- `sources/zachary-cindy-t3code-full-auto-coding-workflow-prompt.md` —— Cindy/T3 Code 三角色全自动编程完整 Prompt；1 图。
+- `sources/chainepic-uprc-personal-ip-guide.md` —— Roland UPRC 个人 IP 理论 + 30 秒自检表；2 图。
+- `sources/linlin-12-opening-12-middle-editing-techniques.md` —— 短视频开头 12 剪法 + 中段 12 剪法。
+- `sources/gengda-egolite-cua-agent-desktop-framework.md` —— Ego-Lite Space + CUA 桌面底层框架 + 3D/视频 Skill；7 短链、2 图。
+- `sources/pluvio-orca-zero-to-one-tutorial.md` —— 万字 Orca 从 0 到 1；31 图。
+- `sources/imwsl90-life-safety-rules.md` —— 卫斯理保命准则 + 幸福者退让原则。
+- 处理：短链还原（14 条）；51 张配图本地化；日期 snowflake；检查全过、wikilink 0 悬空。
