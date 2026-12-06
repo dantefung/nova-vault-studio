@@ -1217,4 +1217,15 @@ wiki/
 | [dawang-19-platform-tutorials-index](/md/wiki/sources/dawang-19-platform-tutorials-index) | 大王：抖音/小红书/抖店/闲鱼 19 篇保姆级教程索引 | X/Twitter |
 | [hitw93-36-good-things-2026](/md/wiki/sources/hitw93-36-good-things-2026) | Tw93：2026 年我买到的 36 件好东西 | X/Twitter |
 | [hitw93-243-engineers-good-things-2025](/md/wiki/sources/hitw93-243-engineers-good-things-2025) | Tw93：243 个工程师最近一年买到的好东西（2025） | X/Twitter |
+| [vikingmute-in-your-own-words-alignment](/md/wiki/sources/vikingmute-in-your-own-words-alignment) | Viking：In Your Own Words——让 Agent 用自己的话复述需求做对齐 | X/Twitter |
+| [daveylan2-pstack-guide-cn](/md/wiki/sources/daveylan2-pstack-guide-cn) | Z.He：pstack Skill 中文说明指引 + 土豆姐新词解释 | X/Twitter |
+| [whitemon-harness-loop-graph-three-layer-architecture](/md/wiki/sources/whitemon-harness-loop-graph-three-layer-architecture) | Whitemon：底座、闭环、流图——决定 Agent 能否干活的三层架构 | X/Twitter |
+| [chunxiangai-neon-server-cost-quarter](/md/wiki/sources/chunxiangai-neon-server-cost-quarter) | 赵纯想：neon 把服务器成本砍到 1/4 | X/Twitter |
+| [rainandust-prompt-writing-examples](/md/wiki/sources/rainandust-prompt-writing-examples) | Rainandust：学弟问提示词怎么写——6 条示例 | X/Twitter |
+| [yanglei-douyin-open-cli-12-plays-tutorial](/md/wiki/sources/yanglei-douyin-open-cli-12-plays-tutorial) | 杨磊：抖音官方 CLI 保姆级教程 + 12 个玩法 | X/Twitter |
+| [dongge-6-rules-work-smart](/md/wiki/sources/dongge-6-rules-work-smart) | 东哥：为什么越努力越穷——6 条少走 10 年弯路 | X/Twitter |
+| [pandatalk8-critical-thinking-guide](/md/wiki/sources/pandatalk8-critical-thinking-guide) | PandaTalk8：如何培养批判性思维 | X/Twitter |
+| [kkkeric-5-ai-employees-seo-automation](/md/wiki/sources/kkkeric-5-ai-employees-seo-automation) | KK：5 个 AI 员工接真实搜索数据接管上千页英文站 SEO | X/Twitter |
+| [tanghulu-story-studio-video-skill-open-source](/md/wiki/sources/tanghulu-story-studio-video-skill-open-source) | 夏木：Story Studio——全自动跑视频号带货的开源 Skill | X/Twitter |
+| [interestxy-drop-guilt-fight-for-self](/md/wiki/sources/interestxy-drop-guilt-fight-for-self) | 段闲云：丢掉愧疚感，培养斗争精神 | X/Twitter |
 | [gefei55-comfort-zone-mindset](/md/wiki/sources/gefei55-comfort-zone-mindset) | 哥飞：跳出舒适区做事都会遇到困难，心态决定成败 | X/Twitter |

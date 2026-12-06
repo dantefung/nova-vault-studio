@@ -5710,3 +5710,18 @@ source: "llm-wiki"
 
 - `sources/hitw93-243-engineers-good-things-2025.md` —— Tw93 收集 243 位工程师回复、整理 130 条好物推荐；与 2026 年 36 件好物篇互为对照；2 张配图。
 - 处理：短链还原（指向可视化比赛推文）；日期按 snowflake 反算（2026-01-24）；检查全过、wikilink 0 悬空。
+
+## [2026-12-06] ingest: X 推文 11 条（对齐规则 / 三层架构 / 抖音 CLI / SEO 自动化 / Story Studio 等）
+
+- `sources/vikingmute-in-your-own-words-alignment.md` —— 土豆姐 In Your Own Words：让 Agent 用自己的话复述需求做对齐。
+- `sources/daveylan2-pstack-guide-cn.md` —— pstack 中文指引 + 新词中文解释；2 短链。
+- `sources/whitemon-harness-loop-graph-three-layer-architecture.md` —— Harness/Loop/Graph 三层架构（环境/证据/流转）与故障归属排查；8 图。
+- `sources/chunxiangai-neon-server-cost-quarter.md` —— neon 把服务器成本砍到 1/4。
+- `sources/rainandust-prompt-writing-examples.md` —— 6 条许愿式提示词示例。
+- `sources/yanglei-douyin-open-cli-12-plays-tutorial.md` —— 抖音官方 CLI 实测教程 + 12 玩法；5 图。
+- `sources/dongge-6-rules-work-smart.md` —— 越努力越穷的 6 条反思。
+- `sources/pandatalk8-critical-thinking-guide.md` —— 批判性思维培养指南；1 图。
+- `sources/kkkeric-5-ai-employees-seo-automation.md` —— 5 个 AI 员工 + 真实数据接管上千页 SEO，5 张 CSV；11 图。
+- `sources/tanghulu-story-studio-video-skill-open-source.md` —— Story Studio 全自动视频号带货开源 Skill；20 图。
+- `sources/interestxy-drop-guilt-fight-for-self.md` —— 丢掉愧疚感、培养斗争精神。
+- 处理：6 短链还原；44 张配图本地化；日期 snowflake；HTML 裸标签已修；检查全过、wikilink 0 悬空。
