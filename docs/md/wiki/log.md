@@ -5730,3 +5730,8 @@ source: "llm-wiki"
 
 - `sources/stefan-pstack-no-prose-safe-worktree.md` —— Stephan：别在大型项目裸跑审计 prompt，用 pstack 新 /no-prose skill 在独立 worktree 跑、确认后提 PR；软链接 skill 的反例；短链还原到 no-prose SKILL.md。
 - 处理：日期按 snowflake 反算（2026-12-06）；无配图；related 指向审计文本三篇与 pstack 概念页；检查全过、wikilink 0 悬空。
+
+## [2026-12-06] ingest: X 短文（出海教学通关小游戏想法）
+
+- `sources/qianshuixia-outsea-learning-game-idea.md` —— 千水：朋友问出海找词/找需求/上站/SEO，想做通关小游戏帮ta，但纠结游戏与学习相悖、远程手把手精力不够。
+- 处理：日期按 snowflake 反算（2026-12-06）；无短链无配图；related 指向龙门客栈 88 问答、做起来比想明白重要；检查全过、wikilink 0 悬空。
