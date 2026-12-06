@@ -5735,3 +5735,9 @@ source: "llm-wiki"
 
 - `sources/qianshuixia-outsea-learning-game-idea.md` —— 千水：朋友问出海找词/找需求/上站/SEO，想做通关小游戏帮ta，但纠结游戏与学习相悖、远程手把手精力不够。
 - 处理：日期按 snowflake 反算（2026-12-06）；无短链无配图；related 指向龙门客栈 88 问答、做起来比想明白重要；检查全过、wikilink 0 悬空。
+
+## [2026-12-06] ingest: X 推文 2 条（Orca bots 编排实践 / SkillBuddy 管理器）
+
+- `sources/oil-oil-orca-bots-neon-orchestration-practice.md` —— 油油：多 Agent bots 按业务分开 + bot 自判开 worker，gemini 4 neon 做编排；没场景别硬换工具；1 短链。
+- `sources/chenfacai-skillbuddy-skill-manager.md` —— SkillBuddy 跨 Agent 管理 Skills/MCP/规则文件，可比对副本差异、排查 AGENTS.md/CLAUDE.md 规则冲突；1 图。
+- 处理：2 短链还原；日期 snowflake；检查全过、wikilink 0 悬空。
