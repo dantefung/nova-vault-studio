@@ -1228,4 +1228,8 @@ wiki/
 | [kkkeric-5-ai-employees-seo-automation](/md/wiki/sources/kkkeric-5-ai-employees-seo-automation) | KK：5 个 AI 员工接真实搜索数据接管上千页英文站 SEO | X/Twitter |
 | [tanghulu-story-studio-video-skill-open-source](/md/wiki/sources/tanghulu-story-studio-video-skill-open-source) | 夏木：Story Studio——全自动跑视频号带货的开源 Skill | X/Twitter |
 | [interestxy-drop-guilt-fight-for-self](/md/wiki/sources/interestxy-drop-guilt-fight-for-self) | 段闲云：丢掉愧疚感，培养斗争精神 | X/Twitter |
+| [stefan-pstack-no-prose-safe-worktree](/md/wiki/sources/stefan-pstack-no-prose-safe-worktree) | Stephan：pstack /no-prose 的安全用法——独立 worktree 分支 | X/Twitter |
+| [qianshuixia-outsea-learning-game-idea](/md/wiki/sources/qianshuixia-outsea-learning-game-idea) | 千水：把出海教学做成通关小游戏的想法 | X/Twitter |
+| [oil-oil-orca-bots-neon-orchestration-practice](/md/wiki/sources/oil-oil-orca-bots-neon-orchestration-practice) | 油油：用 Orca bots + Gemini Neon 做 Agent 编排与话题管理 | X/Twitter |
+| [chenfacai-skillbuddy-skill-manager](/md/wiki/sources/chenfacai-skillbuddy-skill-manager) | 陈发财：SkillBuddy——跨 Agent 统一管理 Skills / MCP / 规则文件 | X/Twitter |
 | [gefei55-comfort-zone-mindset](/md/wiki/sources/gefei55-comfort-zone-mindset) | 哥飞：跳出舒适区做事都会遇到困难，心态决定成败 | X/Twitter |

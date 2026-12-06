@@ -5725,3 +5725,19 @@ source: "llm-wiki"
 - `sources/tanghulu-story-studio-video-skill-open-source.md` —— Story Studio 全自动视频号带货开源 Skill；20 图。
 - `sources/interestxy-drop-guilt-fight-for-self.md` —— 丢掉愧疚感、培养斗争精神。
 - 处理：6 短链还原；44 张配图本地化；日期 snowflake；HTML 裸标签已修；检查全过、wikilink 0 悬空。
+
+## [2026-12-06] ingest: X 短文（pstack /no-prose 的安全用法）
+
+- `sources/stefan-pstack-no-prose-safe-worktree.md` —— Stephan：别在大型项目裸跑审计 prompt，用 pstack 新 /no-prose skill 在独立 worktree 跑、确认后提 PR；软链接 skill 的反例；短链还原到 no-prose SKILL.md。
+- 处理：日期按 snowflake 反算（2026-12-06）；无配图；related 指向审计文本三篇与 pstack 概念页；检查全过、wikilink 0 悬空。
+
+## [2026-12-06] ingest: X 短文（出海教学通关小游戏想法）
+
+- `sources/qianshuixia-outsea-learning-game-idea.md` —— 千水：朋友问出海找词/找需求/上站/SEO，想做通关小游戏帮ta，但纠结游戏与学习相悖、远程手把手精力不够。
+- 处理：日期按 snowflake 反算（2026-12-06）；无短链无配图；related 指向龙门客栈 88 问答、做起来比想明白重要；检查全过、wikilink 0 悬空。
+
+## [2026-12-06] ingest: X 推文 2 条（Orca bots 编排实践 / SkillBuddy 管理器）
+
+- `sources/oil-oil-orca-bots-neon-orchestration-practice.md` —— 油油：多 Agent bots 按业务分开 + bot 自判开 worker，gemini 4 neon 做编排；没场景别硬换工具；1 短链。
+- `sources/chenfacai-skillbuddy-skill-manager.md` —— SkillBuddy 跨 Agent 管理 Skills/MCP/规则文件，可比对副本差异、排查 AGENTS.md/CLAUDE.md 规则冲突；1 图。
+- 处理：2 短链还原；日期 snowflake；检查全过、wikilink 0 悬空。
