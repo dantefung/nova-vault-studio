@@ -5669,3 +5669,9 @@ source: "llm-wiki"
 - `sources/wquguru-cine-director-skill-viral-video.md` —— cine-director 视频 Agent Skill：表演因果 + 参考图试金石，25 套提示词；8 图。
 - `sources/poteto-12-words-original-with-reframe.md` —— 12 词原推 + /reframe 学习提示（AlchainHust 转推同内容并入）。
 - 处理：8 条 t.co 还原；15 张配图本地化；日期 snowflake；检查全过、wikilink 0 悬空。
+
+## [2026-12-06] ingest: X 推文 2 条（ripgrep 内部优化 / 社会 25 真相）
+
+- `sources/soragoto-ripgrep-internals-literal-optimization.md` —— rg 字面量优化：字节频率表挑罕见字节 + SIMD 预筛选（性能劣化时自动关闭）+ 字面量先行再跑正则；2 条短链还原（BurntSushi 资料）。
+- `sources/huaping-25-social-truths.md` —— 25 条社会与人性观察清单。
+- 处理：日期按 snowflake 反算；无配图；检查全过、wikilink 0 悬空。
