@@ -1275,4 +1275,5 @@ wiki/
 | [dtdt666-wealth-through-crisis-cycles](/md/wiki/sources/dtdt666-wealth-through-crisis-cycles) | DtDt666：普通人如何靠周期性危机加杠杆抄底拥有千万资产 | X/Twitter |
 | [stanley-first-million-means](/md/wiki/sources/stanley-first-million-means) | Stanley：攒够第一个 100 万意味着什么 | X/Twitter |
 | [luoan-poor-generous-rich-stingy](/md/wiki/sources/luoan-poor-generous-rich-stingy) | Luoan：穷人小心翼翼地大方，富人大大方方地小气 | X/Twitter |
+| [xiping-cmb-mastercard-ai-subscription-guide](/md/wiki/sources/xiping-cmb-mastercard-ai-subscription-guide) | 希平：招行万事达借记卡订阅海外 AI 会员终极方案 | X/Twitter |
 | [gefei55-comfort-zone-mindset](/md/wiki/sources/gefei55-comfort-zone-mindset) | 哥飞：跳出舒适区做事都会遇到困难，心态决定成败 | X/Twitter |
