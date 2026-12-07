@@ -5772,3 +5772,8 @@ source: "llm-wiki"
   3. `sources/poteto-complete-guide-pstack-pt1-verification.md`（Lauren 亲述 Pt.1：验证技能是关键基础设施、Build the Lever 小 CLI、feature map、技术栈影响代理生产力；英文原文 6 图）
   4. `sources/chencheng-sorrycc-pstack-deep-analysis.md`（陈成 10-22 分析，10-28 补 ub-mode：基于提交 e44668c / 19 条推文 / 两篇长文 / 38 分钟演讲；+ 精读摘要）
 - 内容摘要：四篇正好构成 pstack 的完整证据链——① **一手作者原文**：Lauren 的 Pt.1 讲验证技能怎么做（CLI + feature map，100–1000x 产能主张）；② **一手原则体系**：奇惠拆解 24 条纠偏词表与 /correct 四级阶梯（架构 > lint/CI > 行为测试 > 文档）；③ **独立深度分析**：陈成把 pstack 收敛为「验证→流程→规模」三层顺序，并点出 Claude Code 落地的四个陷阱（多模型评审退化、cloud agent 变 worktree、技能靠读文件、外循环缺失），用唯一第三方样本（简单任务贵 1.4 倍）给产能数字降温，还对照了 Uncle Bob 的 ub-mode 精简版；④ **工程化落地**：Zachary 的 Cindy v3 把这套思路做成可复用的多 Worktree 并行工作流（Lead 只调度、门禁 verify、错误自进化）。索引与日志已更新；sources 计数按磁盘实际写 1278；5 篇 hooks 全过、wikilink 0 悬空。
+
+## [2026-12-07] ingest: 公众号（压榨 Cloudflare 免费版能力，网站加速 10 倍）
+
+- `sources/cf-free-accel-10x.md` —— Ben/AI工具进化论：几十个站 Cloudflare 缓存与免费开关全开，首页 476ms→76ms；缓存两怕（登录页缓存给别人、自动跳语言）；开满免费开关+防扫描 WAF；新站 30 分钟定时自动配置；一个 AI 干活另一个 AI 验收；附可复制提示词。
+- 处理：Playwright 内核已装、公众号正文抓取成功；4 张微信 CDN 图（.png 后缀实为 JPEG）转真 .jpg 后本地化；日期 2026-12-07；检查全过、wikilink 0 悬空。
