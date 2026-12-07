@@ -5753,3 +5753,8 @@ source: "llm-wiki"
 - **思维/成长**：批判性思维、看透规则、攒 100 万意义、职业建议、AI 时代创造者、穷人富人大方小气。
 - **视频**：爆款视频逆向拆解全链路、AI 带货视频教程。
 - 处理：约 40 条短链还原（含登录墙 X Article）；大量配图本地化；日期 snowflake；replace_lines 修复重建时的短链回潮；检查全过、wikilink 0 悬空。
+
+## [2026-12-07] ingest: X 实操（招行万事达订阅海外 AI 会员）
+
+- `sources/xiping-cmb-mastercard-ai-subscription-guide.md` —— 希平 7 步：开通跨境支付通、别直付 AI 会员（触发风控）、走谷歌/苹果/PayPal 中转、谷歌地址与卡地址一致、iOS 内购/礼品卡方案；附万事达 IC 借记卡开户流程；6 短链还原；1 图。
+- 处理：日期按 snowflake 反算（2026-12-05）；检查全过、wikilink 0 悬空。
