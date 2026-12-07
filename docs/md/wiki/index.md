@@ -1281,4 +1281,5 @@ wiki/
 | [qihui-pstack-24-principles-correct](/md/wiki/sources/qihui-pstack-24-principles-correct) | 奇惠：pstack 的 24 条原则与 /correct——把一次纠偏变成永久防线 | X/Twitter |
 | [poteto-complete-guide-pstack-pt1-verification](/md/wiki/sources/poteto-complete-guide-pstack-pt1-verification) | Lauren Tan：The Complete Guide to pstack Pt.1——Verification is all you need | X/Twitter |
 | [chencheng-sorrycc-pstack-deep-analysis](/md/wiki/sources/chencheng-sorrycc-pstack-deep-analysis) | 陈成（sorrycc）：pstack 仓库与 Lauren 推文深度分析——三层顺序与 Claude Code 落地陷阱 | 博客 |
+| [cf-free-accel-10x](/md/wiki/sources/cf-free-accel-10x) | 压榨 Cloudflare 免费版能力，网站加速 10 倍（附提示词） | 微信公众号 |
 | [chencheng-sorrycc-pstack-deep-analysis（精读摘要）](/md/wiki/summaries/chencheng-sorrycc-pstack-deep-analysis) | pstack 三层顺序与 Claude Code 落地陷阱精读——验证 CLI、四级修复阶梯与 ub-mode | 博客提炼 |
