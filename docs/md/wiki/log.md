@@ -5777,3 +5777,13 @@ source: "llm-wiki"
 
 - `sources/cf-free-accel-10x.md` —— Ben/AI工具进化论：几十个站 Cloudflare 缓存与免费开关全开，首页 476ms→76ms；缓存两怕（登录页缓存给别人、自动跳语言）；开满免费开关+防扫描 WAF；新站 30 分钟定时自动配置；一个 AI 干活另一个 AI 验收；附可复制提示词。
 - 处理：Playwright 内核已装、公众号正文抓取成功；4 张微信 CDN 图（.png 后缀实为 JPEG）转真 .jpg 后本地化；日期 2026-12-07；检查全过、wikilink 0 悬空。
+
+## [2026-12-07] create: 一图看懂 Super-agent 执行原理（独立图解文档）
+
+- 产出：`concepts/superagent-execution-flow.md`（非采集，原创整理）
+- 素材来源：知识库已有 8 篇 Super-agent 架构资料 + 网上搜索的官方论文《Exploring Super-agent Design: Toward More Autonomous Agent Systems》全文英译（offloop.org）+ `dsh-superagent-prototype` 仓库 README 与 000–008 文档
+- 核心产物：一张 mermaid 主流程图，串起完整执行链路——①外部事件源 → ②两级过滤（代码 Fast Path / LLM 语义 Slow Path）→ ③Router 常驻层（全局记忆·派工·无 Bash·合批）→ ④Thread 订阅判定（已订阅直投 / 未订阅新建 Worker+签 Mandate）→ ⑤Worker 隔离执行 → ⑥异步 ReAct Loop（start() 立即回、5 秒转后台）→ ⑦Inline/Spill + Chain of Recall 上下文组织 → ⑧Stored Work / Outbox / Mandate / 推测执行 → ⑨汇报 Router → ⑩按渠道回话；旁路标注 Watchdog 外部控制回路与算存分离
+- 配套内容：餐馆类比大白话解读、五模块对照表、5 个易混机制、事实核查边界（研究原型非正式产品 / 论文≠原型 / Watchdog 未落地 / 异步默认未开 / 实验为合成数据）
+- 校验：4 个 hooks 全过；8 条 wikilink 全部有效；mermaid 子图/括号结构平衡
+- 索引：`wiki/index.md` 加 1 行
+- 备注：本分支（main）VitePress 依赖不全（`cross-env` 未安装），Astro 目录无 package.json，无法跑完整构建；mermaid 为客户端渲染，图语法已用结构校验确认
