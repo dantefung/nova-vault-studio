@@ -384,6 +384,7 @@ wiki/
 | [dsh-complete-guide-summary](/md/wiki/summaries/dsh-complete-guide) | DSH 完全指南精读：浏览器应用、MCP 配置、Trajectory 暴露、profile 抽象 vs 闭源 CLI 的工程差异 | Wiki 摘要 |
 | [dsh-browser-first-configurable-harness](/md/wiki/concepts/dsh-browser-first-configurable-harness) | 浏览器优先的完全可配置 Harness：DSH 与 Claude Code/Codex 的四项核心工程差异 | Wiki 推导 |
 | [dsh-superagent-active-agent-architecture](/md/wiki/concepts/dsh-superagent-active-agent-architecture) | 主动型 Coding Agent 架构设计：DSH Super-agent 五大工程常识与后厨美学模型 | 公众号 |
+| [superagent-execution-flow](/md/wiki/concepts/superagent-execution-flow) | 一图看懂 Super-agent 执行原理：从一条消息到一个 PR 的完整链路（主图 + 大白话拆解） | 综合整理 |
 | [fanbing-dsh-superagent-engineering-common-sense](/md/wiki/summaries/fanbing-dsh-superagent-engineering-common-sense) | 增长黑客范冰：解读 dsh-superagent 精读摘要——主动型 Agent 五大工程常识与后厨美学 | 公众号 |
 | [shao-meng-google-5day-ai-agents-course](/md/wiki/sources/shao-meng-google-5day-ai-agents-course) | Google 官方「5 天 AI Agents 课程」深度解读：从 Vibe Coding 到生产级 Agent 范式 | X/Twitter |
 | [yihui-loop-engineering-explained](/md/wiki/sources/yihui-loop-engineering-explained) | yihui：Loop Engineering 到底是什么？从人肉循环到自主工程闭环 | X/Twitter |
