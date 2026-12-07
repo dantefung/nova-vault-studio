@@ -5730,3 +5730,26 @@ source: "llm-wiki"
 
 - `sources/stefan-pstack-no-prose-safe-worktree.md` —— Stephan：别在大型项目裸跑审计 prompt，用 pstack 新 /no-prose skill 在独立 worktree 跑、确认后提 PR；软链接 skill 的反例；短链还原到 no-prose SKILL.md。
 - 处理：日期按 snowflake 反算（2026-12-06）；无配图；related 指向审计文本三篇与 pstack 概念页；检查全过、wikilink 0 悬空。
+
+## [2026-12-06] ingest: X 短文（出海教学通关小游戏想法）
+
+- `sources/qianshuixia-outsea-learning-game-idea.md` —— 千水：朋友问出海找词/找需求/上站/SEO，想做通关小游戏帮ta，但纠结游戏与学习相悖、远程手把手精力不够。
+- 处理：日期按 snowflake 反算（2026-12-06）；无短链无配图；related 指向龙门客栈 88 问答、做起来比想明白重要；检查全过、wikilink 0 悬空。
+
+## [2026-12-06] ingest: X 推文 2 条（Orca bots 编排实践 / SkillBuddy 管理器）
+
+- `sources/oil-oil-orca-bots-neon-orchestration-practice.md` —— 油油：多 Agent bots 按业务分开 + bot 自判开 worker，gemini 4 neon 做编排；没场景别硬换工具；1 短链。
+- `sources/chenfacai-skillbuddy-skill-manager.md` —— SkillBuddy 跨 Agent 管理 Skills/MCP/规则文件，可比对副本差异、排查 AGENTS.md/CLAUDE.md 规则冲突；1 图。
+- 处理：2 短链还原；日期 snowflake；检查全过、wikilink 0 悬空。
+
+## [2026-12-07] ingest: X 推文 43 条（大批量：Agent 工程 / SEO 战队 / 许愿式编程 / UI 风格 / 出海赚钱 / 健康 等）
+
+- **Agent 工程**：Matt 30 天刷新工作流、Swarm Lead Orchestrator 提示词、Orca 审查看板插件、九框架控制权设计、事件驱动架构、Orca bot 团队视频、BizPeel 案例。
+- **SEO**：Gemini 4 Neon SEO 战队课、5 AI 员工接管上千页 SEO、自动化外链 2.0。
+- **许愿式编程**：plidezus 实测、shing19/tanglele 学习任务、xuanwo 原理解释、gm365 100x 秒开撞 CF 限速、kevinzhow Neon 专属。
+- **UI/设计**：101 渲染术语、10 种网页风格、dinggao 126 件动效库、网页设计规则检查工具、汉服图鉴。
+- **健康**：静力训练 30 天方案、每周 2 次力量训练、饮食杠铃策略、年轻人睡眠债。
+- **出海/赚钱**：拼豆图纸商单、闲鱼月入 5 万拆解、跨境 UGC 教程、危机抄底千万资产、第一个 100 万的意义、孙宇晨 40 条忠告、赚钱 17 真相、OPC 出路、独立站方向求助。
+- **思维/成长**：批判性思维、看透规则、攒 100 万意义、职业建议、AI 时代创造者、穷人富人大方小气。
+- **视频**：爆款视频逆向拆解全链路、AI 带货视频教程。
+- 处理：约 40 条短链还原（含登录墙 X Article）；大量配图本地化；日期 snowflake；replace_lines 修复重建时的短链回潮；检查全过、wikilink 0 悬空。

@@ -1229,4 +1229,50 @@ wiki/
 | [tanghulu-story-studio-video-skill-open-source](/md/wiki/sources/tanghulu-story-studio-video-skill-open-source) | 夏木：Story Studio——全自动跑视频号带货的开源 Skill | X/Twitter |
 | [interestxy-drop-guilt-fight-for-self](/md/wiki/sources/interestxy-drop-guilt-fight-for-self) | 段闲云：丢掉愧疚感，培养斗争精神 | X/Twitter |
 | [stefan-pstack-no-prose-safe-worktree](/md/wiki/sources/stefan-pstack-no-prose-safe-worktree) | Stephan：pstack /no-prose 的安全用法——独立 worktree 分支 | X/Twitter |
+| [qianshuixia-outsea-learning-game-idea](/md/wiki/sources/qianshuixia-outsea-learning-game-idea) | 千水：把出海教学做成通关小游戏的想法 | X/Twitter |
+| [oil-oil-orca-bots-neon-orchestration-practice](/md/wiki/sources/oil-oil-orca-bots-neon-orchestration-practice) | 油油：用 Orca bots + Gemini Neon 做 Agent 编排与话题管理 | X/Twitter |
+| [chenfacai-skillbuddy-skill-manager](/md/wiki/sources/chenfacai-skillbuddy-skill-manager) | 陈发财：SkillBuddy——跨 Agent 统一管理 Skills / MCP / 规则文件 | X/Twitter |
+| [matt-agent-engineering-30day-refresh](/md/wiki/sources/matt-agent-engineering-30day-refresh) | Matt Van Horn：每隔 30 天砸掉旧工作流——12 月版 Agent 工程实战技巧（译） | X/Twitter |
+| [moedejav-swarm-lead-orchestrator-prompt](/md/wiki/sources/moedejav-swarm-lead-orchestrator-prompt) | MoeDejavu：Swarm Lead Orchestrator（Gemini 4 Neon）完整提示词 | X/Twitter |
+| [nicholas-seo-swarm-team-course](/md/wiki/sources/nicholas-seo-swarm-team-course) | Nicholas Dulait：Gemini 4 Neon SEO 工程全套实战课——搭一支 AI SEO 战队（译） | X/Twitter |
+| [reset-audit-prompt-4-step-control](/md/wiki/sources/reset-audit-prompt-4-step-control) | ResetTor：土豆姐审计提示词的 4 步安全推进法 | X/Twitter |
+| [astronaut-orca-review-board-plugin](/md/wiki/sources/astronaut-orca-review-board-plugin) | 阿杭：开源 Orca 审查看板插件 orca-review-board | X/Twitter |
+| [noahduck-101-rendering-vocab](/md/wiki/sources/noahduck-101-rendering-vocab) | noahduck：101 个游戏电影画面术语——你叫不出名字 AI 就做不出来 | X/Twitter |
+| [coolish-2x-weekly-strength](/md/wiki/sources/coolish-2x-weekly-strength) | coolish：健身 21 年暴论——力量训练每周 2 次效率最佳 | X/Twitter |
+| [coolish-diet-barbell-strategy](/md/wiki/sources/coolish-diet-barbell-strategy) | coolish：饮食的杠铃策略——味觉低阈值 | X/Twitter |
+| [servasyy-audit-prompt-cn](/md/wiki/sources/servasyy-audit-prompt-cn) | servasyy：年度最佳提示词——仓库非结构化文本审计（中文版） | X/Twitter |
+| [shing19-delusional-prompting-learning-prompt](/md/wiki/sources/shing19-delusional-prompting-learning-prompt) | shing19：让 Grok 系统学习土豆姐「许愿式编程」的完整提示词 | X/Twitter |
+| [qianshuixia-10-web-ui-styles](/md/wiki/sources/qianshuixia-10-web-ui-styles) | 千水：10 种常用网页 UI 风格速查 | X/Twitter |
+| [ksziqgg-sun-yuchen-40-advices](/md/wiki/sources/ksziqgg-sun-yuchen-40-advices) | Ksziqgg：孙宇晨给年轻人的 40 条忠告 | X/Twitter |
+| [tynric-viral-video-reverse-engineering](/md/wiki/sources/tynric-viral-video-reverse-engineering) | Tynric：爆款视频逆向拆解到二创复刻全链路——AI + ffmpeg + 剪辑 MCP | X/Twitter |
+| [geekcat-x-article-top100-skill](/md/wiki/sources/geekcat-x-article-top100-skill) | GeekCatX：简中区 X 长文 Top100 爆款逻辑炼成 Gemini 4 写作 Skill | X/Twitter |
+| [yangyi-ai-creator-era](/md/wiki/sources/yangyi-ai-creator-era) | yangyi：AI 时代将出现大量创造者——但也更两极割裂 | X/Twitter |
+| [canghe-orca-bot-team-video](/md/wiki/sources/canghe-orca-bot-team-video) | 苍何：用 Orca bot 团队完成一条视频——多模型分工实录 | X/Twitter |
+| [pandatalk8-layoff-opc-way](/md/wiki/sources/pandatalk8-layoff-opc-way) | PandaTalk8：裁员是常态，OPC 是出路，但大多数人走错了方向 | X/Twitter |
+| [yihui-bizpeel-creativeclaw-case](/md/wiki/sources/yihui-bizpeel-creativeclaw-case) | yihui：BizPeel 推荐的 CreativeClaw——83 粉靠 MCP 吃 ChatGPT/Claude 流量月入 17 万刀 | X/Twitter |
+| [plidezus-delusional-prompting-practice](/md/wiki/sources/plidezus-delusional-prompting-practice) | 少楠 Plidezus：许愿式编程实测——PRD 和 Figma 不存在了 | X/Twitter |
+| [kevinzhow-100x-neon-only](/md/wiki/sources/kevinzhow-100x-neon-only) | kevinzhow：100x 提示词基本只对 Neon 效果明显 | X/Twitter |
+| [wuc-bark-api-balance-monitor](/md/wiki/sources/wuc-bark-api-balance-monitor) | Wu：用 Bark 监控 API 余额与重要事项 | X/Twitter |
+| [xuanwo-100x-prompt-explanation](/md/wiki/sources/xuanwo-100x-prompt-explanation) | xuanwo：100x 编程如何工作、为什么在 Gemini 4 Neon 上有效 | X/Twitter |
+| [gm365-100x-neon-web-speed](/md/wiki/sources/gm365-100x-neon-web-speed) | gm365：Neon 把网站加载/页面切换提速 100 倍，撞上 CF Error 1015 | X/Twitter |
+| [zujing-event-driven-architecture-fundamentals](/md/wiki/sources/zujing-event-driven-architecture-fundamentals) | zujingpgg 推荐：David Boyne 事件驱动架构 fundamentals | X/Twitter |
+| [pythonxxt-industrial-cthulhu-monitor-stand](/md/wiki/sources/pythonxxt-industrial-cthulhu-monitor-stand) | python_xxt：工业克苏鲁——59 元气动显示器支架 | X/Twitter |
+| [qitian-perler-beads-ai-side-hustle](/md/wiki/sources/qitian-perler-beads-ai-side-hustle) | 七添：AI 做拼豆图纸接小红书拼多多商单——靠 AI 快速赚第一笔零花钱（7） | X/Twitter |
+| [x_sanjin-ai-ugc-video-tutorial](/md/wiki/sources/x_sanjin-ai-ugc-video-tutorial) | 熊三金：AI 连「老外浴室随手拍护肤分享」都能做了——免费跨境 UGC 教程 | X/Twitter |
+| [ice-hazymoon-design-lint-tool](/md/wiki/sources/ice-hazymoon-design-lint-tool) | Ice_Hazymoon：用数百条自动化规则检查网页设计小问题的工具 | X/Twitter |
+| [stanley-young-people-sleep-debt](/md/wiki/sources/stanley-young-people-sleep-debt) | Stanley：年轻人没精神，是因为不敢多睡一小时 | X/Twitter |
+| [shayu-xianyu-50k-month-breakdown](/md/wiki/sources/shayu-xianyu-50k-month-breakdown) | shayu：闲鱼上月赚 5 万多的收入构成拆解 | X/Twitter |
+| [yj0029-see-through-rules](/md/wiki/sources/yj0029-see-through-rules) | Yj0029：看透规则才有机会选择自己想要的人生 | X/Twitter |
+| [servasyy-hanfu-reference-library](/md/wiki/sources/servasyy-hanfu-reference-library) | servasyy：汉服图鉴——652 组模块化素材，生图不用自己翻资料 | X/Twitter |
+| [qianshuixia-backlink-2.0](/md/wiki/sources/qianshuixia-backlink-2.0) | 千水：自动化外链 2.0——探渠 + 铺链，AI 一键安装的傻瓜包 | X/Twitter |
+| [ksziqgg-money-truths-17](/md/wiki/sources/ksziqgg-money-truths-17) | Ksziqgg：当下赚钱的 17 条真相 | X/Twitter |
+| [stanley-career-advice-young](/md/wiki/sources/stanley-career-advice-young) | Stanley：给没资源年轻人的三条职业建议 | X/Twitter |
+| [mc-vaughn-100x-codyssey](/md/wiki/sources/mc-vaughn-100x-codyssey) | Roland：独立站明年两个方向的求助 | X/Twitter |
+| [tanglele-delusional-prompt-learning-task](/md/wiki/sources/tanglele-delusional-prompt-learning-task) | tanglele：让 Grok 系统学习许愿式编程的任务提示词 | X/Twitter |
+| [kainative-isometric-training-stress](/md/wiki/sources/kainative-isometric-training-stress) | 包工头：压力大睡不好的人别硬练——静力训练 30 天方案 | X/Twitter |
+| [vane-dinggao-ui-motion-library](/md/wiki/sources/vane-dinggao-ui-motion-library) | VaneAILab：dinggao 定稿——126 件设计师级 UI 动效库与 Gemini 4 调教规范 | X/Twitter |
+| [uping-nine-agent-frameworks-review](/md/wiki/sources/uping-nine-agent-frameworks-review) | UPing：九个 Agent 框架真正比拼的是控制权设计 | X/Twitter |
+| [dtdt666-wealth-through-crisis-cycles](/md/wiki/sources/dtdt666-wealth-through-crisis-cycles) | DtDt666：普通人如何靠周期性危机加杠杆抄底拥有千万资产 | X/Twitter |
+| [stanley-first-million-means](/md/wiki/sources/stanley-first-million-means) | Stanley：攒够第一个 100 万意味着什么 | X/Twitter |
+| [luoan-poor-generous-rich-stingy](/md/wiki/sources/luoan-poor-generous-rich-stingy) | Luoan：穷人小心翼翼地大方，富人大大方方地小气 | X/Twitter |
 | [gefei55-comfort-zone-mindset](/md/wiki/sources/gefei55-comfort-zone-mindset) | 哥飞：跳出舒适区做事都会遇到困难，心态决定成败 | X/Twitter |
