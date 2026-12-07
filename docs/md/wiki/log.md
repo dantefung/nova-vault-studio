@@ -5758,3 +5758,17 @@ source: "llm-wiki"
 
 - `sources/xiping-cmb-mastercard-ai-subscription-guide.md` —— 希平 7 步：开通跨境支付通、别直付 AI 会员（触发风控）、走谷歌/苹果/PayPal 中转、谷歌地址与卡地址一致、iOS 内购/礼品卡方案；附万事达 IC 借记卡开户流程；6 短链还原；1 图。
 - 处理：日期按 snowflake 反算（2026-12-05）；检查全过、wikilink 0 悬空。
+
+## [2026-12-07] ingest: 4 篇（Cindy 全自动工作流 v3 / pstack 24 原则与 correct / pstack Pt.1 验证指南 / sorrycc pstack 深度分析）
+
+- 抓取与归档：X 推文走 `scripts/x-pipeline.py`（fetch → images → build → normalize → check），网页研究报告按原文 Markdown 归档
+- 查重：3 条 X 推文 + 1 篇博客均未在库中出现，全部新增
+- 配图本地化并转 WebP：`images/zachary-cindy-full-auto-workflow-v3/`（1）、`images/qihui-pstack-24-principles-correct/`（1）、`images/poteto-complete-guide-pstack-pt1-verification/`（6）；sorrycc 报告含 8 张 mermaid 图、无外部图片
+- 提炼知识页：`summaries/chencheng-sorrycc-pstack-deep-analysis.md`（8 张 mermaid 图 + 三层顺序 / 验证技能 / Claude Code 四陷阱 / 四级修复阶梯 / ub-mode）
+- 双向链接：Zachary / 奇惠 / Lauren Pt.1 三篇 source 均加了指向 sorrycc 深度分析的 wikilink
+- 归档列表：
+  1. `sources/zachary-cindy-full-auto-workflow-v3.md`（Zachary 12-6 更新：Lead 只调度不写码、5 个 Worktree 并行、AGENTS.md 门禁 verify + 12 条规则 + 自进化、必须关 Goal 模式；附完整主控 Prompt）
+  2. `sources/qihui-pstack-24-principles-correct.md`（奇惠：24 条原则分五组、引用原则必须说明改变了哪个决策、5 条体感最强原则、/correct 四级修复阶梯）
+  3. `sources/poteto-complete-guide-pstack-pt1-verification.md`（Lauren 亲述 Pt.1：验证技能是关键基础设施、Build the Lever 小 CLI、feature map、技术栈影响代理生产力；英文原文 6 图）
+  4. `sources/chencheng-sorrycc-pstack-deep-analysis.md`（陈成 10-22 分析，10-28 补 ub-mode：基于提交 e44668c / 19 条推文 / 两篇长文 / 38 分钟演讲；+ 精读摘要）
+- 内容摘要：四篇正好构成 pstack 的完整证据链——① **一手作者原文**：Lauren 的 Pt.1 讲验证技能怎么做（CLI + feature map，100–1000x 产能主张）；② **一手原则体系**：奇惠拆解 24 条纠偏词表与 /correct 四级阶梯（架构 > lint/CI > 行为测试 > 文档）；③ **独立深度分析**：陈成把 pstack 收敛为「验证→流程→规模」三层顺序，并点出 Claude Code 落地的四个陷阱（多模型评审退化、cloud agent 变 worktree、技能靠读文件、外循环缺失），用唯一第三方样本（简单任务贵 1.4 倍）给产能数字降温，还对照了 Uncle Bob 的 ub-mode 精简版；④ **工程化落地**：Zachary 的 Cindy v3 把这套思路做成可复用的多 Worktree 并行工作流（Lead 只调度、门禁 verify、错误自进化）。索引与日志已更新；sources 计数按磁盘实际写 1278；5 篇 hooks 全过、wikilink 0 悬空。
