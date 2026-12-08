@@ -5879,3 +5879,8 @@ source: "llm-wiki"
 - 资源补充：`guide/ai/ai-programming-resources.md` 新增 `llm-wiki-skill`（Karpathy LLM Wiki 方法论，2.6k stars）。
 - 去重：跳过 `lilililiMozi/status/2130003666291859598`（与已入库 `mozi-mygo-pstack-neon-100x-stack` 内容重复）。
 - 处理：X 走 x-pipeline（snowflake 日期 2026-12-07~08，2 短链还原）；微信两步抓取+图片本地化；检查通过。
+
+## [2026-12-09] ingest: X 1 条（pstack 5 个常用 Skill）
+
+- `sources/daveylan2-pstack-5-most-used-skills.md` —— Davey Lan：pstack 新手优先试 5 个 skill（/poteto-help、/how、/why、/blast-radius、/unslop），附中文教程链接。
+- 处理：snowflake 日期 2026-12-08；1 短链还原；check 通过。
