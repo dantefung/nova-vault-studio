@@ -1303,4 +1303,6 @@ wiki/
 | [antiai-deepseek-harness-series](/md/wiki/sources/antiai-deepseek-harness-series) | antiAIvo：《DeepSeek Harness 设计与实现》15 篇系列整理 | X/Twitter |
 | [wuc-idle-gpt-web-testing](/md/wiki/sources/wuc-idle-gpt-web-testing) | Wuc：闲置 GPT 最佳用法——接进 openbot 做网站交互逻辑测试 | X/Twitter |
 | [ai-jacksaku-orca-10-tips](/md/wiki/sources/ai-jacksaku-orca-10-tips) | 阿川：通宵玩 Orca 的经验（附 10+ 技巧） | X/Twitter |
+| [cellinlab-orca-cross-device-source-teardown](/md/wiki/sources/cellinlab-orca-cross-device-source-teardown) | cellinlab：拆解 Orca 源码——多台电脑上的 Bot 如何在无云端大脑下协作 | X/Twitter |
+| [yangyi-ai-gtm-growth-engineer](/md/wiki/sources/yangyi-ai-gtm-growth-engineer) | 杨毅：AI GTM 增长工程师正吃香——一人多客户、经验复用 | X/Twitter |
 | [chencheng-sorrycc-pstack-deep-analysis（精读摘要）](/md/wiki/summaries/chencheng-sorrycc-pstack-deep-analysis) | pstack 三层顺序与 Claude Code 落地陷阱精读——验证 CLI、四级修复阶梯与 ub-mode | 博客提炼 |
