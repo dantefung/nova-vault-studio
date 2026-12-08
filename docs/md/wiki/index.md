@@ -1310,4 +1310,6 @@ wiki/
 | [poteto-software-factory-dead-7-layers](/md/wiki/sources/poteto-software-factory-dead-7-layers) | 土豆姐 poteto：「software factory」是个该死的空词——把 Agent 判断推入确定性的 7 层清单 | X/Twitter |
 | [servasyy-orca-dynamic-dashboard-central-server](/md/wiki/sources/servasyy-orca-dynamic-dashboard-central-server) | servasyy：给 Orca 做动态看板 + 中央服务器+3 台 Mac 配对方案 | X/Twitter |
 | [wquguru-orca-linux-t3-windows-mira-mac](/md/wiki/sources/wquguru-orca-linux-t3-windows-mira-mac) | wquguru：Orca 像 Linux、T3 Code 像 Windows、Mira 像 macOS | X/Twitter |
+| [khazix-100x-prompt-principle](/md/wiki/sources/khazix-100x-prompt-principle) | 卡兹克：一句话把一切优化 100 倍的 Prompt 为什么有效 | X/Twitter |
+| [yangyi-diagram-design-skill-54-types](/md/wiki/sources/yangyi-diagram-design-skill-54-types) | 杨毅：给 Claude Code 用的图表设计 Skill（54 种图表类型） | X/Twitter |
 | [chencheng-sorrycc-pstack-deep-analysis（精读摘要）](/md/wiki/summaries/chencheng-sorrycc-pstack-deep-analysis) | pstack 三层顺序与 Claude Code 落地陷阱精读——验证 CLI、四级修复阶梯与 ub-mode | 博客提炼 |
