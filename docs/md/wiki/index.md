@@ -1290,4 +1290,8 @@ wiki/
 | [astronaut-orca-gemini-10000x-optimization](/md/wiki/sources/astronaut-orca-gemini-10000x-optimization) | 阿杭：让 ORCA 接入 Gemini 4 Neon 做系统级 10000 倍架构压缩 | X/Twitter |
 | [uping-life-start-gap](/md/wiki/sources/uping-life-start-gap) | UPing：人与人最大的差距有时候是人生起点，不是努力程度 | X/Twitter |
 | [zlbigger-mini-game-site-traffic](/md/wiki/sources/zlbigger-mini-game-site-traffic) | 一周前搞的小游戏站，居然有流量了 | 微信公众号 |
+| [chunxiang-geb-3-poteto-system](/md/wiki/sources/chunxiang-geb-3-poteto-system) | chunxiang：GEB 3.0 吸收土豆姐全部推文，替换成系统提示词 | X/Twitter |
+| [suoha-lauren-prompt-ultimate-guide](/md/wiki/sources/suoha-lauren-prompt-ultimate-guide) | 梭哈：提示词终极指南——土豆姐 lauren 怎么跟 AI 对话（附 12 套大白话写法） | X/Twitter |
+| [jiayuan-multica-team-agent-workbench](/md/wiki/sources/jiayuan-multica-team-agent-workbench) | 嘉元：Multica 定位——3~30 人技术/产品团队的研发 Agent 工作台 | X/Twitter |
+| [qiwihuix-pstack-all-multi-agent](/md/wiki/sources/qiwihuix-pstack-all-multi-agent) | qiwihui：pstack-all 更新——土豆姐 pstack 纯上游同步 + 多端支持 + 自动路由 | X/Twitter |
 | [chencheng-sorrycc-pstack-deep-analysis（精读摘要）](/md/wiki/summaries/chencheng-sorrycc-pstack-deep-analysis) | pstack 三层顺序与 Claude Code 落地陷阱精读——验证 CLI、四级修复阶梯与 ub-mode | 博客提炼 |

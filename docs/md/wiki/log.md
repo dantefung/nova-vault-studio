@@ -5801,3 +5801,11 @@ source: "llm-wiki"
 - `sources/uping-life-start-gap.md` —— 人与人差距是人生起点：家庭资源决定试错成本，二十岁两种世界。
 - `sources/zlbigger-mini-game-site-traffic.md` —— zlbigger 小游戏站实操：60 元 CF 域名 + 免费 Worker 纯静态，上线一周有海外流量；AI 生产/人选品/网站承接/平台分发；6 步（域名/Worker/选品/SEO-GEO/统计/换域名放大）；去广告（删「小游戏站联盟」引流）；10 图压缩本地化。
 - 处理：snowflake 日期 2026-12-07；5 短链还原（2 登录墙 X Article）；check 全过、wikilink 0 悬空。
+
+## [2026-12-08] ingest: X 4 条（提示词工程 / Agent 工作台 / pstack）
+
+- `sources/suoha-lauren-prompt-ultimate-guide.md` —— 万字：土豆姐 lauren 提示词终极指南 12 套写法，核心 8 条（狂想目标/复述/别最小改动/be empirical/攒专业词/长文档帮倒忙等），2 图。
+- `sources/chunxiang-geb-3-poteto-system.md` —— GEB 3.0 吸收土豆姐全部推文做系统提示词，1 图。
+- `sources/jiayuan-multica-team-agent-workbench.md` —— Multica：3~30 人团队研发 Agent 共享看板工作台。
+- `sources/qiwihuix-pstack-all-multi-agent.md` —— pstack-all 更新：纯上游同步 60 skills + 多端支持 + 自动路由 Hook + 修复 Antigravity 4x 计费坑。
+- 处理：snowflake 日期 2026-12-07；7 短链还原（3 登录墙 X Article）；check 全过、wikilink 0 悬空。
