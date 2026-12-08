@@ -5843,3 +5843,8 @@ source: "llm-wiki"
 - `sources/khazix-100x-prompt-principle.md` —— 卡兹克 6775 字 / 19 图：100 倍 Prompt 为什么有效——目标量级改变思考层级（10% 沿老路、100 倍逼你跳出框架），排行榜缓存例子（10000 次→1 次），AI 降低探索成本（6 Agent 并行/3 模型独立出方案）；末尾「三连」引流话术已删。
 - `sources/yangyi-diagram-design-skill-54-types.md` —— 给 Claude Code 用的图表设计 Skill，54 种图表类型做汇报/复盘图。
 - 处理：snowflake 日期（2026-12-07~08）；1 短链还原；去广告（remove_lines 持久化防重建回潮）；check 全过、wikilink 0 悬空。
+
+## [2026-12-09] ingest: X 1 条（MyGo+pstack+Neon+100x 组合）
+
+- `sources/mozi-mygo-pstack-neon-100x-stack.md` —— 短观点：MyGo + pstack + Neon + 100x 系列提示词让开发如黄油般丝滑。
+- 处理：snowflake 日期 2026-12-07；无短链无图；check 全过、wikilink 0 悬空。

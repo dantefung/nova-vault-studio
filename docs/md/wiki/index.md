@@ -1312,4 +1312,5 @@ wiki/
 | [wquguru-orca-linux-t3-windows-mira-mac](/md/wiki/sources/wquguru-orca-linux-t3-windows-mira-mac) | wquguru：Orca 像 Linux、T3 Code 像 Windows、Mira 像 macOS | X/Twitter |
 | [khazix-100x-prompt-principle](/md/wiki/sources/khazix-100x-prompt-principle) | 卡兹克：一句话把一切优化 100 倍的 Prompt 为什么有效 | X/Twitter |
 | [yangyi-diagram-design-skill-54-types](/md/wiki/sources/yangyi-diagram-design-skill-54-types) | 杨毅：给 Claude Code 用的图表设计 Skill（54 种图表类型） | X/Twitter |
+| [mozi-mygo-pstack-neon-100x-stack](/md/wiki/sources/mozi-mygo-pstack-neon-100x-stack) |  Mozi：MyGo + pstack + Neon + 100x 提示词让开发如黄油般丝滑 | X/Twitter |
 | [chencheng-sorrycc-pstack-deep-analysis（精读摘要）](/md/wiki/summaries/chencheng-sorrycc-pstack-deep-analysis) | pstack 三层顺序与 Claude Code 落地陷阱精读——验证 CLI、四级修复阶梯与 ub-mode | 博客提炼 |
