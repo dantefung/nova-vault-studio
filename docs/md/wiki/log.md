@@ -5828,3 +5828,12 @@ source: "llm-wiki"
 - `sources/cellinlab-orca-cross-device-source-teardown.md` —— 万字源码拆解（18021 字 / 10 图）：Orca 无云端大脑、本地主权 + 端到端加密盲中继 + 单向长轮询，五角色（账本/指纹门禁/跨机邮局/影子项目/Bot Group），Cloudflare Durable Objects 的 HostRelay/SpliceRelay 分离；`<变量>` 占位符已用反引号包裹避裸标签坑。
 - `sources/yangyi-ai-gtm-growth-engineer.md` —— AI GTM 增长工程师吃香：一人多客户、经验复用、实习生给 Agent 纠错，财富向能获取注意力的人聚集。
 - 处理：snowflake 日期 2026-12-07；无短链；check 全过、wikilink 0 悬空。
+
+## [2026-12-09] ingest: X 5 条（Orca 实战 / 土豆姐 7 层清单 / 职业倦怠）
+
+- `sources/shadouyoua-orca-6step-agent-team-guide.md` —— 万字实战（352 行 7 图）：Orca 6 步搭建跨模型 Agent 战队，前 10 分钟 5 项必改配置、Worktree 赛马、Diff 批注、Design Mode，即抄模板。
+- `sources/poteto-software-factory-dead-7-layers.md` —— 土豆姐本人英文长文：「software factory」该死，把 Agent 判断推入确定性；7 层清单（代码形状/静态分析/测试/形式化方法/运行时/反馈环/agent 判断）；附 AIE talk。
+- `sources/stanley-30min-daily-learning-cure-boredom.md` —— 每天 30 分钟学没用的新东西治好职业倦怠，停止输入思维就固化。
+- `sources/servasyy-orca-dynamic-dashboard-central-server.md` —— Orca 动态看板 + 中央服务器+3 台 Mac 配对方案（1 图）。
+- `sources/wquguru-orca-linux-t3-windows-mira-mac.md` —— Orca=Linux / T3=Windows / Mira=macOS 精妙类比（3 图）。
+- 处理：snowflake 日期（2026-12-07~08）；7 短链还原（多为自身引用，1 个 YouTube AIE talk）；check 全过、wikilink 0 悬空。
