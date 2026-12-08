@@ -5863,3 +5863,9 @@ source: "llm-wiki"
 - `sources/bao3-pstack-three-skills-reframe-unslop-interrogate.md` —— Skyfire 推荐 pstack 3 个高价值 skill：/reframe、/unslop、/interrogate（1 图）。
 - 专栏归档：`docs/md/columns/agentic-engineer/pstack/` 全量抓取 pstack 手册 28 页（23 章 + 5 篇深度文章）并新增专栏 index；已加入 `columns/agentic-engineer/index.md`。
 - 处理：snowflake 日期；10 条短链还原；无引流话术需删除；x-pipeline check 全过、wikilink 0 悬空。
+
+## [2026-12-09] ingest: 1 篇网页 + 1 条 X（DeepSeek SuperAgent / DSH Super-agent Design）
+
+- `sources/aliyun-deepseek-superagent-flock-practice.md` —— 阿里云 AI Agent Handbook（Personal Agent 专题）《关于 DeepSeek 的 SuperAgent，以及我们的实践》：对照 DSH 双层架构/事件驱动/Inline-Spill-Chain of Recall/全双工/计算-状态-环境分离，给出阿里 Flock 协同空间实践（Channel 网、Sessionless、Quest 责任状、动态 DAG、MDC 记忆）；35 张图本地化（大图 31 压缩为 jpg）。
+- `sources/deepseekharness-super-agent-design-autonomous-system.md` —— DeepSeek Harness X 长文（46463 字 / 14 图）：Exploring Super-agent Design，Router+Worker、Fast/Slow Path、订阅直通、Chain of Recall、全双工异步工具、Watchdog、原型开源与合成负载实验。
+- 处理：网页抓取+图片本地化；X 走 x-pipeline（snowflake 日期 2026-11-01）；补下漏载 1 张架构图；frontmatter/HTML/图片引用/Vue 插值检查通过，wikilink 无悬空。

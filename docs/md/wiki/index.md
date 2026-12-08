@@ -912,6 +912,8 @@ wiki/
 | [heminglu-from-ontology-to-ontology-modeling-business-semantics](/md/wiki/sources/heminglu-from-ontology-to-ontology-modeling-business-semantics) | 何明璐（人月聊 IT）：从本体论到本体建模——如何构建可生成可推理的业务语义规范 | 微信公众号 |
 | [anthropic-agent-memory-four-layers](/md/wiki/sources/anthropic-agent-memory-four-layers) | 若飞：Claude 的 4 层记忆是如何设计的？——会话记录/笔记/Wiki/启动上下文四层 + Dreaming 离线纠错 + 三步自建方案 | 微信公众号 |
 | [zhengtian-deepseek-superagent-practice](/md/wiki/sources/zhengtian-deepseek-superagent-practice) | 郑天：关于 DeepSeek 的 SuperAgent，以及我们的实践——双层架构/Outbox 模式/Sessionless/Quest 责任状/动态 DAG/MDC | 微信公众号 |
+| [aliyun-deepseek-superagent-flock-practice](/md/wiki/sources/aliyun-deepseek-superagent-flock-practice) | 阿里云 AI Agent Handbook：关于 DeepSeek 的 SuperAgent，以及我们的实践（Flock 协同空间） | 阿里云 AI Agent Handbook |
+| [deepseekharness-super-agent-design-autonomous-system](/md/wiki/sources/deepseekharness-super-agent-design-autonomous-system) | DeepSeek Harness：Exploring Super-agent Design——双层 Router+Worker、事件驱动、全双工、计算状态环境分离 | X/Twitter |
 | [xiaozhang-jetbrains-thinkrail-ai-ide](/md/wiki/sources/xiaozhang-jetbrains-thinkrail-ai-ide) | 小张：JetBrains 终于出手了！开源 AI IDE ThinkRail——以后写代码，可能真不需要人盯着了 | 微信公众号 |
 | [0xding-ankole-agent-os-for-teams](/md/wiki/sources/0xding-ankole-agent-os-for-teams) | Li (Boris) Ding（@0xDing）：为团队构建真正的 Agent OS——来自 Ankole 的工程实践 | X/Twitter |
 | [intentplex-grok-bot-directory-backlink-automation](/md/wiki/sources/intentplex-grok-bot-directory-backlink-automation) | Wyong（@intentplex）：用 Grok Bot 自动化提交免费目录站外链——可落地的批量做法 | X/Twitter |
