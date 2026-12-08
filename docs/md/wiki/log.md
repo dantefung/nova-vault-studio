@@ -5837,3 +5837,9 @@ source: "llm-wiki"
 - `sources/servasyy-orca-dynamic-dashboard-central-server.md` —— Orca 动态看板 + 中央服务器+3 台 Mac 配对方案（1 图）。
 - `sources/wquguru-orca-linux-t3-windows-mira-mac.md` —— Orca=Linux / T3=Windows / Mira=macOS 精妙类比（3 图）。
 - 处理：snowflake 日期（2026-12-07~08）；7 短链还原（多为自身引用，1 个 YouTube AIE talk）；check 全过、wikilink 0 悬空。
+
+## [2026-12-09] ingest: X 2 条（100 倍 Prompt 原理 / 图表设计 Skill）
+
+- `sources/khazix-100x-prompt-principle.md` —— 卡兹克 6775 字 / 19 图：100 倍 Prompt 为什么有效——目标量级改变思考层级（10% 沿老路、100 倍逼你跳出框架），排行榜缓存例子（10000 次→1 次），AI 降低探索成本（6 Agent 并行/3 模型独立出方案）；末尾「三连」引流话术已删。
+- `sources/yangyi-diagram-design-skill-54-types.md` —— 给 Claude Code 用的图表设计 Skill，54 种图表类型做汇报/复盘图。
+- 处理：snowflake 日期（2026-12-07~08）；1 短链还原；去广告（remove_lines 持久化防重建回潮）；check 全过、wikilink 0 悬空。
