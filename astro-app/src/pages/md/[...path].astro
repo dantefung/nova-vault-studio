@@ -76,6 +76,21 @@ function pickSidebar(path: string): any[] {
 
 const sidebarItems = pickSidebar(url)
 const description = data.description ?? ''
+
+type FlatLink = { text: string; link: string }
+function flattenLinks(items: any[]): FlatLink[] {
+  const out: FlatLink[] = []
+  for (const item of items || []) {
+    if (item?.link && item?.text) out.push({ text: String(item.text), link: String(item.link) })
+    if (Array.isArray(item?.items) && item.items.length > 0) out.push(...flattenLinks(item.items))
+  }
+  return out
+}
+const flat = flattenLinks(sidebarItems)
+const current = url.endsWith('/') ? url : url
+const idx = flat.findIndex((x) => x.link === current || x.link === current + '/' || x.link.replace(/\/$/, '') === current.replace(/\/$/, ''))
+const prev = idx > 0 ? flat[idx - 1] : null
+const next = idx >= 0 && idx < flat.length - 1 ? flat[idx + 1] : null
 ---
 
 <BaseLayout
@@ -98,5 +113,21 @@ const description = data.description ?? ''
       description={description}
     />
     <div class="vp-doc-content" set:html={html} />
+    {(prev || next) && (
+      <nav class="article-footer-nav" aria-label="文章导航">
+        {prev ? (
+          <a class="article-footer-nav-item is-prev" href={prev.link}>
+            <span class="article-footer-nav-label">← 上一篇</span>
+            <span class="article-footer-nav-title">{prev.text}</span>
+          </a>
+        ) : <span class="article-footer-nav-spacer" />}
+        {next ? (
+          <a class="article-footer-nav-item is-next" href={next.link}>
+            <span class="article-footer-nav-label">下一篇 →</span>
+            <span class="article-footer-nav-title">{next.text}</span>
+          </a>
+        ) : <span class="article-footer-nav-spacer" />}
+      </nav>
+    )}
   </article>
 </BaseLayout>
