@@ -5822,3 +5822,9 @@ source: "llm-wiki"
 - `sources/zhangmingran-job-hunt-resource.md` —— 远程工作资源 awesome-remote-job。
 - `sources/wuc-idle-gpt-web-testing.md` —— 闲置 GPT 接 openbot 做网站交互测试（2 图）。
 - 处理：snowflake 日期（2026-12-07~08）；7 短链还原（3 登录墙 X Article）；check 全过、wikilink 0 悬空。
+
+## [2026-12-08] ingest: X 2 条（Orca 源码拆解 / AI GTM 增长工程师）
+
+- `sources/cellinlab-orca-cross-device-source-teardown.md` —— 万字源码拆解（18021 字 / 10 图）：Orca 无云端大脑、本地主权 + 端到端加密盲中继 + 单向长轮询，五角色（账本/指纹门禁/跨机邮局/影子项目/Bot Group），Cloudflare Durable Objects 的 HostRelay/SpliceRelay 分离；`<变量>` 占位符已用反引号包裹避裸标签坑。
+- `sources/yangyi-ai-gtm-growth-engineer.md` —— AI GTM 增长工程师吃香：一人多客户、经验复用、实习生给 Agent 纠错，财富向能获取注意力的人聚集。
+- 处理：snowflake 日期 2026-12-07；无短链；check 全过、wikilink 0 悬空。
