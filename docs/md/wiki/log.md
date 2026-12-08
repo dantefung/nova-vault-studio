@@ -5792,3 +5792,12 @@ source: "llm-wiki"
 
 - `sources/yinhang-diet-22-rules.md` —— 尹航老师 22 条饮食建议：血糖（甜玉米/苹果醋/杂豆饭）、油脂（吃鱼优于鱼油、猪油被妖魔化、鱼油也有风险）、减肥看总热量（主食减半/烤鹰嘴豆防饿/奶茶热量）、糖盐添加剂（代糖不划算/汤钠超标/致癌物分级）、蔬菜温度（胡萝卜切碎放 48 小时抗氧化物暴增/别超 65 度）、因人而异（小孩别长期吃辣/轻断食与生殖/喝酒脸红脑损伤）、补剂咖啡因（隔玻璃晒太阳无 D/咖啡因上限 400mg）。
 - 处理：无配图；title 中嵌套双引号改中文引号避免 YAML 解析失败；日期 2026-12-07；检查全过、wikilink 0 悬空。
+
+## [2026-12-08] ingest: X 4 条 + 公众号 1 条（Agent 工程 / 饮食 / 小游戏站）
+
+- `sources/chasen-liao-mira-0-to-1-tutorial.md` —— 万字 Mira 保姆级教程：多 Bot 当员工的飞书，派活/会话/事项/成员四栏，20 图；登录墙 X Article 还原。
+- `sources/achow-grok-engineer-prompt-3tricks.md` —— @poteto 三招反直觉 Prompt：目标带妄想感 / 只提能想象的词（coyote time 等）/ 开源 /reframe 技能；空真陷阱。
+- `sources/astronaut-orca-gemini-10000x-optimization.md` —— ORCA + Gemini 4 Neon 系统级 10000 倍架构压缩提示词：四层排查 + 三层降维硬铁律。
+- `sources/uping-life-start-gap.md` —— 人与人差距是人生起点：家庭资源决定试错成本，二十岁两种世界。
+- `sources/zlbigger-mini-game-site-traffic.md` —— zlbigger 小游戏站实操：60 元 CF 域名 + 免费 Worker 纯静态，上线一周有海外流量；AI 生产/人选品/网站承接/平台分发；6 步（域名/Worker/选品/SEO-GEO/统计/换域名放大）；去广告（删「小游戏站联盟」引流）；10 图压缩本地化。
+- 处理：snowflake 日期 2026-12-07；5 短链还原（2 登录墙 X Article）；check 全过、wikilink 0 悬空。

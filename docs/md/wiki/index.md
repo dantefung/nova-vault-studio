@@ -1285,4 +1285,9 @@ wiki/
 | [cf-free-accel-10x](/md/wiki/sources/cf-free-accel-10x) | 压榨 Cloudflare 免费版能力，网站加速 10 倍（附提示词） | 微信公众号 |
 | [gefei55-comfort-zone-mindset](/md/wiki/sources/gefei55-comfort-zone-mindset) | 哥飞：跳出舒适区做事都会遇到困难，心态决定成败 | X/Twitter |
 | [yinhang-diet-22-rules](/md/wiki/sources/yinhang-diet-22-rules) | 饮食 22 条：防饿的最强王者是烤鹰嘴豆 | 微信公众号 |
+| [chasen-liao-mira-0-to-1-tutorial](/md/wiki/sources/chasen-liao-mira-0-to-1-tutorial) | chasen：Mira 从 0 到 1 保姆级教程——从给 AI 当监工到当老板 | X/Twitter |
+| [achow-grok-engineer-prompt-3tricks](/md/wiki/sources/achow-grok-engineer-prompt-3tricks) | aChow：Grok Bot 核心工程师的 3 招反直觉 Prompt 提效法 | X/Twitter |
+| [astronaut-orca-gemini-10000x-optimization](/md/wiki/sources/astronaut-orca-gemini-10000x-optimization) | 阿杭：让 ORCA 接入 Gemini 4 Neon 做系统级 10000 倍架构压缩 | X/Twitter |
+| [uping-life-start-gap](/md/wiki/sources/uping-life-start-gap) | UPing：人与人最大的差距有时候是人生起点，不是努力程度 | X/Twitter |
+| [zlbigger-mini-game-site-traffic](/md/wiki/sources/zlbigger-mini-game-site-traffic) | 一周前搞的小游戏站，居然有流量了 | 微信公众号 |
 | [chencheng-sorrycc-pstack-deep-analysis（精读摘要）](/md/wiki/summaries/chencheng-sorrycc-pstack-deep-analysis) | pstack 三层顺序与 Claude Code 落地陷阱精读——验证 CLI、四级修复阶梯与 ub-mode | 博客提炼 |
