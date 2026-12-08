@@ -5853,3 +5853,13 @@ source: "llm-wiki"
 
 - `sources/wquguru-mira-vs-orca-t3-ade.md` —— wquguru 5335 字 / 11 图 / 2 视频：Mira 作为第三代协作工作台对比 Orca/T3 Code；三代演进（IDE→ADE→协作工作台）；底层凭证路径与封号风险对比；16.18 秒派出 24 个 Codex 会话并发压测；“待你过目”审批收件箱；AFV（~/.mirasim/ 普通文件落盘）与 T3/Orca 存储对比；Bot/多设备空间/移动端玩法。
 - 处理：snowflake 日期 2026-12-08；2 短链还原（1 登录墙 X Article、1 自引）；check 全过、wikilink 0 悬空。
+
+## [2026-12-09] ingest: X 5 条（pstack 口碑/笔记/手册发布）+ 归档 pstack 手册专栏
+
+- `sources/tao100086-matt-pocock-top3-skill-makers.md` —— Tao Wang 转述 Matt Pocock Top 3 Skill Maker（Lauren Tan pstack / Dex Horthy HumanLayer / Emil Kowalski 设计动效 Skills），附 atlasnote 合集链接（1 图）。
+- `sources/chenchengpro-pstack-notes-8-points.md` —— 陈成读 pstack 8 点笔记：验证 skill+feature map 先行、CLI/JSON/`--dry-run`、/teach-/how-/why-/recall 补上下文、原型替代部分对抗评审、skill 映射表、Grok Bot 外循环、纠偏四级（架构>lint>skill>人工 review）。
+- `sources/libo04693780135-pstack-7-skill-integration.md` —— Tink 把 pstack 实跑门禁揉进自有 7 个开发 Skill：修 completion_gate.py 跨宿主 KeyError、六端版本漂移清理、爆炸半径实跑/对抗验真/两败前提证伪/架构签名对比/性能七级（4 图）。
+- `sources/qiwihuix-pstack-manual-release.md` —— qiwihui 发布 pstack 工程实践手册（中英文）https://pstack.qiwihui.com/。
+- `sources/bao3-pstack-three-skills-reframe-unslop-interrogate.md` —— Skyfire 推荐 pstack 3 个高价值 skill：/reframe、/unslop、/interrogate（1 图）。
+- 专栏归档：`docs/md/columns/agentic-engineer/pstack/` 全量抓取 pstack 手册 28 页（23 章 + 5 篇深度文章）并新增专栏 index；已加入 `columns/agentic-engineer/index.md`。
+- 处理：snowflake 日期；10 条短链还原；无引流话术需删除；x-pipeline check 全过、wikilink 0 悬空。

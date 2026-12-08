@@ -1281,6 +1281,11 @@ wiki/
 | [zachary-cindy-full-auto-workflow-v3](/md/wiki/sources/zachary-cindy-full-auto-workflow-v3) | Zachary：基于 Cindy 的全自动多智能体并行编程工作流（12 月 6 日更新版） | X/Twitter |
 | [qihui-pstack-24-principles-correct](/md/wiki/sources/qihui-pstack-24-principles-correct) | 奇惠：pstack 的 24 条原则与 /correct——把一次纠偏变成永久防线 | X/Twitter |
 | [poteto-complete-guide-pstack-pt1-verification](/md/wiki/sources/poteto-complete-guide-pstack-pt1-verification) | Lauren Tan：The Complete Guide to pstack Pt.1——Verification is all you need | X/Twitter |
+| [tao100086-matt-pocock-top3-skill-makers](/md/wiki/sources/tao100086-matt-pocock-top3-skill-makers) | Tao Wang：Matt Pocock 推荐的 3 位 Skill Maker（pstack / HumanLayer / Emil Kowalski） | X/Twitter |
+| [chenchengpro-pstack-notes-8-points](/md/wiki/sources/chenchengpro-pstack-notes-8-points) | 陈成：读 pstack 的 8 个要点——验证先行、Feature Map、外循环与纠偏四级 | X/Twitter |
+| [libo04693780135-pstack-7-skill-integration](/md/wiki/sources/libo04693780135-pstack-7-skill-integration) | Tink：把 pstack 揉进 7 个开发 Skill，顺手修掉跨宿主门禁隐形崩溃 | X/Twitter |
+| [qiwihuix-pstack-manual-release](/md/wiki/sources/qiwihuix-pstack-manual-release) | qiwihui：pstack 工程实践手册发布（中英文完整版） | X/Twitter |
+| [bao3-pstack-three-skills-reframe-unslop-interrogate](/md/wiki/sources/bao3-pstack-three-skills-reframe-unslop-interrogate) | Skyfire：pstack 里最值得摘的 3 个 Skill（/reframe /unslop /interrogate） | X/Twitter |
 | [chencheng-sorrycc-pstack-deep-analysis](/md/wiki/sources/chencheng-sorrycc-pstack-deep-analysis) | 陈成（sorrycc）：pstack 仓库与 Lauren 推文深度分析——三层顺序与 Claude Code 落地陷阱 | 博客 |
 | [cf-free-accel-10x](/md/wiki/sources/cf-free-accel-10x) | 压榨 Cloudflare 免费版能力，网站加速 10 倍（附提示词） | 微信公众号 |
 | [gefei55-comfort-zone-mindset](/md/wiki/sources/gefei55-comfort-zone-mindset) | 哥飞：跳出舒适区做事都会遇到困难，心态决定成败 | X/Twitter |
