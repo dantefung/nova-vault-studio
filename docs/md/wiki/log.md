@@ -5848,3 +5848,8 @@ source: "llm-wiki"
 
 - `sources/mozi-mygo-pstack-neon-100x-stack.md` —— 短观点：MyGo + pstack + Neon + 100x 系列提示词让开发如黄油般丝滑。
 - 处理：snowflake 日期 2026-12-07；无短链无图；check 全过、wikilink 0 悬空。
+
+## [2026-12-09] ingest: X 1 条（Mira vs Orca vs T3 Code ADE 对比）
+
+- `sources/wquguru-mira-vs-orca-t3-ade.md` —— wquguru 5335 字 / 11 图 / 2 视频：Mira 作为第三代协作工作台对比 Orca/T3 Code；三代演进（IDE→ADE→协作工作台）；底层凭证路径与封号风险对比；16.18 秒派出 24 个 Codex 会话并发压测；“待你过目”审批收件箱；AFV（~/.mirasim/ 普通文件落盘）与 T3/Orca 存储对比；Bot/多设备空间/移动端玩法。
+- 处理：snowflake 日期 2026-12-08；2 短链还原（1 登录墙 X Article、1 自引）；check 全过、wikilink 0 悬空。
