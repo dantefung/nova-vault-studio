@@ -258,6 +258,7 @@ date: "2026-05-05"
 - [云图 (Cloudimgs)](https://github.com/qazzxxx/cloudimgs) — NAS 自建图床解决方案，支持 Docker 部署
 - [GEOFlow](https://github.com/yaojingang/GEOFlow) — 生成式引擎优化智能内容工程系统 2.0，多站点分发、知识库 RAG、审核发布工作流，1.6k+ stars
 - [llm-wiki-starter](https://github.com/eleven-net-cn/llm-wiki-starter) — 一键创建 LLM Wiki 知识库，基于 Andrej Karpathy 的 LLM Wiki 模式
+- [llm-wiki-skill](https://github.com/sdyckjq-lab/llm-wiki-skill) — 基于 Karpathy LLM Wiki 方法论的个人知识库构建 Skill，支持多平台，2.6k stars
 - [ElysiaJS](https://elysiajs.com) — Bun 生态最快的 TypeScript 后端框架，基于 OpenAPI 3.x 规范，类型安全、极速性能，支持 Swagger 文档自动生成
 - [thinkrail](https://github.com/JetBrains/thinkrail) — JetBrains 孵化项目：围绕 `pi` 编码智能体打造的轻量级 Agentic IDE / Vibe Coding 工作台。Desktop（Electrobun 原生客户端）+ CLI 双形态；以 Git Worktree 隔离多工作区（自动休眠与唤醒、集成 GitHub PR 与 CI 状态管理）；内置 Monaco 编辑器、实时 Git Diff 对比标记、内嵌终端；基于 Living Specs（`SPEC.md` 动态规范图谱）确保上下文持久不丢；内置多选题提问插件（`@thinkrail/pi-ask-user-question`）与 UI 变更前后对比可视化工具（`@thinkrail/pi-visualize`）；支持连接本地与企业自定义 OpenAI 兼容模型服务。架构三圈解耦：engine host（Bun.serve HTTP+WS）/ wire（typed contracts）/ UI client（React 19 + Zustand + Tailwind v4）。官网 [thinkrail.ai](https://thinkrail.ai/)，协议 Apache-2.0
 - [Mayoi](https://github.com/sorrycc/Mayoi) — 前阿里前端资深专家云谦（陈成）开源的极速代码编辑器（迷い）。专为 Agent 编程时代打造：Go + MyGo GPU 原生渲染（无 Electron / Webview，打包仅 18MB，10 万行大文件 20ms 极速打开）；全工程集中单页 Diff 审查（行内 / 左右对照与行号旁一键 Stage/Revert）；内置 Ghostty 终端内核（⌘V 截图直贴 Agent）；全仓库项目 Tab 管理（后台 Agent 完成响铃自动高亮）；支持 Vim 模式、Remote SSH 免服务端直连、Markdown/SVG/Mermaid 并排实时预览与 Matrix 代码雨主题。MIT 协议

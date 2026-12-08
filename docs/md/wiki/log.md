@@ -5869,3 +5869,13 @@ source: "llm-wiki"
 - `sources/aliyun-deepseek-superagent-flock-practice.md` —— 阿里云 AI Agent Handbook（Personal Agent 专题）《关于 DeepSeek 的 SuperAgent，以及我们的实践》：对照 DSH 双层架构/事件驱动/Inline-Spill-Chain of Recall/全双工/计算-状态-环境分离，给出阿里 Flock 协同空间实践（Channel 网、Sessionless、Quest 责任状、动态 DAG、MDC 记忆）；35 张图本地化（大图 31 压缩为 jpg）。
 - `sources/deepseekharness-super-agent-design-autonomous-system.md` —— DeepSeek Harness X 长文（46463 字 / 14 图）：Exploring Super-agent Design，Router+Worker、Fast/Slow Path、订阅直通、Chain of Recall、全双工异步工具、Watchdog、原型开源与合成负载实验。
 - 处理：网页抓取+图片本地化；X 走 x-pipeline（snowflake 日期 2026-11-01）；补下漏载 1 张架构图；frontmatter/HTML/图片引用/Vue 插值检查通过，wikilink 无悬空。
+
+## [2026-12-09] ingest: 3 条 X + 1 篇微信公众号；补充 AI 编程资源
+
+- `sources/yaojingang-boss-ai-agent-recruiting-system.md` —— 姚金刚开源 Agent 招聘系统（boss-ai/jobai）：候选人用自己的 AI/Agent 完成初面，记录回传自动分析；支持多岗位/数据分析/CLI/飞书机器人（3 图）。
+- `sources/jay30494-first-savings-50k-100k.md` —— jay：第一笔 5 万/10 万存款要守住本金、等待机会。
+- `sources/stanleysobest-let-go-of-grievance.md` —— Stanley：真正变强是不再反复咀嚼委屈。
+- `sources/antigravity-learn-command-avoid-repeat-mistakes.md` —— dev4linux（公众号）：Antigravity `/learn` 把纠错沉淀为规则/技能，配合 `/grill-me`、`/plan`；图片本地化并压缩。
+- 资源补充：`guide/ai/ai-programming-resources.md` 新增 `llm-wiki-skill`（Karpathy LLM Wiki 方法论，2.6k stars）。
+- 去重：跳过 `lilililiMozi/status/2130003666291859598`（与已入库 `mozi-mygo-pstack-neon-100x-stack` 内容重复）。
+- 处理：X 走 x-pipeline（snowflake 日期 2026-12-07~08，2 短链还原）；微信两步抓取+图片本地化；检查通过。
