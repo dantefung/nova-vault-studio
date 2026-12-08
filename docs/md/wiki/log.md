@@ -5809,3 +5809,16 @@ source: "llm-wiki"
 - `sources/jiayuan-multica-team-agent-workbench.md` —— Multica：3~30 人团队研发 Agent 共享看板工作台。
 - `sources/qiwihuix-pstack-all-multi-agent.md` —— pstack-all 更新：纯上游同步 60 skills + 多端支持 + 自动路由 Hook + 修复 Antigravity 4x 计费坑。
 - 处理：snowflake 日期 2026-12-07；7 短链还原（3 登录墙 X Article）；check 全过、wikilink 0 悬空。
+
+## [2026-12-08] ingest: X 9 条（Orca 实战 / 提示词 / 出海 AI 矩阵 / AI 翻身 / 日常自律）
+
+- `sources/servasyy-orca-9-agent-team.md` —— 万字实战（19 图）：Orca 是 ADE 非 IDE，把 Claude/Antigravity/Codex 编成 9 人团队 24h 自动上班。
+- `sources/ai-jacksaku-orca-10-tips.md` —— 通宵玩 Orca 经验 + 10+ 技巧（21 图，含视频版）。
+- `sources/kkkeric-ai-era-3-truths.md` —— AI 时代普通人翻身 3 真相（10 图）：自媒体/AI/投资杠杆，别老实打工。
+- `sources/qianshuixia-20-ai-projects-matrix.md` —— 同时跑 20 项目的出海 AI 矩阵与任务拆分（3 图）：分段睡眠、Claude/Gemini 互审养号、AI 没瓶颈人才是。
+- `sources/antiai-deepseek-harness-series.md` —— 《DeepSeek Harness 设计与实现》15 篇整理（单 Agent 主循环 8 + 多 Agent 编排 5 + 沙箱 1）。
+- `sources/yangyi-yin-yang-workplace-growth.md` —— 职场小人是阴阳两面、帮你打怪升级。
+- `sources/owen-10-daily-habits.md` —— 每天 10 件事自律清单。
+- `sources/zhangmingran-job-hunt-resource.md` —— 远程工作资源 awesome-remote-job。
+- `sources/wuc-idle-gpt-web-testing.md` —— 闲置 GPT 接 openbot 做网站交互测试（2 图）。
+- 处理：snowflake 日期（2026-12-07~08）；7 短链还原（3 登录墙 X Article）；check 全过、wikilink 0 悬空。

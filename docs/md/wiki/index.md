@@ -1294,4 +1294,13 @@ wiki/
 | [suoha-lauren-prompt-ultimate-guide](/md/wiki/sources/suoha-lauren-prompt-ultimate-guide) | 梭哈：提示词终极指南——土豆姐 lauren 怎么跟 AI 对话（附 12 套大白话写法） | X/Twitter |
 | [jiayuan-multica-team-agent-workbench](/md/wiki/sources/jiayuan-multica-team-agent-workbench) | 嘉元：Multica 定位——3~30 人技术/产品团队的研发 Agent 工作台 | X/Twitter |
 | [qiwihuix-pstack-all-multi-agent](/md/wiki/sources/qiwihuix-pstack-all-multi-agent) | qiwihui：pstack-all 更新——土豆姐 pstack 纯上游同步 + 多端支持 + 自动路由 | X/Twitter |
+| [zhangmingran-job-hunt-resource](/md/wiki/sources/zhangmingran-job-hunt-resource) | 张明然：求职和失业的，你们会感谢我（远程工作资源） | X/Twitter |
+| [owen-10-daily-habits](/md/wiki/sources/owen-10-daily-habits) | Owen：每天把这 10 件事做好 | X/Twitter |
+| [yangyi-yin-yang-workplace-growth](/md/wiki/sources/yangyi-yin-yang-workplace-growth) | 杨毅：职场小人是世界的阴阳两面，是他们在帮你打怪升级 | X/Twitter |
+| [servasyy-orca-9-agent-team](/md/wiki/sources/servasyy-orca-9-agent-team) | servasyy：万字实战——用 Orca 把 Claude/Antigravity/Codex 编成 9 人团队 24 小时自动上班 | X/Twitter |
+| [kkkeric-ai-era-3-truths](/md/wiki/sources/kkkeric-ai-era-3-truths) | kkkeric：别再老实打工了——AI 时代普通人翻身的 3 个真相 | X/Twitter |
+| [qianshuixia-20-ai-projects-matrix](/md/wiki/sources/qianshuixia-20-ai-projects-matrix) | 千水侠：同时跑 20 个项目还倒贴钱——出海 AI 矩阵与任务拆分 | X/Twitter |
+| [antiai-deepseek-harness-series](/md/wiki/sources/antiai-deepseek-harness-series) | antiAIvo：《DeepSeek Harness 设计与实现》15 篇系列整理 | X/Twitter |
+| [wuc-idle-gpt-web-testing](/md/wiki/sources/wuc-idle-gpt-web-testing) | Wuc：闲置 GPT 最佳用法——接进 openbot 做网站交互逻辑测试 | X/Twitter |
+| [ai-jacksaku-orca-10-tips](/md/wiki/sources/ai-jacksaku-orca-10-tips) | 阿川：通宵玩 Orca 的经验（附 10+ 技巧） | X/Twitter |
 | [chencheng-sorrycc-pstack-deep-analysis（精读摘要）](/md/wiki/summaries/chencheng-sorrycc-pstack-deep-analysis) | pstack 三层顺序与 Claude Code 落地陷阱精读——验证 CLI、四级修复阶梯与 ub-mode | 博客提炼 |
