@@ -5943,3 +5943,8 @@ source: "llm-wiki"
 
 - `sources/stanleysobest-drop-useless-social.md` —— Stanley：无效社交趁早戒掉，清理圈子。
 - 处理：snowflake 日期 2026-12-08；无图无短链；check 通过。
+
+## [2026-12-09] ingest: X 1 条（孙宇晨 23 条建议）
+
+- `sources/ksziqgg-sun-yuchen-23-life-advice.md` —— Ksziqgg：孙宇晨对人生的 23 条建议。
+- 处理：snowflake 日期 2026-12-08；无图无短链；check 通过。
