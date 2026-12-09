@@ -936,6 +936,12 @@ wiki/
 | [lievancool-side-income-7w-all-in-ai](/md/wiki/sources/lievancool-side-income-7w-all-in-ai) | Eric-日拱一卒：副业月入 7 万+，博士退学 All in AI 后我做对了什么 | X/Twitter |
 | [ksziqgg-sun-yuchen-quotes](/md/wiki/sources/ksziqgg-sun-yuchen-quotes) | Ksziqgg：孙宇晨经典语录 10 条 | X/Twitter |
 | [boss-leo-liu-poteto-ai-profile](/md/wiki/sources/boss-leo-liu-poteto-ai-profile) | Leo Liu：AI 人物志——土豆姐 Lauren Tan（@poteto） | X/Twitter |
+| [ytsfred-builds-orca-keep-2-bots](/md/wiki/sources/ytsfred-builds-orca-keep-2-bots) | Vermont：给 AI 配 5 个员工，4 个闲得蛋疼；换 Orca 只留 2 个 | X/Twitter |
+| [yaohongan2025-orca-10-posts-site-automation](/md/wiki/sources/yaohongan2025-orca-10-posts-site-automation) | VibeCoi：Orca 调度 10 个岗位做网站自动化 | X/Twitter |
+| [qianshuixia2026-cloudflare-d1-agent-guardrails](/md/wiki/sources/qianshuixia2026-cloudflare-d1-agent-guardrails) | 潜水虾：Cloudflare 全家桶排坑（D1 额度烧穿 + 10 条 Agent 防崩铁律） | X/Twitter |
+| [stanleysobest-daily-hard-learning](/md/wiki/sources/stanleysobest-daily-hard-learning) | Stanley：每天给自己找点不会干的事，保持“笨拙新手”感 | X/Twitter |
+| [edison-aware-google-agent-loop-engineering](/md/wiki/sources/edison-aware-google-agent-loop-engineering) | Edison 译：Google 工程师如何构建生产级 AI Agent Loop | X/Twitter |
+| [yajun350332-breakfast-sleep-first-supplement](/md/wiki/sources/yajun350332-breakfast-sleep-first-supplement) | yajun：睡眠是第一大补 | X/Twitter |
 | [zitanna1227-china-120-source-industry-belts](/md/wiki/sources/zitanna1227-china-120-source-industry-belts) | Vivi：中国 120 个源头产业带清单（电商/跨境/外贸拿货参考） | X/Twitter |
 | [xiaozhang-jetbrains-thinkrail-ai-ide](/md/wiki/sources/xiaozhang-jetbrains-thinkrail-ai-ide) | 小张：JetBrains 终于出手了！开源 AI IDE ThinkRail——以后写代码，可能真不需要人盯着了 | 微信公众号 |
 | [0xding-ankole-agent-os-for-teams](/md/wiki/sources/0xding-ankole-agent-os-for-teams) | Li (Boris) Ding（@0xDing）：为团队构建真正的 Agent OS——来自 Ankole 的工程实践 | X/Twitter |
