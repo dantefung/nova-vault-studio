@@ -219,6 +219,7 @@ date: "2026-05-05"
 - [gmail-account-creator](https://github.com/ShadowHackrs/gmail-account-creator) — Gmail 账号批量创建自动化
 - [小耳私人工具库](https://xiaoer-tools-wall.vercel.app/) — 审美、AI 艺术、网页相关的酷炫工具合集，不是爬虫采集而是作者手动一个一个拷贝记录在 Notion 中的个人累积
 - [follow-builders](https://github.com/zarazhangrui/follow-builders) — AI 驱动的信息聚合工具，追踪 AI 领域顶尖建造者（研究员、创始人、产品经理、工程师）的最新动态，每日/每周推送到 Telegram、Discord、邮件等，支持 Claude Code 和 OpenClaw
+- [LangBot](https://github.com/langbot-app/LangBot) — 多平台机器人统一接入平台：企微/飞书/钉钉/QQ/Telegram/Discord/Slack/LINE/Matrix 等 IM 一套接入，对接 ChatGPT/Claude/Gemini/DeepSeek/GLM/Kimi/Ollama 及 Dify/n8n/Langflow/Coze，省去每加平台重写会话管理
 - [vibe-to-ui](https://github.com/MonkeyUI-dev/vibe-to-ui) — Agent Skills 将截图、图片、音乐转化为设计系统、动效语言和 UI 布局，支持 Claude Code、Cursor、Github Copilot
 - [browser-harness](https://github.com/browser-use/browser-harness) — 浏览器自动化工具，适合 Hermes / OpenClaw 等 Agent 操纵浏览器执行复杂任务，相比 CDP/MCP 方案更轻量易用
 - [Lightpanda](https://github.com/lightpanda-io/browser) — Zig 从零写的无头浏览器，100 页面内存 123MB，内置 MCP Server，支持 Puppeteer/Playwright

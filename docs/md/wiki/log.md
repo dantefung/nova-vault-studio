@@ -5915,3 +5915,11 @@ source: "llm-wiki"
 - `sources/jinchenma-ai-orca-bots-ade-handoff.md` —— Jinchen Ma：Orca Bots 管多 Agent 交接，ADE 实用形态（1 图）。
 - `sources/gengdaj-multi-agent-collab-workflow.md` —— 逸尘：多 Agent 协作分工流程（Gemini/Claude/GPT 角色搭配）。
 - 处理：snowflake 日期 2026-12-07~08；短链还原；check 通过。
+
+## [2026-12-09] ingest: X 3 条（LangBot/副业复盘/语录）+ 资源补充
+
+- `sources/xqliu-langbot-multi-platform-bot.md` —— Larry & Jacky：LangBot 多平台 IM 机器人统一接入（1 图，含 GitHub 链接）。
+- `sources/lievancool-side-income-7w-all-in-ai.md` —— Eric：副业月入 7 万+，博士退学 All in AI 复盘（4 图）。
+- `sources/ksziqgg-sun-yuchen-quotes.md` —— Ksziqgg：孙宇晨经典语录 10 条。
+- 资源补充：`guide/ai/ai-programming-resources.md` 新增 LangBot。
+- 处理：snowflake 日期 2026-12-08；短链还原；check 通过。
