@@ -5958,3 +5958,14 @@ source: "llm-wiki"
 
 - `sources/stanleysobest-midlife-crisis-35.md` —— Stanley：35 岁后中年压力感慨。
 - 处理：snowflake 日期 2026-12-08；无图无短链；check 通过。
+
+## [2026-12-09] ingest: X 1 条（出海复盘）
+
+- `sources/qianshuixia2026-indie-hacker-retrospective-direction.md` —— 潜水虾：失业出海后 0 反馈瞎忙，靠复盘摆正方向（3 图）。
+- 处理：snowflake 日期 2026-12-09；无短链；check 通过。
+
+## [2026-12-09] ingest: X 2 条（出海复盘/边界感）
+
+- `sources/qianshuixia2026-indie-hacker-retrospective-direction.md` —— 潜水虾：失业出海后 0 反馈瞎忙，靠复盘摆正方向（3 图）。
+- `sources/luoan-sun-kindness-without-boundaries.md` —— Luoan Sun：心软无边界会被消耗，善良要有尺度。
+- 处理：snowflake 日期 2026-12-08~09；无短链；check 通过。

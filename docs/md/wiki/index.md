@@ -946,6 +946,8 @@ wiki/
 | [ksziqgg-sun-yuchen-23-life-advice](/md/wiki/sources/ksziqgg-sun-yuchen-23-life-advice) | Ksziqgg：孙宇晨对人生的 23 条建议 | X/Twitter |
 | [dldx028-fastsh-windows-agent-speedup](/md/wiki/sources/dldx028-fastsh-windows-agent-speedup) | Voxpopuli：fastsh 让 Windows 上 AI Agent 提速并省额度 | X/Twitter |
 | [stanleysobest-midlife-crisis-35](/md/wiki/sources/stanleysobest-midlife-crisis-35) | Stanley：过了 35 岁后，人生的残忍程度会乘以 10 倍 | X/Twitter |
+| [qianshuixia2026-indie-hacker-retrospective-direction](/md/wiki/sources/qianshuixia2026-indie-hacker-retrospective-direction) | 潜水虾：失业出海后靠复盘摆正方向（0 反馈到闭环） | X/Twitter |
+| [luoan-sun-kindness-without-boundaries](/md/wiki/sources/luoan-sun-kindness-without-boundaries) | Luoan Sun：心软是极其损福报的行为，善良要有尺度 | X/Twitter |
 | [zitanna1227-china-120-source-industry-belts](/md/wiki/sources/zitanna1227-china-120-source-industry-belts) | Vivi：中国 120 个源头产业带清单（电商/跨境/外贸拿货参考） | X/Twitter |
 | [xiaozhang-jetbrains-thinkrail-ai-ide](/md/wiki/sources/xiaozhang-jetbrains-thinkrail-ai-ide) | 小张：JetBrains 终于出手了！开源 AI IDE ThinkRail——以后写代码，可能真不需要人盯着了 | 微信公众号 |
 | [0xding-ankole-agent-os-for-teams](/md/wiki/sources/0xding-ankole-agent-os-for-teams) | Li (Boris) Ding（@0xDing）：为团队构建真正的 Agent OS——来自 Ankole 的工程实践 | X/Twitter |
