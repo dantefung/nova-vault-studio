@@ -5953,3 +5953,8 @@ source: "llm-wiki"
 
 - `sources/dldx028-fastsh-windows-agent-speedup.md` —— Voxpopuli：fastsh 单文件 Rust 工具替代 Windows PowerShell，加速 AI Agent 并省额度。
 - 处理：snowflake 日期 2026-12-08；无图无短链；check 通过。
+
+## [2026-12-09] ingest: X 1 条（35 岁感慨）
+
+- `sources/stanleysobest-midlife-crisis-35.md` —— Stanley：35 岁后中年压力感慨。
+- 处理：snowflake 日期 2026-12-08；无图无短链；check 通过。
