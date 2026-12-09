@@ -5948,3 +5948,8 @@ source: "llm-wiki"
 
 - `sources/ksziqgg-sun-yuchen-23-life-advice.md` —— Ksziqgg：孙宇晨对人生的 23 条建议。
 - 处理：snowflake 日期 2026-12-08；无图无短链；check 通过。
+
+## [2026-12-09] ingest: X 1 条（fastsh）
+
+- `sources/dldx028-fastsh-windows-agent-speedup.md` —— Voxpopuli：fastsh 单文件 Rust 工具替代 Windows PowerShell，加速 AI Agent 并省额度。
+- 处理：snowflake 日期 2026-12-08；无图无短链；check 通过。
