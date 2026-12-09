@@ -921,6 +921,11 @@ wiki/
 | [daveylan2-pstack-5-most-used-skills](/md/wiki/sources/daveylan2-pstack-5-most-used-skills) | Davey Lan：pstack 最常用的 5 个 Skill（/poteto-help /how /why /blast-radius /unslop） | X/Twitter |
 | [qiwihuix-poteto-software-factory-seven-techniques](/md/wiki/sources/qiwihuix-poteto-software-factory-seven-techniques) | qiwihui 转述 Poteto：软件工厂该死，7 类把 Agent 判断推向确定性的技术 | X/Twitter |
 | [0xlangeai-poteto-vs-zohareiny-agent-governance](/md/wiki/sources/0xlangeai-poteto-vs-zohareiny-agent-governance) | 蓝哥AI：Poteto vs ZoharEiny——Coding Agent 团队落地的地基与治理之争 | X/Twitter |
+| [noahduck283-orca-t3code-mira-objective-comparison](/md/wiki/sources/noahduck283-orca-t3code-mira-objective-comparison) | Noahduck：Orca / T3 Code / Mira 客观横评（定位、隐私、多 Agent、9 场景） | X/Twitter |
+| [intentplex-golf-directory-ai-one-night](/md/wiki/sources/intentplex-golf-directory-ai-one-night) | IntentPlex：AI 一晚上搭好高尔夫目录站，人只花不到一小时 | X/Twitter |
+| [interestxy-simple-ordered-life](/md/wiki/sources/interestxy-simple-ordered-life) | interestxy：多年以后，开始追求简单而有秩序的生活 | X/Twitter |
+| [0xmaxs-poteto-latent-space-5-tips](/md/wiki/sources/0xmaxs-poteto-latent-space-5-tips) | 九江月：Poteto 谈 AI 使用 5 招（复述任务/按需调技能/交叉评分/回查前提/Bot 代参会） | X/Twitter |
+| [yangyi-reverb-marketing-ai-era](/md/wiki/sources/yangyi-reverb-marketing-ai-era) | Yangyi：什么是混响营销（Reverb Marketing） | X/Twitter |
 | [xiaozhang-jetbrains-thinkrail-ai-ide](/md/wiki/sources/xiaozhang-jetbrains-thinkrail-ai-ide) | 小张：JetBrains 终于出手了！开源 AI IDE ThinkRail——以后写代码，可能真不需要人盯着了 | 微信公众号 |
 | [0xding-ankole-agent-os-for-teams](/md/wiki/sources/0xding-ankole-agent-os-for-teams) | Li (Boris) Ding（@0xDing）：为团队构建真正的 Agent OS——来自 Ankole 的工程实践 | X/Twitter |
 | [intentplex-grok-bot-directory-backlink-automation](/md/wiki/sources/intentplex-grok-bot-directory-backlink-automation) | Wyong（@intentplex）：用 Grok Bot 自动化提交免费目录站外链——可落地的批量做法 | X/Twitter |

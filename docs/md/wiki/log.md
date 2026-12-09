@@ -5891,3 +5891,17 @@ source: "llm-wiki"
 - `sources/0xlangeai-poteto-vs-zohareiny-agent-governance.md` —— 蓝哥AI 梳理 Poteto vs ZoharEiny：信任金字塔 vs 组织级共享治理（1 图）。
 - 资源补充：`guide/ai/ai-programming-resources.md` 新增 pstack-guide 中文教程（https://openfabrica.github.io/pstack-guide/）。
 - 处理：snowflake 日期 2026-12-07~08；短链还原；check 通过。
+
+## [2026-12-09] ingest: X 1 条（Orca/T3 Code/Mira 横评）
+
+- `sources/noahduck283-orca-t3code-mira-objective-comparison.md` —— Noahduck 客观横评 Orca/T3 Code/Mira：定位/优劣/适合人群、数据收集与收费、多 Agent 配合、9 场景首选备选（4 图）。
+- 处理：snowflake 日期 2026-12-07；3 短链还原；check 通过。
+
+## [2026-12-09] ingest: X 3 条（目录站/生活感悟）
+
+- `sources/intentplex-golf-directory-ai-one-night.md` —— IntentPlex：AI 一晚上搭好高尔夫目录站，人只花不到 1 小时（1 图）。
+- `sources/interestxy-simple-ordered-life.md` —— interestxy：追求简单而有秩序的生活。
+- 处理：snowflake 日期 2026-12-08；无短链；check 通过。
+- `sources/noahduck283-orca-t3code-mira-objective-comparison.md` —— Noahduck：Orca/T3 Code/Mira 客观横评（4 图，3 短链还原）。
+- `sources/0xmaxs-poteto-latent-space-5-tips.md` —— 九江月总结 Poteto Latent Space 对谈：AI 使用 5 招。
+- `sources/yangyi-reverb-marketing-ai-era.md` —— Yangyi：混响营销（Reverb Marketing）概念（2 图）。
