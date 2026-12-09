@@ -6001,3 +6001,15 @@ source: "llm-wiki"
 
 - `sources/dahaozi130-agent-orchestrator-multi-agent.md` —— 耗子爱分享：Agent Orchestrator 多 Agent 并行开发编排（1 图，去营销话术/短链还原）。
 - 处理：snowflake 日期 2026-12-08；短链还原；check 通过。
+
+## [2026-12-09] ingest: X 1 条（保守生存建议）
+
+- `sources/huapingone-3-year-survival-advice.md` —— 会跑的猫：未来三年保命建议（稳工作/守现金/轻创业/慎房贷）。
+- 处理：snowflake 日期 2026-12-08；无图无短链；check 通过。
+
+## [2026-12-09] ingest: X 3 条（生存建议/土豆姐提示词拆解/UI 术语）
+
+- `sources/huapingone-3-year-survival-advice.md` —— 会跑的猫：未来三年保命建议（稳工作/守现金/轻创业/慎房贷）。
+- `sources/yupi996-poteto-prompts-simple-core.md` —— 程序员鱼皮：拆解土豆姐爆火提示词（why/性能优化/去 AI 味/简化代码，29 图）。
+- `sources/vaneailab-ui-ux-terminology-130.md` —— Vane：130 个决定产品高级感的 UI/UX 专业术语。
+- 处理：snowflake 日期 2026-12-08；无短链；check 通过。
