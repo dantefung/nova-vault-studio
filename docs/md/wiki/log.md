@@ -5974,3 +5974,8 @@ source: "llm-wiki"
 
 - `sources/kewangx-ai-loop-over-premature-design.md` —— Kewang：先跑通 Loop，再谈优化与模式；AI 降低重构成本。
 - 处理：snowflake 日期 2026-12-08；无图无短链；check 通过。
+
+## [2026-12-09] ingest: X 1 条（经济下行感慨）
+
+- `sources/stanleysobest-economic-downturn-anxiety.md` —— Stanley：经济下行期普通人压力与焦虑。
+- 处理：snowflake 日期 2026-12-08；无图无短链；check 通过。
