@@ -5884,3 +5884,10 @@ source: "llm-wiki"
 
 - `sources/daveylan2-pstack-5-most-used-skills.md` —— Davey Lan：pstack 新手优先试 5 个 skill（/poteto-help、/how、/why、/blast-radius、/unslop），附中文教程链接。
 - 处理：snowflake 日期 2026-12-08；1 短链还原；check 通过。
+
+## [2026-12-09] ingest: X 2 条（Poteto 软件工厂/Agent 治理）+ 资源补充
+
+- `sources/qiwihuix-poteto-software-factory-seven-techniques.md` —— qiwihui 转述 Poteto：software factory 语义稀释，应聚焦 7 类可落地技术（代码库形状/静态分析/测试/形式化方法/运行时/反馈环/Agent 判断）；附 AIE talk 链接。
+- `sources/0xlangeai-poteto-vs-zohareiny-agent-governance.md` —— 蓝哥AI 梳理 Poteto vs ZoharEiny：信任金字塔 vs 组织级共享治理（1 图）。
+- 资源补充：`guide/ai/ai-programming-resources.md` 新增 pstack-guide 中文教程（https://openfabrica.github.io/pstack-guide/）。
+- 处理：snowflake 日期 2026-12-07~08；短链还原；check 通过。

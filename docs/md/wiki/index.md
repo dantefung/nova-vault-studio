@@ -919,6 +919,8 @@ wiki/
 | [jay30494-first-savings-50k-100k](/md/wiki/sources/jay30494-first-savings-50k-100k) | jay：第一笔 5 万/10 万存款——守住本金，等待机会 | X/Twitter |
 | [stanleysobest-let-go-of-grievance](/md/wiki/sources/stanleysobest-let-go-of-grievance) | Stanley：真正变强是不再热衷于证明自己有多委屈 | X/Twitter |
 | [daveylan2-pstack-5-most-used-skills](/md/wiki/sources/daveylan2-pstack-5-most-used-skills) | Davey Lan：pstack 最常用的 5 个 Skill（/poteto-help /how /why /blast-radius /unslop） | X/Twitter |
+| [qiwihuix-poteto-software-factory-seven-techniques](/md/wiki/sources/qiwihuix-poteto-software-factory-seven-techniques) | qiwihui 转述 Poteto：软件工厂该死，7 类把 Agent 判断推向确定性的技术 | X/Twitter |
+| [0xlangeai-poteto-vs-zohareiny-agent-governance](/md/wiki/sources/0xlangeai-poteto-vs-zohareiny-agent-governance) | 蓝哥AI：Poteto vs ZoharEiny——Coding Agent 团队落地的地基与治理之争 | X/Twitter |
 | [xiaozhang-jetbrains-thinkrail-ai-ide](/md/wiki/sources/xiaozhang-jetbrains-thinkrail-ai-ide) | 小张：JetBrains 终于出手了！开源 AI IDE ThinkRail——以后写代码，可能真不需要人盯着了 | 微信公众号 |
 | [0xding-ankole-agent-os-for-teams](/md/wiki/sources/0xding-ankole-agent-os-for-teams) | Li (Boris) Ding（@0xDing）：为团队构建真正的 Agent OS——来自 Ankole 的工程实践 | X/Twitter |
 | [intentplex-grok-bot-directory-backlink-automation](/md/wiki/sources/intentplex-grok-bot-directory-backlink-automation) | Wyong（@intentplex）：用 Grok Bot 自动化提交免费目录站外链——可落地的批量做法 | X/Twitter |
