@@ -926,6 +926,13 @@ wiki/
 | [interestxy-simple-ordered-life](/md/wiki/sources/interestxy-simple-ordered-life) | interestxy：多年以后，开始追求简单而有秩序的生活 | X/Twitter |
 | [0xmaxs-poteto-latent-space-5-tips](/md/wiki/sources/0xmaxs-poteto-latent-space-5-tips) | 九江月：Poteto 谈 AI 使用 5 招（复述任务/按需调技能/交叉评分/回查前提/Bot 代参会） | X/Twitter |
 | [yangyi-reverb-marketing-ai-era](/md/wiki/sources/yangyi-reverb-marketing-ai-era) | Yangyi：什么是混响营销（Reverb Marketing） | X/Twitter |
+| [zitanna1227-china-120-source-industry-belts](/md/wiki/sources/zitanna1227-china-120-source-industry-belts) | Vivi：中国 120 个源头产业带清单（电商/跨境/外贸拿货参考） | X/Twitter |
+| [leviwoyun-grok-bot-orca-plugin](/md/wiki/sources/leviwoyun-grok-bot-orca-plugin) | Levi 卧云：Grok Bot 一键接入 Orca（开源插件 grok-bot-orca-plugin） | X/Twitter |
+| [eqbymci-t3-bot-template-orca-soul-memory](/md/wiki/sources/eqbymci-t3-bot-template-orca-soul-memory) | Sanjin：T3 Code 开源 Bot 模板（SOUL.md 身份 + Markdown 记忆 + 夜间整理） | X/Twitter |
+| [yaohongan2025-orca-17-ai-posts-3-prompts](/md/wiki/sources/yaohongan2025-orca-17-ai-posts-3-prompts) | VibeCoi：给 Orca 排 17 个 AI 岗位，额度用完自动换人（附 3 段提示词） | X/Twitter |
+| [jinchenma-ai-orca-bots-ade-handoff](/md/wiki/sources/jinchenma-ai-orca-bots-ade-handoff) | Jinchen Ma：在 Orca 里用 Bots 管多 Agent 交接，ADE 的实用形态 | X/Twitter |
+| [gengdaj-multi-agent-collab-workflow](/md/wiki/sources/gengdaj-multi-agent-collab-workflow) | 逸尘：最丝滑的多 Agent 协作流程（Gemini/Claude/GPT 分工） | X/Twitter |
+| [zitanna1227-china-120-source-industry-belts](/md/wiki/sources/zitanna1227-china-120-source-industry-belts) | Vivi：中国 120 个源头产业带清单（电商/跨境/外贸拿货参考） | X/Twitter |
 | [xiaozhang-jetbrains-thinkrail-ai-ide](/md/wiki/sources/xiaozhang-jetbrains-thinkrail-ai-ide) | 小张：JetBrains 终于出手了！开源 AI IDE ThinkRail——以后写代码，可能真不需要人盯着了 | 微信公众号 |
 | [0xding-ankole-agent-os-for-teams](/md/wiki/sources/0xding-ankole-agent-os-for-teams) | Li (Boris) Ding（@0xDing）：为团队构建真正的 Agent OS——来自 Ankole 的工程实践 | X/Twitter |
 | [intentplex-grok-bot-directory-backlink-automation](/md/wiki/sources/intentplex-grok-bot-directory-backlink-automation) | Wyong（@intentplex）：用 Grok Bot 自动化提交免费目录站外链——可落地的批量做法 | X/Twitter |
