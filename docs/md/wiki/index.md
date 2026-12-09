@@ -960,6 +960,19 @@ wiki/
 | [yupi996-poteto-prompts-simple-core](/md/wiki/sources/yupi996-poteto-prompts-simple-core) | 程序员鱼皮：全网刷屏的「土豆姐」提示词，核心居然这么简单？ | X/Twitter |
 | [vaneailab-ui-ux-terminology-130](/md/wiki/sources/vaneailab-ui-ux-terminology-130) | Vane：130 个决定产品高级感的 UI/UX 专业术语 | X/Twitter |
 | [antiaivo-agent-sandbox-process-escape](/md/wiki/sources/antiaivo-agent-sandbox-process-escape) | 纳米AI：从零设计 Agent Sandbox——怎么防止子进程“往外跑”？ | X/Twitter |
+| [interestxy-love-yourself-first](/md/wiki/sources/interestxy-love-yourself-first) | interestxy：为了心理健康，建议无条件地爱自己、优先考虑自己 | X/Twitter |
+| [antiaivo-agent-sandbox-bind-mount](/md/wiki/sources/antiaivo-agent-sandbox-bind-mount) | 纳米AI：Agent Sandbox 前置 02——绑定挂载与内存挂载 | X/Twitter |
+| [rwayne-anthropic-enterprise-agent-fde-handbook](/md/wiki/sources/rwayne-anthropic-enterprise-agent-fde-handbook) | Roland.W：Anthropic 企业 Agent 实战手册是一份极好的 FDE 教材（含全文翻译） | X/Twitter |
+| [hyhongyu8-essence-of-making-money](/md/wiki/sources/hyhongyu8-essence-of-making-money) | 红鱼：挣钱的本质是什么？（5 图） | X/Twitter |
+| [zhnghu-real-benefactors-are-strangers](/md/wiki/sources/zhnghu-real-benefactors-are-strangers) | zhnghu：真正的贵人都是陌生人 | X/Twitter |
+| [qianshuixia2026-web-animation-10-effects](/md/wiki/sources/qianshuixia2026-web-animation-10-effects) | 浅水虾：10 种常用网页动效（含可直接发给 AI 的动效指令） | X/Twitter |
+| [savvy-luvvvv-grok-build-loop-graph](/md/wiki/sources/savvy-luvvvv-grok-build-loop-graph) | Ling：GROK BUILD + 循环 + 图工程——代理实战手册 | X/Twitter |
+| [savvy-luvvvv-grok-bot-harness-folder](/md/wiki/sources/savvy-luvvvv-grok-bot-harness-folder) | Ling：直接抄我的 Grok Bot 配置——完整的 Harness 文件夹 | X/Twitter |
+| [affnom-meta-ads-zero-to-one](/md/wiki/sources/affnom-meta-ads-zero-to-one) | affnom：Meta Ads 从 0 到 1 基础教程 | X/Twitter |
+| [zkyo-cindy-agent-im-communication](/md/wiki/sources/zkyo-cindy-agent-im-communication) | Chris：公司飞书几乎成了 AI 自己通讯的工具 | X/Twitter |
+| [0xtheo520-one-year-gap-and-awakening](/md/wiki/sources/0xtheo520-one-year-gap-and-awakening) | Theo：失业后 gap 一年疯狂读书，开智前与开智后 | X/Twitter |
+| [yinsen-cherry-studio-agent-cluster](/md/wiki/sources/yinsen-cherry-studio-agent-cluster) | Yinsen：我是如何打造 Cherry Studio 团队的 Agent 集群的 | X/Twitter |
+| [shenyuannext-vibe-coding-launch-checklist-20](/md/wiki/sources/shenyuannext-vibe-coding-launch-checklist-20) | Shenyuan：Vibe Coding 网站上线前必查 20 项 | X/Twitter |
 | [zitanna1227-china-120-source-industry-belts](/md/wiki/sources/zitanna1227-china-120-source-industry-belts) | Vivi：中国 120 个源头产业带清单（电商/跨境/外贸拿货参考） | X/Twitter |
 | [xiaozhang-jetbrains-thinkrail-ai-ide](/md/wiki/sources/xiaozhang-jetbrains-thinkrail-ai-ide) | 小张：JetBrains 终于出手了！开源 AI IDE ThinkRail——以后写代码，可能真不需要人盯着了 | 微信公众号 |
 | [0xding-ankole-agent-os-for-teams](/md/wiki/sources/0xding-ankole-agent-os-for-teams) | Li (Boris) Ding（@0xDing）：为团队构建真正的 Agent OS——来自 Ankole 的工程实践 | X/Twitter |

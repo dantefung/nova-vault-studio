@@ -6018,3 +6018,20 @@ source: "llm-wiki"
 
 - `sources/antiaivo-agent-sandbox-process-escape.md` —— 纳米AI：从零设计 Agent Sandbox，防止子进程逃逸（1 图）。
 - 处理：snowflake 日期 2026-12-08；无短链；check 通过。
+
+## [2026-12-09] ingest: X 13 条（Sandbox 挂载/Anthropic FDE 手册/网页动效/Meta Ads/Agent 集群等）
+
+- `sources/interestxy-love-yourself-first.md` —— interestxy：优先爱自己（无图）。
+- `sources/antiaivo-agent-sandbox-bind-mount.md` —— 纳米AI：沙箱绑定挂载与内存挂载。
+- `sources/rwayne-anthropic-enterprise-agent-fde-handbook.md` —— Roland.W：Anthropic 企业 Agent 实战手册评述 + 全文翻译（4 图）。
+- `sources/hyhongyu8-essence-of-making-money.md` —— 红鱼：挣钱的本质（5 图）。
+- `sources/zhnghu-real-benefactors-are-strangers.md` —— zhnghu：真正的贵人都是陌生人。
+- `sources/qianshuixia2026-web-animation-10-effects.md` —— 浅水虾：10 种网页动效 + 可直接发给 AI 的动效指令（10 图）。
+- `sources/savvy-luvvvv-grok-build-loop-graph.md` —— Ling：Grok Build 循环 + 图工程。
+- `sources/savvy-luvvvv-grok-bot-harness-folder.md` —— Ling：Grok Bot Harness 文件夹完整配置（1 图）。
+- `sources/affnom-meta-ads-zero-to-one.md` —— affnom：Meta Ads 从 0 到 1（8 图）。
+- `sources/zkyo-cindy-agent-im-communication.md` —— Chris：飞书成为 AI 通讯工具（2 图）。
+- `sources/0xtheo520-one-year-gap-and-awakening.md` —— Theo：gap 一年读书的开智经历。
+- `sources/yinsen-cherry-studio-agent-cluster.md` —— Yinsen：Cherry Studio 团队 Agent 集群（6 图）。
+- `sources/shenyuannext-vibe-coding-launch-checklist-20.md` —— Shenyuan：Vibe Coding 上线前 20 项检查。
+- 处理：snowflake 日期 2026-11-21~12-09；短链还原/清理（X 文章链接保留）；check 通过。
