@@ -5979,3 +5979,8 @@ source: "llm-wiki"
 
 - `sources/stanleysobest-economic-downturn-anxiety.md` —— Stanley：经济下行期普通人压力与焦虑。
 - 处理：snowflake 日期 2026-12-08；无图无短链；check 通过。
+
+## [2026-12-09] ingest: X 1 条（出海收款）
+
+- `sources/chainepic-overseas-income-multi-channel.md` —— 山海尽头：出海广告费 USDT 结算，多种收款方式准备（1 图）。
+- 处理：snowflake 日期 2026-12-08；去自链短链；check 通过。

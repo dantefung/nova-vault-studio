@@ -950,6 +950,7 @@ wiki/
 | [luoan-sun-kindness-without-boundaries](/md/wiki/sources/luoan-sun-kindness-without-boundaries) | Luoan Sun：心软是极其损福报的行为，善良要有尺度 | X/Twitter |
 | [kewangx-ai-loop-over-premature-design](/md/wiki/sources/kewangx-ai-loop-over-premature-design) | Kewang：AI 时代工程分水岭——先跑通 Loop，再谈优化与模式 | X/Twitter |
 | [stanleysobest-economic-downturn-anxiety](/md/wiki/sources/stanleysobest-economic-downturn-anxiety) | Stanley：经济下行到底什么时候是个头？ | X/Twitter |
+| [chainepic-overseas-income-multi-channel](/md/wiki/sources/chainepic-overseas-income-multi-channel) | 山海尽头：出海多元化收入与多种收款方式准备 | X/Twitter |
 | [zitanna1227-china-120-source-industry-belts](/md/wiki/sources/zitanna1227-china-120-source-industry-belts) | Vivi：中国 120 个源头产业带清单（电商/跨境/外贸拿货参考） | X/Twitter |
 | [xiaozhang-jetbrains-thinkrail-ai-ide](/md/wiki/sources/xiaozhang-jetbrains-thinkrail-ai-ide) | 小张：JetBrains 终于出手了！开源 AI IDE ThinkRail——以后写代码，可能真不需要人盯着了 | 微信公众号 |
 | [0xding-ankole-agent-os-for-teams](/md/wiki/sources/0xding-ankole-agent-os-for-teams) | Li (Boris) Ding（@0xDing）：为团队构建真正的 Agent OS——来自 Ankole 的工程实践 | X/Twitter |
