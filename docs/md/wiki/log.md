@@ -5938,3 +5938,8 @@ source: "llm-wiki"
 - `sources/edison-aware-google-agent-loop-engineering.md` —— Edison 译：Google 工程师构建生产级 AI Agent Loop（5 图）。
 - `sources/yajun350332-breakfast-sleep-first-supplement.md` —— yajun：睡眠是第一大补（1 图，去自链短链）。
 - 处理：snowflake 日期 2026-12-08；短链还原/清理；check 通过。
+
+## [2026-12-09] ingest: X 1 条（无效社交）
+
+- `sources/stanleysobest-drop-useless-social.md` —— Stanley：无效社交趁早戒掉，清理圈子。
+- 处理：snowflake 日期 2026-12-08；无图无短链；check 通过。
