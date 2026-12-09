@@ -935,6 +935,7 @@ wiki/
 | [xqliu-langbot-multi-platform-bot](/md/wiki/sources/xqliu-langbot-multi-platform-bot) | Larry & Jacky：LangBot 多平台机器人统一接入平台 | X/Twitter |
 | [lievancool-side-income-7w-all-in-ai](/md/wiki/sources/lievancool-side-income-7w-all-in-ai) | Eric-日拱一卒：副业月入 7 万+，博士退学 All in AI 后我做对了什么 | X/Twitter |
 | [ksziqgg-sun-yuchen-quotes](/md/wiki/sources/ksziqgg-sun-yuchen-quotes) | Ksziqgg：孙宇晨经典语录 10 条 | X/Twitter |
+| [boss-leo-liu-poteto-ai-profile](/md/wiki/sources/boss-leo-liu-poteto-ai-profile) | Leo Liu：AI 人物志——土豆姐 Lauren Tan（@poteto） | X/Twitter |
 | [zitanna1227-china-120-source-industry-belts](/md/wiki/sources/zitanna1227-china-120-source-industry-belts) | Vivi：中国 120 个源头产业带清单（电商/跨境/外贸拿货参考） | X/Twitter |
 | [xiaozhang-jetbrains-thinkrail-ai-ide](/md/wiki/sources/xiaozhang-jetbrains-thinkrail-ai-ide) | 小张：JetBrains 终于出手了！开源 AI IDE ThinkRail——以后写代码，可能真不需要人盯着了 | 微信公众号 |
 | [0xding-ankole-agent-os-for-teams](/md/wiki/sources/0xding-ankole-agent-os-for-teams) | Li (Boris) Ding（@0xDing）：为团队构建真正的 Agent OS——来自 Ankole 的工程实践 | X/Twitter |
