@@ -5923,3 +5923,8 @@ source: "llm-wiki"
 - `sources/ksziqgg-sun-yuchen-quotes.md` —— Ksziqgg：孙宇晨经典语录 10 条。
 - 资源补充：`guide/ai/ai-programming-resources.md` 新增 LangBot。
 - 处理：snowflake 日期 2026-12-08；短链还原；check 通过。
+
+## [2026-12-09] ingest: X 1 条（Poteto 人物志）
+
+- `sources/boss-leo-liu-poteto-ai-profile.md` —— Leo Liu：AI 人物志——土豆姐 Lauren Tan（@poteto）长文汇总（7 图）。
+- 处理：snowflake 日期 2026-12-08；无短链；check 通过。
