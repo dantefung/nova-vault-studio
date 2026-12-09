@@ -5996,3 +5996,8 @@ source: "llm-wiki"
 - `sources/guojifanbill-xiaopai-42jing-5-lessons.md` —— VibeCoi：读小排老师 42章经访谈，给迷茫独立开发者 5 点复盘（1 图）。
 - `sources/wuc436-advent-site-viral-notes.md` —— Wuc436：Advent 站点增长思考。
 - 处理：snowflake 日期 2026-12-08；无短链；check 通过。
+
+## [2026-12-09] ingest: X 1 条（Agent Orchestrator）
+
+- `sources/dahaozi130-agent-orchestrator-multi-agent.md` —— 耗子爱分享：Agent Orchestrator 多 Agent 并行开发编排（1 图，去营销话术/短链还原）。
+- 处理：snowflake 日期 2026-12-08；短链还原；check 通过。
