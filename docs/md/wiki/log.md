@@ -5984,3 +5984,9 @@ source: "llm-wiki"
 
 - `sources/chainepic-overseas-income-multi-channel.md` —— 山海尽头：出海广告费 USDT 结算，多种收款方式准备（1 图）。
 - 处理：snowflake 日期 2026-12-08；去自链短链；check 通过。
+
+## [2026-12-09] ingest: X 2 条（Antigravity/求职工具）
+
+- `sources/leaf-sanren-antigravity-v2390-china-access.md` —— 山人：Antigravity v2.39.0 系统代理/账号地区门槛变化（1 图）。
+- `sources/jizaeyu-zeqi-job-scoring-ai.md` —— VovJiae Yu：zeqi 岗位多维度打分工具（1 图，去引流/短链）。
+- 处理：snowflake 日期 2026-12-08；短链还原/清理；check 通过。
