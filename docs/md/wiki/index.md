@@ -959,6 +959,7 @@ wiki/
 | [huapingone-3-year-survival-advice](/md/wiki/sources/huapingone-3-year-survival-advice) | 会跑的猫：未来三年保命建议——稳住，别折腾 | X/Twitter |
 | [yupi996-poteto-prompts-simple-core](/md/wiki/sources/yupi996-poteto-prompts-simple-core) | 程序员鱼皮：全网刷屏的「土豆姐」提示词，核心居然这么简单？ | X/Twitter |
 | [vaneailab-ui-ux-terminology-130](/md/wiki/sources/vaneailab-ui-ux-terminology-130) | Vane：130 个决定产品高级感的 UI/UX 专业术语 | X/Twitter |
+| [antiaivo-agent-sandbox-process-escape](/md/wiki/sources/antiaivo-agent-sandbox-process-escape) | 纳米AI：从零设计 Agent Sandbox——怎么防止子进程“往外跑”？ | X/Twitter |
 | [zitanna1227-china-120-source-industry-belts](/md/wiki/sources/zitanna1227-china-120-source-industry-belts) | Vivi：中国 120 个源头产业带清单（电商/跨境/外贸拿货参考） | X/Twitter |
 | [xiaozhang-jetbrains-thinkrail-ai-ide](/md/wiki/sources/xiaozhang-jetbrains-thinkrail-ai-ide) | 小张：JetBrains 终于出手了！开源 AI IDE ThinkRail——以后写代码，可能真不需要人盯着了 | 微信公众号 |
 | [0xding-ankole-agent-os-for-teams](/md/wiki/sources/0xding-ankole-agent-os-for-teams) | Li (Boris) Ding（@0xDing）：为团队构建真正的 Agent OS——来自 Ankole 的工程实践 | X/Twitter |
