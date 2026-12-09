@@ -6035,3 +6035,8 @@ source: "llm-wiki"
 - `sources/yinsen-cherry-studio-agent-cluster.md` —— Yinsen：Cherry Studio 团队 Agent 集群（6 图）。
 - `sources/shenyuannext-vibe-coding-launch-checklist-20.md` —— Shenyuan：Vibe Coding 上线前 20 项检查。
 - 处理：snowflake 日期 2026-11-21~12-09；短链还原/清理（X 文章链接保留）；check 通过。
+
+## [2026-12-09] 查重跳过：阿里云 DeepSeek SuperAgent 手册页
+
+- 查重跳过：`https://aliyun.github.io/ai-agent-handbook/cases/personal-agent/deepseek-superagent.html` 此前已归档为 `sources/aliyun-deepseek-superagent-flock-practice.md`（2026-12-08 抓取），本次不重复收录。
+- 核对：36 个标题层级一致、35 张图注一致、正文逐 30 字窗口比对仅站点页脚与一处标点差异、3 个表格数据齐全；页面最后更新 2026-11-11 早于抓取日，归档已是最新；35 张配图逐张 hash 比对一致（31 号为站内大图按规则压缩为 jpg）。
