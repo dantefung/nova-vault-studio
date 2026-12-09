@@ -5990,3 +5990,9 @@ source: "llm-wiki"
 - `sources/leaf-sanren-antigravity-v2390-china-access.md` —— 山人：Antigravity v2.39.0 系统代理/账号地区门槛变化（1 图）。
 - `sources/jizaeyu-zeqi-job-scoring-ai.md` —— VovJiae Yu：zeqi 岗位多维度打分工具（1 图，去引流/短链）。
 - 处理：snowflake 日期 2026-12-08；短链还原/清理；check 通过。
+
+## [2026-12-09] ingest: X 2 条（独立开发复盘/Advent 站）
+
+- `sources/guojifanbill-xiaopai-42jing-5-lessons.md` —— VibeCoi：读小排老师 42章经访谈，给迷茫独立开发者 5 点复盘（1 图）。
+- `sources/wuc436-advent-site-viral-notes.md` —— Wuc436：Advent 站点增长思考。
+- 处理：snowflake 日期 2026-12-08；无短链；check 通过。
