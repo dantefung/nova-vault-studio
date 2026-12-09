@@ -943,6 +943,7 @@ wiki/
 | [edison-aware-google-agent-loop-engineering](/md/wiki/sources/edison-aware-google-agent-loop-engineering) | Edison 译：Google 工程师如何构建生产级 AI Agent Loop | X/Twitter |
 | [yajun350332-breakfast-sleep-first-supplement](/md/wiki/sources/yajun350332-breakfast-sleep-first-supplement) | yajun：睡眠是第一大补 | X/Twitter |
 | [stanleysobest-drop-useless-social](/md/wiki/sources/stanleysobest-drop-useless-social) | Stanley：年纪越大越清醒——无效社交，趁早戒掉 | X/Twitter |
+| [ksziqgg-sun-yuchen-23-life-advice](/md/wiki/sources/ksziqgg-sun-yuchen-23-life-advice) | Ksziqgg：孙宇晨对人生的 23 条建议 | X/Twitter |
 | [zitanna1227-china-120-source-industry-belts](/md/wiki/sources/zitanna1227-china-120-source-industry-belts) | Vivi：中国 120 个源头产业带清单（电商/跨境/外贸拿货参考） | X/Twitter |
 | [xiaozhang-jetbrains-thinkrail-ai-ide](/md/wiki/sources/xiaozhang-jetbrains-thinkrail-ai-ide) | 小张：JetBrains 终于出手了！开源 AI IDE ThinkRail——以后写代码，可能真不需要人盯着了 | 微信公众号 |
 | [0xding-ankole-agent-os-for-teams](/md/wiki/sources/0xding-ankole-agent-os-for-teams) | Li (Boris) Ding（@0xDing）：为团队构建真正的 Agent OS——来自 Ankole 的工程实践 | X/Twitter |
