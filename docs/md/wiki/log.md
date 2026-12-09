@@ -5928,3 +5928,13 @@ source: "llm-wiki"
 
 - `sources/boss-leo-liu-poteto-ai-profile.md` —— Leo Liu：AI 人物志——土豆姐 Lauren Tan（@poteto）长文汇总（7 图）。
 - 处理：snowflake 日期 2026-12-08；无短链；check 通过。
+
+## [2026-12-09] ingest: X 6 条（Orca 精简/Cloudflare 排坑/Agent Loop/日常）
+
+- `sources/ytsfred-builds-orca-keep-2-bots.md` —— Vermont：给 AI 配 5 个员工，4 个闲；换 Orca 只留 2 个（4 图）。
+- `sources/yaohongan2025-orca-10-posts-site-automation.md` —— VibeCoi：Orca 调度 10 个岗位做网站自动化（3 图）。
+- `sources/qianshuixia2026-cloudflare-d1-agent-guardrails.md` —— 潜水虾：Cloudflare D1 连崩排坑实录 + 10 条 Agent 防崩铁律（6 图）。
+- `sources/stanleysobest-daily-hard-learning.md` —— Stanley：每天做“笨拙新手”保持大脑敏锐。
+- `sources/edison-aware-google-agent-loop-engineering.md` —— Edison 译：Google 工程师构建生产级 AI Agent Loop（5 图）。
+- `sources/yajun350332-breakfast-sleep-first-supplement.md` —— yajun：睡眠是第一大补（1 图，去自链短链）。
+- 处理：snowflake 日期 2026-12-08；短链还原/清理；check 通过。
