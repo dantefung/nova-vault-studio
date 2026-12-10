@@ -1,13 +1,14 @@
 /**
  * 站内搜索
  *
- * 索引由 scripts/build-astro-search-index.mjs 在构建期生成
- * （public/search-index.json），客户端做子串匹配。
+ * 索引由 scripts/build-astro-search-index.mjs 在构建期生成：
+ *   - search-index.json      元数据（标题 / 链接 / 摘要 / 分类），~0.6MB
+ *   - search-body.{n}.json   正文纯文本（每 500 条一个段），按需加载
  *
- * 与 VitePress 时期的差异：VitePress 用 minisearch 做全量分词索引，
- * 3999 篇文档在构建期全部渲染一遍，Vercel 上内存压力大到要降级 partial 模式
- * （见 docs/.vitepress/config.js 的 SEARCH_MODE）。这里只索引标题 + 摘要 + 首段，
- * 索引体积小一个数量级，构建期不渲染正文。
+ * 匹配策略（与用户直觉一致）：
+ *   1. 元数据匹配：标题 / 摘要 / 分类做子串匹配，快，先出结果
+ *   2. 正文匹配：查询拆成词元（中文 bigram + 英文词），逐段 AND 匹配，
+ *      命中「记忆 跨会话」这种多词短语，不需要用户猜对分词边界
  */
 
 interface SearchEntry {
@@ -21,8 +22,12 @@ interface SearchEntry {
   c: string
 }
 
+const BODY_SEG = 500
+
 let cache: SearchEntry[] | null = null
 let loading: Promise<SearchEntry[]> | null = null
+
+const bodySegCache = new Map<number, Promise<string>>()
 
 function loadIndex(): Promise<SearchEntry[]> {
   if (cache) return Promise.resolve(cache)
@@ -38,7 +43,50 @@ function loadIndex(): Promise<SearchEntry[]> {
   return loading
 }
 
-/** 打分：标题命中权重最高，其次摘要，再次分类 */
+/** 按需加载正文段（每 500 条一个文件） */
+function loadBodySegment(segIdx: number): Promise<string> {
+  const cached = bodySegCache.get(segIdx)
+  if (cached) return cached
+  const p = fetch(`/search-body.${String(segIdx).padStart(3, '0')}.json`)
+    .then((r) => r.json())
+    .then((s: string) => s)
+    .catch(() => '')
+  bodySegCache.set(segIdx, p)
+  return p
+}
+
+/** 查询分词：中文按确定性 bigram，英文/数字按词，与构建脚本一致 */
+function tokenize(text: string): string[] {
+  const out: string[] = []
+  const lower = text.toLowerCase()
+  let i = 0
+  while (i < lower.length) {
+    const ch = lower[i]
+    const code = lower.charCodeAt(i)
+    if ((code >= 0x3400 && code <= 0x9fff) || (code >= 0x3040 && code <= 0x30ff)) {
+      let j = i
+      while (j < lower.length) {
+        const c = lower.charCodeAt(j)
+        if (!((c >= 0x3400 && c <= 0x9fff) || (c >= 0x3040 && c <= 0x30ff))) break
+        j++
+      }
+      const run = lower.slice(i, j)
+      for (let k = 0; k + 1 < run.length; k++) out.push(run.slice(k, k + 2))
+      if (run.length === 1) out.push(run)
+      i = j
+    } else if (/[a-z0-9]/.test(ch)) {
+      let j = i
+      while (j < lower.length && /[a-z0-9]/.test(lower[j])) j++
+      out.push(lower.slice(i, j))
+      i = j
+    } else {
+      i++
+    }
+  }
+  return out
+}
+
+/** 打分：标题命中权重最高，其次摘要，再次分类，正文命中最低 */
 function score(entry: SearchEntry, query: string): number {
   const q = query.toLowerCase()
   const t = entry.t.toLowerCase()
@@ -80,18 +128,57 @@ export function initSearch(root: HTMLElement) {
   let items: SearchEntry[] = []
   let ready = false
 
-  const render = (query: string) => {
+  const render = async (query: string) => {
     if (!query.trim()) {
       results.hidden = true
       results.innerHTML = ''
       return
     }
     const q = query.trim()
-    const hits = items
-      .map((entry) => ({ entry, s: score(entry, q) }))
+
+    // 1. 元数据匹配（标题 / 摘要 / 分类）
+    const metaHits = items
+      .map((entry, i) => ({ entry, i, s: score(entry, q) }))
       .filter((x) => x.s > 0)
       .sort((a, b) => b.s - a.s)
-      .slice(0, 12)
+
+    // 2. 正文 token 匹配（元数据没命中时才做，省流量）
+    let bodyHits: Array<{ entry: SearchEntry; i: number; s: number }> = []
+    if (metaHits.length === 0) {
+      const tokens = [...new Set(tokenize(q))]
+      if (tokens.length) {
+        const hits = new Map<number, number>()
+        for (let segIdx = 0; segIdx * BODY_SEG < items.length; segIdx++) {
+          const segText = await loadBodySegment(segIdx)
+          if (!segText) continue
+          const lines = segText.split('\n')
+          const start = segIdx * BODY_SEG
+          for (let local = 0; local < lines.length; local++) {
+            const line = lines[local]
+            if (!line) continue
+            // 逐 token AND 匹配
+            let allMatch = true
+            for (const tok of tokens) {
+              if (!line.includes(tok)) {
+                allMatch = false
+                break
+              }
+            }
+            if (allMatch) {
+              hits.set(start + local, 10)
+            }
+          }
+        }
+        bodyHits = [...hits.keys()].map((i) => ({
+          entry: items[i],
+          i,
+          s: 10,
+        }))
+      }
+    }
+
+    // 合并结果（元数据优先，正文兜底）
+    const hits = [...metaHits, ...bodyHits].slice(0, 12)
 
     if (!hits.length) {
       results.innerHTML = '<p class="vp-search-empty">没有匹配的结果</p>'

@@ -1,13 +1,17 @@
 /**
  * build-astro-search-index.mjs
  *
- * 生成 astro-app/public/search-index.json：站内搜索索引。
+ * 生成站内搜索索引（两个文件，客户端按需加载）：
+ *   - astro-app/public/search-index.json  元数据：标题 / 链接 / 摘要 / 分类
+ *   - astro-app/public/search-body.json   正文纯文本，与元数据数组一一对应
  *
  * 与 VitePress 时期的 minisearch 全量索引相比：
- *   - 只索引 标题 + 摘要 + 首段 + 分类，不索引全文
  *   - 构建期不渲染页面（VitePress 要渲染 3999 篇才能建索引，
  *     这正是 Vercel 构建内存压力大、需要 partial 降级的原因）
- *   - 索引体积小一个数量级，客户端按需加载
+ *   - 正文走 substring 匹配，命中语义与用户直觉一致：
+ *     搜「混响营销」就能命中正文里写「混响营销」的文章，
+ *     不需要用户先猜对分词边界
+ *   - 元数据先到，先出标题/摘要/分类命中；正文文件在后台继续加载
  */
 
 import fs from 'fs'
@@ -63,6 +67,25 @@ function extractExcerpt(body) {
   return out.join(' ').slice(0, 200)
 }
 
+/**
+ * 正文纯文本：用于全文检索。
+ * 去掉代码块、图片、链接地址、HTML 标签与 markdown 标记，
+ * 只留下可读文字——客户端按 substring 直接匹配，不需要分词。
+ */
+function extractPlainText(body) {
+  return body
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/\[\[([^\]|]+)(?:\|[^\]]*)?\]\]/g, '$1')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/^#{1,6}\s*/gm, '')
+    .replace(/^\s*[>|+*-]\s*/gm, '')
+    .replace(/[*_~`]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
 function frontmatterValue(fm, key) {
   const m = fm.match(new RegExp(`^${key}:\\s*(.*)$`, 'm'))
   if (!m) return ''
@@ -100,14 +123,13 @@ function walk(dir, rel = '') {
       id
 
     const url = `/md/${id.replace(/\/index$/, '')}`
-    const desc =
-      frontmatterValue(fm, 'description') || extractExcerpt(body)
 
     entries.push({
       t: title,
       u: url,
-      d: desc,
-      c: SECTION_LABELS[section] ?? section,
+      d: frontmatterValue(fm, 'description') || '',
+      c: SECTION_LABELS[section] ?? '',
+      x: extractPlainText(body),
     })
   }
 }
@@ -115,7 +137,34 @@ function walk(dir, rel = '') {
 walk(SRC)
 
 fs.mkdirSync(OUT_DIR, { recursive: true })
-fs.writeFileSync(OUT_FILE, JSON.stringify(entries), 'utf8')
 
-const size = (fs.statSync(OUT_FILE).size / 1024).toFixed(0)
-console.log(`[build-astro-search-index] ${entries.length} 条索引，${size} KB -> ${path.relative(ROOT, OUT_FILE)}`)
+// 元数据文件：标题 / 链接 / 摘要 / 分类（无 body）
+const meta = entries.map((e) => ({
+  t: e.t,
+  u: e.u,
+  d: e.d,
+  c: e.c,
+}))
+fs.writeFileSync(path.join(OUT_DIR, 'search-index.json'), JSON.stringify(meta), 'utf8')
+
+// 正文文件：按 500 条拆分成小文件，前端按 index 范围加载
+// 每个文档压成一行（去内部换行），客户端 split('\n') 即得文档列表
+// 注意：从 entries 取 x（meta 不保留正文），meta 与 entries 索引一致
+const BODY_SEG_SIZE = 500
+const bodySegments = []
+for (let i = 0; i < entries.length; i += BODY_SEG_SIZE) {
+  const chunk = entries.slice(i, i + BODY_SEG_SIZE)
+  const bodies = chunk.map((e) => (e.x || '').replace(/\n/g, ' ')).join('\n')
+  bodySegments.push(bodies)
+  fs.writeFileSync(
+    path.join(OUT_DIR, `search-body.${String(i / BODY_SEG_SIZE).padStart(3, '0')}.json`),
+    JSON.stringify(bodies),
+    'utf8'
+  )
+}
+
+console.log(
+  `[build-astro-search-index] ${entries.length} 条索引 -> ` +
+    `${path.relative(ROOT, path.join(OUT_DIR, 'search-index.json'))} ` +
+    `+ ${bodySegments.length} body segments`
+)
