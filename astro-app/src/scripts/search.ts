@@ -147,9 +147,14 @@ export function initSearch(root: HTMLElement) {
     if (metaHits.length === 0) {
       const tokens = [...new Set(tokenize(q))]
       if (tokens.length) {
-        const hits = new Map<number, number>()
-        for (let segIdx = 0; segIdx * BODY_SEG < items.length; segIdx++) {
-          const segText = await loadBodySegment(segIdx)
+        // 并发加载全部正文段（串行时 30MB 要逐段拉，用户等不及）
+        const segCount = Math.ceil(items.length / BODY_SEG)
+        const segs = await Promise.all(
+          Array.from({ length: segCount }, (_, i) => loadBodySegment(i))
+        )
+        const hits: number[] = []
+        for (let segIdx = 0; segIdx < segCount; segIdx++) {
+          const segText = segs[segIdx]
           if (!segText) continue
           const lines = segText.split('\n')
           const start = segIdx * BODY_SEG
@@ -164,16 +169,10 @@ export function initSearch(root: HTMLElement) {
                 break
               }
             }
-            if (allMatch) {
-              hits.set(start + local, 10)
-            }
+            if (allMatch) hits.push(start + local)
           }
         }
-        bodyHits = [...hits.keys()].map((i) => ({
-          entry: items[i],
-          i,
-          s: 10,
-        }))
+        bodyHits = hits.map((i) => ({ entry: items[i], i, s: 10 }))
       }
     }
 
