@@ -973,6 +973,14 @@ wiki/
 | [0xtheo520-one-year-gap-and-awakening](/md/wiki/sources/0xtheo520-one-year-gap-and-awakening) | Theo：失业后 gap 一年疯狂读书，开智前与开智后 | X/Twitter |
 | [yinsen-cherry-studio-agent-cluster](/md/wiki/sources/yinsen-cherry-studio-agent-cluster) | Yinsen：我是如何打造 Cherry Studio 团队的 Agent 集群的 | X/Twitter |
 | [shenyuannext-vibe-coding-launch-checklist-20](/md/wiki/sources/shenyuannext-vibe-coding-launch-checklist-20) | Shenyuan：Vibe Coding 网站上线前必查 20 项 | X/Twitter |
+| [chainepic-8-income-streams-matrix](/md/wiki/sources/chainepic-8-income-streams-matrix) | Roland：每月从 8 个地方赚美金——普通人如何从 0 搭建多元化收入矩阵 | X/Twitter |
+| [lievancool-poteto-prompts-what-to-copy](/md/wiki/sources/lievancool-poteto-prompts-what-to-copy) | Eric：照抄土豆姐「提速 100 倍」提示词只会更快生产屎山 | X/Twitter |
+| [mr-mofun-poteto-20-repos-software-factory](/md/wiki/sources/mr-mofun-poteto-20-repos-software-factory) | mr_mofun：Lauren Tan 整理的 20 个仓库，搭全自动软件工厂 | X/Twitter |
+| [boss-leo-liu-orca-20-agents-handbook](/md/wiki/sources/boss-leo-liu-orca-20-agents-handbook) | 刘老板：Orca 保姆级实战全集——一个人指挥 20 个 AI Agent | X/Twitter |
+| [daveylan2-pstack-html-doc-output](/md/wiki/sources/daveylan2-pstack-html-doc-output) | Z.He：开发文档别只吐 Markdown，用 pstack 生成带架构图的 HTML | X/Twitter |
+| [stanleysobest-harness-engineering](/md/wiki/sources/stanleysobest-harness-engineering) | Stanley：从 Prompt Engineering 进入 Harness Engineering | X/Twitter |
+| [ksziqgg-chenchangwen-advice](/md/wiki/sources/ksziqgg-chenchangwen-advice) | Ksziqgg：陈昌文忠告——财富来自陌生人，灾难来自熟人 | X/Twitter |
+| [adrianpunk-antigravity-chatcut-9-platforms](/md/wiki/sources/adrianpunk-antigravity-chatcut-9-platforms) | Adrian Punk：15 分钟搭「一鱼多吃」工作台，一次发完 9 个平台 | X/Twitter |
 | [zitanna1227-china-120-source-industry-belts](/md/wiki/sources/zitanna1227-china-120-source-industry-belts) | Vivi：中国 120 个源头产业带清单（电商/跨境/外贸拿货参考） | X/Twitter |
 | [xiaozhang-jetbrains-thinkrail-ai-ide](/md/wiki/sources/xiaozhang-jetbrains-thinkrail-ai-ide) | 小张：JetBrains 终于出手了！开源 AI IDE ThinkRail——以后写代码，可能真不需要人盯着了 | 微信公众号 |
 | [0xding-ankole-agent-os-for-teams](/md/wiki/sources/0xding-ankole-agent-os-for-teams) | Li (Boris) Ding（@0xDing）：为团队构建真正的 Agent OS——来自 Ankole 的工程实践 | X/Twitter |
