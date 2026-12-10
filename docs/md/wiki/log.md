@@ -6040,3 +6040,16 @@ source: "llm-wiki"
 
 - 查重跳过：`https://aliyun.github.io/ai-agent-handbook/cases/personal-agent/deepseek-superagent.html` 此前已归档为 `sources/aliyun-deepseek-superagent-flock-practice.md`（2026-12-08 抓取），本次不重复收录。
 - 核对：36 个标题层级一致、35 张图注一致、正文逐 30 字窗口比对仅站点页脚与一处标点差异、3 个表格数据齐全；页面最后更新 2026-11-11 早于抓取日，归档已是最新；35 张配图逐张 hash 比对一致（31 号为站内大图按规则压缩为 jpg）。
+
+## [2026-12-09] ingest: X 8 条（收入矩阵/poteto 提示词与仓库/Orca 全集/Harness/多平台分发）
+
+- `sources/chainepic-8-income-streams-matrix.md` —— Roland：8 条收入线分基本盘/睡后资产/影响力变现三梯队，普通人 4 步搭建顺序（5 图）。
+- `sources/lievancool-poteto-prompts-what-to-copy.md` —— Eric：poteto 提示词可抄与不该盲学的部分，7 层确定性工程清单把规则压到最后（36 短链还原）。
+- `sources/mr-mofun-poteto-20-repos-software-factory.md` —— mr_mofun：poteto 整理的 20 个仓库清单，7 个机器人分工软件工厂（20 短链还原）。
+- `sources/boss-leo-liu-orca-20-agents-handbook.md` —— 刘老板：Orca 保姆级实战全集（上手/多 Agent 编队/提示词与插件/避坑边界，5 图）。
+- `sources/daveylan2-pstack-html-doc-output.md` —— Z.He：pstack /how 生成带架构图流程图的 HTML 文档（1 图）。
+- `sources/stanleysobest-harness-engineering.md` —— Stanley：Agent Harness 七部分拆解。
+- `sources/ksziqgg-chenchangwen-advice.md` —— Ksziqgg：陈昌文忠告（财富来自陌生人/灾难来自熟人）。
+- `sources/adrianpunk-antigravity-chatcut-9-platforms.md` —— Adrian Punk：Antigravity + ChatCut 15 分钟搭一鱼多吃工作台，一次发 9 个平台（10 图）。
+- 去重：跳过 `boss_leo_liu/status/2130271276753457356`（已入库 `boss-leo-liu-poteto-ai-profile`）。
+- 处理：snowflake 日期 2026-12-09；59 条短链还原（X 文章链接转 `x.com/i/article/<id>`）；check 通过。
