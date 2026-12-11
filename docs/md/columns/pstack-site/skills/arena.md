@@ -1,0 +1,59 @@
+---
+title: "arena"
+date: "2026-12-05"
+source: "pstack.ganhai.cloud"
+url: "https://pstack.ganhai.cloud/skills-zh/arena/"
+---
+
+# arena
+
+来源
+
+这是中文译文，方便对照阅读。本站不发行中文版插件。
+
+对照英文：[本站英文页](https://pstack.ganhai.cloud/en/skills-zh/arena)
+
+英文原文出处：cursor/plugins 仓库 [`pstack/skills/arena/SKILL.md`](https://github.com/cursor/plugins/blob/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack/skills/arena/SKILL.md)（提交 `aa9d1df`）
+
+# Arena
+
+启动任何东西之前，先开一个 todolist，每个阶段一条（定题、扇出、交叉评判、选基底、嫁接、验证）。
+
+## 阶段 A：定题
+
+每个候选拿到的是同一份提示词，所以提示词就是契约。
+
+  1. 写明每个候选要产出什么。
+  2. 定出评分标准，3 到 6 条可以具体打分的标准，说清 _这个_ 任务做成是什么样。它是阶段 D 挑选时用的工具。候选只看得到任务。
+  3. 选 runner（各自独立出方案的模型）。用 `~/.cursor/rules/pstack-models.mdc` 里的 `arena runners` 这一行。如果没有这条 rule 或没有这一行，默认分别用 `claude-fable-5-2-high`、`claude-opus-5-5-high-fast` 和 `gemini-4-neon-xhigh`。这一行里写 `auto` 或 `inherit-parent` 的条目指父模型，这时省略 `model`。如果 Task 工具拒绝某个配置的条目，这个席位改用同一模型族的默认值，并说明这件事。模型族按前缀判断，匹配最长的前缀：`claude-fable-*`、`claude-*` 和 `gemini-*`。比较前先去掉开头的 `cursor-`。其他 slug 的模型族是第一个连字符之前的文字。模型族的默认模型见上面的默认列表。如果该族没有默认值，或 Task 工具也拒绝默认值，就从报错信息里选同一族最接近的有效 slug；没有可用项时就移除这个席位并说明原因。移除后如果 runner 少于两个，就补到两个；配置行只有一个条目时补到一个即可。新增 runner 使用剩余 runner 的模型；如果没有剩余 runner，就省略 `model`，使用父模型，并说明原因。arena 要覆盖好几个设计方向时，多开几个 runner。工作主要受生成量限制、不太考验判断时，用同一个模型跑 N 次。按这项工作给每个子代理选推理强度，见 **poteto-mode** skill 的 Subagents 一节。
+  4. 按 **separate-before-serializing-shared-state** 原则 skill，每个候选写到自己的位置（能用 git worktree 就用，否则用 `/tmp/arena-<slug>/candidate-<n>/`）。
+
+## 阶段 B：扇出
+
+在一条消息里用 `run_in_background: true` 一次开出全部 N 个子代理。每个子代理拿到任务、共享的背景材料路径、自己的输出路径，以及要求它产出产物和一段简短 rationale 的指示。rationale 要写出它考虑过哪些备选、拒掉了什么。
+
+如果某个候选没有产出，就用剩下的 N-1 个继续，并记下谁掉队了。
+
+## 阶段 C：交叉评判
+
+阶段 B 的候选全部完成后，从 `~/.cursor/rules/pstack-models.mdc` 的 `arena cross-judge pool` 这一行里选一个模型。如果没有这条 rule 或没有这一行，就从 `claude-fable-5-2-high`、`claude-opus-5-5-high-fast` 和 `gemini-4-neon-xhigh` 里选。评判者不能和父模型来自同一供应商。供应商按阶段 A 第 3 步定义的模型族判断，但 `claude-fable-*` 和 `claude-*` 属于同一供应商。只按顺序尝试池中其他供应商的条目。`auto` 或 `inherit-parent` 指父模型，不能用于评判。默认池中，Claude 父模型使用 `gemini-4-neon-xhigh`。其他供应商的父模型先用 `claude-fable-5-2-high`，再用 `claude-opus-5-5-high-fast`。Task 工具拒绝条目时，根据报错信息使用同一模型最接近的有效档位或速度；没有可用项就试下一个条目。池中没有其他供应商的条目能运行时，再以同样方式尝试默认池里其他供应商的条目。都不能运行就跳过评判，在阶段 D 单独选基底并说明原因。如果不知道父模型，就按顺序尝试池中的真实 slug，并说明无法检查供应商。评判者看得到评分标准，候选以路径标签区分。它逐条打分，推荐一个基底并说明理由。它和你在阶段 D 里的阅读同时进行。候选还在写的时候，不要开它。
+
+## 阶段 D：选基底
+
+挑之前，把每个候选从头读到尾。按评分标准一条一条给每个候选打分，不要凭整体感觉。阶段 C 有评判者时，再与其结果对照。基底选得一样，就确认这个选择。选得不一样，说明你们当中有一方有偏向，或者评分标准有歧义。两边的 rationale 都读完再决定。
+
+基底要选将来维护的人最容易扩展、又不会破坏 invariant 的那个。两个难分高下时，按 Laziness Protocol，选边界更干净或 API 更小的。
+
+## 阶段 E：嫁接
+
+把每个落选候选再过一遍，找出值得移到基底里的东西，通常每个候选只有一两处，不是大部分。按 **redesign-from-first-principles** 原则 skill，每一处都亲手融进去，让结果仍然能用同一个心智模型讲通。不要机械地粘贴。
+
+如果候选收敛到同一个形态，这是很强的一致。写明这一点，然后交付这个共识形态，不需要嫁接。如果分歧很大，说明阶段 A 没定清楚。重新定题再跑一遍，不要把分歧取个平均。
+
+## 阶段 F：验证
+
+按 **prove-it-works** 原则 skill，像检查其他任何产出一样检查综合后的产物。如果验证发现了 arena 没抓到的问题，要么是阶段 A 定错了（重新定题再跑），要么是某个候选其实抓到了、你漏了嫁接（回到阶段 E）。不要糊弄过去。
+
+## 产出
+
+一份综合后的产物，旁边一段简短的综合说明，写明基底和理由、交叉评判的 verdict（结论）或阶段 C 跳过评判、每一处嫁接以及它来自哪个候选、拒掉了什么和为什么、有没有收敛或掉队，以及验证结果。

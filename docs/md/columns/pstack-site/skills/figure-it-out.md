@@ -1,0 +1,63 @@
+---
+title: "figure-it-out"
+date: "2026-12-05"
+source: "pstack.ganhai.cloud"
+url: "https://pstack.ganhai.cloud/skills-zh/figure-it-out/"
+---
+
+# figure-it-out
+
+来源
+
+这是中文译文，方便对照阅读。本站不发行中文版插件。
+
+对照英文：[本站英文页](https://pstack.ganhai.cloud/en/skills-zh/figure-it-out)
+
+英文原文出处：cursor/plugins 仓库 [`pstack/skills/figure-it-out/SKILL.md`](https://github.com/cursor/plugins/blob/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack/skills/figure-it-out/SKILL.md)（提交 `aa9d1df`）
+
+# Figure it out
+
+任务对不上任何 playbook 时，就自己设计一个。动手写代码之前，要先交付的是工作流本身。它是一串阶段，严谨程度随任务调整，按科学方法推进，并留下一条决策 trail（逐条记下的决策记录），让人离开一阵再回来时能够审计。
+
+## 开始
+
+开一个 todo 列表，第一项是读 **poteto-mode** skill 的 Principles 一节。再把下面各个阶段加成 todo。
+
+## 阶段 A：界定问题
+
+先摸底，再拍板。下面几项都能说清楚了，再开始运行：
+
+  * 完成的定义，写成可证伪的判定条件（**prove-it-works** 原则 skill）。
+  * 量化后的范围：大致的单元数和工作量，再加上摸底时发现的阻碍。
+  * 严谨程度，宁高勿低。单向门（做了就难以撤回的决定）和影响面大的改动，多给。可逆、风险低的步骤，少给。严谨指的是门禁和产物，不是「再努力一点」。
+
+投入一次长时间运行之前，先把你对问题的界定和其中的取舍摆出来。可逆的工作照常推进（**never-block-on-the-human** 原则 skill），但要跑好几个小时的运行，值得设一次检查点。
+
+## 阶段 B：设计工作流
+
+拆成原子的、能各自独立落地的单元。风险最大的未知项排在最前面。脚手架和验证先于功能（**foundational-thinking** 原则 skill）。
+
+  * 开工之前先搭好验证 harness（运行被测代码、检查结果的测试装置）。基线取自改动前的状态，这样检查结果读起来就是「旧值对比新值」。
+  * 遇到单向门式的设计决定，跑 **architect** skill（它会跑 **arena** ）。机械性的工作，形态已经具体了，就跳过这一步。设计已经定下来还再跑一轮 arena，属于过度设计（**laziness-protocol** 原则 skill）。
+  * 决定哪些部分扇出。只在能干净切开的地方并行，每个执行者各用自己的 worktree 或分支（**separate-before-serializing-shared-state** 原则 skill）。不要扇出过多。按这项工作给每个子代理选推理强度，见 **poteto-mode** skill 的 Subagents 一节。
+  * 把设计出的阶段清单写下来。人要评审的就是这份清单。
+
+然后按设计执行。把设计里的步骤作为具体条目加进 todo 列表，放在阶段 C 和阶段 D 两项之间。每一步都按阶段 C 的循环规矩来跑。阶段 D 的日志穿插在这些步骤中间，每落地一步记一行，不要把整条 trail 攒到最后才写。
+
+## 阶段 C：跑循环
+
+每个单元都是一次实验。说出假设，做最小的改动，在真实产物上对照判定条件测量。有进展就留下，没有就撤回。按 **sequence-verifiable-units** 原则 skill 来，验证完一个单元再开始下一个，不要把检查攒到最后一起做。
+
+  * 验证靠检查产物，绝不靠自述。某样东西通过得太容易时，先怀疑观察方法，再怀疑系统。
+  * 委派出去的工作，要配一个评判者。执行者如果钻了门禁的空子，就重来，并把契约收紧。如果门禁本身错了，单独用一个改动修好门禁，不要绕开它。
+  * verdict（验证结论）只能是 VERIFIED、NOT VERIFIED 或 INCONCLUSIVE。INCONCLUSIVE 不算通过。不要藏起负面结果。
+
+## 阶段 D：留下审计 trail
+
+用 **show-me-your-work** skill 记录这次运行。figure-it-out 接的工作通常目标够大，值得把 trail 提交上去，让评审者在 PR 里就能读到。人回来以后，靠 trail 加上 diff，才能信任这份工作。
+
+## 阶段 E：验证并交回
+
+在真实产品上对照阶段 A 的判定条件检查整体，不能只看 harness。任何反复出现的纠正，都固化成门禁、lint 规则、检查或脚本（**encode-lessons-in-structure** 原则 skill）。
+
+**回复：** 你设计的 playbook，选定的严谨程度和理由，决策 trail 的路径，哪些已经对照判定条件验证过，还有哪些悬而未决。

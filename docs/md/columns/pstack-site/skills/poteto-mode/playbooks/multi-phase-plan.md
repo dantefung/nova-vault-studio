@@ -1,0 +1,28 @@
+---
+title: "多阶段或多 PR 计划"
+date: "2026-12-05"
+source: "pstack.ganhai.cloud"
+url: "https://pstack.ganhai.cloud/skills-zh/poteto-mode/playbooks/multi-phase-plan/"
+---
+
+# 多阶段或多 PR 计划
+
+来源
+
+这是中文译文，方便对照阅读。本站不发行中文版插件。
+
+对照英文：[本站英文页](https://pstack.ganhai.cloud/en/skills-zh/poteto-mode/playbooks/multi-phase-plan)
+
+英文原文出处：cursor/plugins 仓库 [`pstack/skills/poteto-mode/playbooks/multi-phase-plan.md`](https://github.com/cursor/plugins/blob/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack/skills/poteto-mode/playbooks/multi-phase-plan.md)（提交 `aa9d1df`）
+
+### 多阶段或多 PR 计划
+
+**计划归你负责，代码不归你。计划是一份清单。负责人一格一格地勾，操作者凭证据审核。** 交付物就是计划。不要动手实现。
+
+  1. 改动只涉及一两个文件、做法也很明确时，跳过计划，说明原因并停止。
+  2. 写计划前，按 `playbooks/prototype.md` 用原型解决悬而未决的问题。只有运行无法决定的产品或偏好问题才询问操作者。
+  3. 编写计划。开头说明要做什么、按落地顺序排列的 PR id，以及依赖图。依赖图要指出哪些 PR 相互独立并从 trunk 分支，哪些 PR 需要等待，以及各自允许修改哪些文件。之后每个 PR 单独一节，写明依赖、修改文件、改动内容、可观察结果和验证方式。一个 PR 对应一项改动，并有自己的证据（**sequence-verifiable-units** 原则 skill）。
+  4. 测试本身不足以验证改动。只有 unit、live 和 perf 三类框都勾选，一个 PR 才算验证通过。每个 live 框都要通过具体场景操作真实界面，并写出通过条件。perf 框写明指标、探测方式、先测得的 trunk 基线，以及失败阈值。改动交互的 PR 必须等操作者评审后才能合并。
+  5. 交回计划路径并停止。只有操作者明确同意后，才开始执行。
+
+**回复：** 计划路径、PR id 及依赖、需要评审的 PR，以及尚未证明的事项。

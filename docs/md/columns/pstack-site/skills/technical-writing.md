@@ -1,0 +1,81 @@
+---
+title: "technical-writing"
+date: "2026-12-05"
+source: "pstack.ganhai.cloud"
+url: "https://pstack.ganhai.cloud/skills-zh/technical-writing/"
+---
+
+# technical-writing
+
+来源
+
+这是中文译文，方便对照阅读。本站不发行中文版插件。
+
+对照英文：[本站英文页](https://pstack.ganhai.cloud/en/skills-zh/technical-writing)
+
+英文原文出处：cursor/plugins 仓库 [`pstack/skills/technical-writing/SKILL.md`](https://github.com/cursor/plugins/blob/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack/skills/technical-writing/SKILL.md)（提交 `aa9d1df`）
+
+# 技术写作
+
+写到疲惫的工程师第一遍就能读懂。
+
+  * 删掉不做工的字。
+  * 用短而日常的词，例如用「use」而不是「utilize」。
+  * 规则让句子更差时，换种方式改写，或保留原句。
+  * 写真实的符号、文件、flag 或命令名，不要换成同义词或描述。
+  * 不要发明术语。用开发者日常会说的词。首次出现命名模式时解释它。
+
+## 调整句子节奏
+
+  * 混合长短句。拆开承载两个想法的句子，保留只表达一个想法的长句。
+  * Explanation 可以表达观点，Reference 保持客观。
+  * 写具体内容。例如，不说「schema 变更可能出问题」，要说「列重命名会导致构建失败」。
+
+## 先选模式（Diátaxis）
+
+一份文档只用一种模式。不要混用，拆开并互相链接。
+
+  * **Tutorial：边做边学。** 说明读者会做出什么。每一步都要产生可见结果，并告诉读者应该看到什么。解释控制在一个从句和一个链接内。
+  * **How-to：按步骤达成目标。** 解决读者的问题。假设读者有能力，直接写操作步骤。允许分支。用任务给指南命名。
+  * **Reference：查找事实。** 只描述事实，保持准确、完整、客观。按被描述对象的结构组织内容。
+  * **Explanation：理解原因。** 聚焦一个主题，说明设计决策、历史、限制和替代方案。只有这种模式允许表达观点。
+
+## 直接对读者说话（Google developer style）
+
+  * 用「you」和现在时。只有确实稍后发生的事才用「will」。
+  * 点明谁做什么。主体未知或无关时才用被动语态。
+  * 指令写成命令。条件放在指令前，先写常见情况。
+  * 不用 buzzword、比喻或客套话。操作步骤里不用「simply」「easy」或「quickly」。
+  * 不要预告尚未发生的事，也不要连续用相同开头。
+  * 链接文字说明链接去向。
+  * 标题要表达要点，用 sentence case。每页一个 h1，不跳级。
+  * 步骤用编号列表，其余用项目符号。列表前写完整句，列表项保持平行。
+  * 代码用 code font，UI 元素加粗。用 serial comma。删掉「etc.」。
+
+## 一次读懂一句话（STE 规则）
+
+  * 每句一条指令。其他句子各表达一个想法。
+  * 指令超过约 20 词、其他句子超过约 25 词时拆开。
+  * 警告或条件放在它所约束的步骤前。
+  * 保留「the」和「a」。
+  * 每个词只表达一个意思，每个动作选一个词并保持一致。
+  * 操作步骤用直接命令，不用叙述或被动语态。
+  * 尽量少用 -ing 形式。
+
+## 避免歧义（Global English）
+
+  * 让 only、not 等词紧挨它们修饰的词。
+  * 拆开冗长的名词串。
+  * 确保 it、they、this 指向明确。不要用 this 或 which 指代整句话。
+  * 不要省略动词或表示结构关系的小词。
+  * 必要时重复冠词，并明确 and、or 连接的内容。
+  * 用句号，不用分号或破折号。不要用斜杠或「(s)」。括号里写完整语句。
+  * 同一事物始终用同一个名称。
+  * 避免习语、口语、拉丁缩写和隐喻。
+
+## 语气与仓库细则
+
+  * 本 skill 触及的每份文档应用 **unslop** skill。该 skill 拥有 slop 模式目录：AI 词汇、filler、hedge、格式 tell。
+  * PR 描述与 commit message 也是写作。除 Diátaxis 外各层均适用。PR 正文是一分钟内能读完的 briefing。不要粘贴 swarm 日志、SHA 列表或 metric 表。链接它们。
+  * 产品 UI 字符串不是文档。那些用产品 copy 指南。
+  * 代码 snippet 用 tab 缩进。写真实路径。每个 count 或 tree 声称在 landing commit 为真，并含再生命令。

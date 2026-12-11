@@ -1,0 +1,37 @@
+---
+title: "Hillclimb"
+date: "2026-12-05"
+source: "pstack.ganhai.cloud"
+url: "https://pstack.ganhai.cloud/skills-zh/poteto-mode/playbooks/hillclimb/"
+---
+
+# Hillclimb
+
+来源
+
+这是中文译文，方便对照阅读。本站不发行中文版插件。
+
+对照英文：[本站英文页](https://pstack.ganhai.cloud/en/skills-zh/poteto-mode/playbooks/hillclimb)
+
+英文原文出处：cursor/plugins 仓库 [`pstack/skills/poteto-mode/playbooks/hillclimb.md`](https://github.com/cursor/plugins/blob/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack/skills/poteto-mode/playbooks/hillclimb.md)（提交 `aa9d1df`）
+
+### Hillclimb
+
+**指标和实验的可信度由你负责。你来监督和评审，尝试本身委派出去。** 用于对照目标、持续迭代地改进一个可度量的东西。一次性的修复走 Bug fix 或 Perf issue。这个 playbook 管的是循环。
+
+核心纪律：改一处，测一次，要么保留，要么还原。绝不把没测过的改动叠在一起，也绝不凭读代码就宣称有了改进（**prove-it-works** 原则 skill）。
+
+  1. 选指标之前，先弄清工作负载和架构。追踪目标，列出会影响结果的真实工作负载维度（数据规模、历史、状态、并发），再挑一个能复现用户抱怨的用例。如果没有哪个用例能复现，先把复现修好，而不是开始 hillclimb。然后定下三件事：一个指标，哪个方向算更好，以及一个可检查的停止条件。停止条件要把目标和最少尝试次数绑在一起，免得早期碰巧赢一次就结束整轮运行（例如「比基线至少好 50%，并且至少迭代 10 次」就是这种形状）。用户给了数字就用用户的，否则和用户商定。
+  2. 搭好测量用的 harness（跑工作负载、输出指标的那套测量脚本），证明它够灵敏，然后冻结（**build-the-lever** 原则 skill）。跑几种有对比的真实工作负载，确认目标用例能复现症状，较轻的用例也按预期拉开差距。如果 harness 区分不出来，就改工作负载或指标。冻结之前，用 **benchmark-checklist** skill 把 harness 检查一遍，并让它打印出错次数和完成的工作量。冻结之后，一条可重复执行的命令就能输出指标，采样要足以盖过噪声（取 N 次的中位数，不是只跑一次）。做任何改动之前，记下基线指标，并记下一次全绿的回归门禁运行（回归门禁就是必须一直通过的那些测试）。
+  3. 用 **show-me-your-work** skill 开一份决策日志。用一个 `decision.tsv`，每次尝试记一行，列依次是 id、hypothesis、change、before、after、delta、tests、verdict（kept 或 reverted）、note。每次尝试前先读它。不要放进代码树（加进 gitignore）。
+  4. 每个假设都要建立在第 1 步得到的架构模型上，指明一个具体机制（「X 会阻塞首次绘制，所以把它挪出启动路径」），而不是「随便找个地方加缓存试试」。指标是性能时，假设的顺序跟 Perf issue playbook（`playbooks/perf-issue.md`）第 2 步的性能口诀一致。只借用这个顺序，不借用那一步的停止规则。
+  5. 循环，每轮只验证一个假设： 
+     * 把改动交给子代理，用你配置的 hillclimb 模型（默认 `claude-opus-5-5-xhigh-fast`），范围收紧。按这项工作给每个子代理选推理强度，见 Subagents 一节。你负责监督和评审 diff，不要自己动手敲（**guard-the-context-window** 原则 skill）。同时有几个互相独立的假设待验证时，把它们扇出给并行的子代理，每个子代理用自己的 worktree（**separate-before-serializing-shared-state** 原则 skill）。
+     * 用冻结的 harness 测改动前后的数值，并跑回归门禁。
+     * 只有指标的变化超出噪声、门禁仍然全绿时，才接受。否则把改动完整还原。「可能有用」的小调整不保留。
+     * 每接受一个修复，就单独做一个 commit，只暂存你改过的文件（`git add <files>`，绝不用 `-A`）。不管保留还是还原，都要记一行。 每一轮都以一次检查收尾，然后才开始下一轮（**sequence-verifiable-units** 原则 skill）。如果这次运行没人看着，只借用 Autonomous run playbook（`playbooks/autonomous-run.md`）的唤醒机制，不用它的停止规则。
+  6. 第一次遇到平台期，不要就此停下。遇到停滞，也就是连续几次尝试都没过关时，换一类思路，把差一点成功的方案组合起来，重读源码，或者试试更激进的做法，然后才能断定已经爬到顶。正确和简洁比数字更重要。提升了数字却破坏了行为的改动，要还原。能守住数字的简化，要保留（**laziness-protocol** 原则 skill）。
+  7. 满足停止条件时就停。剩下的想法收益很小、不值那个成本时，也停。不要为了达标去放宽停止条件。还有成本低、没试过的假设时，不要收手。卡住了就说出来，不要原地空转。
+  8. 执行 **Opening a PR** ，接受的 commit 按落地的先后顺序叠好。
+
+**回复：** 指标和目标，从基线到最终值以及百分比变化，跑了多少轮（保留几轮、还原几轮），每个接受的修复各占一行，`decision.tsv` 的路径，以及如果继续推进，你下一个最想试的点子。

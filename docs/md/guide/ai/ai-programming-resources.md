@@ -79,6 +79,7 @@ date: "2026-05-05"
 - [cursor/plugins/pstack](https://github.com/cursor/plugins/tree/main/pstack) — Cursor 的项目上下文恢复插件，四个核心 Skill：/how（讲代码怎么运作）、/why（讲为什么这样写）、/recall（开工前恢复上下文）、/teach（讲到你真懂）。配套 [skills 目录](https://github.com/cursor/plugins/tree/main/pstack%2Fskills)
 - [pstack-claude](https://github.com/poteto/pstack-claude) — 将 pstack 从 Cursor 移植到 Claude Code、Codex、Pi、GitHub Copilot 等环境的开源项目。以 `poteto-mode` 为入口，模型根据任务目标调用对应流程（how/why/architect 等），把复杂代码改动拆解为可验证的工程步骤。如排查 bug：先在真实环境复现失败，调用 how/why 调查根因，architect 确定模块设计，委派子代理实现最小修复，最后重跑验证。移植通过 `substitutions.json` 把 Cursor 的 Task 改写为 Claude 的 Agent，`forks.json` 登记策略差异（如 autopilot-full 规定只做到 merge-ready）。完整运行需要各平台扩展与工具接口支持，纯拷贝技能文件拿不到调度能力
 - [pstack-guide（中文教程）](https://openfabrica.github.io/pstack-guide/?v=3) — pstack 中文上手教程，按场景整理常用 skill 与用法
+- [pstack 完整指南（中文，pstack.ganhai.cloud）](https://pstack.ganhai.cloud/from-poteto/complete-guide-pt-1-zh/) — poteto 的 pstack 完整指南中文译文（上下篇），外加该站全部 skills 逐篇译文，已整站归档到本站 [columns/pstack-site](../../columns/pstack-site/index.md)
 - [1stbills.com](https://1stbills.com) — 地址证明材料整理网站，银行账单、水电燃气账单、收入证明等类型都有，常注册海外平台的可以了解不同地区的材料要求
 - [Anning01/AIMedia](https://github.com/Anning01/AIMedia) — AI 媒体相关开源项目
 - [Dataojitori/nocturne_memory](https://github.com/Dataojitori/nocturne_memory) — 开源项目
