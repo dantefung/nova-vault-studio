@@ -1,0 +1,56 @@
+---
+/**
+ * ⌘K 快速搜索面板
+ *
+ * 任意页面按 ⌘K / Ctrl+K 打开；顶栏「搜索」按钮也可触发。
+ * 结果渲染与行内搜索共用 scripts/search.ts 的 collectHits。
+ */
+---
+
+<dialog class="vp-palette" id="vp-palette" aria-label="快速搜索">
+  <div class="vp-palette-box">
+    <div class="vp-palette-head">
+      <svg
+        class="vp-palette-icon"
+        viewBox="0 0 24 24"
+        width="18"
+        height="18"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <circle cx="11" cy="11" r="7" />
+        <path d="m20 20-3.5-3.5" />
+      </svg>
+      <input
+        type="search"
+        class="vp-palette-input"
+        placeholder="搜索文档…"
+        aria-label="搜索文档"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <kbd class="vp-palette-esc">Esc</kbd>
+    </div>
+    <div class="vp-palette-results"></div>
+    <div class="vp-palette-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+      <span><kbd>↵</kbd> 打开</span>
+      <span><kbd>esc</kbd> 关闭</span>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  import { initSearchPalette } from '../scripts/search.ts'
+
+  // 兼容 Astro View Transitions：每次换页都确保面板已初始化（幂等）
+  function boot() {
+    const dialog = document.getElementById('vp-palette') as HTMLDialogElement | null
+    if (dialog) initSearchPalette(dialog)
+  }
+  boot()
+  document.addEventListener('astro:page-load', boot)
+</script>

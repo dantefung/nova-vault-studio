@@ -29,7 +29,12 @@ const { variant = 'nav' } = Astro.props
 <script>
   import { initSearch } from '../scripts/search.ts'
 
-  document.querySelectorAll<HTMLElement>('.vp-search').forEach((root) => {
-    initSearch(root)
-  })
+  // 兼容 Astro View Transitions：换页后重新初始化（initSearch 幂等）
+  function boot() {
+    document.querySelectorAll<HTMLElement>('.vp-search').forEach((root) => {
+      initSearch(root)
+    })
+  }
+  boot()
+  document.addEventListener('astro:page-load', boot)
 </script>

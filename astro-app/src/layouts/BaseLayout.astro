@@ -25,6 +25,7 @@ import ThemeSwitcher from '../components/ThemeSwitcher.astro'
 import LandingThemeSwitcher from '../components/LandingThemeSwitcher.astro'
 import MobileNavSheet from '../components/MobileNavSheet.astro'
 import ZenToggle from '../components/ZenToggle.astro'
+import SearchPalette from '../components/SearchPalette.astro'
 import Giscus from '../components/Giscus.astro'
 import { THEME_INIT_SCRIPT } from '../lib/theme'
 
@@ -118,6 +119,7 @@ const currentPath = Astro.url.pathname
       </footer>
     )}
     {comments && <div class="vp-comments"><Giscus /></div>}
+    <SearchPalette />
     <div class="vp-float-tools">
       <ZenToggle />
       {landingSwitcher && <LandingThemeSwitcher />}

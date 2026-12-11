@@ -6,7 +6,6 @@
  * 移动端折叠由 MobileNavSheet 负责，这里输出桌面版与移动版共用的数据。
  */
 import navData from '../generated/nav.json'
-import SearchBox from './SearchBox.astro'
 
 interface Props {
   currentPath: string
@@ -54,7 +53,14 @@ function isActive(link?: string) {
         )
       }
       <a href="https://github.com/dantefung/nova-vault-studio" target="_blank" rel="noreferrer">GitHub</a>
-      <SearchBox variant="nav" />
+      <button type="button" class="vp-nav-search" data-vp-palette-open aria-label="搜索文档">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
+        <span>搜索</span>
+        <kbd>⌘K</kbd>
+      </button>
     </nav>
   </div>
 </header>
