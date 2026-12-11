@@ -9,6 +9,7 @@
  * 没有任何 JS 往里填内容，导致点开汉堡后是一个空抽屉，移动端完全无法导航。
  */
 import navData from '../generated/nav.json'
+import SearchBox from './SearchBox.astro'
 ---
 
 <button
@@ -56,6 +57,7 @@ import navData from '../generated/nav.json'
     </button>
   </div>
   <nav class="vp-mobile-nav-body" id="vp-mobile-nav-body" aria-label="站点导航">
+    <SearchBox variant="nav" />
     <ul class="vp-mobile-nav-list">
       {
         navData.nav.map((group: any) => (
