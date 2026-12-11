@@ -6053,3 +6053,12 @@ source: "llm-wiki"
 - `sources/adrianpunk-antigravity-chatcut-9-platforms.md` —— Adrian Punk：Antigravity + ChatCut 15 分钟搭一鱼多吃工作台，一次发 9 个平台（10 图）。
 - 去重：跳过 `boss_leo_liu/status/2130271276753457356`（已入库 `boss-leo-liu-poteto-ai-profile`）。
 - 处理：snowflake 日期 2026-12-09；59 条短链还原（X 文章链接转 `x.com/i/article/<id>`）；check 通过。
+
+## [2026-12-10] ingest: X 5 条（CCMAX 跑付台子/SEO 关键词猎场/Agent Sandbox Linux/海外联盟营销/疲惫自救）
+
+- `sources/mastercui-ccmax-platform.md` —— 崔棉大师：Claude Code 账号（CCMAX）→台子→token 三层产业链，台子赚对接差价，最怕「断」（5 图；去深圳 AI 资源勾兑群推广）。
+- `sources/chainepic-seo-keywords-hunt.md` —— Roland：免费放出细分赛道关键词清单，赌 ins/tiktok/youtube 爆款视频百倍回报（6 图；含圣诞营销倡议引用）。
+- `sources/antiaivo-agent-sandbox-linux.md` —— antiAIvo：Agent Sandbox 的 Linux 底层知识，Mount + Namespace，bwrap 被禁时 Landlock 兜底（1 图；系列第 5 篇）。
+- `sources/lievancool-affiliate-marketing-01.md` —— Eric：海外联盟营销系列第 1 篇，AI 零服务器建站 + 个人户绕代理 + 7 个烧钱坑（13 图；去空标题残留）。
+- `sources/imwsl90-advice-when-exhausted.md` —— 卫斯理：疲惫混乱期的 5 个操作（多睡觉/规律/减自媒体/攒钱/记录）。
+- 处理：snowflake 日期 MasterCui 2026-12-06、其余 2026-12-10；1 条短链还原（圣诞倡议引用）；check 通过。
