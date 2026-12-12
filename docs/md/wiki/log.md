@@ -6088,3 +6088,8 @@ source: "llm-wiki"
 
 - `sources/chainepic-partner-calculation-test.md` —— Roland：店铺合伙人拖结算、装糊涂，分成早谈好却特意让对方算，算得接近就继续合作、出入大就说明占便宜（1 图；去文末「跨境电商合作对接」邀约）。
 - 处理：snowflake 日期 2026-12-12；Thread 外壳剥离；check 通过。
+
+## [2026-12-12] ingest: X 1 条（不要碰任何贫穷的东西）
+
+- `sources/innerliangliang-avoid-poverty-system.md` —— 内在有光：贫穷背后是一整套麻烦系统（认知混乱、边界缺失、情绪不稳定、亲情勒索、道德绑架、爱占便宜、习惯性索取）。
+- 处理：snowflake 日期 2026-12-12；Thread 外壳剥离；短帖无图；check 通过。
