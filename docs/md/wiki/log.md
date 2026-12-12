@@ -6062,3 +6062,9 @@ source: "llm-wiki"
 - `sources/lievancool-affiliate-marketing-01.md` —— Eric：海外联盟营销系列第 1 篇，AI 零服务器建站 + 个人户绕代理 + 7 个烧钱坑（13 图；去空标题残留）。
 - `sources/imwsl90-advice-when-exhausted.md` —— 卫斯理：疲惫混乱期的 5 个操作（多睡觉/规律/减自媒体/攒钱/记录）。
 - 处理：snowflake 日期 MasterCui 2026-12-06、其余 2026-12-10；1 条短链还原（圣诞倡议引用）；check 通过。
+
+## [2026-12-12] ingest: X 2 条（2027 普通人别做的 10 件事 / 香港 18 件隐藏玩法）
+
+- `sources/wujizhuzhu-2027-ten-things-not-to-do.md` —— 朱无忌无忌（投资版）：2027 年普通人别做的 10 件事，不借钱负债、不全款不买房、不零首付买车、不炒 A 股港股、不抽烟酗酒应酬、不凑热闹、不铺张、不生气打架、不熬夜、不浪费时间（1 图）。
+- `sources/stanleysobest-hongkong-18-hidden-experiences.md` —— Stanley：除了办港卡，香港真正值得玩透的 18 件事，跑马地赛马夜、叮叮车穿菜市场、天星小轮、龙脊徒步、大澳棚屋等。
+- 处理：snowflake 日期 2026-12-12 / 2026-12-11；Thread 外壳剥离；无远程图残留；check 通过。
