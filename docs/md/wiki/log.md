@@ -6093,3 +6093,8 @@ source: "llm-wiki"
 
 - `sources/innerliangliang-avoid-poverty-system.md` —— 内在有光：贫穷背后是一整套麻烦系统（认知混乱、边界缺失、情绪不稳定、亲情勒索、道德绑架、爱占便宜、习惯性索取）。
 - 处理：snowflake 日期 2026-12-12；Thread 外壳剥离；短帖无图；check 通过。
+
+## [2026-12-12] ingest: X 1 条（48 套都市女角色 AI 提示词）
+
+- `sources/l_ljq94913-urban-female-character-card-prompts.md` —— Honey：都市漫剧女角色提示词包，9 种气质 × 48 套人设、20 多类职业、36 上衣 / 28 下装 / 16 种丝袜、3 档穿搭尺度 + 32 姿态 / 24 摄影风格，附 GitHub 仓库（11 图；按用户确认完整归档）。
+- 处理：snowflake 日期 2026-12-11；Thread 外壳剥离；check 通过。
