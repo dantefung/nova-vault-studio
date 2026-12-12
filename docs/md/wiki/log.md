@@ -6073,3 +6073,8 @@ source: "llm-wiki"
 
 - `sources/nanyuan0412-pre-mortem-prompt.md` —— 南鸢 nuyoah：把「找缺点」换成 Gary Klein 的「事前验尸（Pre-mortem）」，先假设项目已死再倒推死因，破解 AI 的讨好滤镜，提前排掉 80% 暗雷。
 - 处理：snowflake 日期 2026-12-11；Thread 外壳剥离；无图；check 通过。
+
+## [2026-12-12] ingest: X 1 条（值得学的人文硬学科）
+
+- `sources/ksziqgg-worth-studying-humanities-of-power.md` —— 懐玉（知行合一版）：暴论，主流知识只教你当老实人，真正该研究的是营销、心理、博弈、毛选、经济、历史、传播、伦理。
+- 处理：snowflake 日期 2026-12-11；Thread 外壳剥离；短帖无图；check 通过。
