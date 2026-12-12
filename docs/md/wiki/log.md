@@ -6068,3 +6068,8 @@ source: "llm-wiki"
 - `sources/wujizhuzhu-2027-ten-things-not-to-do.md` —— 朱无忌无忌（投资版）：2027 年普通人别做的 10 件事，不借钱负债、不全款不买房、不零首付买车、不炒 A 股港股、不抽烟酗酒应酬、不凑热闹、不铺张、不生气打架、不熬夜、不浪费时间（1 图）。
 - `sources/stanleysobest-hongkong-18-hidden-experiences.md` —— Stanley：除了办港卡，香港真正值得玩透的 18 件事，跑马地赛马夜、叮叮车穿菜市场、天星小轮、龙脊徒步、大澳棚屋等。
 - 处理：snowflake 日期 2026-12-12 / 2026-12-11；Thread 外壳剥离；无远程图残留；check 通过。
+
+## [2026-12-12] ingest: X 1 条（事前验尸 Pre-mortem Prompt）
+
+- `sources/nanyuan0412-pre-mortem-prompt.md` —— 南鸢 nuyoah：把「找缺点」换成 Gary Klein 的「事前验尸（Pre-mortem）」，先假设项目已死再倒推死因，破解 AI 的讨好滤镜，提前排掉 80% 暗雷。
+- 处理：snowflake 日期 2026-12-11；Thread 外壳剥离；无图；check 通过。
