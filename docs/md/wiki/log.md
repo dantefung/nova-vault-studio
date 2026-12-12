@@ -6083,3 +6083,8 @@ source: "llm-wiki"
 
 - `sources/mylifcc-claude-code-account-reselling.md` —— lifcc：把 Claude Code 账号挂反代平台卖（跑付），claude ultra 极限月提 1.2 万美元，短期挤掉正经用户、长期逼厂商削减额度收紧封号。
 - 处理：snowflake 日期 2026-12-11；Thread 外壳剥离；短帖无图；check 通过。
+
+## [2026-12-12] ingest: X 1 条（用算账考察合伙人）
+
+- `sources/chainepic-partner-calculation-test.md` —— Roland：店铺合伙人拖结算、装糊涂，分成早谈好却特意让对方算，算得接近就继续合作、出入大就说明占便宜（1 图；去文末「跨境电商合作对接」邀约）。
+- 处理：snowflake 日期 2026-12-12；Thread 外壳剥离；check 通过。
