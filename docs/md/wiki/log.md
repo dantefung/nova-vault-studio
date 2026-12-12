@@ -6078,3 +6078,8 @@ source: "llm-wiki"
 
 - `sources/ksziqgg-worth-studying-humanities-of-power.md` —— 懐玉（知行合一版）：暴论，主流知识只教你当老实人，真正该研究的是营销、心理、博弈、毛选、经济、历史、传播、伦理。
 - 处理：snowflake 日期 2026-12-11；Thread 外壳剥离；短帖无图；check 通过。
+
+## [2026-12-12] ingest: X 1 条（Claude Code 账号跑付）
+
+- `sources/mylifcc-claude-code-account-reselling.md` —— lifcc：把 Claude Code 账号挂反代平台卖（跑付），claude ultra 极限月提 1.2 万美元，短期挤掉正经用户、长期逼厂商削减额度收紧封号。
+- 处理：snowflake 日期 2026-12-11；Thread 外壳剥离；短帖无图；check 通过。
