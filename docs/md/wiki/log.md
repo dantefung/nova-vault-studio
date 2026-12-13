@@ -6053,3 +6053,8 @@ source: "llm-wiki"
 - `sources/adrianpunk-antigravity-chatcut-9-platforms.md` —— Adrian Punk：Antigravity + ChatCut 15 分钟搭一鱼多吃工作台，一次发 9 个平台（10 图）。
 - 去重：跳过 `boss_leo_liu/status/2130271276753457356`（已入库 `boss-leo-liu-poteto-ai-profile`）。
 - 处理：snowflake 日期 2026-12-09；59 条短链还原（X 文章链接转 `x.com/i/article/<id>`）；check 通过。
+
+## [2026-12-13] ingest: X 1 条（一人公司 OPC 第 3 篇 / Dan Koe 专注力指南）
+
+- `sources/aiwaremax-opc-day3-dan-koe-focus-guide.md` —— AIWare：30 天一人公司认知升级计划第 3 篇（03/90），分享 Dan Koe 1427 万浏览的 1 小时专注力指南，解决上班族如何每天留出深度产出时间（1 图；正文为 X Article 链接）。
+- 处理：snowflake 日期 2026-12-11；X 文章链接保留 `x.com/i/article/2131315812833398784`；封面图经 wsrv 代理本地化。
