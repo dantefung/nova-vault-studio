@@ -6058,3 +6058,8 @@ source: "llm-wiki"
 
 - `sources/aiwaremax-opc-day3-dan-koe-focus-guide.md` —— AIWare：30 天一人公司认知升级计划第 3 篇（03/90），分享 Dan Koe 1427 万浏览的 1 小时专注力指南，解决上班族如何每天留出深度产出时间（1 图；正文为 X Article 链接）。
 - 处理：snowflake 日期 2026-12-11；X 文章链接保留 `x.com/i/article/2131315812833398784`；封面图经 wsrv 代理本地化。
+
+## [2026-12-13] ingest: X 1 条（出海 SaaS 60 分复盘 / 体验优化）
+
+- `sources/qianshuixia2026-overseas-saas-60-points.md` —— 浅水虾：给自家出海 SaaS 打 60 分刚及格，卡在体验优化，决定下周不开新坑专心打磨（1 图；正文为 X Article 链接）。
+- 处理：snowflake 日期 2026-12-12；X 文章链接保留 `x.com/i/article/2131455523396677632`；封面图经 wsrv 代理本地化。
