@@ -6111,3 +6111,8 @@ source: "llm-wiki"
 - `sources/marvintangai-seo-5-layer-pipeline.md` —— Marvin Tang：Google「一票否决」5 层管道速览——抓取 / 索引 / 排序 / 地图 / GEO（5 图）。
 - `sources/marvintangai-google-chatgpt-5-layer-acquisition.md` —— Marvin Tang：前 FAANG 搜索工程师 @BowTiedBills 的 5 层获客管道完整版，附 6 条反共识结论、5 分钟自检表、30/90 天清单（7 图）。
 - 处理：snowflake 日期 2026-12-14 / 2026-12-14 / 2026-12-03；引用推文外壳剥离；check 通过。
+
+## [2026-12-15] ingest: 公众号 1 篇（13 个出海高手台上打架）
+
+- `sources/gefei-2026-winter-13-speakers-four-species.md` —— 不在名单上的人：读完哥飞大会 9 万字复盘后的解读，出海已裂变成四个物种（极客型 AI 印钞机 / 工程化流量资产 / 跨平台搬运+转化手术 / 非 AI 蓝海 B2B 退出），并给出免费还是收费、SEO 与 GEO 同源引擎、公开方法会失效三条反共识（7 图；去「后台回复哥飞出海」导流）。
+- 处理：fetch_weixin 输出含整篇拼接重复块，已去重；图片本地化（6 张实为 JPEG 已改扩展名，1 张 PNG）；日期规范化 2026-12-15；check 通过。

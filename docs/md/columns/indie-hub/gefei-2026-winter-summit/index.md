@@ -27,3 +27,4 @@ import HtmlViewer from '../../../../.vitepress/theme/components/HtmlViewer.vue'
 
 - [SEO 建站指南](../seo/index.md) — 同主题系统教程
 - [出海实战索引](../outsea-playbook/index.md) — 出海 1 周年 227 篇实战文章完整 TOC
+- [第三方解读：13 个出海高手台上打架（不在名单上的人）](../../../wiki/sources/gefei-2026-winter-13-speakers-four-species.md) — 把 15 场复盘归纳成四个物种与三条反共识
