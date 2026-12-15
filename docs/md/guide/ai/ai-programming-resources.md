@@ -184,6 +184,7 @@ date: "2026-05-05"
 - [小飞兔](https://www.xiaofeitu.com/) — 批量整站下载工具，收费订阅支持批量扒站，免费版可用但代码识别需手工修正
 - [Lighthouse](https://chromewebstore.google.com/detail/blipmdconlkpinefehnmjammfjpmpbjk) — Google 开发的网站性能检测工具，分析性能/可访问性/最佳实践/SEO/PWA，提供详细优化建议
 - [Agent-Reach](https://github.com/Panniantong/Agent-Reach) — Agent 触达能力扩展
+- [agency-agents-zh](https://github.com/jnMetaCode/agency-agents-zh) — **22.7K Stars**，[agency-agents](https://github.com/msitarzewski/agency-agents) 的中文社区版：**328 个即插即用的 AI 专家角色**，覆盖公司经营（CEO/CTO/CMO/COO/CPO/CFO）、工程、设计、营销、产品、游戏、安全、GIS、金融等 22 个部门。每个角色带独立人设、专业流程与可交付成果，不是通用提示词模板。支持 Claude Code / Cursor / Copilot 等 20 种 AI 编程工具；比英文上游多 67 个中国市场原创角色（小红书 / 抖音 / 微信 / B站 / 飞书 / 钉钉运营，跨境电商、政务 ToG、医疗合规、Qt 工业上位机等）。MIT 协议，npm 包 `agency-agents-zh`，另配桌面客户端 agency-orchestrator（macOS / Windows / Linux，免装 Node）
 - [One API](https://github.com/songquanpeng/one-api) — **37.3K Stars**，MIT 协议的开源 LLM API 管理与分发系统。**用标准 OpenAI API 格式访问所有大模型**，开箱即用：支持 OpenAI、Azure OpenAI、Anthropic Claude、Google Gemini、DeepSeek、字节豆包、ChatGLM、文心一言、讯飞星火、通义千问等多家渠道统一接入，提供渠道管理、负载均衡、令牌计费与用量统计、自定义渠道接入等能力，适合作为多模型统一网关与团队内部 API 分发层
 - [Recordly](https://github.com/webadderallorg/Recordly) — **36K Stars**，开源桌面录屏 + 演示视频编辑器，AGPL-3.0。**零剪辑技能出片**：自动缩放高亮操作区域、光标美化与平滑移动、动效强调、把成片放进带壁纸/配色/渐变/模糊/内边距/阴影的样式边框，支持 MP4 与 GIF 导出及可再编辑的工程文件。macOS 14+（原生 ScreenCaptureKit）、Windows 10+（原生 WGC + WASAPI 音频）、Linux（Electron 采集 API，Wayland 走系统选择器）三平台通吃
 - [技能商店 Skill Store](https://github.com/anbeime/skill) — AI 技能的 App Store，每 24 小时自动同步 awesome-agent-skills，收录最全更新最快的 AI Agent 技能库

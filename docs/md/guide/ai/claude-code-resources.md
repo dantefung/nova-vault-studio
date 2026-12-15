@@ -340,7 +340,7 @@ date: "2026-04-29"
 - [MetaMe](https://github.com/Yaron9/MetaMe) — 认知记忆技能的自我演化，支持飞书和 Telegram，多智能体协作
 - [Cursor 幻觉指南](https://cursorpractice.com/zh/cursor-tutorials/prompts/seven-prompts-for-hallucination)
 - [claude-plugin-marketplace](https://github.com/DennisLiuCk/claude-plugin-marketplace)
-- [agency-agents](https://github.com/msitarzewski/agency-agents) — 超过 150 个专业化 AI 代理人格框架
+- [agency-agents](https://github.com/msitarzewski/agency-agents) — 超过 150 个专业化 AI 代理人格框架（中文社区版见 [agency-agents-zh](https://github.com/jnMetaCode/agency-agents-zh)，328 个角色）
 - [claude-code-history-viewer](https://github.com/jhlee0409/claude-code-history-viewer) — Claude Code 对话历史查看器
 - [cursor-chat-export](https://github.com/somogyijanos/cursor-chat-export)
 - [specshot](https://github.com/anyspecs/specshot) — 对话截图工具
