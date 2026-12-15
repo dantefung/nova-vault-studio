@@ -6104,3 +6104,10 @@ source: "llm-wiki"
 - `sources/stanleysobest-evergreen-old-keyword-tool-sites.md` —— Stanley：追新词是赌风口，做常青老词工具站才是做产品；竞品解剖、8 套非对称找词法、原子级外链与冷启动、5 层转化漏斗 + A/B、心态三关（7 图）。
 - `sources/yaohongan2025-social-fission-distribution.md` —— 虹安：请教哥飞，社媒新号发内容石沉大海，不如让用户主动帮你发——流量大站当分发器 + 裂变站邀请解锁（拼多多砍一刀）。
 - 处理：snowflake 日期 2026-12-14 / 2026-12-15；Thread 外壳剥离；check 通过。
+
+## [2026-12-15] ingest: X 3 条（提示词优化器判测 / SEO 5 层管道速览 / 5 层获客完整手册）
+
+- `sources/kejunz-prompt-optimizer-llm-as-judge.md` —— kejun：让 agent 教你写提示词的词汇，接成优化器，再与土豆姐 reframe/sharpen 做 LLM-as-a-Judge 判测（6 条短链还原）。
+- `sources/marvintangai-seo-5-layer-pipeline.md` —— Marvin Tang：Google「一票否决」5 层管道速览——抓取 / 索引 / 排序 / 地图 / GEO（5 图）。
+- `sources/marvintangai-google-chatgpt-5-layer-acquisition.md` —— Marvin Tang：前 FAANG 搜索工程师 @BowTiedBills 的 5 层获客管道完整版，附 6 条反共识结论、5 分钟自检表、30/90 天清单（7 图）。
+- 处理：snowflake 日期 2026-12-14 / 2026-12-14 / 2026-12-03；引用推文外壳剥离；check 通过。
