@@ -6098,3 +6098,9 @@ source: "llm-wiki"
 
 - `sources/l_ljq94913-urban-female-character-card-prompts.md` —— Honey：都市漫剧女角色提示词包，9 种气质 × 48 套人设、20 多类职业、36 上衣 / 28 下装 / 16 种丝袜、3 档穿搭尺度 + 32 姿态 / 24 摄影风格，附 GitHub 仓库（11 图；按用户确认完整归档）。
 - 处理：snowflake 日期 2026-12-11；Thread 外壳剥离；check 通过。
+
+## [2026-12-15] ingest: X 2 条（出海常青老词工具站 5 层打法 / 社媒裂变分发）
+
+- `sources/stanleysobest-evergreen-old-keyword-tool-sites.md` —— Stanley：追新词是赌风口，做常青老词工具站才是做产品；竞品解剖、8 套非对称找词法、原子级外链与冷启动、5 层转化漏斗 + A/B、心态三关（7 图）。
+- `sources/yaohongan2025-social-fission-distribution.md` —— 虹安：请教哥飞，社媒新号发内容石沉大海，不如让用户主动帮你发——流量大站当分发器 + 裂变站邀请解锁（拼多多砍一刀）。
+- 处理：snowflake 日期 2026-12-14 / 2026-12-15；Thread 外壳剥离；check 通过。
