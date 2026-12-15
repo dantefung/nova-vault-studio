@@ -11,11 +11,11 @@ date: "2026-06-22"
 
 | 文章 | 主题 |
 |------|------|
-| [从消费者到生产者](../wiki/patterns/first-bucket-consumer-to-producer.md) | 第一桶金的方法论 |
-| [四层过滤：机会识别](../wiki/patterns/four-layer-filter.md) | 看见→相信→动手→坚持 |
-| [城市选择杠杆](../wiki/patterns/city-second-birth.md) | 地理套利，同一努力 10 倍差异 |
-| [私域即一切](../wiki/patterns/private-domain-arrogance.md) | 私域触达率是公域 N 倍 |
-| [望闻问切选合作](../wiki/patterns/knowledge-payment-value.md) | 筛选合伙人/客户的框架 |
+| [从消费者到生产者](../../wiki/patterns/first-bucket-consumer-to-producer.md) | 第一桶金的方法论 |
+| [四层过滤：机会识别](../../wiki/patterns/four-layer-filter.md) | 看见→相信→动手→坚持 |
+| [城市选择杠杆](../../wiki/patterns/city-second-birth.md) | 地理套利，同一努力 10 倍差异 |
+| [私域即一切](../../wiki/patterns/private-domain-arrogance.md) | 私域触达率是公域 N 倍 |
+| [望闻问切选合作](../../wiki/patterns/knowledge-payment-value.md) | 筛选合伙人/客户的框架 |
 | [收入结构四维判断](../../wiki/patterns/income-structure-four-certainties.md) | 项目值不值得做 |
 | [独立开发者套利模式](./money-methods/aribitrage-mode.md) | 前端/后端分离，搭建可复用系统 |
 | [内容搬运套利](../../wiki/patterns/content-arbitrage-pattern.md) | 跨境内容搬运 + 一鱼五吃矩阵分发 |
@@ -41,12 +41,13 @@ date: "2026-06-22"
 | [AdSense 美国税务信息填写指南](../../wiki/sources/adsense-us-tax-form.md) | 阿加曦：W-8BEN 表 + 中美税收条约 + 三大预扣税率 10 分钟实操 |
 | [Stripe + X 创作者收益全攻略](./stripe-x-creator-income-guide.md) | nemo × AYi × 苍何：香港 Stripe 个人账户 + X 创作者认证 + W-8BEN + 收款全链路，独立开发者出海收款一站式指南 |
 | [中国开发者 Chrome 插件开发者注册实战](./chrome-developer-registration-china.md) | 肇鑫：5 美元注册费 + Visa 单通道信用卡 + 身份证 + 招行对账单，国内地址搞定 Chrome Web Store 与 Trader 认证 |
-| [公众号爆款标题 Skill](./baokuan-title-generator-skill.md) | 空格丶：16 种标题套路 + 双模型协同（fable5 精准 + GPT-5.6 全面） |
+| [公众号爆款标题 Skill](../../wiki/sources/baokuan-title-generator-skill.md) | 空格丶：16 种标题套路 + 双模型协同（fable5 精准 + GPT-5.6 全面） |
 | [50 Skills AI 创作系统](./50-skills-ai-creation-system/index.md) | 空格丶：数据→创作→排版→分发四层架构，50 个 Skill 串成系统 |
 | [SaaS 产品落地页设计](../vibe-coding-and-design/vibe-coding-and-design-4.md) | 从 0 搭建高转化落地页 |
 | [PMaker：145 篇产品方法论（AI 基础+产品实践）](./pmaker-series/) | 空格·键盘：AI 名词/大模型/提示词/RAG/Agent/成本安全 60 篇 + 产品发现/定义/设计/交互/界面/协作/验证 85 篇 |
 | [出海工具站实战笔记](./outsea-tool-station/index.md) | 易焘 13 篇：需求挖掘/上站流程/AI 编程/认知，按作者自述索引分 6 类，含 Cloudflare 上线 SOP |
 | [Pancake 接入指南](./outsea-playbook/pancake-integration-guide.md) | 商户注册、AI 辅助支付集成、审核、生产迁移与提款全流程 |
+| [第七届哥飞出海大会 9 万字复盘](./gefei-2026-winter-summit/index.md) | 2026 冬季·深圳大会：15 场书刊级长文 + 81 张实拍 + 60 分钟实操工作台，整站离线归档 |
 
 ## 分类索引
 
