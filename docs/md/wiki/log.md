@@ -6161,3 +6161,10 @@ source: "llm-wiki"
 - `sources/hiquan4-headbop-hackathon-recap.md` —— Quan：黑客松 200 多支队伍拿第九的复盘——洗澡时撞上 headbop 新词、16 小时发布 39 版、首屏即工具、图交 GPT 代码交 Claude、不满意就推倒重来（首页改 13 版）、为 AI 评委单独做内容，以及模板权限 bug、Claude 额度用完、新词被 AI 判成「别人的产品名」扣 6 分等坑（19 图；补了 5 张空 alt 图注）。
 - `sources/chainepic-google-profile-author-authority.md` —— Roland：把文章与本人 Google Profile 关联，站点逐渐成为有作者背书的权威信息源（3 图）。
 - 处理：snowflake 日期均为 2026-12-15；短链还原；check 通过。
+
+## [2026-12-16] ingest: X 3 条（本地 Qwen Image 2.1 越狱模型 / AI 数字人房产带看交付 / 赚钱羞耻）
+
+- `sources/wquguru-qwen-image-21-uncensored-local-model.md` —— WquGuru：下载量接近 150 万的 Qwen Image 2.1 越狱量化模型本地部署（含 HuggingFace 链接），并转发了自己另一条讲智源 OpenComplex 开源药物设计引擎 OCDDE 的推文（3 图；引用内容已还原成引用块并标注归属，图片补了 alt）。
+- `sources/modengsir-ai-digital-human-real-estate-video-delivery.md` —— Modengsir AI：没去过现场、100 分钟远程交付 44 秒房产带看视频的完整工作流（39% 客户实拍 + 61% 数字人出镜、两个坑、四条省积分技巧、4 步最小闭环，9 图；已删除推广折扣段、体验链接、社群与关注私信 CTA，二维码图片一并删除，产品名按规则去品牌化）。
+- `sources/gefei55-money-shame.md` —— 哥飞：习惯了职场就可能有赚钱羞耻，习惯了月薪就忘了自己也能赚钱。
+- 处理：snowflake 日期均为 2026-12-15；短链还原；check 与 4 个 pre-commit 钩子通过。
