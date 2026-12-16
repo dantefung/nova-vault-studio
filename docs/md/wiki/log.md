@@ -6155,3 +6155,9 @@ source: "llm-wiki"
 - `sources/rachidsettas-fiverr-china-sourcing-service.md` —— MX狗哥：在 Fiverr 帮老外从闲鱼/1688 找货询价（闲鱼 15–25 美元/单、1688 源头工厂 50–100 美元/单），用集运仓不碰货；挑细分圈子 + 国内外价差截图 + 只赚服务费不垫款、假牌违禁品不碰两条纪律。
 - `sources/amfe1u-insurance-leak-screenshots.md` —— 七海：原帖正文一句、全在 5 张截图，来源公众号「小蔡碎碎念」的保险配置建议（打工人/50 岁以上父母/孩子三类人的配置顺序与挑产品标准），本站原样归档并补了图注。
 - 处理：snowflake 日期 2026-12-15；短链还原；check 通过。
+
+## [2026-12-16] ingest: X 2 条（哥飞黑客松 headbopai.video 复盘 / Google Profile 打通）
+
+- `sources/hiquan4-headbop-hackathon-recap.md` —— Quan：黑客松 200 多支队伍拿第九的复盘——洗澡时撞上 headbop 新词、16 小时发布 39 版、首屏即工具、图交 GPT 代码交 Claude、不满意就推倒重来（首页改 13 版）、为 AI 评委单独做内容，以及模板权限 bug、Claude 额度用完、新词被 AI 判成「别人的产品名」扣 6 分等坑（19 图；补了 5 张空 alt 图注）。
+- `sources/chainepic-google-profile-author-authority.md` —— Roland：把文章与本人 Google Profile 关联，站点逐渐成为有作者背书的权威信息源（3 图）。
+- 处理：snowflake 日期均为 2026-12-15；短链还原；check 通过。
