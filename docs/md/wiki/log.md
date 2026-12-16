@@ -6116,3 +6116,10 @@ source: "llm-wiki"
 
 - `sources/gefei-2026-winter-13-speakers-four-species.md` —— 不在名单上的人：读完哥飞大会 9 万字复盘后的解读，出海已裂变成四个物种（极客型 AI 印钞机 / 工程化流量资产 / 跨平台搬运+转化手术 / 非 AI 蓝海 B2B 退出），并给出免费还是收费、SEO 与 GEO 同源引擎、公开方法会失效三条反共识（7 图；去「后台回复哥飞出海」导流）。
 - 处理：fetch_weixin 输出含整篇拼接重复块，已去重；图片本地化（6 张实为 JPEG 已改扩展名，1 张 PNG）；日期规范化 2026-12-15；check 通过。
+
+## [2026-12-16] ingest: X 3 条（backlink 信任信号 / 日记式记忆库 / 自检提示词）
+
+- `sources/chainepic-backlink-trust-signal-price-test.md` —— Roland：倒计时涨价做 7 天 A/B，把审核通过与打回数量写出来表达严格，买 backlink 买的是权重（1 图；短链还原为原推图片地址）。
+- `sources/ppayy23-diary-memory-weekly-summary.md` —— 蒜泥：古法记忆库，先写日记再提炼周总结，按线索串而非日期排，删掉日期还能读通才算回忆不是档案。
+- `sources/ppayy23-self-audit-prompt.md` —— 蒜泥：让 AI 当首席工程师兼最挑剔用户自己找问题自己修的提示词，体感为唯一裁判、盯最差一刻、先量后改再量、优先删除。
+- 处理：snowflake 日期均为 2026-12-15；Thread 外壳剥离；check 通过。
