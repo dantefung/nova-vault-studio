@@ -6128,3 +6128,8 @@ source: "llm-wiki"
 
 - `sources/ppayy23-ui-terms-manual-recommendation.md` —— 蒜泥：让 AI 做界面要说风格名（Linear-inspired / Bento grid / 1px hairline borders），词给对了差两个档次；附手册链接（短链还原）。
 - 网页归档：`https://openfabrica.github.io/pstack-guide/ui-terms/`（AI 生成界面常用修饰词手册，99 组英文词 + 20 张风格实拍）整站离线到 `docs/public/pstack-guide-ui-terms/`，入口页 `columns/pstack-guide/ui-terms-manual.md`，新建 `columns/pstack-guide/` 专栏索引；去广告：删除作者自有产品推荐位（Aster / Glimmer / tidy / mailfabrica / piesi / gridfabrica / wordfabrica）与关注 CTA，保留署名与词表正文。
+
+## [2026-12-16] ingest: X 1 条（最强 agent 出方案 + 日常 agent 做第一版）
+
+- `sources/chainepic-two-agent-site-review-workflow.md` —— Roland：快速上站的两步分工——先让最强 agent 从商业化/SEO/合规/用户体验综合评估并输出含目录结构、落地页、合规隐私、按优先级排的一年规划方案的 MD，再把这份 MD 交给日常 agent 做第一版修改。
+- 处理：snowflake 日期 2026-12-15；Thread 外壳剥离；check 通过。
