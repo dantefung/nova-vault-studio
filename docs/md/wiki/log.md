@@ -6140,3 +6140,11 @@ source: "llm-wiki"
 - `sources/antiaivo-agent-sandbox-network-egress.md` —— 纳米AI：沙箱系列第 6 篇，--unshare-net 断网 + 受控出口代理（域名白名单 + 密钥外置注入）堵住「读完 ~/.ssh/id_rsa 再 POST 出去」的后门；结论是 100% 物理封闭不存在，目标是把信任边界缩到最小（1 图；去自引上一集的引用块）。
 - 处理：snowflake 日期均为 2026-12-15；Thread 外壳剥离；短链还原；check 通过。
 - `sources/guojifanbill-sunday-keyword-research-second-watch.md` —— 国际范 Bill：二刷大会 03 号嘉宾 Sunday 的分享——四方向找词循环与 7 种通用思维、不看通用 KD 而是自己翻 SERP 找软柿子、「51 词根」变「51 个大站根」、看站四查与「云上站」三条线复盘对手起飞、用 AI 对话与浏览历史做客观行为复盘（1 图；去视频号导流与评论区邀约）。
+
+## [2026-12-16] ingest: X 4 条（出海当长期事业 / pstack 6 个命令 / 大会三体会 / 老词 SEO+GEO 流量）
+
+- `sources/sitin-overseas-long-term-compounding.md` —— sitin：把出海当长期事业而不是短期副业；AI 降低产品化门槛后，一个人也能低成本做产品再靠 SEO/社媒/投流积累复利，关键是别让积累一次次归零。
+- `sources/szw666888-pstack-6-commands-japanese-dev.md` —— shane wei 译 kaito（日文原帖）：pstack 最该记的 6 个命令与 2 个维护型验证 skill，核心是把自然语言规则往代码检查/运行时验证/形式化验证上推；附日文原帖全文。
+- `sources/hezhiyan7-gefei-winter-conference-takeaways.md` —— droidHZ：大会三体会——向内求、数据下钻、社媒 SEO（去视频号导流；已与本站大会归档双向互链）。
+- `sources/xbaodao-old-word-seo-geo-traffic.md` —— 宝刀：Shopify 三月一单改独立站当天出款；选老词（问 ChatGPT 找成熟虚拟商品、在谷歌与 ChatGPT 反复换说法问）、长尾反向吃主词、一词一页、SEO 与 GEO 同时做（1 图；去系列预告互动话术）。
+- 处理：snowflake 日期 2026-12-15 / 2026-12-16 / 2026-12-16 / 2026-11-08；Thread 外壳与引用块剥离；check 通过。
