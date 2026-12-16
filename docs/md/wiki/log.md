@@ -6168,3 +6168,21 @@ source: "llm-wiki"
 - `sources/modengsir-ai-digital-human-real-estate-video-delivery.md` —— Modengsir AI：没去过现场、100 分钟远程交付 44 秒房产带看视频的完整工作流（39% 客户实拍 + 61% 数字人出镜、两个坑、四条省积分技巧、4 步最小闭环，9 图；已删除推广折扣段、体验链接、社群与关注私信 CTA，二维码图片一并删除，产品名按规则去品牌化）。
 - `sources/gefei55-money-shame.md` —— 哥飞：习惯了职场就可能有赚钱羞耻，习惯了月薪就忘了自己也能赚钱。
 - 处理：snowflake 日期均为 2026-12-15；短链还原；check 与 4 个 pre-commit 钩子通过。
+
+## [2026-12-16] ingest: X 14 条（GEO 6 步 / 哥飞大会复盘 / Pi 架构 / Pi 源码 / Agent 上下文工程 / 土豆姐 8 捷径 / 第一性原理 / VideoHot / 睡眠创造力 / AI Slop 提示词 / 读书搞钱 / AI 游戏变现 / 港卡 8 行 2 证 / 上站第 66 天）
+
+- `sources/qianshuixia2026-gpt-chatgpt-6-step-geo.md` —— 浅水虾：新站拿 ChatGPT 流量的 6 步实操——先查 robots 放行 OAI-SearchBot、定价页预渲染成真实价格、补答案页/对比页/工具页、把「为什么选它」写成人能读的答案、埋 utm_source=chatgpt.com 归因、最后才是付费墙（含「一张表带走」节奏表，6 图；删了书签/常聊 CTA，裸 `<div>` 加反引号）。
+- `sources/nopinduoduo-gefei-2026-shenzhen-conference-review.md` —— 我真的没有拼多多：2026 深圳哥飞出海的六条复盘——千刀万刀靠「熬+高质外链」、人机分工把上站摩擦压到零、贼不空手以站找词、接进社媒搜索流、自媒体商单与独立开发互喂、高功能 ADHD 节奏（3 段引用原帖已还原成引用块并标注归属，删了关注/交流群 CTA）。
+- `sources/tsaiggo-workflow-to-harness-software-engineering-evolution.md` —— tsaiggo：从连接器时代的 Workflow 到 Coding Agent 元年再到 Harness 的演化，讲清 Agent 如何从「跑通一次」变成「可重复交付」，附 Docs as Truth 与测试质量思考（12 图；引用 tison 推文已还原引用块并还原短链）。
+- `sources/jasonbuildai-pi-18-agent-harness-architecture.md` —— A Agent by CAT：拆解 Pi 1.8 源码——Coding Agent 主链路（pi-ai / pi-agent-core / pi-coding-agent）+ 五个配套能力包 + Durable Harness + Evals，含 StreamFn 依赖注入与 Scheduler/Task 状态机细节（19 图；删了点赞关注收藏转发 CTA）。
+- `sources/antiai-context-engineering-01.md` —— 纳米AI：Agent 上下文工程学习 01，从提示词工程到上下文工程（1 图）。
+- `sources/shing19-poteto-vibe-coding-8-shortcuts.md` —— shing：蒸馏土豆姐的 8 条 Vibe Coding 捷径——语音输入、让 AI 复述反问、3 个开源 Skill 补齐审美、大胆许愿式编程、工程师行话词库、Feature Map、大白话状态图、4 套自动化测试指令，附可复制提示词与实测案例（5 图 + 16 段视频；7 处引用推文已还原成引用块并标注归属，34 行视频链接与「点个关注」CTA 删除）。
+- `sources/tz2022-first-principles-chinese-translation.md` —— Tz：如何用第一性原理解决任何问题（中文翻译版，8 图；引用 BookNoteApp 原帖已还原引用块）。
+- `sources/tanghulu188-videohot-video-account-explosion-workbench.md` —— 夏木GROW：视频号爆款对标拆解工作台 VideoHot 的保姆级教程——盯对标、抓刚起量的爆款、离线口播转文字并标出带货句、存 Obsidian，附 MCP 接 Claude/Codex 的用法（22 图；GitHub 仓库/下载链接按规则去品牌化为中性描述，删了「关注我一起学习」等 CTA）。
+- `sources/interestxy-sleep-creativity-action.md` —— 段闲云：充足睡眠、完全放松、长时间无聊、规律运动会激发创造力与行动力。
+- `sources/vikingmute-remove-ai-slop-prompts.md` —— Viking：删掉各种 Skill，只用 Cut the extra words / Remove the slop / Rebuild on a scale 三条简单提示词去掉 AI Slop（1 图；引用原帖已还原引用块）。
+- `sources/pandatalk8-understand-china-money-before-reading.md` —— Mr Panda：少花时间读书、多去理解中国社会、多去搞钱，高学历不等于赚钱能力（引用 @imwsl90 原帖已还原引用块）。
+- `sources/linlin454136-ai-game-10-monetization-channels.md` —— AI 产品普洱：用 AI 做完小游戏放哪儿能赚钱，国内外 10 个变现渠道盘清（5 图）。
+- `sources/xiping-ai-hk-bank-card-8-banks-2-brokers.md` —— 希平：2026-12-04 当天 2 小时申请 8 家香港银行 + 2 家券商全部通过，全程花费 87.61 元，含众安/蚂蚁/中银/恒生/平安/建行港澳的线上开户步骤与开户后入金纪律（23 图；已删除复星证券与都会证券的邀请码/渠道参数，众安邀请码改为中性占位，3 段引用推文已还原引用块）。
+- `sources/karnaughk-gefei-shenzhen-66-days-4-hk-cards-hackathon.md` —— 程序员卡诺：上站第 66 天，哥飞深圳大会特种兵行程——半天办 4 张港卡（含四家银行 App 的填表答案与中银卡壳翻盘）、破网改版、黑客松最后 5 分钟解散重传从 50 名外冲到第 32（12 图）。
+- 处理：14 条 snowflake 日期 2026-12-12 至 2026-12-16；新增 9 个 t.co 短链全部还原；109 张空 alt 图片按所属小标题补图注；引用内容按 `> 引用推文：` 标记与行区间两种模式还原成引用块并标注归属；去广告去品牌化与 CTA 清理如上；`x-pipeline.py all` 校验与 4 个 pre-commit 钩子全部通过。
