@@ -6133,3 +6133,10 @@ source: "llm-wiki"
 
 - `sources/chainepic-two-agent-site-review-workflow.md` —— Roland：快速上站的两步分工——先让最强 agent 从商业化/SEO/合规/用户体验综合评估并输出含目录结构、落地页、合规隐私、按优先级排的一年规划方案的 MD，再把这份 MD 交给日常 agent 做第一版修改。
 - 处理：snowflake 日期 2026-12-15；Thread 外壳剥离；check 通过。
+
+## [2026-12-16] ingest: X 2 条（GFS 接 ChatGPT/Gemini 建站 SOP / 沙箱断网防 Key 外泄）
+
+- `sources/waterxig-gfs-mcp-setup-v1-v15-sop.md` —— 梁朝伟Jason：把 GeFeiSites（GFS）108 个建站工具接进 ChatGPT 网页版与 Gemini Developer Mode 的实拍（令牌分级、4 步接入、5 条硬门槛），并把哥飞 headbop-animation.net 从 V1 磨到 V15 的 802 行对话拆成 6 阶段 15 组提问与 3 条铁律（9 图；去「点赞收藏转发」导流）。
+- `sources/antiaivo-agent-sandbox-network-egress.md` —— 纳米AI：沙箱系列第 6 篇，--unshare-net 断网 + 受控出口代理（域名白名单 + 密钥外置注入）堵住「读完 ~/.ssh/id_rsa 再 POST 出去」的后门；结论是 100% 物理封闭不存在，目标是把信任边界缩到最小（1 图；去自引上一集的引用块）。
+- 处理：snowflake 日期均为 2026-12-15；Thread 外壳剥离；短链还原；check 通过。
+- `sources/guojifanbill-sunday-keyword-research-second-watch.md` —— 国际范 Bill：二刷大会 03 号嘉宾 Sunday 的分享——四方向找词循环与 7 种通用思维、不看通用 KD 而是自己翻 SERP 找软柿子、「51 词根」变「51 个大站根」、看站四查与「云上站」三条线复盘对手起飞、用 AI 对话与浏览历史做客观行为复盘（1 图；去视频号导流与评论区邀约）。
