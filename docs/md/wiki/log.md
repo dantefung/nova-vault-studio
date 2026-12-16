@@ -6148,3 +6148,10 @@ source: "llm-wiki"
 - `sources/hezhiyan7-gefei-winter-conference-takeaways.md` —— droidHZ：大会三体会——向内求、数据下钻、社媒 SEO（去视频号导流；已与本站大会归档双向互链）。
 - `sources/xbaodao-old-word-seo-geo-traffic.md` —— 宝刀：Shopify 三月一单改独立站当天出款；选老词（问 ChatGPT 找成熟虚拟商品、在谷歌与 ChatGPT 反复换说法问）、长尾反向吃主词、一词一页、SEO 与 GEO 同时做（1 图；去系列预告互动话术）。
 - 处理：snowflake 日期 2026-12-15 / 2026-12-16 / 2026-12-16 / 2026-11-08；Thread 外壳与引用块剥离；check 通过。
+
+## [2026-12-16] ingest: X 3 条（SEO 黑帽 cloaking / Fiverr 采购代理 / 保险配置图文）
+
+- `sources/aronhouyu-blackhat-seo-cloaking-job-search.md` —— Aron厚玉：借 Google 求职招聘流量的黑帽玩法——cloaking 给 bot 看正经页面、真人跳转走广告套利，六步操作与示例站点（1 图；按用户确认完整归档）。
+- `sources/rachidsettas-fiverr-china-sourcing-service.md` —— MX狗哥：在 Fiverr 帮老外从闲鱼/1688 找货询价（闲鱼 15–25 美元/单、1688 源头工厂 50–100 美元/单），用集运仓不碰货；挑细分圈子 + 国内外价差截图 + 只赚服务费不垫款、假牌违禁品不碰两条纪律。
+- `sources/amfe1u-insurance-leak-screenshots.md` —— 七海：原帖正文一句、全在 5 张截图，来源公众号「小蔡碎碎念」的保险配置建议（打工人/50 岁以上父母/孩子三类人的配置顺序与挑产品标准），本站原样归档并补了图注。
+- 处理：snowflake 日期 2026-12-15；短链还原；check 通过。
