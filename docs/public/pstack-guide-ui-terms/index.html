@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>AI 生成界面常用修饰词手册</title>
+<meta name="description" content="99 组用 AI 生成界面时常用的英文修饰词：风格、布局、材质、色彩、排版、组件、动效，每组可以直接复制。">
+<meta property="og:title" content="AI 生成界面常用修饰词手册">
+<meta property="og:description" content="99 组用 AI 生成界面时常用的英文修饰词：风格、布局、材质、色彩、排版、组件、动效，每组可以直接复制。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@daveylan2">
+<meta name="twitter:creator" content="@daveylan2">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://openfabrica.github.io/pstack-guide/ui-terms/">
+<meta property="og:image" content="https://openfabrica.github.io/pstack-guide/ui-terms/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://openfabrica.github.io/pstack-guide/ui-terms/cover.png">
+<meta name="twitter:image:alt" content="AI 生成界面常用修饰词手册">
+<style>
+:root {
+  --bg: #fbfaf7;
+  --panel: #ffffff;
+  --text: #1f1d1a;
+  --muted: #6b665e;
+  --line: #e6e1d8;
+  --accent: #b4532a;
+  --code-bg: #f3f0ea;
+  --auto: #2f7d4f;
+  --auto-bg: #e3f2e8;
+  --manual: #3d5a9e;
+  --manual-bg: #e6ecf8;
+  --leaf: #7a5a12;
+  --leaf-bg: #f6edd5;
+  --warn-bg: #fdf1e7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1b1a18;
+    --panel: #242320;
+    --text: #ebe7e0;
+    --muted: #a39d93;
+    --line: #3a3833;
+    --accent: #e08a5f;
+    --code-bg: #2e2c28;
+    --auto: #7fd19e;
+    --auto-bg: #1f3a29;
+    --manual: #9db5ec;
+    --manual-bg: #26304a;
+    --leaf: #e3c27a;
+    --leaf-bg: #3b3220;
+    --warn-bg: #3a2a1f;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.75 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 40px;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 32px 24px 80px;
+}
+nav.toc {
+  position: sticky;
+  top: 24px;
+  align-self: start;
+  max-height: calc(100vh - 48px);
+  overflow: auto;
+  font-size: 14px;
+}
+nav.toc a { display: block; color: var(--muted); text-decoration: none; padding: 3px 0 3px 10px; border-left: 2px solid transparent; }
+nav.toc a:hover { color: var(--text); }
+nav.toc a.active { color: var(--accent); border-left-color: var(--accent); }
+nav.toc .group { margin: 14px 0 4px; font-weight: 600; color: var(--text); }
+main { min-width: 0; }
+h1 { font-size: 32px; line-height: 1.3; margin: 0 0 8px; }
+h2 { font-size: 24px; margin: 56px 0 16px; padding-top: 8px; border-top: 1px solid var(--line); }
+h3 { font-size: 19px; margin: 0; }
+p { margin: 0 0 12px; }
+.lead { color: var(--muted); font-size: 17px; margin-bottom: 24px; }
+.author {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--accent);
+  border-radius: 14px;
+  padding: 22px 24px 18px;
+  margin-bottom: 36px;
+}
+.author a { color: inherit; }
+.author-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.avatar {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; font-weight: 700;
+}
+.author-id { flex: 1; min-width: 200px; }
+.author-name { font-size: 22px; font-weight: 700; line-height: 1.3; }
+.author-org { color: var(--muted); font-size: 14px; }
+.author-org a { color: var(--accent); text-decoration: none; }
+.follow {
+  background: #000; color: #fff !important;
+  text-decoration: none; font-weight: 600; font-size: 15px;
+  padding: 10px 18px; border-radius: 999px; white-space: nowrap;
+}
+.follow:hover { background: #333; }
+@media (prefers-color-scheme: dark) {
+  .follow { background: #fff; color: #000 !important; }
+  .follow:hover { background: #ddd; }
+}
+.featured { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 18px 0 14px; }
+.project {
+  display: flex; flex-direction: column;
+  border: 1px solid var(--line); border-radius: 10px;
+  padding: 14px 16px; text-decoration: none;
+  transition: border-color .15s, transform .15s;
+}
+.project:hover { border-color: var(--accent); transform: translateY(-2px); }
+.project-name { font-size: 18px; font-weight: 700; }
+.project p { color: var(--muted); font-size: 14px; line-height: 1.65; margin: 6px 0 8px; flex: 1; }
+.lang { font-size: 12px; font-weight: 600; color: var(--muted); background: var(--code-bg); border-radius: 4px; padding: 1px 6px; margin-left: 6px; vertical-align: 2px; }
+.site { font-size: 13px; color: var(--accent); }
+.more-projects { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 20px; font-size: 14px; color: var(--muted); }
+.more-projects a { color: var(--text); font-weight: 600; margin-right: 8px; text-decoration: none; border-bottom: 1px solid var(--line); }
+.more-projects a:hover { border-color: var(--accent); }
+nav.toc .toc-follow { color: var(--accent); font-weight: 600; margin-bottom: 10px; border-left-color: var(--accent); }
+@media (max-width: 860px) {
+  .featured, .more-projects { grid-template-columns: 1fr; }
+}
+code { font: 14px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+pre { background: var(--code-bg); padding: 12px 14px; border-radius: 8px; overflow-x: auto; margin: 8px 0 12px; }
+pre code { background: none; padding: 0; white-space: pre-wrap; }
+table { width: 100%; border-collapse: collapse; margin: 8px 0 16px; font-size: 15px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: 14px; }
+table:not(#principles) td code { white-space: nowrap; }
+#principles td code { word-break: break-all; }
+.badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+.badge.auto { color: var(--auto); background: var(--auto-bg); }
+.badge.manual { color: var(--manual); background: var(--manual-bg); }
+.badge.leaf { color: var(--leaf); background: var(--leaf-bg); }
+.badge.local { color: var(--accent); background: var(--warn-bg); }
+.note { background: var(--warn-bg); border-radius: 8px; padding: 12px 16px; margin: 12px 0 16px; }
+.search {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--bg);
+  padding: 12px 0;
+}
+.search input {
+  width: 100%;
+  font: inherit;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--text);
+}
+.search input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px 22px;
+  margin: 16px 0;
+}
+.card header { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.card h3 code { font-size: 17px; background: none; padding: 0; }
+.card dl { margin: 0; display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 6px 14px; }
+.card dt { color: var(--muted); font-size: 14px; padding-top: 2px; }
+.card dd { margin: 0; }
+.card dd pre { margin: 0; }
+.card ul { margin: 0; padding-left: 20px; }
+.credit { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+.credit a { color: var(--accent); }
+.empty { display: none; color: var(--muted); padding: 24px 0; }
+.steps { counter-reset: step; list-style: none; padding: 0; }
+.steps > li { counter-increment: step; position: relative; padding-left: 44px; margin-bottom: 22px; }
+.steps > li::before {
+  content: counter(step);
+  position: absolute; left: 0; top: 0;
+  width: 30px; height: 30px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 600; font-size: 14px;
+}
+.out { border-left: 3px solid var(--line); padding-left: 12px; color: var(--muted); }
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; }
+  nav.toc { display: none; }
+  .card dl { grid-template-columns: 1fr; }
+  .card dt { padding-top: 8px; }
+}
+:root {
+  --bg: #f2f3f7;
+  --panel: rgba(255, 255, 255, 0.62);
+  --text: #1d1d1f;
+  --muted: #6e6e73;
+  --line: rgba(60, 60, 67, 0.14);
+  --accent: #007aff;
+  --code-bg: rgba(118, 118, 128, 0.12);
+  --warn-bg: rgba(0, 122, 255, 0.09);
+  --glass-edge: rgba(255, 255, 255, 0.8);
+  --glass-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 12px 32px rgba(31, 38, 60, 0.08);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(255, 255, 255, 0.25);
+  --wash-one: rgba(120, 170, 255, 0.38);
+  --wash-two: rgba(255, 170, 210, 0.30);
+  --wash-three: rgba(130, 225, 215, 0.30);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b0c10;
+    --panel: rgba(44, 44, 50, 0.55);
+    --text: #f5f5f7;
+    --muted: #a1a1a6;
+    --line: rgba(235, 235, 245, 0.16);
+    --accent: #0a84ff;
+    --code-bg: rgba(118, 118, 128, 0.26);
+    --warn-bg: rgba(10, 132, 255, 0.16);
+    --glass-edge: rgba(255, 255, 255, 0.14);
+    --glass-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 16px 40px rgba(0, 0, 0, 0.4);
+    --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+    --wash-one: rgba(40, 90, 220, 0.34);
+    --wash-two: rgba(190, 60, 140, 0.22);
+    --wash-three: rgba(30, 150, 150, 0.22);
+  }
+}
+html { scroll-padding-top: 96px; }
+body {
+  font: 17px/1.7 -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background:
+    radial-gradient(900px 620px at 8% -6%, var(--wash-one), transparent 62%),
+    radial-gradient(820px 600px at 96% 12%, var(--wash-two), transparent 60%),
+    radial-gradient(900px 700px at 55% 105%, var(--wash-three), transparent 62%),
+    var(--bg);
+  background-attachment: fixed;
+}
+.layout { gap: 48px; max-width: 1200px; padding: 40px 24px 120px; }
+nav.toc, .author, .card, .note, .search input, table, .group-intro + table {
+  background: var(--panel);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--glass-shadow), var(--glass-highlight);
+}
+nav.toc { top: 24px; padding: 14px 10px; border-radius: 26px; font-size: 14px; }
+nav.toc a { padding: 6px 12px; border-left: 0; border-radius: 12px; transition: background-color .18s ease-out, color .18s ease-out; }
+nav.toc a:hover { background: var(--code-bg); }
+nav.toc a.active { color: var(--accent); background: var(--warn-bg); font-weight: 600; }
+nav.toc .group { margin: 16px 12px 4px; font-size: 12px; letter-spacing: .04em; color: var(--muted); }
+nav.toc .toc-follow { margin-bottom: 6px; }
+h1 { font-size: 44px; line-height: 1.15; letter-spacing: -0.02em; font-weight: 700; margin: 0 0 14px; }
+h2 { font-size: 28px; letter-spacing: -0.015em; margin: 72px 0 18px; padding-top: 0; border-top: 0; }
+h3 { letter-spacing: -0.01em; }
+.lead { font-size: 19px; line-height: 1.65; margin-bottom: 32px; }
+.author { border-top: 1px solid var(--glass-edge); border-radius: 30px; padding: 26px 28px 22px; margin-bottom: 48px; }
+.avatar { background: linear-gradient(145deg, #5ac8fa, var(--accent)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 6px 16px rgba(0, 122, 255, 0.28); }
+.follow, .follow:hover {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 55%), var(--accent);
+  color: #fff !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 8px 20px rgba(0, 122, 255, 0.3);
+  transition: transform .18s ease-out;
+}
+.follow:hover { transform: translateY(-1px); }
+.project { border-radius: 20px; background: var(--code-bg); border-color: transparent; }
+.project:hover { border-color: var(--accent); }
+.lang { border-radius: 8px; }
+code { font-family: "SF Mono", ui-monospace, SFMono-Regular, Menlo, monospace; border-radius: 7px; }
+pre { border-radius: 16px; padding: 14px 16px; }
+table { border-collapse: separate; border-spacing: 0; border-radius: 22px; overflow: hidden; margin: 12px 0 24px; }
+th, td { padding: 12px 16px; }
+tr:last-child td { border-bottom: 0; }
+.note { border-radius: 22px; padding: 16px 20px; margin: 16px 0 24px; }
+.search { background: none; padding: 14px 0; }
+.search input { border-radius: 999px; padding: 13px 22px; box-shadow: var(--glass-shadow), var(--glass-highlight); }
+.search input:focus { outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent); outline-offset: 0; }
+.card { border-radius: 30px; padding: 24px 26px; margin: 22px 0; transition: transform .2s ease-out, box-shadow .2s ease-out; }
+.card:hover { transform: translateY(-2px); }
+.shot { border-radius: 18px !important; border-color: var(--line) !important; box-shadow: 0 8px 24px rgba(31, 38, 60, 0.12); }
+.steps > li::before { background: linear-gradient(145deg, #5ac8fa, var(--accent)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5); }
+.credit { border-top-color: var(--line); margin-top: 72px; }
+a { text-underline-offset: 3px; }
+@media (prefers-reduced-transparency: reduce) {
+  nav.toc, .author, .card, .note, .search input, table { -webkit-backdrop-filter: none; backdrop-filter: none; background: color-mix(in srgb, var(--bg) 20%, var(--panel) 80%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card, .follow, nav.toc a { transition: none; }
+  .card:hover, .follow:hover { transform: none; }
+}
+@media (max-width: 860px) {
+  h1 { font-size: 34px; }
+  .layout { padding: 24px 16px 80px; }
+  .card, .author { border-radius: 24px; padding: 20px; }
+  table { font-size: 14px; display: block; overflow-x: auto; max-width: 100%; }
+  th, td { padding: 10px 12px; }
+}
+.copy-holder { position: relative; }
+.copy-holder pre { padding-right: 76px; }
+.copy-button {
+  position: absolute; top: 8px; right: 8px; z-index: 1;
+  font: 600 13px/1 -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  color: var(--accent); background: var(--panel);
+  border: 1px solid var(--glass-edge); border-radius: 999px;
+  padding: 7px 12px; min-height: 28px; cursor: pointer;
+  -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), var(--glass-highlight);
+  transition: transform .15s ease-out, background-color .15s ease-out;
+}
+.copy-button:hover { transform: translateY(-1px); }
+.copy-button:active { transform: scale(0.96); }
+.copy-button:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent); }
+.copy-button.done { color: #fff; background: #34c759; border-color: transparent; }
+.copy-button.inline { position: static; display: inline-block; margin: 6px 0 0; padding: 5px 10px; font-size: 12px; }
+.vocab-row td:first-child code { display: block; width: fit-content; }
+@media (prefers-reduced-motion: reduce) { .copy-button { transition: none; } .copy-button:hover, .copy-button:active { transform: none; } }
+
+.group-intro { color: var(--muted); margin-top: -6px; }
+.vocab td:first-child { width: 42%; }
+.vocab td code { white-space: normal !important; word-break: break-word; }
+.shot { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); margin: 0 0 14px; }
+.card h3 { font-size: 18px; }
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="toc" aria-label="目录">
+  <a href="#start">怎么用</a>
+  <a href="#presets">组合示例</a>
+  <a href="#g-styles">视觉风格</a>
+  <a href="#g-layout">页面布局</a>
+  <a href="#g-surface">材质、边框和光影</a>
+  <a href="#g-color">色彩和明暗</a>
+  <a href="#g-type">排版和信息密度</a>
+  <a href="#g-component">组件和状态</a>
+  <a href="#g-motion">动效</a>
+  <a href="#g-a11y">响应式和无障碍</a>
+  <a href="#g-stack">技术栈词（只对生成代码的工具有效）</a>
+  <a href="#g-anti">防「AI 味」的约束</a>
+  <div class="group">同系列</div>
+  <a href="https://openfabrica.github.io/pstack-guide/motion-terms/">AI 动效提示词手册</a>
+  <a href="https://openfabrica.github.io/pstack-guide/prompt-terms/">AI 提示词常用缩写手册</a>
+  <a href="https://openfabrica.github.io/pstack-guide/poteto-words/">土豆姐新词手册</a>
+  <a href="https://openfabrica.github.io/pstack-guide/">pstack skill 使用教程</a>
+</nav>
+
+<main>
+<section class="author" aria-label="作者">
+  <div class="author-head">
+    <div class="avatar" aria-hidden="true">M</div>
+    <div class="author-id">
+      <div class="author-name">Mike</div>
+      <div class="author-org">OpenFabrica</div>
+    </div>
+  </div>
+</section>
+
+<h1>AI 生成界面常用修饰词手册</h1>
+<p class="lead">用 v0、Claude、Cursor、Figma Make、Google Stitch 生成界面时，只说「好看一点」没有用。说出风格、布局和细节的名字，结果才会接近你想要的样子。本页收了 99 组英文修饰词，可以直接复制。</p>
+
+<h2 id="start">怎么用</h2>
+<p><strong>组合规则：</strong>1 个视觉风格 + 1 个布局 + 1 组材质色彩 + 1 条排版密度 + 1 条约束。不要混用互相冲突的风格，例如毛玻璃和新粗野主义。</p>
+<div class="note">
+  <p><strong>两类工具要分开看。</strong></p>
+  <p>生成代码的工具（v0、Claude、Cursor 等）能读懂色值、Tailwind 类名、技术栈名称和 avoid 这类否定句。</p>
+  <p>图像生成工具通常不会严格按色值出图，不认识类名，对否定句也不敏感。给它们用时，只留风格、材质和氛围类的词，否定要求写进 negative prompt 栏。</p>
+</div>
+<p>本页的词是按使用经验挑选的，没有做过使用次数的统计。不同工具、不同版本的效果会有差别。</p>
+<div class="search"><input id="filter" type="search" placeholder="搜索中文或英文，例如 毛玻璃、表格、dark、shadow" aria-label="搜索"></div>
+<p id="empty" class="empty">没有匹配的词。</p>
+
+<h2 id="presets">组合示例</h2>
+<p>每条都按上面的组合规则拼成，可以整段复制，再把产品内容写在后面。</p>
+<ol class="steps">
+  <li>
+    <p><strong>AI 开发者工具</strong></p>
+    <pre><code>Linear-inspired dark mode SaaS, collapsible left sidebar with Command palette (⌘K), 1px hairline borders &amp; subtle top inner highlight, monospace technical labels with tabular-nums, avoid generic purple-blue AI gradients.</code></pre>
+  </li>
+  <li>
+    <p><strong>C 端效率 App</strong></p>
+    <pre><code>Apple HIG style, floating bottom dock &amp; Bento grid cards, warm off-white background (#FAF9F6) with soft diffused elevation, generous whitespace &amp; squircle corners, use realistic daily data with no Lorem Ipsum.</code></pre>
+  </li>
+  <li>
+    <p><strong>IoT 监控台</strong></p>
+    <pre><code>High-density pro UI with Teenage Engineering accents, dashboard grid with top KPI row, deep slate dark mode (#0F172A) with semantic status colors, compact spacing &amp; monospace numerals, no decorative blobs.</code></pre>
+  </li>
+  <li>
+    <p><strong>React 后台列表页（生成代码用）</strong></p>
+    <pre><code>shadcn/ui style with Tailwind CSS and lucide-react icons, collapsible left sidebar, data table with sorting, filtering, pagination and row selection, monochrome neutral palette with a single accent color, light and dark themes via CSS variables, include loading, empty and error states, no emoji as icons.</code></pre>
+  </li>
+  <li>
+    <p><strong>产品落地页（生成代码用）</strong></p>
+    <pre><code>Swiss editorial style, landing page with hero, feature Bento grid, three-tier pricing and FAQ, warm off-white background with one vermilion accent, serif headings with sans-serif body, mobile-first responsive, staggered entrance animation that respects prefers-reduced-motion, no gradient text.</code></pre>
+  </li>
+</ol>
+
+<section id="g-styles" class="group-section">
+<h2>视觉风格</h2>
+<p class="group-intro">一次只选一个。风格名加上后面的特征词，比只写名字稳定。每张示意图画的是同一个任务看板页面，只换了风格修饰词，由 AI 生成，仅作参考。</p>
+<article class="card">
+  <header><h3>Linear 风（现代极简 SaaS）</h3></header>
+  <img class="shot" src="img/linear.jpg" alt="Linear 风（现代极简 SaaS）示意图" loading="lazy" width="1200" height="800">
+  <dl>
+    <dt>修饰词</dt><dd><pre><code>Linear-inspired UI, dark mode SaaS, sleek, ultra-clean, hairline 1px borders, subtle ambient glow</code></pre></dd>
+    <dt>特征</dt><dd>暗色底、极细描边、克制的微光渐变。</dd>
+    <dt>适合</dt><dd>开发者工具、AI 应用、研发协作。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3>shadcn/ui 风</h3></header>
+  <img class="shot" src="img/shadcn.jpg" alt="shadcn/ui 风示意图" loading="lazy" width="1200" height="800">
+  <dl>
+    <dt>修饰词</dt><dd><pre><code>shadcn/ui style, neutral zinc palette, rounded-lg cards, subtle borders, clean accessible components</code></pre></dd>
+    <dt>特征</dt><dd>中性灰、细边框、中等圆角，组件朴素但完整。</dd>
+    <dt>适合</dt><dd>用 v0、Claude、Cursor 生成的 React 后台和工具页。</dd>
+    <dt>要点</dt><dd>代码类工具很熟悉这个组件库。写上它，结果通常比只写「现代简洁」稳定。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3>苹果生态 / 空间质感</h3></header>
+  <img class="shot" src="img/apple-hig.jpg" alt="苹果生态 / 空间质感示意图" loading="lazy" width="1200" height="800">
+  <dl>
+    <dt>修饰词</dt><dd><pre><code>Apple HIG style, iOS native aesthetic, generous whitespace, frosted glass, soft depth, squircle corners</code></pre></dd>
+    <dt>特征</dt><dd>大圆角、留白多、毛玻璃层级、过渡细腻。</dd>
+    <dt>适合</dt><dd>C 端效率 App、消费级软件。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3>Liquid Glass（液态玻璃）</h3></header>
+  <img class="shot" src="img/liquid-glass.jpg" alt="Liquid Glass（液态玻璃）示意图" loading="lazy" width="1200" height="800">
+  <dl>
+    <dt>修饰词</dt><dd><pre><code>Liquid Glass style, translucent refractive surfaces, floating glass controls, dynamic highlights</code></pre></dd>
+    <dt>特征</dt><dd>半透明、有折射和高光的玻璃控件，浮在内容上方。</dd>
+    <dt>适合</dt><dd>仿苹果新系统风格的 App 界面。</dd>
+    <dt>要点</dt><dd>苹果在 2025 年发布的设计语言。较新，各工具对它的理解不一致，最好同时写出具体特征。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3>Material Design 3</h3></header>
+  <img class="shot" src="img/material-3.jpg" alt="Material Design 3示意图" loading="lazy" width="1200" height="800">
+  <dl>
+    <dt>修饰词</dt><dd><pre><code>Material Design 3, Material You, tonal color palette, large rounded shapes, elevation tonal surfaces</code></pre></dd>
+    <dt>特征</dt><dd>按主色生成的色调体系、大圆角、用色调表示层级。</dd>
+    <dt>适合</dt><dd>安卓 App、跨平台应用。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3>瑞士网格 / 杂志编辑风</h3></header>
+  <img class="shot" src="img/swiss.jpg" alt="瑞士网格 / 杂志编辑风示意图" loading="lazy" width="1200" height="800">
+  <dl>
+    <dt>修饰词</dt><dd><pre><code>Swiss international style, editorial layout, stark typography, strict grid alignment, high contrast, sharp edges</code></pre></dd>
+    <dt>特征</dt><dd>排版对比强、严格对齐、没有多余装饰。</dd>
+    <dt>适合</dt><dd>设计工作室、媒体博客、品牌官网。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3>工业触感 / 硬件风</h3></header>
+  <img class="shot" src="img/industrial.jpg" alt="工业触感 / 硬件风示意图" loading="lazy" width="1200" height="800">
+  <dl>
+    <dt>修饰词</dt><dd><pre><code>Teenage Engineering inspired, Dieter Rams aesthetic, industrial tactile UI, matte finish, mechanical precision, orange accents</code></pre></dd>
+    <dt>特征</dt><dd>实体按键质感、精密仪表感、高饱和点缀色。</dd>
+    <dt>适合</dt><dd>音频软件、终端工具、极客产品。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3>现代企业级（Stripe / Vercel）</h3></header>
+  <img class="shot" src="img/stripe.jpg" alt="现代企业级（Stripe / Vercel）示意图" loading="lazy" width="1200" height="800">
+  <dl>
+    <dt>修饰词</dt><dd><pre><code>Stripe-inspired, crisp white background, ultra-refined typography, subtle drop shadows, trustworthy fintech UI</code></pre></dd>
+    <dt>特征</dt><dd>干净可信、阴影细腻、数据排版精确。</dd>
+    <dt>适合</dt><dd>金融支付、API 平台、B 端官网。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3>Notion 风（文档感）</h3></header>
+  <img class="shot" src="img/notion.jpg" alt="Notion 风（文档感）示意图" loading="lazy" width="1200" height="800">
+  <dl>
+    <dt>修饰词</dt><dd><pre><code>Notion-style, document-first UI, minimal chrome, black and white with emoji accents, block-based content</code></pre></dd>
+    <dt>特征</dt><dd>像文档一样的界面，黑白为主，界面边框和工具栏很少。</dd>
+    <dt>适合</dt><dd>笔记、知识库、内部工具。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3>新粗野主义</h3></header>
+  <img class="shot" src="img/neo-brutalism.jpg" alt="新粗野主义示意图" loading="lazy" width="1200" height="800">
+  <dl>
+    <dt>修饰词</dt><dd><pre><code>Neo-brutalism UI, bold 2px black outlines, hard offset drop shadows, vibrant pop colors, raw geometric shapes</code></pre></dd>
+    <dt>特征</dt><dd>粗黑描边、硬偏移阴影、高饱和撞色。</dd>
+    <dt>适合</dt><dd>独立开发者产品、创意社区、潮流电商。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3>毛玻璃拟态</h3></header>
+  <img class="shot" src="img/glassmorphism.jpg" alt="毛玻璃拟态示意图" loading="lazy" width="1200" height="800">
+  <dl>
+    <dt>修饰词</dt><dd><pre><code>Glassmorphism, translucent cards, backdrop-blur, frosted acrylic surface, subtle white inner border, mesh gradient background</code></pre></dd>
+    <dt>特征</dt><dd>半透明模糊层叠，背景有柔和光斑。</dd>
+    <dt>适合</dt><dd>音乐播放器、金融卡面、悬浮面板。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3>新拟态（Neumorphism）</h3></header>
+  <img class="shot" src="img/neumorphism.jpg" alt="新拟态（Neumorphism）示意图" loading="lazy" width="1200" height="800">
+  <dl>
+    <dt>修饰词</dt><dd><pre><code>Neumorphism, soft UI, extruded shapes, dual light and dark shadows, monochrome surface</code></pre></dd>
+    <dt>特征</dt><dd>按钮像从背景里凸起或凹下去，靠一明一暗两道阴影。</dd>
+    <dt>适合</dt><dd>计算器、智能家居面板这类控件少的界面。</dd>
+    <dt>要点</dt><dd>对比度低，可读性差。只适合小面积使用，要另外要求对比度达标。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3>拟物（Skeuomorphism）</h3></header>
+  <img class="shot" src="img/skeuomorphism.jpg" alt="拟物（Skeuomorphism）示意图" loading="lazy" width="1200" height="800">
+  <dl>
+    <dt>修饰词</dt><dd><pre><code>Skeuomorphic UI, realistic materials, leather and metal textures, physical knobs and switches</code></pre></dd>
+    <dt>特征</dt><dd>模仿真实物体的材质和控件。</dd>
+    <dt>适合</dt><dd>音频插件、复古工具、游戏界面。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3>高密度专业终端风</h3></header>
+  <img class="shot" src="img/pro-terminal.jpg" alt="高密度专业终端风示意图" loading="lazy" width="1200" height="800">
+  <dl>
+    <dt>修饰词</dt><dd><pre><code>High-density pro UI, Bloomberg terminal inspired, data-heavy workspace, compact spacing, crisp micro-typography</code></pre></dd>
+    <dt>特征</dt><dd>一屏信息量大、行高紧凑、数据用等宽字体对齐。</dd>
+    <dt>适合</dt><dd>量化交易、监控运维、IoT 数据大屏。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3>终端 / TUI 风</h3></header>
+  <img class="shot" src="img/tui.jpg" alt="终端 / TUI 风示意图" loading="lazy" width="1200" height="800">
+  <dl>
+    <dt>修饰词</dt><dd><pre><code>Terminal aesthetic, TUI style, monospace everything, ASCII borders, green or amber on black</code></pre></dd>
+    <dt>特征</dt><dd>全等宽字体、字符画边框、黑底单色字。</dd>
+    <dt>适合</dt><dd>CLI 工具官网、开发者个人主页。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3>轻扁平 2.0</h3></header>
+  <img class="shot" src="img/flat.jpg" alt="轻扁平 2.0示意图" loading="lazy" width="1200" height="800">
+  <dl>
+    <dt>修饰词</dt><dd><pre><code>Flat 2.0, clean vector UI, soft elevation, clear visual hierarchy, approachable modern design</code></pre></dd>
+    <dt>特征</dt><dd>去掉纹理，保留轻微的层级阴影。</dd>
+    <dt>适合</dt><dd>通用后台、教育产品、政务和工具应用。</dd>
+    <dt>要点</dt><dd>「Flat 2.0」这个叫法现在用得少了。后面几个描述词比名字本身更起作用。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3>粘土 / 软 3D 拟态</h3></header>
+  <img class="shot" src="img/clay.jpg" alt="粘土 / 软 3D 拟态示意图" loading="lazy" width="1200" height="800">
+  <dl>
+    <dt>修饰词</dt><dd><pre><code>Claymorphism, soft 3D inflated shapes, matte clay texture, playful rounded geometry, pastel palette</code></pre></dd>
+    <dt>特征</dt><dd>膨胀圆润的立体感，亲和力强。</dd>
+    <dt>适合</dt><dd>儿童教育、社交产品、运营活动页。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3>复古系统 / 像素风</h3></header>
+  <img class="shot" src="img/retro-os.jpg" alt="复古系统 / 像素风示意图" loading="lazy" width="1200" height="800">
+  <dl>
+    <dt>修饰词</dt><dd><pre><code>Retro OS UI, Windows 95 aesthetic, pixel borders, beveled buttons, nostalgic desktop interface</code></pre></dd>
+    <dt>特征</dt><dd>斜面按钮、像素边框、老系统窗口。</dd>
+    <dt>适合</dt><dd>独立游戏、艺术项目、营销互动页。</dd>
+    <dt>要点</dt><dd>它和 Y2K 不是一回事。Y2K 是另一种风格：镀铬、亮面塑料、千禧年的未来感。想要 Y2K 时写 Y2K aesthetic, chrome, glossy。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3>科幻仪表 / HUD 风</h3></header>
+  <img class="shot" src="img/hud.jpg" alt="科幻仪表 / HUD 风示意图" loading="lazy" width="1200" height="800">
+  <dl>
+    <dt>修饰词</dt><dd><pre><code>Futuristic HUD interface, sci-fi telemetry UI, thin glowing wireframes, dark obsidian base, precision grid lines</code></pre></dd>
+    <dt>特征</dt><dd>细的发光线框、刻度标尺、战术雷达感。</dd>
+    <dt>适合</dt><dd>车机 HMI、无人机监控、游戏 UI。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3>手绘 / 线框草图风</h3></header>
+  <img class="shot" src="img/sketch.jpg" alt="手绘 / 线框草图风示意图" loading="lazy" width="1200" height="800">
+  <dl>
+    <dt>修饰词</dt><dd><pre><code>Hand-drawn wireframe, Excalidraw style, sketchy lines, low-fidelity mockup</code></pre></dd>
+    <dt>特征</dt><dd>手绘线条，故意不精致。</dd>
+    <dt>适合</dt><dd>早期方案讨论，让人关注结构，不纠结细节。</dd>
+  </dl>
+</article>
+</section>
+
+<section id="g-layout" class="group-section">
+<h2>页面布局</h2>
+<p class="group-intro">一次选一种主布局。</p>
+<table class="vocab">
+  <tr><th>英文修饰词</th><th>意思</th><th>用在哪</th></tr>
+  <tr class="vocab-row"><td><code>Bento grid layout, modular asymmetric cards, uniform gutter spacing, rounded tiles</code></td><td>便当盒网格</td><td>产品功能展示、个人主页、概览面板。</td></tr>
+  <tr class="vocab-row"><td><code>Collapsible left sidebar, sticky top header, scrollable main workspace</code></td><td>侧栏 + 顶栏 + 主工作区</td><td>SaaS 后台、AI 对话工具、文档应用。</td></tr>
+  <tr class="vocab-row"><td><code>Three-column layout, navigation rail + item list + detail pane</code></td><td>三栏主从</td><td>邮件客户端、工单系统、笔记和 IM。</td></tr>
+  <tr class="vocab-row"><td><code>50/50 split-screen layout, fixed left visual panel, scrollable right content</code></td><td>左右分屏</td><td>登录注册页、产品引导页。</td></tr>
+  <tr class="vocab-row"><td><code>Masonry grid layout, variable height cards</code></td><td>瀑布流</td><td>灵感库、图库、商品流。</td></tr>
+  <tr class="vocab-row"><td><code>Floating bottom dock, detached pill navigation bar, floating toolbar</code></td><td>悬浮底栏 / 悬浮工具栏</td><td>移动端 App、画布类工具。</td></tr>
+  <tr class="vocab-row"><td><code>Kanban board layout, horizontal scrollable columns, draggable task cards</code></td><td>看板</td><td>项目管理、需求流转、销售漏斗。</td></tr>
+  <tr class="vocab-row"><td><code>Centered single-column layout, max-width 680px reading container</code></td><td>居中单栏</td><td>博客文章、设置页、长表单、结算流程。</td></tr>
+  <tr class="vocab-row"><td><code>Dashboard grid, top KPI stat row, 2/3 primary chart + 1/3 breakdown panel, bottom data table</code></td><td>多卡片仪表盘</td><td>经营分析看板、设备监控。</td></tr>
+  <tr class="vocab-row"><td><code>Landing page: hero section with headline and CTA, feature grid, social proof, pricing, FAQ, footer</code></td><td>落地页的标准分区</td><td>产品官网。把要哪几个区块按顺序写出来。</td></tr>
+  <tr class="vocab-row"><td><code>Three-tier pricing table, highlighted recommended plan</code></td><td>三档价格表</td><td>定价页。</td></tr>
+  <tr class="vocab-row"><td><code>Docs layout: left nav tree, centered content, right on-this-page TOC</code></td><td>文档站三栏</td><td>技术文档、帮助中心。</td></tr>
+  <tr class="vocab-row"><td><code>Mobile bottom tab bar, bottom sheet, safe-area padding</code></td><td>底部标签栏 + 底部弹层</td><td>手机 App。</td></tr>
+  <tr class="vocab-row"><td><code>Side drawer / slide-over panel</code></td><td>侧边抽屉</td><td>在列表页上查看或编辑详情，不离开当前页。</td></tr>
+  <tr class="vocab-row"><td><code>Mobile-first responsive, breakpoints sm/md/lg, stack on mobile</code></td><td>移动优先的响应式</td><td>任何要在手机上看的页面。不写这句，生成的页面在手机上常常错位。</td></tr>
+</table>
+</section>
+<section id="g-surface" class="group-section">
+<h2>材质、边框和光影</h2>
+<p class="group-intro">选一种主要的分层方式：细边框或阴影，不要两种都写重。</p>
+<table class="vocab">
+  <tr><th>英文修饰词</th><th>意思</th><th>用在哪</th></tr>
+  <tr class="vocab-row"><td><code>1px hairline borders, subtle dividers, no heavy drop shadows</code></td><td>极细边框</td><td>用细线代替厚重阴影。</td></tr>
+  <tr class="vocab-row"><td><code>border-white/10</code></td><td>Tailwind 的半透明边框类名</td><td>只对生成 Tailwind 代码的工具有效。图像生成工具不认识它。</td></tr>
+  <tr class="vocab-row"><td><code>Soft diffused elevation, multi-layered ambient shadows</code></td><td>柔和弥散阴影</td><td>卡片轻轻浮起。</td></tr>
+  <tr class="vocab-row"><td><code>Subtle top inner highlight, 1px top edge highlight</code></td><td>顶部内高光</td><td>暗色模式下让卡片和按钮更有质感。</td></tr>
+  <tr class="vocab-row"><td><code>Subtle radial glow, spotlight gradient behind hero element</code></td><td>径向微光</td><td>暗色官网首屏，突出产品图。</td></tr>
+  <tr class="vocab-row"><td><code>Soft mesh gradient background, aurora blur</code></td><td>弥散渐变背景</td><td>毛玻璃或空白首屏的底色。</td></tr>
+  <tr class="vocab-row"><td><code>Subtle film grain texture, paper noise overlay</code></td><td>噪点纹理</td><td>减少纯色块的塑料感。</td></tr>
+  <tr class="vocab-row"><td><code>Hard offset shadow (4px 4px 0px #000), zero blur</code></td><td>硬偏移阴影</td><td>新粗野主义的核心特征。</td></tr>
+  <tr class="vocab-row"><td><code>Dot grid background / subtle grid pattern</code></td><td>点阵或网格底纹</td><td>开发者工具官网、画布类产品。</td></tr>
+  <tr class="vocab-row"><td><code>Gradient border, 1px glowing gradient stroke</code></td><td>渐变描边</td><td>暗色界面里突出一张卡片或一个输入框。</td></tr>
+  <tr class="vocab-row"><td><code>Consistent border radius scale (e.g. 8px controls, 12px cards)</code></td><td>统一的圆角规格</td><td>防止每个元素圆角都不一样。</td></tr>
+</table>
+</section>
+<section id="g-color" class="group-section">
+<h2>色彩和明暗</h2>
+<p class="group-intro">色值对生成代码的工具有效。图像生成工具通常不会严格按色值出图。</p>
+<table class="vocab">
+  <tr><th>英文修饰词</th><th>意思</th><th>用在哪</th></tr>
+  <tr class="vocab-row"><td><code>Warm off-white background (#FAF9F6), charcoal text (#1A1A1A)</code></td><td>暖白底 + 炭黑字</td><td>阅读和内容类产品，比纯白耐看。</td></tr>
+  <tr class="vocab-row"><td><code>Deep slate dark mode (#0F172A), layered dark surfaces (#1E293B)</code></td><td>深石板灰暗色</td><td>长时间使用的后台和开发工具。</td></tr>
+  <tr class="vocab-row"><td><code>True black background (#000000), high-contrast white text, zinc borders</code></td><td>纯黑暗色</td><td>锐利的极客风格。</td></tr>
+  <tr class="vocab-row"><td><code>Monochrome neutral palette with a single accent color</code></td><td>黑白灰 + 一个强调色</td><td>最不容易出错的配色。</td></tr>
+  <tr class="vocab-row"><td><code>Muted pastel palette, desaturated earthy tones</code></td><td>低饱和柔和色</td><td>健康、冥想、母婴、生活方式类。中文常说的「莫兰迪色」在英文里没有对应的固定说法，写 muted 或 desaturated。</td></tr>
+  <tr class="vocab-row"><td><code>Semantic status colors (green success, amber warning, red error), WCAG AA contrast</code></td><td>语义色 + 对比度达标</td><td>B 端表格、告警系统、金融数据。</td></tr>
+  <tr class="vocab-row"><td><code>Support both light and dark themes via CSS variables / design tokens</code></td><td>用变量支持明暗两套主题</td><td>需要切换主题的产品。一开始就写，后面加很麻烦。</td></tr>
+  <tr class="vocab-row"><td><code>60-30-10 color rule</code></td><td>主色 60%、辅色 30%、强调色 10%</td><td>控制颜色的比例。</td></tr>
+  <tr class="vocab-row"><td><code>Respect prefers-color-scheme</code></td><td>跟随系统的明暗设置</td><td>网页和桌面应用。</td></tr>
+</table>
+</section>
+<section id="g-type" class="group-section">
+<h2>排版和信息密度</h2>
+<p class="group-intro">留白和紧凑是相反的要求，只选一个。</p>
+<table class="vocab">
+  <tr><th>英文修饰词</th><th>意思</th><th>用在哪</th></tr>
+  <tr class="vocab-row"><td><code>Tabular numbers (tabular-nums), right-aligned metrics</code></td><td>等宽数字、右对齐</td><td>表格和指标卡里的数字不会跳动错位。</td></tr>
+  <tr class="vocab-row"><td><code>Monospace technical labels, uppercase tracked micro-headers, Inter + JetBrains Mono</code></td><td>等宽标签 + 大写小标题</td><td>开发者工具和硬件面板。</td></tr>
+  <tr class="vocab-row"><td><code>Editorial serif headings with clean sans-serif body, tight display tracking</code></td><td>衬线标题 + 无衬线正文</td><td>官网、博客、品牌页。</td></tr>
+  <tr class="vocab-row"><td><code>Generous whitespace, airy padding, 8px spacing grid</code></td><td>大留白、8px 间距网格</td><td>防止元素挤成一团。</td></tr>
+  <tr class="vocab-row"><td><code>Compact density, tight line-height, condensed table rows</code></td><td>紧凑排版</td><td>专业工具、后台、复杂表单。</td></tr>
+  <tr class="vocab-row"><td><code>Clear type scale (e.g. 12/14/16/20/24/32), consistent hierarchy</code></td><td>固定的字号阶梯</td><td>防止字号随意出现。</td></tr>
+  <tr class="vocab-row"><td><code>Max line length 65ch, text-wrap: balance for headings</code></td><td>限制行宽、标题均衡换行</td><td>长文阅读页。</td></tr>
+  <tr class="vocab-row"><td><code>System font stack / PingFang SC for Chinese</code></td><td>系统字体，中文指定苹方等字体</td><td>中文界面。不写时，中文可能落到不合适的默认字体。</td></tr>
+</table>
+</section>
+<section id="g-component" class="group-section">
+<h2>组件和状态</h2>
+<p class="group-intro">把要的组件直接点名。状态也要点名，否则通常只生成正常状态。</p>
+<table class="vocab">
+  <tr><th>英文修饰词</th><th>意思</th><th>用在哪</th></tr>
+  <tr class="vocab-row"><td><code>Command palette (⌘K)</code></td><td>命令面板</td><td>键盘优先的工具。</td></tr>
+  <tr class="vocab-row"><td><code>Breadcrumb trail / Segmented control / Pill-shaped tabs</code></td><td>面包屑 / 分段控件 / 胶囊标签页</td><td>导航和视图切换。</td></tr>
+  <tr class="vocab-row"><td><code>Floating action button (FAB)</code></td><td>悬浮操作按钮</td><td>Material 风格的手机 App。苹果风格的界面一般不用。</td></tr>
+  <tr class="vocab-row"><td><code>Sparkline mini-charts / Status badge with pulsing dot</code></td><td>迷你趋势线 / 带脉冲点的状态标签</td><td>指标卡、设备状态。</td></tr>
+  <tr class="vocab-row"><td><code>Skeleton loading state / Empty state with clear CTA / Toast notification</code></td><td>骨架屏 / 空态 / 轻提示</td><td>加载、无数据、操作反馈。</td></tr>
+  <tr class="vocab-row"><td><code>Ghost secondary button / Toggle switch / Filter chips / Stepper</code></td><td>幽灵按钮 / 开关 / 筛选标签 / 步骤条</td><td>表单和筛选。</td></tr>
+  <tr class="vocab-row"><td><code>Inline editable fields / Sticky table header</code></td><td>行内编辑 / 表头吸顶</td><td>数据表格。</td></tr>
+  <tr class="vocab-row"><td><code>Hover lift / Focus ring / Smooth micro-transitions</code></td><td>悬停浮起 / 焦点环 / 细微过渡</td><td>交互细节。</td></tr>
+  <tr class="vocab-row"><td><code>Modal dialog / Popover / Tooltip / Dropdown menu / Context menu</code></td><td>对话框 / 气泡卡片 / 提示 / 下拉菜单 / 右键菜单</td><td>各种浮层。点名用哪一种，避免全做成对话框。</td></tr>
+  <tr class="vocab-row"><td><code>Accordion / Combobox with search / Date picker</code></td><td>折叠面板 / 可搜索下拉 / 日期选择</td><td>表单和设置页。</td></tr>
+  <tr class="vocab-row"><td><code>Data table with sorting, filtering, pagination, row selection</code></td><td>可排序、筛选、分页、多选的表格</td><td>后台列表页。四项功能要逐个写出来。</td></tr>
+  <tr class="vocab-row"><td><code>Avatar group / Progress bar / Tag / Carousel</code></td><td>头像组 / 进度条 / 标签 / 轮播</td><td>常见展示组件。</td></tr>
+  <tr class="vocab-row"><td><code>Hover, active, focus, disabled, loading, error states for every control</code></td><td>每个控件的六种状态</td><td>任何要真正上线的界面。</td></tr>
+</table>
+</section>
+<section id="g-motion" class="group-section">
+<h2>动效</h2>
+<p class="group-intro">动效词在生成代码时很常用。时长和缓动方式要写具体。想看每种动效的演示，打开<a href="https://openfabrica.github.io/pstack-guide/motion-terms/">动效提示词手册</a>。</p>
+<table class="vocab">
+  <tr><th>英文修饰词</th><th>意思</th><th>用在哪</th></tr>
+  <tr class="vocab-row"><td><code>Ease-out transitions, 150–200ms duration</code></td><td>缓出过渡，150 到 200 毫秒</td><td>按钮、悬停、展开这类小动效的常用时长。</td></tr>
+  <tr class="vocab-row"><td><code>Spring animation</code></td><td>弹簧动画</td><td>有物理感的移动和缩放。</td></tr>
+  <tr class="vocab-row"><td><code>Staggered entrance animation</code></td><td>依次入场</td><td>列表和卡片一个接一个出现。</td></tr>
+  <tr class="vocab-row"><td><code>Scroll-triggered reveal / Parallax</code></td><td>滚动触发显示 / 视差</td><td>官网和落地页。</td></tr>
+  <tr class="vocab-row"><td><code>Micro-interactions</code></td><td>微交互</td><td>点赞、开关、复制成功这类小反馈。</td></tr>
+  <tr class="vocab-row"><td><code>Respect prefers-reduced-motion</code></td><td>尊重「减少动态效果」设置</td><td>无障碍要求，做动效时一起写。</td></tr>
+</table>
+</section>
+<section id="g-a11y" class="group-section">
+<h2>响应式和无障碍</h2>
+<p class="group-intro">这几条不写，工具常常不做。</p>
+<table class="vocab">
+  <tr><th>英文修饰词</th><th>意思</th><th>用在哪</th></tr>
+  <tr class="vocab-row"><td><code>Touch targets at least 44px</code></td><td>点击区域至少 44px</td><td>手机界面。</td></tr>
+  <tr class="vocab-row"><td><code>Full keyboard navigation, visible focus states</code></td><td>全键盘可操作，焦点可见</td><td>桌面工具和后台。</td></tr>
+  <tr class="vocab-row"><td><code>Semantic HTML, ARIA labels for icon buttons</code></td><td>语义化标签，图标按钮加说明</td><td>读屏软件能读出界面。</td></tr>
+  <tr class="vocab-row"><td><code>No horizontal scroll at 375px width</code></td><td>375px 宽度下不横向滚动</td><td>检查手机适配的一句话。</td></tr>
+</table>
+</section>
+<section id="g-stack" class="group-section">
+<h2>技术栈词（只对生成代码的工具有效）</h2>
+<p class="group-intro">在 v0、Claude、Cursor 里，这些词直接决定代码怎么写。</p>
+<table class="vocab">
+  <tr><th>英文修饰词</th><th>意思</th><th>用在哪</th></tr>
+  <tr class="vocab-row"><td><code>Tailwind CSS</code></td><td>原子化 CSS 框架</td><td>多数 AI 工具生成界面时的默认选择。</td></tr>
+  <tr class="vocab-row"><td><code>shadcn/ui + Radix UI</code></td><td>组件库和它底层的无样式组件</td><td>要可访问、可改样式的组件时。</td></tr>
+  <tr class="vocab-row"><td><code>lucide-react icons, 1.5px stroke</code></td><td>线性图标库</td><td>统一图标风格，防止混用几套图标。</td></tr>
+  <tr class="vocab-row"><td><code>Framer Motion / Motion</code></td><td>React 动画库</td><td>要入场、布局、手势动画时。</td></tr>
+  <tr class="vocab-row"><td><code>Recharts / Chart.js</code></td><td>图表库</td><td>仪表盘里的图表。</td></tr>
+  <tr class="vocab-row"><td><code>Single-file HTML, no build step, no external dependencies</code></td><td>单文件 HTML，不要构建</td><td>要一个能直接打开的原型时。</td></tr>
+</table>
+</section>
+<section id="g-anti" class="group-section">
+<h2>防「AI 味」的约束</h2>
+<p class="group-intro">在生成代码的工具里直接写 avoid 有效。图像生成工具对否定句不敏感，要写进专门的 negative prompt 栏，或改成正面描述。</p>
+<table class="vocab">
+  <tr><th>英文修饰词</th><th>意思</th><th>用在哪</th></tr>
+  <tr class="vocab-row"><td><code>Avoid generic purple-blue AI gradients, avoid oversaturated neon glows</code></td><td>不要紫蓝渐变和过饱和霓虹光</td><td>最常见的 AI 默认配色。</td></tr>
+  <tr class="vocab-row"><td><code>No heavy drop shadows, no decorative blobs, no unnecessary icons</code></td><td>不要重阴影、装饰色块和多余图标</td><td>去掉过度装饰。</td></tr>
+  <tr class="vocab-row"><td><code>Use realistic domain-specific copy and metrics, no Lorem Ipsum</code></td><td>用贴近业务的真实文案和数字</td><td>假文案会让界面看着像模板。</td></tr>
+  <tr class="vocab-row"><td><code>Maximum 2 font families and 1 accent color, strict alignment</code></td><td>最多 2 种字体、1 个强调色</td><td>保持克制。</td></tr>
+  <tr class="vocab-row"><td><code>No emoji as icons, no centered-everything layout</code></td><td>不用 emoji 当图标，不要全部居中</td><td>另外两个常见的 AI 默认做法。</td></tr>
+  <tr class="vocab-row"><td><code>No gradient text, no glassmorphism unless asked</code></td><td>不要渐变文字，没要求就不用毛玻璃</td><td>去掉工具爱加的效果。</td></tr>
+  <tr class="vocab-row"><td><code>Don't wrap everything in cards</code></td><td>不要把所有内容都装进卡片</td><td>防止卡片套卡片。</td></tr>
+</table>
+</section>
+
+<footer class="credit">
+  <p>本页由 <a href="https://x.com/daveylan2" target="_blank" rel="noopener">Mike</a> 整理。Linear、Stripe、Vercel、Notion、Apple、Teenage Engineering 等是各自公司的品牌，这里只用来指代它们公开的设计风格。</p>
+</footer>
+</main>
+</div>
+
+<script>
+const filterInput = document.getElementById("filter");
+const emptyMessage = document.getElementById("empty");
+const items = [...document.querySelectorAll(".card, .vocab-row")];
+const groupSections = [...document.querySelectorAll(".group-section")];
+
+function applyFilter() {
+  const query = filterInput.value.trim().toLowerCase();
+  let visibleCount = 0;
+  for (const item of items) {
+    const isMatch = !query || item.textContent.toLowerCase().includes(query);
+    item.style.display = isMatch ? "" : "none";
+    if (isMatch) visibleCount++;
+  }
+  for (const section of groupSections) {
+    const hasVisibleItem = [...section.querySelectorAll(".card, .vocab-row")].some((item) => item.style.display !== "none");
+    section.style.display = hasVisibleItem ? "" : "none";
+  }
+  emptyMessage.style.display = visibleCount ? "none" : "block";
+}
+
+filterInput.addEventListener("input", applyFilter);
+
+const tocLinks = [...document.querySelectorAll('nav.toc a[href^="#"]')];
+const tocTargets = tocLinks.map((link) => document.querySelector(link.getAttribute("href")));
+const sectionObserver = new IntersectionObserver((entries) => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    const index = tocTargets.indexOf(entry.target);
+    tocLinks.forEach((link, linkIndex) => link.classList.toggle("active", linkIndex === index));
+  }
+}, { rootMargin: "0px 0px -70% 0px" });
+tocTargets.forEach((target) => target && sectionObserver.observe(target));
+</script>
+<script>
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const helper = document.createElement("textarea");
+    helper.value = text;
+    helper.style.position = "fixed";
+    helper.style.opacity = "0";
+    document.body.append(helper);
+    helper.select();
+    document.execCommand("copy");
+    helper.remove();
+  }
+}
+
+function bindCopyButton(button, source) {
+  button.addEventListener("click", async () => {
+    await copyText(source.textContent.trim());
+    button.textContent = "已复制";
+    button.classList.add("done");
+    setTimeout(() => { button.textContent = "复制"; button.classList.remove("done"); }, 1600);
+  });
+}
+
+function createCopyButton(source, className) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = className;
+  button.textContent = "复制";
+  bindCopyButton(button, source);
+  return button;
+}
+
+for (const block of document.querySelectorAll("main pre")) {
+  const renderedButton = block.parentElement.querySelector(":scope > .copy-button");
+  if (renderedButton) {
+    bindCopyButton(renderedButton, block);
+    continue;
+  }
+  const holder = document.createElement("div");
+  holder.className = "copy-holder";
+  block.replaceWith(holder);
+  holder.append(createCopyButton(block, "copy-button"), block);
+}
+for (const phrase of document.querySelectorAll(".vocab-row td:first-child code")) {
+  const renderedButton = phrase.parentElement.querySelector(":scope > .copy-button");
+  if (renderedButton) bindCopyButton(renderedButton, phrase);
+  else phrase.after(createCopyButton(phrase, "copy-button inline"));
+}
+</script>
+</body>
+</html>

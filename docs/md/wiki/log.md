@@ -6123,3 +6123,8 @@ source: "llm-wiki"
 - `sources/ppayy23-diary-memory-weekly-summary.md` —— 蒜泥：古法记忆库，先写日记再提炼周总结，按线索串而非日期排，删掉日期还能读通才算回忆不是档案。
 - `sources/ppayy23-self-audit-prompt.md` —— 蒜泥：让 AI 当首席工程师兼最挑剔用户自己找问题自己修的提示词，体感为唯一裁判、盯最差一刻、先量后改再量、优先删除。
 - 处理：snowflake 日期均为 2026-12-15；Thread 外壳剥离；check 通过。
+
+## [2026-12-16] ingest: X 1 条（UI 设计提示词中文手册推荐）+ 网页归档 1 页
+
+- `sources/ppayy23-ui-terms-manual-recommendation.md` —— 蒜泥：让 AI 做界面要说风格名（Linear-inspired / Bento grid / 1px hairline borders），词给对了差两个档次；附手册链接（短链还原）。
+- 网页归档：`https://openfabrica.github.io/pstack-guide/ui-terms/`（AI 生成界面常用修饰词手册，99 组英文词 + 20 张风格实拍）整站离线到 `docs/public/pstack-guide-ui-terms/`，入口页 `columns/pstack-guide/ui-terms-manual.md`，新建 `columns/pstack-guide/` 专栏索引；去广告：删除作者自有产品推荐位（Aster / Glimmer / tidy / mailfabrica / piesi / gridfabrica / wordfabrica）与关注 CTA，保留署名与词表正文。
