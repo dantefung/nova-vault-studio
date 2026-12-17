@@ -6197,3 +6197,20 @@ source: "llm-wiki"
 
 - `sources/rachidsettas-hardware-overseas-crowdfunding-4-steps.md` —— MX狗哥：硬件出海不等于开模囤货的烧钱重资产。用 AI 和众筹先收全款再找工厂——①亚马逊差评里捡微创新（客单价 100–300 美金的露营灯/咖啡秤/EDC 钛合金工具/桌面充电站）②深圳东莞找 ODM 做轻改模（一两万人民币打 3–5 台手板）③AI 出工业视觉 + 寄样机给本土网红实测 + 投几千块广告测早鸟④众筹上线收全款（129 美金×2000 台≈190 万人民币）再拿老外的钱压工厂价，筹款超 10 万美金后全球代理商自动找上门。无图。
 - 处理：snowflake 日期 2026-12-16；无短链、无引用、无广告；check 与 4 个 pre-commit 钩子通过。
+
+## [2026-12-16] ingest: X 13 条（Orca 多项目工作流 / Z-Image 本地写真 / pstack 单 SKILL / Build in Public / 解压网站 / Gemini 4 Neon 海外站 / pstack sharpen / Headbop 复盘 / 外链 7 技巧 / 信息差 8 法 / Orca 10 AI 管 100 事 / 微表情提示词 / AI 智力平权）
+
+- `sources/liziyume-orca-session-base-to-bot-base.md` —— 子玉：过去 5 个月在 Orca 托管 59 个仓库、1045 个 PR。11 月底从 Session-Base 切到 Bot-Base，21 天里多端发 8 款小游戏、Webox 5 天连发 5 个生产版、闭环 242 项任务，本人介入压缩到 12.6%。讲清两者差在哪、真实产出、5 个核心岗位怎么搭，以及 Token 消耗与上下文损耗两个缺点（6 图；删「欢迎聊聊你的做法，多多交流」互动 CTA）。
+- `sources/zzuurn-z-image-turbo-low-vram-photo.md` —— 字母圈之主：用阿里通义实验室 60 亿参数单流扩散模型 Z-Image-Turbo，8 步采样本地生成高清私房写真，6GB 显存就能跑。从零搭全中文 ComfyUI 工作流、挑量化版本、避雪花噪点过曝，联动看图反推、骨骼控姿与局部精修（4 图）。按作者声明保留「只用在 AI 生成的虚拟人物、二次元角色、游戏角色上；不要对真实存在的人进行换脸、脱衣」边界。
+- `sources/9hills-pstack-single-skill.md` —— 九原客：受够了 60 个 SKILL 塞进 skill 目录，把 pstack 压成单 SKILL 版本，适配了几个 harness。尚未严谨测试，慎用（短链已还原到 GitHub）。
+- `sources/antiai-build-in-public-learning-flow.md` —— 纳米AI：学 DeepSeek Harness、沙箱、上下文工程都用这套节奏——先定专题让 AI 列学习计划，把一期拆成五六个小知识点一块块学，每学会一小块整理成推文发出来，攒齐再汇总成长文。
+- `sources/chantoziq-satisfying-website.md` —— 牛叔叔：这是谁做的网站啊，太解压了，可以点一天（短链已还原）。
+- `sources/vaneailab-gemini-4-neon-frameflow-890-usd.md` —— 不叫韦恩：用 Gemini 4 Neon 搭 FrameFlow 3D 动效小工具，12 月 5 日起量十来天收 $890.83、23 个客户 21 笔真实付款，渲染成本接近 0。拿走开工前 4 条工程铁律的提示词、去 AI 味的 MCP 一行接入命令、5 路并发扩模板拆法、3 个影响转化的小细节（8 图；dinggao.design 设计 MCP 是教程核心步骤，保留）。
+- `sources/cu30rry-pstack-sharpen-deep-task.md` —— kaito：给 Agent 派大任务前，pstack 的 /sharpen 会把任务从「大」改成「深」再重写提示词。与其不断加「顺便做这个」，不如把单任务做深：定到哪个输入发生什么才算修好、从几秒到几秒才算变快。
+- `sources/aq37377-headbop-40-people-one-keyword.md` —— 不倒翁阿奇：哥飞黑客松 40 家抢 Headbop 词，我拿 200 美元奖金但 13 笔订单实收 0。复盘 6 章——Google SEO 只记名次漏了页面、付费转化 6 个错、新词筛选头一小时、GEO 优化 6 题。对比第 82 名的 Johnson 怎么让四只猫排队点头（12 图；11 处作者自设引用块按原文还原，删「先点个收藏」「先把这篇收藏起来」与「欢迎大家多多指点」CTA）。
+- `sources/kkkemiweb-backlink-7-tips.md` —— 珂米：发外链照着同行补、指向首页让权重顺着内链流下去、相关权重高的优先、一天不超 10 条、页脚全站外链不做会被当链接农场、免费导航站提交、低竞争词免费外链够用（作者引用自己早期推文已还原引用块并标注归属）。
+- `sources/lzy1082285-eight-info-gap-money-methods.md` —— 不想吃苦瓜：8 个全是信息差的来钱方法——赚两代创业者的设备差价、去 BOSS 直聘找客户、研究政府采购中标公告牵线、捡有钱人搬家的破烂、卖停产家电配件、赚不会搜关键词的人的钱、展会最后一天收样、婚礼鲜花撤场转卖。最后送一招：把机械活交给大学生兼职。
+- `sources/lhfflb-orca-10-ai-manage-100-tasks.md` —— Phil：两天把 Orca 摸透，37 篇 10 万字实战笔记压成一张卡。核心四块——≤10 个 Bot 管上百项目的角色拆法（Bot/项目文件夹/副聊天/工单/工人）、工单三张 SQLite 表和邮局唤醒、前场深聊×后场 Bot 自动干活、30 秒认知同步防旁观者（10 图；删「建议直接存图收藏」「评论区直接留言」CTA，作者公开教程站保留作内容归属）。
+- `sources/iamrichfree-ai-micro-expression-prompts.md` —— 优俊：AI 美女一眼假不是脸不漂亮，是表情太演。把形容词换成可执行肌肉动作，三层拆开写——眼神层（眼睑/视线/眨眼）、嘴角层（幅度减半）、呼吸层（肩膀/碎发/微红）。同一种脸测叹息/害羞/心动/娇嗔四种表情（删残留 mp4 直链）。
+- `sources/gelen5-young-ambition-beyond-background.md` —— Gelen：富裕家庭孩子饭桌上听到的一句话，普通家庭要用十年青春验证。9 章长文讲认知遗产、家庭复利、把 AI 当随时请教的长辈、事前验尸法、一个人身上住一家公司、重新投资五种能力、30 天实验、AI 也可能让穷人更穷、成为家族第一代积累者（4 图）。
+- 处理：snowflake 日期 2026-12-15 至 2026-12-16；13 条全部还原短链（github / grok.me / 自引文章）；AQ37377 的 11 处作者自设引用块与 kkkemiweb 的 1 处自引推文均按原文还原成引用块并标注归属；删收藏/评论/指点类 CTA，保留作者归属与工具站链接（dinggao.design、luolaoshi.club、headboplab.com）；iamrichfree 的 amplify 视频直链删除；空 alt 图片按所属小标题补图注；`x-pipeline.py all` 校验与 4 个 pre-commit 钩子全部通过。
