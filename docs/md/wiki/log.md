@@ -6224,3 +6224,8 @@ source: "llm-wiki"
 
 - `sources/antiai-context-engineering-03-attention-dilution.md` —— 纳米AI：算力够不等于能把所有资料都塞进上下文。Softmax 算出的权重永远大于 0，矩阵拉到 10 万列时每列只分走微不足道的一点点，合起来就是大头，真正关键的那句「小孩花生过敏」被摊得极薄——这就是注意力稀释。跟人的精力总额有限一个道理（1 图；关联上下文工程 01）。
 - 处理：snowflake 日期 2026-12-17；无短链、无引用、无广告；check 与 4 个 pre-commit 钩子通过。
+
+## [2026-12-17] ingest: X 1 条（shane wei 推荐企业级 RAG 架构）
+
+- `sources/szw666888-enterprise-rag-architecture.md` —— shane wei：分享 Akshay Shinde 的 Enterprise RAG Platform Architecture，称是全网最细的企业级 RAG 架构，建议周末跟着啃，比花钱跟 demo 课程管用（3 张架构图；引用 @ConsciousRide 推文已还原引用块并标注归属，「建议先收藏」CTA 删除，2 个 t.co 短链还原）。
+- 处理：snowflake 日期 2026-12-17；check 与 4 个 pre-commit 钩子通过。
