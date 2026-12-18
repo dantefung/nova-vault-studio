@@ -6286,3 +6286,10 @@ source: "llm-wiki"
 - `sources/taiyo-ai-gakuse-agent-version-control-oss.md` —— Taiyo Kimura：AI 并行实现与人类串行回溯的矛盾，正在开发的 Canvas 版本管理 OSS；1 图；photo 类 t.co 链接删除。
 - `sources/clanhj611-taptap-game-public-guide.md` —— clanhj：TapTap 游戏上架实操（开发者认证、Tap 小游戏引擎包与 H5 网页包两种方式、小游戏备案与 ICP、提审资料与发布），全程免费一天上线；11 图。
 - 处理：snowflake 日期 2026-12-17/18（按规则表取值）；t.co 全部还原（dashen 10 个政府政策、mr_mofun 20 个 anthropic research、其余按规则表；2 个未给映射的经 curl 解析补全）；无 t.co 残留、无 mp4 / video 残留、无空 alt、无远程 twimg 残留；每篇均通过 check-frontmatter / check-html-tags / check-image-refs / check-image-size / check-vue-interpolation 5 个钩子。
+
+## [2026-12-18] ingest: X 3 条（Victor Behance 外链引流 / 泛函 36 个 10 天 / Young 心气养回）
+
+- `sources/victor-uwer-behance-image-outbound-links.md` —— Victor在西雅图：出海冷启动低成本引流，把站内信息图/对比图做成封面发 Behance（文件名用关键词、alt 写上、项目描述直指该图对应页而非首页、图角标加域名水印）；这类外链大多 nofollow，作用是真实点击与品牌词曝光，做一次顶很久。
+- `sources/jingchngch1-year-as-36-tens.md` —— 泛函：对抗焦虑与迷茫的原则，一年本质上是 36 个 10 天，把 10 天内力所能及的最简单的事做好，下一个 10 天的目标和奖励会在第 9 天前出现。
+- `sources/young852560-restore-your-qi.md` —— Young：人的心气可以重新养回来（极致独处、大量睡眠、不被灌输观点、大量阅读、极致专注、按时吃饭睡觉、不接受反驳）。
+- 处理：3 篇均 0 图 0 链接，verbatim 全文保留；5 个钩子全绿。
