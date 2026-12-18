@@ -6229,3 +6229,8 @@ source: "llm-wiki"
 
 - `sources/szw666888-enterprise-rag-architecture.md` —— shane wei：分享 Akshay Shinde 的 Enterprise RAG Platform Architecture，称是全网最细的企业级 RAG 架构，建议周末跟着啃，比花钱跟 demo 课程管用（3 张架构图；引用 @ConsciousRide 推文已还原引用块并标注归属，「建议先收藏」CTA 删除，2 个 t.co 短链还原）。
 - 处理：snowflake 日期 2026-12-17；check 与 4 个 pre-commit 钩子通过。
+
+## [2026-12-17] ingest: X 1 条（虹安 新词站导流品牌订阅站）
+
+- `sources/yaohongan2025-new-word-traffic-to-brand-subscription-site.md` —— 虹安：@mazzaTalk 复盘学到的一招——老词站流量慢周期长，新词站流量快。新词站先拿流量，同时注册品牌域名做订阅站，在新词站首页放两个按钮（继续用/跳品牌站），品牌站一上线就有初始流量冷启动。mazzaTalk 品牌站第 14 天破 1000 刀，SEO 才带来 45 次点击。前提：新词得一直有人搜、两站讲同一件事、品牌站当天就能收钱（1 图；关联社媒裂变）。
+- 处理：snowflake 日期 2026-12-17；无短链、无引用、无广告；check 与 4 个 pre-commit 钩子通过。
