@@ -6250,3 +6250,16 @@ source: "llm-wiki"
 
 - `sources/guojifanbill-haosheng-monthly-10k-usd-small-keyword.md` —— 国际范 Bill：浩承是 15 年毕业的普通程序员，月入万刀的站日均只有 200–400 访客，但付费率 2%–4%、客单价 40 刀，一个月 250 个付费用户就摸到万刀。3 个经典大坑、OKR 把「月入千刀」删掉换成「保持节奏」、以及 4 条实操铁律（盯 GSC 和 Clarity、手动发够 100 条外链、卡住找拿到结果的人问、克制加功能冲动）。附直播回放。
 - 处理：snowflake 日期 2026-12-17；结尾评论 CTA 已删（保留感谢句）；thread 第 2 推（直播回放预告 + YouTube 链接）与第 1 推开头引言被构建丢弃未归档；无引用、无广告；check 与 4 个 pre-commit 钩子通过。
+
+## [2026-12-17] ingest: X 9 条（Andy Stewart UI 提示词 / 纳米AI 沙箱 8 篇 / 虹安 4 代价 / 浅水虾 出海第一站 / 余温 GEO / 灰太极 11 句 / 泊舟 选题工具 / Storyship 新词站复盘 / Alin A 信息差）
+
+- `sources/manateelazycat-ui-prompt-6-rules.md` —— Andy Stewart（陈斌）：AI 生成界面过于复杂，6 条克制派 UI 规则（单强调色降噪、最少控件、严格对齐、轻量操作、双端布局、友好容错）。
+- `sources/antiAIvo-agent-sandbox-8-posts.md` —— 纳米AI：花两周系统学沙箱，写 8 篇设计与实现（能力清单 6 边界、进程隔离、环境变量清洗、Linux 挂载命名空间、文件边界、网络隔离、OverlayFS、生命周期复盘）。
+- `sources/yaohongan2025-four-prices-to-get-deep.md` —— 虹安：想抠得跟大佬一样细，得付四个代价（笨功夫深拆、掏小钱买对标、扛难看反馈、忍住不开新坑）；4 图；原文链接还原到公众号。
+- `sources/qianshuixia2026-outsea-first-station-6-islands.md` —— 浅水虾：日报站上新「出海第一站」6 站实战工作台（不推付费 SEO 工具、每一步留一手证据）；mp4 删除、作者引用块还原、评论 CTA 删、`<meta>` 加反引号。
+- `sources/gkxspace-geo-ai-visibility-method.md` —— 余温：GEO 起效很快的方法——看 AI 现在推荐谁、引用的是哪一页（HeyGen 案例）；两条纯自引推文（Muse Video 2 / Popostai）丢弃；Glasserai 链接还原。
+- `sources/ZHUI0011-11-sentences-for-young-people.md` —— 灰太极：写给年轻人的 11 句糙话（社会本质人吃人、金钱解决 99.9% 问题等），verbatim 保留作者观点。
+- `sources/bozhou_ai-viral-topic-distill.md` —— 泊舟：开源项目 viral-topic-distill 输入领域自动扒爆款和高赞评论生成选题；GitHub 链接还原。
+- `sources/coodersio-new-word-station-day3-number1-postmortem.md` —— Storyship：新词站上线第 3 天排第一、前 4 天 1.5 万点击，比赛却只拿第 82（爬虫代码评分前 2 小时才加上）；3 图；headbop.me 链接还原。
+- `sources/Alinsees-cross-platform-info-gap-7-ways.md` —— Alin A：搞钱赚的就是信息差，7 个跨平台路子（海外接单国内交付、搬运硬核装备清单、改造省钱食谱、复刻数字手工、拆解营销案例库、搬运模板教程、长播客图文摘要）。
+- 处理：snowflake 日期 2026-12-16/17；无 mp4 残留、无 t.co 残留、无空 alt；check 与 5 个 pre-commit 钩子通过。
