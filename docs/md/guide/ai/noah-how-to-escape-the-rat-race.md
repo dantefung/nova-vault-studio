@@ -1,13 +1,13 @@
 ---
-title: "[career, lifestyle, thinking, wealth, entrepreneurship]"
+title: "How to escape the rat race"
 author: "Noah (@antibearthesis)"
 date: "2026-12-17"
 source: "X (Twitter)"
 url: "https://x.com/antibearthesis/status/2133609998731067408"
-tags: 2026-12-17
+tags: [career, lifestyle, thinking, wealth, entrepreneurship]
 ---
 
-# [career, lifestyle, thinking, wealth, entrepreneurship]
+# How to escape the rat race
 
 > **作者**：Noah (@antibearthesis)  
 > **原文链接**：https://x.com/antibearthesis/status/2133609998731067408  
