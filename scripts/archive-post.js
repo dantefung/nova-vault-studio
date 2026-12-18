@@ -132,7 +132,15 @@ function renderArticleBlocks(article) {
       return (entity.data?.mediaItems ?? [])
         .map(item => mediaById.get(String(item.mediaId)))
         .filter(Boolean)
-        .map(media => `![image](${media.media_info?.original_img_url})`)
+        .map(media => {
+          const info = media.media_info ?? {}
+          if (info.original_img_url) return `![image](${info.original_img_url})`
+          const variant = (info.variants ?? []).find(v => v.content_type === 'video/mp4')
+          if (variant) return `[video](${variant.url})`
+          if (info.preview_image) return `![image](${info.preview_image})`
+          return ''
+        })
+        .filter(Boolean)
         .join('\n\n')
     }
     if (entity.type === 'MARKDOWN') return entity.data?.markdown ?? ''
