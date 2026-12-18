@@ -6263,3 +6263,26 @@ source: "llm-wiki"
 - `sources/coodersio-new-word-station-day3-number1-postmortem.md` —— Storyship：新词站上线第 3 天排第一、前 4 天 1.5 万点击，比赛却只拿第 82（爬虫代码评分前 2 小时才加上）；3 图；headbop.me 链接还原。
 - `sources/Alinsees-cross-platform-info-gap-7-ways.md` —— Alin A：搞钱赚的就是信息差，7 个跨平台路子（海外接单国内交付、搬运硬核装备清单、改造省钱食谱、复刻数字手工、拆解营销案例库、搬运模板教程、长播客图文摘要）。
 - 处理：snowflake 日期 2026-12-16/17；无 mp4 残留、无 t.co 残留、无空 alt；check 与 5 个 pre-commit 钩子通过。
+
+## [2026-12-18] ingest: X 19 条（binghe Editroom / 玉伯 Slack+Linear / Manna 7 款复刻对比 / CyanCloud77 Browser MCP / zasonkidd 付费咨询 / zcswl7961 Agent Trace / Tanghulu188 VideoHot / 龙共火火 AI 趋势 / meow poteto.fyi / dashen_wang AI 创业友好度 / daveylan2 双 AI 拆台 / 龙海 第一性原理 / mr_mofun Anthropic 20 篇 / Lonely 爆款复刻 / Jason_091 多肽跨境 / chengyongru persistent / taiyo×2 Canvas 与版本管理 / clanhj611 TapTap 上架）
+
+- `sources/binghe-editroom-jianying-alternative.md` —— 冰河：剪映会员到期不续费，换成 Editroom（开源）；1 图；Editroom 链接还原，图片类 t.co 链接删除。
+- `sources/lifesinger-slack-linear-agent-collab.md` —— 玉伯：Slack + Linear + Claude 的 AI 协作方式，verbatim。
+- `sources/mannaagi-7-video-replicas-comparison.md` —— Manna：从几十个爆款视频复刻项目里选出 7 个做横向对比；7 图；第 2 推 article 链接还原。
+- `sources/cyancloud77-opencode-browser-mcp-vs-ego-lite.md` —— 云辰 Cyan：Opencode 的 Browser MCP 比 Ego Lite 好用（体积 4.3–5.6 MB vs 53–64 MB、内存降幅 97%）；@苏茶 引用块还原；opencode.ai/product/browse 链接还原。
+- `sources/zasonkidd-paid-consulting-value.md` —— 张振：一小时 2500 元的付费咨询（出海 SEO 专家、枕头学员两个案例），删掉加入哥飞社群、上线下课程等自有产品推广段。
+- `sources/zcswl7961-agent-trace-demo.md` —— 老Z：把 Agent 终面改成「25 分钟排查线上 Trace」，区分 Demo 与生产级 Agent 的 6 道分水岭；3 图；关注 / 评论区 CTA 删除。
+- `sources/tanghulu188-videohot-mac-support-release.md` —— 夏木GROW：VideoHot 开源 v1.1.0 支持 Windows、Mac 双端；社区 PR 贡献致谢；下载与开发者招募引导删除。
+- `sources/huolongguodomgt-ai-trend-10-points.md` —— 龙共火火：AI 趋势 10 条（80% 国内业务持平或下滑、出海与 AI 10 倍增速、AI token 分发等）；末尾杭州招聘 / 引流段删除。
+- `sources/meow2149-poteto-fyi-website-recommend.md` —— meow：推荐 poteto.fyi 中文站（土豆姐提示词整理）；poteto.fyi 链接还原。
+- `sources/dashen-wang-china-ai-startup-friendly-rank.md` —— AI最严厉的父亲：2026 中国 AI 创业友好度排行榜（杭州、深圳、上海、北京、苏州、武汉、南京、成都、广州、合肥）；10 个 t.co 全部还原为政府政策 URL，保留全部城市与政策。
+- `sources/daveylan2-two-ai-crosscheck-bug.md` —— Z.He：让一个 AI 修 bug、再让另一个 AI 专门拆它的修复（Aster 开源项目提及保留），verbatim。
+- `sources/longhaiqwe123-first-principles-thinking.md` —— 龙海：第一性原理长文译文（模仿与推演、五问法、马斯克、最小版本等 17 节）；18 图；原文作者 BookNote（@BookNoteApp）与原文链接保留；`> 原则：` 与开头引用块还原为 `> ` 前缀。
+- `sources/mr-mofun-anthropic-20-article-agent-textbook.md` —— 牧枫：Anthropic 自家工程师发布的 20 篇 AI Agent「教科书」文章清单；20 个 t.co 全部还原为 anthropic.com/research 完整链接（外链只做引用，未单独采集）；mp4 与 `[video](` 删除。
+- `sources/lonely-mh-ai-viral-replication-matrix.md` —— Lonely：AI 爆款复刻 + 自媒体矩阵分发保姆级教程（安装开源工具 popost、生成复刻指令、8 个复刻要点、一鱼多吃做成多平台版本）；7 图；densancar 引用块还原、4 处 mp4 / video 行删除、popost 的 `?ref=` 推广参数去除、末尾历史文章与关注收藏转发段删除。
+- `sources/jason091-shenzhen-crossborder-peptide.md` —— 独立站Jason：深圳城中村跨境运营卖减重多肽到美国，一年赚 200 多万，含美国 Peptide 竞争地图与支付收单风险；6 图，verbatim。
+- `sources/chengyongru-openai-persistent-mode.md` —— chengyongru：从自回归推理模型出发推导 OpenAI persistent 模式（感知时间、估计时间成本、自主分配推理强度），并与 /goal 对比；`<eos>` `<low>` `<high>` 加反引号；6 处 mp4 / video 行删除。
+- `sources/taiyo-ai-gakuse-ai-ui-design-canvas.md` —— Taiyo Kimura：AI 驱动开发中的 UI 设计做法（用 Canvas 比较 v1 与 v10、边开发边让 AI 写笔记复盘、下一步把笔记 OSS 化）；4 推按主题分节；@rute1203d 引用块还原。
+- `sources/taiyo-ai-gakuse-agent-version-control-oss.md` —— Taiyo Kimura：AI 并行实现与人类串行回溯的矛盾，正在开发的 Canvas 版本管理 OSS；1 图；photo 类 t.co 链接删除。
+- `sources/clanhj611-taptap-game-public-guide.md` —— clanhj：TapTap 游戏上架实操（开发者认证、Tap 小游戏引擎包与 H5 网页包两种方式、小游戏备案与 ICP、提审资料与发布），全程免费一天上线；11 图。
+- 处理：snowflake 日期 2026-12-17/18（按规则表取值）；t.co 全部还原（dashen 10 个政府政策、mr_mofun 20 个 anthropic research、其余按规则表；2 个未给映射的经 curl 解析补全）；无 t.co 残留、无 mp4 / video 残留、无空 alt、无远程 twimg 残留；每篇均通过 check-frontmatter / check-html-tags / check-image-refs / check-image-size / check-vue-interpolation 5 个钩子。
