@@ -1,18 +1,18 @@
 ---
-title: "[thinking, ambition, class, growth, self-improvement]"
+title: "致所有野心大于背景的普通人"
 author: "Gelen (@gelen5_young)"
-date: "2026-12-17"
+date: "2026-12-15"
 source: "X (Twitter)"
 url: "https://x.com/gelen5_young/status/2132853119579209833"
-tags: 2026-12-15
+tags: [thinking, ambition, class, growth, self-improvement]
 ---
 
-# [thinking, ambition, class, growth, self-improvement]
+# 致所有野心大于背景的普通人
 
 > **作者**：Gelen (@gelen5_young)  
 > **原文链接**：https://x.com/gelen5_young/status/2132853119579209833  
 > **文章链接**：https://x.com/i/article/2132840010705666050  
-> **发布日期**：2026-12-17  
+> **发布日期**：2026-12-15  
 > **摘要**：关于 AI、财富、阶层，以及我们这一代人改变命运的机会。
 一个富裕家庭的孩子，十八岁在饭桌上听到的一句话，可能需要一个普通家庭的孩子，用十年青春去验证。
 这或许是贫富差距中，最少被讨论的部分。
