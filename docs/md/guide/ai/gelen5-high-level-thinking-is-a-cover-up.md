@@ -1,13 +1,13 @@
 ---
-title: "[thinking, mindset, cognition, self-awareness]"
+title: "高认知可能只是你最后的遮羞布"
 author: "Gelen (@gelen5_young)"
 date: "2026-12-17"
 source: "X (Twitter)"
 url: "https://x.com/gelen5_young/status/2133546975803089226"
-tags: 2026-12-17
+tags: [thinking, mindset, cognition, self-awareness]
 ---
 
-# [thinking, mindset, cognition, self-awareness]
+# 高认知可能只是你最后的遮羞布
 
 > **作者**：Gelen (@gelen5_young)  
 > **原文链接**：https://x.com/gelen5_young/status/2133546975803089226  
