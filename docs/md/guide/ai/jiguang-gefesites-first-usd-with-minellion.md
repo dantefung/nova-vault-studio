@@ -1,13 +1,13 @@
 ---
-title: "[seo, geo, indie-hacker,出海, adsterra]"
+title: "出海小白如何通过 GeFeiSites 赚取第 1 美金：minellion 上线第二天广告入账 $5.47"
 author: "姬小光 (@_jiguang)"
 date: "2026-12-17"
 source: "X (Twitter)"
 url: "https://x.com/_jiguang/status/2133469613405118951"
-tags: 2026-12-17
+tags: [seo, geo, indie-hacker, 出海, adsterra]
 ---
 
-# [seo, geo, indie-hacker,出海, adsterra]
+# 出海小白如何通过 GeFeiSites 赚取第 1 美金：minellion 上线第二天广告入账 $5.47
 
 > **作者**：姬小光 (@_jiguang)  
 > **原文链接**：https://x.com/_jiguang/status/2133469613405118951  
