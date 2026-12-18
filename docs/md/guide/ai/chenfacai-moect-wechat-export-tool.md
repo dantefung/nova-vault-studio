@@ -35,3 +35,5 @@ Moect 这款微信辅助工具，完全免费并且源代码公开：
 对于经常借助微信洽谈业务的人群而言，把它当作数据保管箱再恰当不过
 
 传送门：https://mofan6.github.io/moect/
+
+![image](https://pbs.twimg.com/media/HY_xYg-bIAAicd9.jpg?name=orig)
