@@ -117,6 +117,8 @@ date: "2026-05-05"
   - [dryer](https://github.com/unclebob/dryer) — 跨语言**结构性重复**检测，针对大模型「复用已有逻辑只换变量名」的通病。计算归一化 AST 结构指纹的 Jaccard 相似度（剥离局部变量名/字段名/字面量，保留调用名/运算符/树形）；ub-mode 要求消除**相似度 ≥ 0.8** 的重复块。默认阈值 0.95，需传 `--threshold 0.8`；默认跳过少于 4 行或归一化节点少于 20 个的短函数
   - [mutator](https://github.com/unclebob/mutator) — 跨语言**变异测试**，直接检验测试用例本身有没有效：自动替换源码运算符或常量生成变异体（`+`→`-`、`>`→`>=`、`&&`→`||`、`true`→`false`、去掉可选链等），逐个跑单测；测试仍全通过即判定为存活变异体（Survived），进程返回**退出码 3**。经典用例——规则「满 100 免运费」写成 `amount >= 100` 而测试只覆盖 50 与 150，mutator 把 `>=` 换成 `>` 后测试依旧通过，即指出测试套件**漏了「恰好 100 元」这个临界点**。两个必须知道的边界：①变异注入导致**编译报错也算 Killed**，不等于业务断言发现了错误；②存在**等价变异**假阳性。支持增量运行（只重跑上次存活变异体与改动过的函数），按 CPU 核心数并行
   - [uml-viewer](https://github.com/unclebob/uml-viewer) — ub-mode 配套桌面可视化：把架构结构图与 `.metrics/` 下的 crapper / mutator 指标叠加显示（不读 dryer 结果）。每个包/类卡片的填色由该模块的 CRAP 评分（μ + σ）与变异测试消除率共同决定，缺数据按 1 级显示红色；配置 `:levels` 划分架构层级后，**从内层指向外层的反向依赖箭头会被标红**
+- [super-agent-craft](https://github.com/DerekYRC/super-agent-craft) — 把日常写代码经验沉淀成 8 个工程纪律型 Agent Skill（易知行出品）：`say-it-back`（先复述需求、澄清影响结果的歧义）、`first-principles`（第一性原理定位根因、从事实与约束重新推导方案）、`trace-flow`（追踪请求/事件执行路径，定位关键代码与最终结果）、`check-impact`（分析改动对调用方、数据与业务流程的影响，排定回归测试优先级）、`check-compatibility`（检查新旧版本共存、推演升级顺序与回滚条件）、`prove-it-works`（实测功能或重跑故障场景，逐项核对验收结果）、`check-benchmarks`（核对测试条件与有效工作量，判断性能提升或退化是否可信）、`adversarial-review`（多 Agent 并行对抗式代码审查，定位安全漏洞与稳定性风险）
+  - [推文解读归档](./planb-super-agent-craft-8-skills.md) — 作者自述这 8 个 Skill 的取舍与使用场景
 
 ### 生产力与知识管理
 
