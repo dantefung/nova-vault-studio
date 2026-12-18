@@ -6245,3 +6245,8 @@ source: "llm-wiki"
 - `sources/xiqingongzi-indie-dev-payment-7-ecosystems.md` —— Bestony（白宦成）：搞独立开发和 OPC 是出来赚钱的，怎么收款是重要话题，前期省事借助平台收款。推荐先做 iOS——App Store 对个人最友好（中国区小企业计划抽成降到 12%）、Google Play 新个人号要先过 12 人 × 14 天封测、微信小程序支持个人虚拟支付但有 10 万月限额、国内安卓商店个人基本没法开内购。附 7 大生态注册费/抽成/个人与企业收款坑对照表（短链还原到 onebiz.cc）。
 - `sources/interestxy-dont-think-youre-a-good-person.md` —— 段闲云：永远不要觉得自己是个好人。不需要老实本分，也不必有情有义，你已经足够重视并遵守社会道德规范了。更需要做的是尽快建立利益意识、看清社会运行法则、培养斗争与博弈的能力。道德无法约束所有人，有时只有利益与变通才能畅通无阻。
 - 处理：snowflake 日期 2026-12-16/17；xiqingongzi 是 2 推 thread，第 2 推的对照表链接已还原；无广告、无引用；check 与 4 个 pre-commit 钩子通过。
+
+## [2026-12-17] ingest: X 1 条（国际范 Bill 听浩承复盘）
+
+- `sources/guojifanbill-haosheng-monthly-10k-usd-small-keyword.md` —— 国际范 Bill：浩承是 15 年毕业的普通程序员，月入万刀的站日均只有 200–400 访客，但付费率 2%–4%、客单价 40 刀，一个月 250 个付费用户就摸到万刀。3 个经典大坑、OKR 把「月入千刀」删掉换成「保持节奏」、以及 4 条实操铁律（盯 GSC 和 Clarity、手动发够 100 条外链、卡住找拿到结果的人问、克制加功能冲动）。附直播回放。
+- 处理：snowflake 日期 2026-12-17；结尾评论 CTA 已删（保留感谢句）；thread 第 2 推（直播回放预告 + YouTube 链接）与第 1 推开头引言被构建丢弃未归档；无引用、无广告；check 与 4 个 pre-commit 钩子通过。
