@@ -63,9 +63,21 @@ function slugify(text) {
 }
 
 async function fetchText(url) {
-  const res = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0' } })
-  if (!res.ok) throw new Error(`GET ${url} -> ${res.status}`)
-  return res.text()
+  const lastError = new Error('fetch failed')
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const res = await fetch(url, {
+        headers: { 'User-Agent': 'Mozilla/5.0' },
+        signal: AbortSignal.timeout(30000),
+      })
+      if (!res.ok) throw new Error(`GET ${url} -> ${res.status}`)
+      return await res.text()
+    } catch (error) {
+      lastError.error = error
+      await new Promise(resolve => setTimeout(resolve, 1000 * (attempt + 1)))
+    }
+  }
+  throw lastError
 }
 
 // ---------- X / Twitter ----------
