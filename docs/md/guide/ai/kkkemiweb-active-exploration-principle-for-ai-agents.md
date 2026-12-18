@@ -1,17 +1,17 @@
 ---
-title: "[prompt, ai-agent, claude-code, workflow, rules]"
+title: "给 AI 补一条「主动探索」原则：边界与经验之外的替代方案"
 author: "珂米 (@kkkemiweb)"
-date: "2026-12-17"
+date: "2026-12-18"
 source: "X (Twitter)"
 url: "https://x.com/kkkemiweb/status/2133774473434141001"
-tags: 2026-12-18
+tags: [prompt, ai-agent, claude-code, workflow, rules]
 ---
 
-# [prompt, ai-agent, claude-code, workflow, rules]
+# 给 AI 补一条「主动探索」原则：边界与经验之外的替代方案
 
 > **作者**：珂米 (@kkkemiweb)  
 > **原文链接**：https://x.com/kkkemiweb/status/2133774473434141001  
-> **发布日期**：2026-12-17  
+> **发布日期**：2026-12-18  
 > **摘要**：提醒大家在做项目的时候，如果你像我一样已经上了很多站，并且沉淀了很多「建站规范」「经验本」「可复用能力」这些，那么建议你再增加一个「主动探索」的原则，这样你AI的思考才会与时俱进
 
 提示词：
