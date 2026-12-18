@@ -1,13 +1,13 @@
 ---
-title: "[wechat, tools, open-source, data-export]"
+title: "Moect：免费开源的微信聊天记录与朋友圈导出工具"
 author: "陈发财 (@Chenfacai0)"
 date: "2026-12-17"
 source: "X (Twitter)"
 url: "https://x.com/Chenfacai0/status/2133435521607114971"
-tags: 2026-12-17
+tags: [wechat, tools, open-source, data-export]
 ---
 
-# [wechat, tools, open-source, data-export]
+# Moect：免费开源的微信聊天记录与朋友圈导出工具
 
 > **作者**：陈发财 (@Chenfacai0)  
 > **原文链接**：https://x.com/Chenfacai0/status/2133435521607114971  
