@@ -6239,3 +6239,9 @@ source: "llm-wiki"
 
 - `sources/meepodev-dr-0-to-27-no-bot-backlinks.md` —— Meepo：3 天把 DR 从 0 做到 27，没换链、没批量用 Bot 发，就做了几个来源、几个高性价比付费渠道，花了几十刀。分几层——先把能找到的高质量发一层（DR 就 30+），再往下逐层填补不同小池子的外链资源；做导航站的体感 DR 到 50 是个卡点，在此之前都还不难（1 图；关联发外链 7 技巧）。
 - 处理：snowflake 日期 2026-12-17；无短链、无引用、无广告；check 与 4 个 pre-commit 钩子通过。
+
+## [2026-12-17] ingest: X 2 条（Bestony 独立开发收款 7 大生态 / 段闲云 别觉得自己是好人）
+
+- `sources/xiqingongzi-indie-dev-payment-7-ecosystems.md` —— Bestony（白宦成）：搞独立开发和 OPC 是出来赚钱的，怎么收款是重要话题，前期省事借助平台收款。推荐先做 iOS——App Store 对个人最友好（中国区小企业计划抽成降到 12%）、Google Play 新个人号要先过 12 人 × 14 天封测、微信小程序支持个人虚拟支付但有 10 万月限额、国内安卓商店个人基本没法开内购。附 7 大生态注册费/抽成/个人与企业收款坑对照表（短链还原到 onebiz.cc）。
+- `sources/interestxy-dont-think-youre-a-good-person.md` —— 段闲云：永远不要觉得自己是个好人。不需要老实本分，也不必有情有义，你已经足够重视并遵守社会道德规范了。更需要做的是尽快建立利益意识、看清社会运行法则、培养斗争与博弈的能力。道德无法约束所有人，有时只有利益与变通才能畅通无阻。
+- 处理：snowflake 日期 2026-12-16/17；xiqingongzi 是 2 推 thread，第 2 推的对照表链接已还原；无广告、无引用；check 与 4 个 pre-commit 钩子通过。
