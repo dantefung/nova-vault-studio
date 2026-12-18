@@ -157,12 +157,26 @@ function renderArticleBlocks(article) {
   return lines.join('\n').replace(/\[cite: \d+\]/g, '').trim()
 }
 
+function parseTweetDate(createdAt) {
+  if (!createdAt) return today()
+  const parsed = new Date(createdAt)
+  if (!Number.isNaN(parsed.getTime())) return parsed.toISOString().slice(0, 10)
+  return today()
+}
+
+function deriveTitle(text) {
+  const line = text.trim().split('\n')[0].replace(/[#*_`>]/g, '').trim()
+  if (line.length <= 60) return line
+  const head = line.slice(0, 60)
+  const cut = Math.max(head.lastIndexOf('，'), head.lastIndexOf('、'), head.lastIndexOf(','), head.lastIndexOf(' '))
+  return cut > 20 ? head.slice(0, cut) : head
+}
+
 function tweetToMarkdown(tweet, options) {
   const article = tweet.article
-  const firstLine = tweet.text.trim().split('\n')[0]
-  const title = options.title ?? (article ? article.title : firstLine.slice(0, 60))
+  const title = options.title ?? (article ? article.title : deriveTitle(tweet.text))
   const author = options.author ?? `${tweet.author.name} (@${tweet.author.screen_name})`
-  const date = options.date ?? (String(tweet.created_at ?? '').slice(0, 10) || today())
+  const date = options.date ?? parseTweetDate(tweet.created_at)
   const summary = article ? article.preview_text : tweet.text
 
   const header = [
