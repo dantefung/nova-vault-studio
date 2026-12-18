@@ -119,6 +119,8 @@ date: "2026-05-05"
   - [uml-viewer](https://github.com/unclebob/uml-viewer) — ub-mode 配套桌面可视化：把架构结构图与 `.metrics/` 下的 crapper / mutator 指标叠加显示（不读 dryer 结果）。每个包/类卡片的填色由该模块的 CRAP 评分（μ + σ）与变异测试消除率共同决定，缺数据按 1 级显示红色；配置 `:levels` 划分架构层级后，**从内层指向外层的反向依赖箭头会被标红**
 - [super-agent-craft](https://github.com/DerekYRC/super-agent-craft) — 把日常写代码经验沉淀成 8 个工程纪律型 Agent Skill（易知行出品）：`say-it-back`（先复述需求、澄清影响结果的歧义）、`first-principles`（第一性原理定位根因、从事实与约束重新推导方案）、`trace-flow`（追踪请求/事件执行路径，定位关键代码与最终结果）、`check-impact`（分析改动对调用方、数据与业务流程的影响，排定回归测试优先级）、`check-compatibility`（检查新旧版本共存、推演升级顺序与回滚条件）、`prove-it-works`（实测功能或重跑故障场景，逐项核对验收结果）、`check-benchmarks`（核对测试条件与有效工作量，判断性能提升或退化是否可信）、`adversarial-review`（多 Agent 并行对抗式代码审查，定位安全漏洞与稳定性风险）
   - [推文解读归档](./planb-super-agent-craft-8-skills.md) — 作者自述这 8 个 Skill 的取舍与使用场景
+- [dashboard-design-skill](https://github.com/abdiraimov-otabek/dashboard-design-skill) — **1.5k Stars**，MIT，面向管理后台 / 数据分析页 / 运营看板的 AI 设计 Skill，蒸馏自 **127 个已上线看板**的实战规范。核心：① **诚实的 KPI 展示**——避免“昨天 1 单今天 0 单”被渲染成吓人的红色 -100%；② **图表设计规范**——坐标刻度、配色、排版与 KPI 卡片都有明确标准；③ **截图验收闭环**——写完代码必须在超宽屏 / 电脑 / 手机三种尺寸下实际截图检查并回改。支持 Claude Code / Codex / Cursor
+  - [推文解读归档](./wuyi-dashboard-design-skill-127-dashboards.md) — 中文博主对该 Skill 的要点提炼
 
 ### 生产力与知识管理
 
