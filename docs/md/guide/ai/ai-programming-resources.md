@@ -49,6 +49,8 @@ date: "2026-05-05"
 - [awesome-social-media-skills](https://github.com/UnderleveledBuilder/awesome-social-media-skills) — **自媒体运营 Agent Skill 精选大全**。精心收录并安全核验 180+ 个主流平台（小红书、抖音、公众号、视频号、B 站、X、YouTube、TikTok、LinkedIn）自媒体技能包与 25+ 个 MCP 工具，涵盖全流程闭环、文案去 AI 味（Humanizer）、排版封面与短视频剪辑（剪映草稿/Remotion/DaVinci）、自动发布、选题热点与爆款评分复盘；本身亦支持以 Skill 形式安装（`npx skills add UnderleveledBuilder/awesome-social-media-skills`）让 Agent 辅助智能选技能
 - [wechat-aip-architect](https://github.com/chenjin-cmd/wechat-aip-architect) — **66 Stars**，公众号 AIP 打造方法论，**工具无关**（适配任意 AI 工具）：5 大模块（定位 / 搭建 / 对标 / 写作 / 排版）+ 3 套内容模板 + 4 套 HTML 图文模板，中英双语，适合不依赖特定工具的公众号标准化生产流程
 
+- [PhoText](https://photext.ai/) — 在线图片文字编辑工具站：点图片里的文字直接改（无需设计技能），支持去文字/水印、加字、翻译图片文字、识别字体、高精度 OCR（斜/弯曲/小字/复杂背景/混合排版）、PDF 文本编辑、照片转扫描件；AI 对话式编辑做「语义理解 + 智能背景修复 + 风格匹配」（字体/颜色/粗细/透视/阴影/光泽），背景无缝恢复木纹/织物/光照；基础功能免费，AI 高级功能有免费试用额度、透明定价；编辑图 3 天自动清除（登录用户 30 天）、不收集照片做广告或转售；平台字体与产出内容可商用。适合内容创作者快速改截图、UI 图、海报文字，也适合出海/多语言场景翻译图中文字
+
 ### 热点监控
 
 - [SoPilot](https://sopilot.net/zh) — X 上正在起爆话题与推文监控
