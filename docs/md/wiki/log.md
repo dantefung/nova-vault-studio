@@ -6299,3 +6299,11 @@ source: "llm-wiki"
 - `sources/indie-maker-fox-pstack-skills-map.md` —— Fox：pstack 技能集建议收藏这张 map（erictechpro.github.io/super-board/pstack）；thread 第 2 条为作者自推产品与关注引流，已删除。1 图。
 - `sources/miles-mazy-multi-agent-2027-mainstream.md` —— Miles Ma：Multi-Agent 一定是 2027 年 AI 的主流范式，趁早学起来。8 图（Multi-Agent 卡片图）。
 - 处理：snowflake 日期 2026-12-21 / 2026-12-20；t.co 中 photo 类链接（ric6OcjkPW / ih76tfV6Rf）删除；图片下载后压缩至 <500KB；空 alt 按最近标题填充；5 个钩子全绿。
+
+## [2026-12-21] ingest: X 4 条（老Z AI 转型对照 / 小八外贸邮件 Day09 / Kaze 原研药 / 看不懂的SOL 生活方式）
+
+- `sources/zcswl7961-ai-agent-transition-hardcore-comparison.md` —— 老Z · 后端与AI工程：15-35K 调包 CRUD vs 35-60K 工程交付，老后端转 AI Agent 硬核对照表（大厂 JD 5 条暗语翻译、4 组简历改写对照、6 项自查清单）；含阿里/字节 Agent JD 引用；1 图。
+- `sources/zhuyiheng36033-foreign-trade-email-bluf-90words.md` —— 小八大王：外贸开发信 Day 09，砍 5 句中式/AI 油腻词 + BLUF 90 词骨架 + 5 大场景 25 句短表达 + 老外 5 句潜台词 + 防 AI 味清洗指令；1 图。
+- `sources/kazegogogo-original-vs-generic-drugs.md` —— Kaze：买药能买原研就不买仿制，18 类常见病原研药清单；9 图。
+- `sources/dtdt666-best-lifestyle-inside-gfw.md` —— 看不懂的SOL：墙内最爽生活方式清单（独居+孙学+薄肌+万事用 AI+多创造少消费+标普红利+先自由后有钱）。
+- 处理：snowflake 日期 2026-12-21；photo 类 t.co（kazego 0tKfzHg1wm）删除、引用链接（zcswl 书签 article、Zhu Day09 article）还原为完整 URL；空 alt 按最近标题填充；图片压缩 <500KB；5 个钩子全绿。
