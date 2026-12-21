@@ -6293,3 +6293,9 @@ source: "llm-wiki"
 - `sources/jingchngch1-year-as-36-tens.md` —— 泛函：对抗焦虑与迷茫的原则，一年本质上是 36 个 10 天，把 10 天内力所能及的最简单的事做好，下一个 10 天的目标和奖励会在第 9 天前出现。
 - `sources/young852560-restore-your-qi.md` —— Young：人的心气可以重新养回来（极致独处、大量睡眠、不被灌输观点、大量阅读、极致专注、按时吃饭睡觉、不接受反驳）。
 - 处理：3 篇均 0 图 0 链接，verbatim 全文保留；5 个钩子全绿。
+
+## [2026-12-21] ingest: X 2 条（Fox pstack 技能图 / Miles Multi-Agent 2027）
+
+- `sources/indie-maker-fox-pstack-skills-map.md` —— Fox：pstack 技能集建议收藏这张 map（erictechpro.github.io/super-board/pstack）；thread 第 2 条为作者自推产品与关注引流，已删除。1 图。
+- `sources/miles-mazy-multi-agent-2027-mainstream.md` —— Miles Ma：Multi-Agent 一定是 2027 年 AI 的主流范式，趁早学起来。8 图（Multi-Agent 卡片图）。
+- 处理：snowflake 日期 2026-12-21 / 2026-12-20；t.co 中 photo 类链接（ric6OcjkPW / ih76tfV6Rf）删除；图片下载后压缩至 <500KB；空 alt 按最近标题填充；5 个钩子全绿。
