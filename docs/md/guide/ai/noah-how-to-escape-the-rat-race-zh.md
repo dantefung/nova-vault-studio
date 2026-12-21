@@ -13,6 +13,7 @@ tags: ["personal-finance","career","thinking","收入天花板","wealth","译文
 > **原文链接**：https://x.com/Hamburgerai/status/2134505409079922759  
 > **文章链接**：https://x.com/i/article/2134504100985438208  
 > **发布日期**：2026-12-20  
+> **英文原文**：[How to escape the rat race](./noah-how-to-escape-the-rat-race.md)（原作者 Noah @antibearthesis）  
 > **摘要**：原文作者：Noah（@antibearthesis）｜查看原文｜
 一张地图，每 90 天迭代一次，直到工作变成你的选择。
 我七岁那年，就开始对想要的东西说「不」了。
