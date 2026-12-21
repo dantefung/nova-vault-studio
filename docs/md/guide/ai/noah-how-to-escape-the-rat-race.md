@@ -13,6 +13,7 @@ tags: [career, lifestyle, thinking, wealth, entrepreneurship]
 > **原文链接**：https://x.com/antibearthesis/status/2133609998731067408  
 > **文章链接**：https://x.com/i/article/2132570891439792128  
 > **发布日期**：2026-12-17  
+> **中文译版**：[如何逃离老鼠赛跑：90 天破除收入天花板的完整地图](./noah-how-to-escape-the-rat-race-zh.md)  
 > **摘要**：One map, 90 days at a time, until work becomes a choice.
 I was seven years old when I started saying no to things I wanted.
 My mother would ask if I wanted something from the store, if I wanted to eat
