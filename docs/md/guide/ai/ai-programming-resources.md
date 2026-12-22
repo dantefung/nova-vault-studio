@@ -183,6 +183,7 @@ date: "2026-05-05"
 
 ## 开源工具
 
+- [Agentic Inbox](https://github.com/cloudflare/agentic-inbox) — **9.1K Stars** / 1.2K Forks，Apache-2.0，Cloudflare 官方。**自托管邮件客户端 + 内置 AI Agent，全部跑在 Cloudflare Workers 上**。完整邮件客户端（收发/富文本编辑器/回复转发线程/文件夹/搜索/附件）+ **每邮箱隔离**（各自独立 Durable Object + SQLite 存储，附件进 R2）+ **侧栏 AI Agent 带 9 个邮件工具**（读、搜、起草、发）+ **新邮件自动起草回复**（一律要显式确认才发）+ 每邮箱自定义 system prompt、持久聊天历史、流式 markdown、工具调用可见；栈 React 19 + Hono + Cloudflare Agents SDK（`AIChatAgent`）+ Workers AI（`@cf/moonshotai/kimi-k2.5`）；带 `/mcp` MCP server，Claude Code / Cursor 等外部 AI 工具连上即可操作邮箱（传 `mailboxId`，**无 per-mailbox 授权，Cloudflare Access 策略是唯一信任边界**）；生产环境强制 Access JWT 校验，一键 Deploy to Cloudflare 自动配 R2 / Durable Objects / Workers AI。配套博客 [Email for Agents](https://blog.cloudflare.com/email-for-agents/)
 - [k12-teacher-skills](https://github.com/anthropics/k12-teacher-skills) — Anthropic 开源的教师备课神器，把教育研究验证过的最佳实践封装成 AI 可执行的「技能脚本」。三大功能：教案生成（自动识别科目加载教学法框架，对标州课程标准编号，一次产出教师计划/学生材料/观察模板三份 Word）、教案分层改编（低于/达标/高于年级水平三层，用于大班差异化教学）、开源质量评分标准（evals/ 四维度 CSV 评分表，支持 LLM-as-Judge）
 - [Glarity](https://chromewebstore.google.com/detail/cmnlolelipjlhfkhpohphpedmkfbobjc) — Chrome 扩展，AI 助手，支持自定义 OpenAI API Key，免费使用全部功能
 - [Easy Scraper](https://chromewebstore.google.com/detail/cljbfnedccphacfneigoegkiieckjndh) — Chrome 扩展，网页数据采集工具，无需编码，支持智能选择/批量采集/CSV 或 Excel 导出/自动翻页
