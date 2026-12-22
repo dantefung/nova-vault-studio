@@ -6307,3 +6307,20 @@ source: "llm-wiki"
 - `sources/kazegogogo-original-vs-generic-drugs.md` —— Kaze：买药能买原研就不买仿制，18 类常见病原研药清单；9 图。
 - `sources/dtdt666-best-lifestyle-inside-gfw.md` —— 看不懂的SOL：墙内最爽生活方式清单（独居+孙学+薄肌+万事用 AI+多创造少消费+标普红利+先自由后有钱）。
 - 处理：snowflake 日期 2026-12-21；photo 类 t.co（kazego 0tKfzHg1wm）删除、引用链接（zcswl 书签 article、Zhu Day09 article）还原为完整 URL；空 alt 按最近标题填充；图片压缩 <500KB；5 个钩子全绿。
+
+## [2026-12-21] ingest: X 9 条（Grok Bot 搞钱 5 路 / 哥飞大会03 苏苏 / matt pocock 技能图 / Orca 全自动增长 / /no-prose 删废话 / Shift Left 左移 / CC-Pstask 魔改 / SQLite Agent 记忆 / AI+教育开源清单）
+
+- 抓取与归档：用户分批提交 9 条 X 链接（去重后全部唯一），通过 `scripts/x-pipeline.py` 完整跑通 `fetch → images → build → normalize → check`，共入库 9 篇至 `sources/`，配图全部本地化至 `images/<slug>/`。
+- 去广告处理：ChainEpic 长文删除 5 处作者自有产品/引流引用块（newname.ai 目录站推广、两处 chuhai.sh「全网第一个」自推、放大招引流、收藏分享引流），并中和 3 处品牌自夸（newname.ai 链接、chuhai.sh 产品经理自夸、作者简介 X 严选群与打造个人 IP）；indie-maker-fox 删除第 2 条关注引流；yaohui 删除「后面会分享」引流末行。
+- 短链还原：通过 curl 解析 6 个 t.co 短链为真实 URL（hatchery.build / clavia-labs / builder.a7s.ai / a7s.ai / Chasen-Liao/CC-Pstask / cursor pstack）。
+- 归档列表：
+  1. `sources/chainepic-2027-grok-bot-5-methods.md`（Roland @ChainEpic，235 行，5 图）：2027 Grok Bot 搞钱终极指南——接海外数字脏活与精准获客、批量外链 SEO、AFF 联盟放大、出海建站冷启动、替代 X API 高阶玩法，附海外实战案例。
+  2. `sources/guojifanbill-chuhai-conference-03-susu.md`（国际范 Bill，219 行，3 图）：二刷哥飞出海大会 03——苏苏选品两条路、产品四层拆解、5 次手术把订单转化翻 4.3 倍、四个坑。
+  3. `sources/indie-maker-fox-matt-pocock-skills-map.md`（Fox，1 图）：matt pocock 技能集地图（与已入库 pstack 技能图不同主题）。
+  4. `sources/oran-ge-orchestration-growth-a7s.md`（Orange AI）：Orca 全自动做增长 + 刘小排免费开源 A7s Builder / A7s Analytics（许愿式编程）。
+  5. `sources/bozhou-ai-no-prose-skill-pstack.md`（泊舟，1 图）：土豆姐 /no-prose 删 AGENTS.md 废话，配套 /in-your-own-words 与 /interrogate。
+  6. `sources/xulijian-shift-left-agent-workflow.md`（Kxians，1 图）：Shift Left 左移四层次 + 可写入 AGENTS.md 的提示词。
+  7. `sources/chasen-cc-pstask-claude-code.md`（Chasen）：魔改 pstack 为 CC-Pstask，只留 52 个纯工程 Skill、零上下文开销、CC 原生适配、/sync-upstream。
+  8. `sources/meow-sqlite-agent-long-term-memory.md`（meow，3 图）：Agent 长期记忆用 SQLite 原始日志检索，DolphinBench 85.7% / 4.73 美元，比 Mem0 高 15 个百分点、成本 1/20。
+  9. `sources/yaohui-ai-education-open-source-projects.md`（柿子，1 图）：AI+教育开源清单 9 个可商用项目 + 3 种变现切入。
+- 全部 9 篇通过 5 个 pre-commit 钩子（frontmatter / html-tags / image-refs / image-size / vue-interpolation），date 已校正为 2026-12-21。
