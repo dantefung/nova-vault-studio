@@ -6324,3 +6324,12 @@ source: "llm-wiki"
   8. `sources/meow-sqlite-agent-long-term-memory.md`（meow，3 图）：Agent 长期记忆用 SQLite 原始日志检索，DolphinBench 85.7% / 4.73 美元，比 Mem0 高 15 个百分点、成本 1/20。
   9. `sources/yaohui-ai-education-open-source-projects.md`（柿子，1 图）：AI+教育开源清单 9 个可商用项目 + 3 种变现切入。
 - 全部 9 篇通过 5 个 pre-commit 钩子（frontmatter / html-tags / image-refs / image-size / vue-interpolation），date 已校正为 2026-12-21。
+
+## [2026-12-22] ingest: behindthe.page 全站采集，新建「behind-the-page」专栏（出海补给站 5 期拆解）
+
+- 新建专栏 `docs/md/columns/behind-the-page/`（index.md + 5 期页 + 14 张实拍图），全站共 7 页全部收录：站点首页、全部拆解列表、5 期拆解正文。
+- 采集方式：站点章节全文为 JS 按需加载（`/api/reading/<issue>/<chapter>` + Turnstile），用 playwright + Chrome 无头浏览器 dump 已展开的 article HTML，bs4 抽正文 + html2text 转 markdown，r2 图片全部本地化到 `images/<slug>/`。
+- 已知局限（如实标注）：每期第 2–6 章的**展开全文被 Cloudflare Turnstile 人机验证门控**（`POST /api/reading/5/s2` 返回 401 + sitekey），自动采集无法穿透。按用户确认，本批收录**公开层**：站点档案卡 + 第 1 章全文 + 各章「本章要点」摘要 + 本期要点 + 资料与证据口径 + 全部资料链接。栏目页与 index.md 均已标注该口径。
+- 去噪音：删站点导航、评论表单、「觉得有用/复制链接/分享到 X」、Turnstile 门控提示、「下一章/上一章」翻页条（行内出现处按截断处理以保住同行实拍图）、放大按钮（解包 `<button class="shot">` 保住 `<img>`，否则 html2text 连图一起丢）。
+- 5 个 pre-commit 钩子（frontmatter / html-tags / image-refs / image-size / vue-interpolation）对 6 个文件全部通过；单图最大 197KB，无 >500KB。
+- 收录 5 期：第一期 The Face Report（207 万月访、43 免费工具、卖 17.49 美元测脸报告）/ 第二期 Kavel AI（5 个月 DR 63、672 内页、卖单条 4.99 美元视频）/ 第三期 PlayDaily（月访 3,173 万、预估月收 15–25 万美元）/ 第四期 Real Engine Simulator（DR 0、零有效外链、4 个月 18 万月访）/ 第五期 OpenFate（AI 八字算命、月访 34.9 万、预估月收 1.2–3 万美元）。
