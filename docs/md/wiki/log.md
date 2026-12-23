@@ -6349,3 +6349,13 @@ source: "llm-wiki"
 - 短链还原 5 条：4 个 API 供应商（t.co → kie.ai / yir.ai / evolink.ai / runware.ai）+ 王小楼外链仓库（t.co → github.com/bluescorpio/seo-backlinks）。
 - 内容摘要：珂米——做订阅站后 token 不够用，整理出海网站 6 大类工具清单（写代码 Orca/Gemini Ultra+ChatGPT Pro/a7s-builder/Ego Browser/Playwright；部署 Cloudflare Workers+D1+R2+KV+Turnstile+Modal；AI 接口 4 家供应商+Waffo/Stripe/Dodo；邮件 CF Email Routing 收+Email Service/Resend 发；SEO 分析 GSC/Bing/IndexNow/Similarweb/Semrush/Clarity/PostHog/自建 PV-UV；运营增长 Bot/外链 Bot/社媒 Bot），结尾思考减少 token 消耗。王小楼——提交过的外链全开源在 bluescorpio/seo-backlinks，随便拿去用。
 - 两篇推文 date 均校正为 2026-12-22（snowflake）；5 个 pre-commit 钩子通过。
+
+## [2026-12-23] ingest: X 批次 6 篇（财富导读 / 财富长文 / Orca 视频工作流 / 100x prompt / 自明性 / 3D 科普视频）
+
+- 归档 6 篇 X/Twitter 至 `sources/`：`tanghulu-financial-freedom-charts`（9 图）/ `antibearthesis-master-the-game-of-money`（8 图）/ `tanglele-orca-video-workflow`（9 图）/ `fly3nn-100x-prompt-agents-md`（2 图）/ `nixinhai0-self-evident-prompt`（0 图）/ `momo-peggy-ai-3d-video-workflow`（6 图）。
+- 交叉引用：夏木GROW 中文导读版 ↔ Noah 英文原版（互为 related，各带 note 说明对应关系）；Flynn 100x prompt ↔ 溺心海·Aven 自明性 prompt（主题相关）；木渡川 Orca 视频工作流 ↔ 夏林果 3D 科普视频（视频工作流相关）+ 珂米出海工具清单。
+- 短链还原 10 条：Noah 长文（t.co → x.com/i/article/2130338032037294080）+ 木渡川 8 条（自引文章/视频）+ 夏林果 1 条（自引文章）。
+- 内容摘要：① 夏木GROW——Noah 3500 万浏览财富长文的中文 8 图导读（自由月数 = 可快速动用资金 ÷ 每月开支）。② Noah——英文原创财富长文「How to master the game of money」：8 节原则 + Wealth Day 年度复盘日 9 个 Block + 文献来源。③ 木渡川——Orca 视频工作流：Bot 系统五层 + AIGC 视频创作大师五层 + 6 步实战，6 部短片。④ Flynn——用 poteto「100x 优化 prompt」砍掉 50% agents.md 规则，15 分钟 5 题 A/B 验收发现 bug，优化后 agents.md 不到 1000 字。⑤ 溺心海·Aven——「自明性」Prompt 词：逼 AI 补齐悬空代词/简称/隐含前提，不套抽象大词。⑥ 夏林果——不会 Blender 也能做 3D 科普视频：GPT 6.3 Astra 调代码工具 20 分钟成片，五步流程 + 赛道变现（播放量/品牌赞助/联盟营销/内容授权/团队化）。
+- 去广告：全部 6 篇无引流关注话术、无第三方付费推广、无自有产品硬广（Noah 无导流、木渡川历史阅读/关于作者为溯源保留、Flynn 自荐 agents.md 参考为分享保留）；仅中性化/保留原意。
+- 日期均校正为真实 snowflake：Noah 2026-12-09，其余 5 篇 2026-12-22；图片最大 349KB（≤500KB）；5 个 pre-commit 钩子全部通过。
+- 追加第 7 篇：`chasen-explainer-cards-skill`（Chasen，1 图）——把「图文发帖」做成 skill（explainer-cards），开源在 GitHub Chasen-Skills；短链还原 1 条（GitHub 仓库），图片短链已删。date 2026-12-22。
