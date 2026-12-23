@@ -6340,3 +6340,12 @@ source: "llm-wiki"
 - 内容摘要：小程序/小游戏流量与网站、APP 同源，三条路——搜索流量（搜一搜 + 抽屉面板搜索入口；命名带关键词 = ASO/SEO；「微信指数」查关键词流量；别叫 xx 工具箱）、自己推广（别用独立开发分享号找同行；正确做法是运营某兴趣领域账号追热点 → 做相关工具/游戏 → 内容里软嵌产品 + 评论区推荐，1+1>2，可走公众号互选广告）、买量（靠流量主赚钱必须流量大 + 高频需求否则亏；激励广告是最赚的流量主变现，靠每日限额/看广告解锁让用户自愿看，别搞满屏横幅）。
 - 去广告：作者自有产品名「聊记」中性化为「某笔记工具」；删原文完全重复的一段；无引流关注话术与第三方推广。
 - 1 张图片 50KB，5 个 pre-commit 钩子（frontmatter / html-tags / image-refs / image-size / vue-interpolation）通过。
+
+## [2026-12-23] ingest: 出海网站工具清单（珂米）+ 外链开源仓库（王小楼）
+
+- 归档《珂米：做出海网站用到的工具清单》（@kkkemiweb，X/Twitter）至 `sources/kkkemiweb-indie-site-toolchain.md`，1 张配图（164KB）本地化至 `images/kkkemiweb-indie-site-toolchain/`。
+- 归档《王小楼：外链开源仓库分享（seo-backlinks）》（@wang_xiaolou，X/Twitter）至 `sources/wang-xiaolou-seo-backlinks-github.md`（无图）。
+- 同步新增 AI 编程资源「SEO Backlinks 外链资源库」（github.com/bluescorpio/seo-backlinks，826 条外链资源）至 `guide/ai/ai-programming-resources.md`「开源工具」板块；王小楼推文的外链链接与该项一致，两处互相佐证。
+- 短链还原 5 条：4 个 API 供应商（t.co → kie.ai / yir.ai / evolink.ai / runware.ai）+ 王小楼外链仓库（t.co → github.com/bluescorpio/seo-backlinks）。
+- 内容摘要：珂米——做订阅站后 token 不够用，整理出海网站 6 大类工具清单（写代码 Orca/Gemini Ultra+ChatGPT Pro/a7s-builder/Ego Browser/Playwright；部署 Cloudflare Workers+D1+R2+KV+Turnstile+Modal；AI 接口 4 家供应商+Waffo/Stripe/Dodo；邮件 CF Email Routing 收+Email Service/Resend 发；SEO 分析 GSC/Bing/IndexNow/Similarweb/Semrush/Clarity/PostHog/自建 PV-UV；运营增长 Bot/外链 Bot/社媒 Bot），结尾思考减少 token 消耗。王小楼——提交过的外链全开源在 bluescorpio/seo-backlinks，随便拿去用。
+- 两篇推文 date 均校正为 2026-12-22（snowflake）；5 个 pre-commit 钩子通过。
