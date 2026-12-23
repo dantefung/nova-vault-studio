@@ -6359,3 +6359,10 @@ source: "llm-wiki"
 - 去广告：全部 6 篇无引流关注话术、无第三方付费推广、无自有产品硬广（Noah 无导流、木渡川历史阅读/关于作者为溯源保留、Flynn 自荐 agents.md 参考为分享保留）；仅中性化/保留原意。
 - 日期均校正为真实 snowflake：Noah 2026-12-09，其余 5 篇 2026-12-22；图片最大 349KB（≤500KB）；5 个 pre-commit 钩子全部通过。
 - 追加第 7 篇：`chasen-explainer-cards-skill`（Chasen，1 图）——把「图文发帖」做成 skill（explainer-cards），开源在 GitHub Chasen-Skills；短链还原 1 条（GitHub 仓库），图片短链已删。date 2026-12-22。
+
+## [2026-12-23] ingest: Ren·res-downloader（微信视频号内容下载，代理嗅探）
+
+- 归档《Ren：微信视频号内容终于能存下来了——res-downloader（代理嗅探）》（@Ryrenz，X/Twitter）至 `sources/ryrenz-res-downloader-wechat-channels.md`（无图），date 校正为真实 snowflake **2026-08-15**。
+- 内容摘要：微信视频号是信息孤岛，res-downloader 不做平台 API 对接，而是本地代理抓网络流量筛出视频/音频/图片/m3u8/直播流，覆盖视频号、小程序、抖音、快手、小红书、酷狗、QQ 音乐；GitHub 19.1K stars，Go + Wails 三平台（含 Win7 旧版分支 + Mini 版）。
+- 去广告/边界：保留项目「仅供学习研究、禁商业违法」声明与作者 Issue/PR 响应放缓说明；无引流话术。
+- 短链还原 1 条（t.co → github.com/putyy/res-downloader）；5 个 pre-commit 钩子通过。
