@@ -6366,3 +6366,9 @@ source: "llm-wiki"
 - 内容摘要：微信视频号是信息孤岛，res-downloader 不做平台 API 对接，而是本地代理抓网络流量筛出视频/音频/图片/m3u8/直播流，覆盖视频号、小程序、抖音、快手、小红书、酷狗、QQ 音乐；GitHub 19.1K stars，Go + Wails 三平台（含 Win7 旧版分支 + Mini 版）。
 - 去广告/边界：保留项目「仅供学习研究、禁商业违法」声明与作者 Issue/PR 响应放缓说明；无引流话术。
 - 短链还原 1 条（t.co → github.com/putyy/res-downloader）；5 个 pre-commit 钩子通过。
+
+## [2026-12-23] ingest: Blake·微信视频号的潜力
+
+- 归档《Blake：很多人都低估了微信视频号的潜力》（@he1zkurayz，X/Twitter）至 `sources/blake-wechat-channels-potential.md`（无图），date 校正为真实 snowflake **2026-12-15**。
+- 内容摘要：视频号直接长在微信里（好友/群/朋友圈/公众号/支付同一生态），一个视频不仅靠推荐流，还能靠熟人分享、社群转发、公众号导流二次传播；用户结构含大量中老年与消费力可观群体。核心观点：抖音拥有流量、微信拥有关系链，两者结合时视频号想象空间远未被挖掘；很多人还在用抖音思维看视频号。
+- 无短链、无图、无广告；5 个 pre-commit 钩子通过。
