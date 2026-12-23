@@ -6333,3 +6333,10 @@ source: "llm-wiki"
 - 去噪音：删站点导航、评论表单、「觉得有用/复制链接/分享到 X」、Turnstile 门控提示、「下一章/上一章」翻页条（行内出现处按截断处理以保住同行实拍图）、放大按钮（解包 `<button class="shot">` 保住 `<img>`，否则 html2text 连图一起丢）。
 - 5 个 pre-commit 钩子（frontmatter / html-tags / image-refs / image-size / vue-interpolation）对 6 个文件全部通过；单图最大 197KB，无 >500KB。
 - 收录 5 期：第一期 The Face Report（207 万月访、43 免费工具、卖 17.49 美元测脸报告）/ 第二期 Kavel AI（5 个月 DR 63、672 内页、卖单条 4.99 美元视频）/ 第三期 PlayDaily（月访 3,173 万、预估月收 15–25 万美元）/ 第四期 Real Engine Simulator（DR 0、零有效外链、4 个月 18 万月访）/ 第五期 OpenFate（AI 八字算命、月访 34.9 万、预估月收 1.2–3 万美元）。
+
+## [2026-12-23] ingest: 小程序和小游戏怎么搞流量？（吴就业）
+
+- 归档《小程序和小游戏怎么搞流量？》（吴就业，微信公众号）至 `sources/miniprogram-game-traffic.md`，1 张配图本地化至 `images/miniprogram-game-traffic/`。
+- 内容摘要：小程序/小游戏流量与网站、APP 同源，三条路——搜索流量（搜一搜 + 抽屉面板搜索入口；命名带关键词 = ASO/SEO；「微信指数」查关键词流量；别叫 xx 工具箱）、自己推广（别用独立开发分享号找同行；正确做法是运营某兴趣领域账号追热点 → 做相关工具/游戏 → 内容里软嵌产品 + 评论区推荐，1+1>2，可走公众号互选广告）、买量（靠流量主赚钱必须流量大 + 高频需求否则亏；激励广告是最赚的流量主变现，靠每日限额/看广告解锁让用户自愿看，别搞满屏横幅）。
+- 去广告：作者自有产品名「聊记」中性化为「某笔记工具」；删原文完全重复的一段；无引流关注话术与第三方推广。
+- 1 张图片 50KB，5 个 pre-commit 钩子（frontmatter / html-tags / image-refs / image-size / vue-interpolation）通过。
