@@ -6428,3 +6428,40 @@ source: "llm-wiki"
 ## [2026-12-24] 更新：AI 编程资源 ai-pose-gallery-zh 升级到 v2.0
 
 - `guide/ai/ai-programming-resources.md` 中 `ai-pose-gallery-zh` 条目**原地更新**（不重复添加）：从 v1「1439 张姿势」升级为 v2.0 四合一——7,162 条参考数据 / 14,022 张高清图（角色卡 1,000 + 姿势 1,439+Depth 1,439 + 服装 3,224 + 人像 1,499）；中英泰三语；双模式 AI 角色合成工作台（5 大图像协议直连）；ComfyUI 自定义节点插件（`use_depth`→ControlNet Depth）；零安装 Remote MCP `/mcp`。10.9K Stars；注明图库版权归原作者（ギア、たき AI）、禁止打包倒卖、18+ 内容默认 SFW 隐藏。`build-resource-nav.js --check` + `check-resource-nav.py` 通过。
+
+## [2026-12-24] 更新：25 篇 X 推文/长文采集归档（本批 8+11+6）
+
+**第 1 批（8 篇，已建）**：
+1. `sources/tracejie-english-site-10k-month-small-words.md`（2026-12-24）— Trace 姐：英文站月营收 1 万美元——从小词到放大。零收入→第一美元→月入万刀完整拆解（前三个月零收入卡在哪/第一美元怎么来/游戏站→AI 工具站复用/千刀→万刀/精细化放大/2026 还管用吗）。短链 7jGXzi3Doe→article 已还原；引流尾+关注话术已删，作者身份保留。
+2. `sources/bozhou-ai-outsea-backlink-agent-accounts.md`（2026-12-24）— 泊舟：把十几个出海站的外链都交给 Agent，账号怎么分（复用上次名单的坑/一个 Agent 配几个浏览器/查外链当路人/AdsPower MCP/社媒矩阵/静态 IP）。AdsPower 黑五促销块 + IPSteady affiliate 已删；方法文案保留。
+3. `sources/thedonglogic-10-useful-prompts.md`（2026-12-24）— Dong Logic：10 条好用的提示词（第一性原理/反方立场/历史包袱/认知成本/共因复盘）。
+4. `sources/guochen-violent-refactor-prompt.md`（2026-12-24）— 投喂猫：「暴力重构」Prompt（性能压榨/架构重构/UI·UX 升级/极限迭代/最终验收）。
+5. `sources/miles-mazy-marketing-engineer-2027.md`（2026-12-24）— Miles Ma：2027 最有潜力职业——营销工程师。12 图，正文论点承载在配图（未 OCR）。
+6. `sources/liuxiaopai-a7s-builder-v1-7.md`（2026-12-24）— 刘小排：A7s Builder v1.7.0。UTM 短链改干净域名。
+7. `sources/tz-ai-prompt-teaching-cheatsheet.md`（2026-12-24）— Tz：把「调教 AI」提示词技巧整理成一页纸速查表（中英双版，引用余温帖）。2 个 photo 自指短链已删。
+8. `sources/xaiwind-domain-email-cloudflare-gmail-tutorial.md`（2026-12-24）— 想风：域名邮箱教程（Cloudflare+Gmail，三种方案/MCP 配置/七坑/2027 Gmail 变化）。9 篇自引文章 + 引流尾已删，作者身份与 AI 辅助声明保留。
+
+**第 2 批（11 篇）**：
+9. `sources/xiaozhe-self-media-15-opensource-5-departments.md`（2026-12-24）— 骑兵小哲：15 个自媒体开源项目按一人公司拆成 5 部门。15 个 t.co 已还原（Popost 死链→GitHub 搜索结果 PopostAI/popost）。
+10. `sources/innomad-instant-feedback-compound-flywheel.md`（2026-12-24）— Innomad：即时反馈 vs 复利，下班后先转小飞轮。
+11. `sources/chendafu0-nvidia-skillevuator.md`（2026-12-24）— 陈大富：英伟达开源 SkillEvaluator（三层验收）。
+12. `sources/leolabs-ai-software-factory-recap.md`（2026-12-24）— Leo｜LeoLabs.me：AI 软件工厂五连帖（云端 Mac/ChatGPT 前 1%/x-reader/余量/美区礼品卡）。Bitget/众安 affiliate 链接已删，购买方法叙事保留。
+13. `sources/xuliang-2027-ai-mini-game.md`（2026-12-24）— @良子：2027 AI 小游戏赛道（6 步/4 套开源 Skill/10 平台/全流程提示词）。
+14. `sources/rolottr-orca-bot-optimizer.md`（2026-12-24）— rolo：BotOptimizer（Orca bot，西语原文）。
+15. `sources/ram4-dev-rstack-software-factory.md`（2026-12-24）— Rama Dev：1.3k commits/350 PR software factory 工作流（西语原文）。
+16. `sources/pei-ai-programming-21-tips.md`（2026-12-24）— Pei：21 条一线 AI 编程提效清单。
+17. `sources/chendahuang-poteto-prompts-4.md`（2026-12-24）— 陈大黄：土豆姐 Prompt 第四弹（把代码库改造成 AI 防呆环境）。4 图。
+18. `sources/harries-letter-2026-strategy-laziness.md`（2026-12-24）— Harries：写给 2026 的你——别再用勤奋掩盖战略上的懒惰（匿名版长信）。
+19. `sources/abb6160-popost-skill.md`（2026-12-24）— 炸鱼薯条：安利 Popost Skill。
+
+**第 3 批（6 篇）**：
+20. `sources/todaykan-xiaohongshu-virtual-goods-guide.md`（2026-12-03）— Today🦘：小红书虚拟商品完全指南（0→2,278 单全链路）。10 图。
+21. `sources/todaykan-cny-virtual-goods-selection.md`（2026-12-24）— Today🦘：春节前虚拟资料四赛道选品。
+22. `sources/yarry-douyin-mini-site-game-genre-tiers.md`（2026-12-24）— Yarry：抖音小站小游戏品类 S/A/B/C 分级。photo 自指短链已删。
+23. `sources/bourneliu66-demo-porn-cyber-sludge.md`（2026-12-24）— 刘小排：瘫坐体短视频/Demo Porn 批判。A7s Builder/A7s.ai 产品推广段已删、Builder 口号中性化；野马草原/Lovart 自引文章链接保留。4 图。
+24. `sources/chrysanthemum-ppt-agent-full-workflow.md`（2026-12-24）— chrysanthemum：最强 PPT Agent 完整思路（需求调研→大纲→策划稿→设计稿，Bento Grid/SVG）。17 图；旧文引用 wikilink 已改普通外链；desc 块 `{{ }}` 已转义。
+25. `sources/allen-zhan-ai-commerce-main-image-skill.md`（2026-12-24）— AllenZhan：外包 3,000 商拍图 AI 几块钱出全套（开源 Skill 完整流程）。8 个 t.co 已还原；关注/收藏 CTA 已删。10 图（最大 389KB）。
+
+- 短链处理：photo/自指 t.co（O4rHdVoes3、evqyxZuQzV、jmeQUH2OSZ、s3fI3RlUUa、UyXwLDuzkv 等）已删；UTM/affiliate（builder.a7s.ai utm、adspower share、ipsteady ?r=、Bitget/众安 invite）已清理；Popost 死链用 GitHub 搜索结果替代。
+- 图片：全部 ≤500KB（最大 allen-zhan 007.jpg 389KB、yarry 001.jpg 205KB）；微信 CDN 无涉（本批全为 X 推文配图）。
+- 交叉引用：tracejie↔marvintang/ting-gefai、bozhou↔tracejie、thedonglogic↔oragnes、guochen↔thedonglogic/oragnes、liuxiaopai↔ai-pragmatism、tz↔thedonglogic/oragnes、xaiwind↔bozhou、xiaozhe↔abb6160/songbnc、xuliang↔leolabs/songbnc、leolabs↔xuliang、rolottr↔ram4、pei↔thedonglogic/chendahuang/guochen、chendahuang↔pei/thedonglogic、harries↔innomad/tracejie、innomad↔harries、chrysanthemum↔chendafu0、allen-zhan↔liuxiaopai/xuliang、todaykan 两篇互设、yarry↔xuliang、bourneliu66↔liuxiaopai、abb6160↔xiaozhe。
