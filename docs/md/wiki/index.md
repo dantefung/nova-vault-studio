@@ -1392,3 +1392,10 @@ wiki/
 | [wquguru-mira-vs-orca-t3-ade](/md/wiki/sources/wquguru-mira-vs-orca-t3-ade) | wquguru：最强 ADE Mira——完整对比 Orca 与 T3 Code | X/Twitter |
 | [chencheng-sorrycc-pstack-deep-analysis（精读摘要）](/md/wiki/summaries/chencheng-sorrycc-pstack-deep-analysis) | pstack 三层顺序与 Claude Code 落地陷阱精读——验证 CLI、四级修复阶梯与 ub-mode | 博客提炼 |
 | [ianneo-design-engineer-notes-3-sites-in-40-days](/md/wiki/sources/ianneo-design-engineer-notes-3-sites-in-40-days) | Ian：40 多天、500 人、顺手长出 3 个站——Design Engineer Notes 复盘 | X/Twitter |
+| [wyong-100-affiliate-sites](/md/wiki/sources/wyong-100-affiliate-sites) | Wyong：一个人做 100 个联盟小站——先算每个站占多少时间，再算命中率 | X/Twitter |
+| [maynor-mediaio-sitemap-analysis](/md/wiki/sources/maynor-mediaio-sitemap-analysis) | MaynorAI：拆解 Media.io Sitemap（12 语种 59,731 页）——大厂每日新增页面选题规律 | X/Twitter |
+| [marvintang-keyword-selection-avoid-pitfalls](/md/wiki/sources/marvintang-keyword-selection-avoid-pitfalls) | Marvin Tang：注册几十个域名后才看懂什么样的词真有流量、能打、还能赚钱（4 把避坑尺子） | X/Twitter |
+| [stanley-media-content-viral-rules](/md/wiki/sources/stanley-media-content-viral-rules) | Stanley：10 个自媒体与内容爆款法则（图文） | X/Twitter |
+| [oragnes-19-viral-prompts](/md/wiki/sources/oragnes-19-viral-prompts) | 比特币橙子：最近超级火的 19 个提示词收藏版 | X/Twitter |
+| [ting-gefai-seo-agent-guide](/md/wiki/sources/ting-gefai-seo-agent-guide) | 听：常见问题怎么用哥飞 SEO Agent 解决（拓词/查词/拆小站教程） | X/Twitter |
+| [binghe-35-unemployed-programmer-advice](/md/wiki/sources/binghe-35-unemployed-programmer-advice) | 冰河：35 岁失业程序员还能做什么——从企业试验到个人 IP 的六步路径 | X/Twitter |

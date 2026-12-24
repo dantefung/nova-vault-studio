@@ -6386,3 +6386,22 @@ source: "llm-wiki"
 - 内容摘要：AI 实用主义（AI 只是员工，赚钱是老板的事）+ 戴雨森时间三分法（AI 极客的并行 Agent 挤在「时间是成本」格子空转=会跳舞的熊）+ 三类人（打工/自由职业/企业家，有了 AI 员工变 AI）+ 决策权暴论（无完整决策权注定用不好 AI；Anthropic：算力 100 倍、代码 30 倍、完结工作仅 9 倍；74% 执行活 AI 能挑大梁，拍板活仅 14%）+ 金句「爱上一匹野马，你得先有草原」。证据：Claire Vo 砍 5 项目里 3 个（代码好写≠烂点子变值钱）、Stripe Atlas 48%/2.3 人、YC 2 人团队与 2 销售配 1 工程师。
 - 触发 `/wiki-ingest` 提炼概念页：`concepts/ai-pragmatism.md`（AI 实用主义 + 时间三分法 + 决策权暴论），交叉引用 [[concepts/ai-oneperson-company]]、[[concepts/selfmedia-compound-model]]，`index.md` 分类索引已登记。
 - 无广告、无引流话术；图片 ≤500KB；5 个 pre-commit 钩子通过。
+
+## [2026-12-23] ingest: X 六篇（联盟站/Media.io Sitemap/选词避坑/自媒体爆款/19 提示词/哥飞 SEO Agent）
+
+- 批量归档 6 篇 X/Twitter 至 `sources/`，date 均为真实 snowflake **2026-12-23**：
+  1. `sources/wyong-100-affiliate-sites.md` — Wyong：一个人做 100 个联盟小站，先算每个站占多少时间（14 年 SEO 经验站长，已有 40 站全一人管；合格标准=日均 $10 且不需天天照看；命中率决定试错要多便宜；页面写离购买最近的问题；AI 干活人审批；从零 5 步）。1 张图（125KB）。
+  2. `sources/maynor-mediaio-sitemap-analysis.md` — MaynorAI：拆解万兴 Media.io Sitemap，12 语种共挂 59,731 页。三条规律：别把 lastmod 当新增（近 7 天真正新建仅 52 页=1.4%）；最近追新模型词（Kling 4.5 / Seedance 2.6 抢先占搜索词）与热点特效页；普通人三步（每天看 Sitemap 挑新增=白拿大厂选题库）。短链已还原（media.io/sitemap.xml、new.web.cafe/keywords）。
+  3. `sources/marvintang-keyword-selection-avoid-pitfalls.md` — Marvin Tang：注册几十个域名后看懂什么样的词真有流量/能打/能赚钱。4 把尺子：砍 4 类必亏词（免费前排收 API 保护费/AI 摘要一眼答完/社媒热词/带商标词）、查真流量（90 天+12 月趋势、工具词=干活任务、展示猛涨没人点=货不对板）、查真竞争（KD 别当圣旨、无痕扫前 2 页找 4 种软柿子）、查真赚钱（变现鄙视链、上线前查 4 件事）。12 张图（97–222KB）。
+  4. `sources/stanley-media-content-viral-rules.md` — Stanley：10 个自媒体与内容爆款法则（图文帖，内容在 10 张图里，未做 OCR）。10 张图（117–126KB）。
+  5. `sources/oragnes-19-viral-prompts.md` — 比特币橙子：最近超级火的 19 个提示词收藏版（许愿式 10 倍提效/砍半提速重构/顶级执行者附体/多轮迭代打磨/先定标尺/最小风险微改/先问我/四象限排期/砍 80% 废活/红队毒舌挑刺/魔鬼代言人/二选一对比/谈单速备/零废话邮件/结论前置 30%/克隆文风/会议记录变执行表/费曼大白话/防瞎编铁律）。
+  6. `sources/ting-gefai-seo-agent-guide.md` — 听：怎么用哥飞 SEO Agent 解决常见问题（拓词/查词看新站好不好打/拆首页低权重小站教程；实测 portraitart.app DR30、月访近 8 万、2023-11 一手干净域名、连续建站 32 个月；哥飞版 KD 50.3 vs 第三方快照 0 的对比）。
+- 交叉引用：wyong ↔ marvintang（选词/命中率）；maynor ↔ ting（选题库/查词）；oragnes → nixinhai0-self-evident-prompt（提示词）。
+- 无 t.co 残留（marvintang 一处 grep 命中是 `chatgpt.com` 内含 `t.co` 子串的误报，实际无短链残留）；全部图片 ≤500KB；`index.md` 已登记 6 条。
+
+## [2026-12-24] ingest: 冰河·35 岁失业程序员还能做什么（六步路径）
+
+- 归档《35 岁失业程序员还能做什么——一条从企业试验到个人 IP 的六步路径》（冰河 @binghe，X/Twitter）至 `sources/binghe-35-unemployed-programmer-advice.md`，date 为真实 snowflake **2026-12-24**（01:30 北京）。无配图。
+- 内容：回应 @0xxair 提问。六步——①身边中小企业 AI 重构/提效需求免费做试验；没有就找本地商家做漫剧带货视频（一条 300–500 元，常用 Muse 复刻热门带货视频）。②走通后按月收费签 5–10 家；研究国内 AI 产品（workbuddy、豆包）出教程服务职场人/老师/学生（别轻视国内模型；别用 Codex/Claude 教国内用户，教他们用就犯法）。③做个人 IP 做 AI 教学，别做测试模型/新闻转述类（没竞争力），针对赚钱/工作/生活「用 AI 还能这样做」切入。④增加反脆弱性（软件/播客/出书等无形资产）。⑤多结交业内大拿了解他们在做什么。⑥别只盯技术，多看看实业，赚钱是硬道理。
+- 采集处理：引用推文块（@0xxair 提问）已还原署名与链接；交叉引用 wyong（联盟站）与 marvintang（选词）——同属「赚钱路径怎么选」主题（初版误链「35 岁」数字巧合篇目，已改）。
+- 无广告、无引流话术、无配图；5 个 pre-commit 钩子通过。
