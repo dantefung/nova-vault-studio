@@ -194,6 +194,7 @@ wiki/
 | [ai-goofish-monitor](/md/wiki/entities/ai-goofish-monitor) | Usagi-org/ai-goofish-monitor：Playwright + AI 闲鱼多任务监控，按价格/区域/AI 标准捡漏秒拍 | GitHub |
 | [xianyu-auto-reply-fix](/md/wiki/entities/xianyu-auto-reply-fix) | GuDong2003/xianyu-auto-reply-fix：闲鱼多账号管理、AI 自动回复与自动发货确认 | GitHub |
 | [frontend-skills-catalog](/md/wiki/concepts/frontend-skills-catalog) | 前端与 UI 设计 Skills 全景地图：五大能力分类 + 场景推荐组合（本机已安装核验版） | 本地盘点 |
+| [ai-pragmatism](/md/wiki/concepts/ai-pragmatism) | AI 实用主义：AI 只是员工、赚钱是老板的事 + 时间三分法 + 会跳舞的熊 + 决策权暴论（74%/14%） | 公众号：刘小排 |
 
 ### 学习路径 (Learning Paths)
 

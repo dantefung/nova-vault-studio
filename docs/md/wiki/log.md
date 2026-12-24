@@ -6378,3 +6378,11 @@ source: "llm-wiki"
 - 归档《Zayn Hao：分享 10 条优化界面 UI 的提示词》（@ZaynHao，X/Twitter）至 `sources/zaynhao-10-ui-prompts.md`，2 张配图（60KB/51KB）本地化，date 校正为真实 snowflake **2026-10-23**。
 - 内容摘要：10 条可直接发给 Codex / Claude Code 的 UI 优化提示词——①删中点「·」分隔符 ②不加冗余解释性描述 ③review 界面文案（符合人群/不过于口语化/长短合适/不造词）④颜色全换 Radix UI Colors 并按其规范 ⑤光学对齐 + 同心圆圆角 ⑥0.5px 边框 ⑦动画减到最少（ease-out + 250ms）⑧文字 ≤4 种（最好 3 种）、最小 12px ⑨减少需用户判断的交互、重排信息优先级 ⑩不随意用圆角/阴影/卡片左侧色条。部分条目带个人经验。
 - 无短链、无广告；图片 ≤500KB；5 个 pre-commit 钩子通过。
+
+## [2026-12-24] ingest: 刘小排·爱上一匹野马，你得先有草原（AI 实用主义）
+
+- 归档《爱上一匹野马，你得先有草原：为什么纯打工人注定用不好 AI？》（刘小排，微信公众号）至 `sources/liuxiaopai-ai-pragmatism-horse-grass.md`，2 张配图（226KB/231KB）本地化至 `images/liuxiaopai-ai-pragmatism-horse-grass/`。
+- 采集清洗：删抓取产物中三个重复小标题（「一、戴雨森的时间三分法」「二、有没有 AI，赚钱都只有这三类人」「三、一个暴论」各重复两遍，只留一次）；图片路径本地化；正文保留原始表述与论据。
+- 内容摘要：AI 实用主义（AI 只是员工，赚钱是老板的事）+ 戴雨森时间三分法（AI 极客的并行 Agent 挤在「时间是成本」格子空转=会跳舞的熊）+ 三类人（打工/自由职业/企业家，有了 AI 员工变 AI）+ 决策权暴论（无完整决策权注定用不好 AI；Anthropic：算力 100 倍、代码 30 倍、完结工作仅 9 倍；74% 执行活 AI 能挑大梁，拍板活仅 14%）+ 金句「爱上一匹野马，你得先有草原」。证据：Claire Vo 砍 5 项目里 3 个（代码好写≠烂点子变值钱）、Stripe Atlas 48%/2.3 人、YC 2 人团队与 2 销售配 1 工程师。
+- 触发 `/wiki-ingest` 提炼概念页：`concepts/ai-pragmatism.md`（AI 实用主义 + 时间三分法 + 决策权暴论），交叉引用 [[concepts/ai-oneperson-company]]、[[concepts/selfmedia-compound-model]]，`index.md` 分类索引已登记。
+- 无广告、无引流话术；图片 ≤500KB；5 个 pre-commit 钩子通过。
