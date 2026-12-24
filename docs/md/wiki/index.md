@@ -1402,3 +1402,7 @@ wiki/
 | [densancar-8-ways-claude-money-2027](/md/wiki/sources/densancar-8-ways-claude-money-2027) | Deniz Sancar：2027 用 Claude 赚「F*CK YOU 钱」完整指南（8 种方式 + 提示词 + 收入明细，共 $514K） | X/Twitter |
 | [tanghulu-deniz-8-chinese-breakdown](/md/wiki/sources/tanghulu-deniz-8-chinese-breakdown) | 夏木GROW：把 Deniz 的 8 种 AI 赚钱方式整理成 8 张中文拆解图（2027 副业参考） | X/Twitter |
 | [xiguoai-douyin-h5-decompression-game-prompt](/md/wiki/sources/xiguoai-douyin-h5-decompression-game-prompt) | 西果AI：抖音小站（Doubridge SDK）竖屏 H5 解压上瘾小游戏——完整交付提示词 | X/Twitter |
+| [antiAIvo-agent-learning-roadmap-10-modules](/md/wiki/sources/antiAIvo-agent-learning-roadmap-10-modules) | 纳米AI：AI Agent 底层架构学习路线图——10 个板块复盘（主循环/多 Agent/沙箱/上下文/记忆 + 评测/护栏/规划/Skills-MCP/成本优化） | X/Twitter |
+| [miles-mazy-rich-vs-poor-habits](/md/wiki/sources/miles-mazy-rich-vs-poor-habits) | Miles Ma：今天刷到一张神图——有钱人的习惯 vs 穷人的习惯（图即内容） | X/Twitter |
+| [sleepyzone-character-studio-skill](/md/wiki/sources/sleepyzone-character-studio-skill) | SleepyZone：角色工坊正式支持 Skill——插件提供界面、Skill 提供方法，操作同一个角色库 | X/Twitter |
+| [leaf-sanren-personal-knowledge-base-harness](/md/wiki/sources/leaf-sanren-personal-knowledge-base-harness) | Leaf Yeah!：个人知识库一定是 2027 年用好 AI 的前提 + Harness 是好 Agent 与坏 Agent 的分水岭 | X/Twitter |

@@ -6414,3 +6414,17 @@ source: "llm-wiki"
   3. `sources/xiguoai-douyin-h5-decompression-game-prompt.md`（2026-12-22）— 西果AI：可直接发 Claude Code 的完整提示词，交付「能直接上传抖音小站、App 内打开就能玩」的竖屏 H5 解压小游戏。规格：Doubridge SDK 桥接、单文件内联、统一 Platform 封装（SDK→降级链路）、拖动/挤压/滑动类主题（禁连点）、30 秒自动结束、玩法钩子全套、苹果级视觉（毛玻璃/真实材质/弹簧物理）、实事求是自测（禁谎称已验证）。参考资料：creator.douyin.com/doubridge/sdk + /doubridge/guide；3 处短链已还原（含 platform.storage）。
 - 交叉引用：densancar ↔ tanghulu（英文原帖 ↔ 中文拆解图，同一主题）。
 - 无广告（densancar 自有产品 Virlo 保留为方法主题、剥 ref 参数；付费社群自引删除）；全部图片 ≤500KB；`index.md` 已登记 3 条。
+
+## [2026-12-20~24] ingest: Agent 学习路线 + 富人穷人习惯 + 角色工坊 Skill + 知识库/Harness
+
+- 归档 4 篇 X/Twitter 至 `sources/`，date 均为真实 snowflake：
+  1. `sources/antiAIvo-agent-learning-roadmap-10-modules.md`（2026-12-24）— 纳米AI：AI Agent 底层架构学习路线图（10 板块）。左半 5 个已学完（主循环引擎/多 Agent 编排/沙箱隔离/上下文工程/记忆系统），右半 5 个待学（评测与可观测性/权限审批护栏/规划编排/Skills-MCP/Prompt Caching 与模型路由）。感受：有后端经验学起来顺（进程隔离/日志/ETL/缓存分层像复习），但看透瓶颈还得补 LLM 底层。1 图（115KB）。
+  2. `sources/miles-mazy-rich-vs-poor-habits.md`（2026-12-23）— Miles Ma：神图「有钱人的习惯 vs 穷人的习惯」，正文一句话、内容在图里（未 OCR）。1 图（93KB）。
+  3. `sources/sleepyzone-character-studio-skill.md`（2026-12-20）— SleepyZone：角色工坊正式支持 Skill。「插件提供界面，Skill 提供方法，操作同一角色库」；Skill 实现插件全部能力但脱离 DSH 与 Codex 限制；默认数据目录 ~/Documents/character-lab；不绑定特定模型/生图服务；GitHub 仓库。3 图（70–140KB）；引用推文块（作者自己早期帖）已保留。
+  4. `sources/leaf-sanren-personal-knowledge-base-harness.md`（2026-12-22）— Leaf Yeah!：个人知识库是 2027 用好 AI 的前提。Thread 2 条：①引用 Miles Ma「Multi-Agent 是 2027 AI 主流范式」②自引「Harness 是 2026 学会的最重要 Agent 概念，好坏 Harness 差一个梯队，是能否用好 Agent 的分水岭」。6 图（145–184KB）；两条引用推文块署名+链接已还原。
+- 交叉引用：antiAIvo ↔ leaf-sanren（Agent 学习路线 ↔ Harness/Agent 概念）。
+- 短链处理：4 个 photo/自指 t.co（photo/1 类）已删；保留 oMnVTJQ1O6→Harness 帖、szEdXhLP2K→article（后者在 pipeline 剥离的 Thread 壳里，实际未保留，记录在案）。全部图片 ≤500KB。
+
+## [2026-12-24] 更新：AI 编程资源 ai-pose-gallery-zh 升级到 v2.0
+
+- `guide/ai/ai-programming-resources.md` 中 `ai-pose-gallery-zh` 条目**原地更新**（不重复添加）：从 v1「1439 张姿势」升级为 v2.0 四合一——7,162 条参考数据 / 14,022 张高清图（角色卡 1,000 + 姿势 1,439+Depth 1,439 + 服装 3,224 + 人像 1,499）；中英泰三语；双模式 AI 角色合成工作台（5 大图像协议直连）；ComfyUI 自定义节点插件（`use_depth`→ControlNet Depth）；零安装 Remote MCP `/mcp`。10.9K Stars；注明图库版权归原作者（ギア、たき AI）、禁止打包倒卖、18+ 内容默认 SFW 隐藏。`build-resource-nav.js --check` + `check-resource-nav.py` 通过。
