@@ -1399,3 +1399,6 @@ wiki/
 | [oragnes-19-viral-prompts](/md/wiki/sources/oragnes-19-viral-prompts) | 比特币橙子：最近超级火的 19 个提示词收藏版 | X/Twitter |
 | [ting-gefai-seo-agent-guide](/md/wiki/sources/ting-gefai-seo-agent-guide) | 听：常见问题怎么用哥飞 SEO Agent 解决（拓词/查词/拆小站教程） | X/Twitter |
 | [binghe-35-unemployed-programmer-advice](/md/wiki/sources/binghe-35-unemployed-programmer-advice) | 冰河：35 岁失业程序员还能做什么——从企业试验到个人 IP 的六步路径 | X/Twitter |
+| [densancar-8-ways-claude-money-2027](/md/wiki/sources/densancar-8-ways-claude-money-2027) | Deniz Sancar：2027 用 Claude 赚「F*CK YOU 钱」完整指南（8 种方式 + 提示词 + 收入明细，共 $514K） | X/Twitter |
+| [tanghulu-deniz-8-chinese-breakdown](/md/wiki/sources/tanghulu-deniz-8-chinese-breakdown) | 夏木GROW：把 Deniz 的 8 种 AI 赚钱方式整理成 8 张中文拆解图（2027 副业参考） | X/Twitter |
+| [xiguoai-douyin-h5-decompression-game-prompt](/md/wiki/sources/xiguoai-douyin-h5-decompression-game-prompt) | 西果AI：抖音小站（Doubridge SDK）竖屏 H5 解压上瘾小游戏——完整交付提示词 | X/Twitter |
