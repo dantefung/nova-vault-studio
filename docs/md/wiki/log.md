@@ -6472,7 +6472,7 @@ source: "llm-wiki"
 
 - `sources/shijieminimax-code-bunny-event-driven-harness.md`（2026-12-25）— ShiJie Xie：MiniMax Code Bunny 系统架构图（事件驱动 Always-On Harness 设计五问）。五问：①事件驱动设计 always-on harness？②协调派发任务 Agent 并核对？③一个对话中无端对话实现类似无限上下文？④如何做主动性？⑤复用用户上下文并持续沉淀？。引用块（Bunny 背景帖，已恢复 blockquote + 作者/URL 溯源）：模型可以无限扩展，人的注意力不能；Bunny 核心机制——Inbox/Outbox 事件驱动常驻底座、异步软线压缩+持久状态层解耦、协调模型与两步交付验收、克制的主动性。核心洞见：人机协作瓶颈不是模型能力而是人的注意力，主动性要克制、事件驱动、可验收。t.co 2 个：photo 自指已删；article 链接还原为来源行。1 图（111KB）。
 
-## 2026-12-25 批量采集（X 16 篇）
+## 2026-12-25 批量采集（X 20 篇，两批 commit）
 
 - `sources/luoan-sun-raw-accumulation-only-goal.md`（2026-12-24）— 孙洛安：原始积累之前只有赚钱和存钱一个目的（观点帖：健身、保持孤独、稳住情绪，所有事情给原始积累让路，不为面子/合群消费，每笔积累是资本、每次克制为下半场开挂）。
 - `sources/suzuki-rebuild-from-scratch-prompt.md`（2026-12-24）— 鈴：Don't patch bloated codes（观点帖：AI 喜欢在补丁屎坑继续灌屎，让它从零重建简化，胜过打补丁）。
