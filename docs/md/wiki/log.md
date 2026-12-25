@@ -6465,3 +6465,5 @@ source: "llm-wiki"
 - 短链处理：photo/自指 t.co（O4rHdVoes3、evqyxZuQzV、jmeQUH2OSZ、s3fI3RlUUa、UyXwLDuzkv 等）已删；UTM/affiliate（builder.a7s.ai utm、adspower share、ipsteady ?r=、Bitget/众安 invite）已清理；Popost 死链用 GitHub 搜索结果替代。
 - 图片：全部 ≤500KB（最大 allen-zhan 007.jpg 389KB、yarry 001.jpg 205KB）；微信 CDN 无涉（本批全为 X 推文配图）。
 - 交叉引用：tracejie↔marvintang/ting-gefai、bozhou↔tracejie、thedonglogic↔oragnes、guochen↔thedonglogic/oragnes、liuxiaopai↔ai-pragmatism、tz↔thedonglogic/oragnes、xaiwind↔bozhou、xiaozhe↔abb6160/songbnc、xuliang↔leolabs/songbnc、leolabs↔xuliang、rolottr↔ram4、pei↔thedonglogic/chendahuang/guochen、chendahuang↔pei/thedonglogic、harries↔innomad/tracejie、innomad↔harries、chrysanthemum↔chendafu0、allen-zhan↔liuxiaopai/xuliang、todaykan 两篇互设、yarry↔xuliang、bourneliu66↔liuxiaopai、abb6160↔xiaozhe。
+
+- `sources/callmewickthty-douyin-mini-site-tools.md`（2026-12-24）— 叫我维ki：抖音小站红利工具全扒齐（OpenGame/OhMyGame/脆皮捏捏乐三件套/防白屏 Skill + itch.io/Poki/CrazyGames 灵感站 + 避坑提醒：没版号别碰内购、别换皮搬运、改关卡数值文案音效真机预览零报错再提审）。引用睿奇 Re7 攻略块已保留。12 个 t.co 已还原；Thread 第 2 条「每个人可以薅几块钱」模糊推广块（文本+配图）已删；photo 自指短链已删。4 图（71–154KB）。
