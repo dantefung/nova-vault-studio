@@ -4,6 +4,13 @@ date: "2026-05-29"
 source: "llm-wiki"
 ---
 
+## [2026-12-27] ingest: Zevorn 层层递进法——一段 Prompt 让 AI 审查大型代码效果炸裂
+
+- 来源：`https://x.com/zevorn86488/status/2137173419099902439`（X/Twitter：Zevorn(Chao Liu)）
+- 归档《Zevorn：层层递进法——一段 Prompt 让 AI 审查大型代码效果炸裂》至 `sources/zevorn86488-layered-progressive-code-review-prompt.md`
+- 无配图（纯文本 Prompt 帖，两段 Thread）
+- 内容摘要：作者分享用 AI 审查大型代码的「层层递进法」——一段 Prompt 让模型先不看代码，从顶层架构视角自行规划一套先设计、后实现的层层递进评审顺序与规则，每次只讨论一层，逐层核对设计初衷、边界取舍，以及硬编码、脏代码、死代码和架构腐化隐患，确认后再进下一层，最后审查代码细节；关键基础设施可再补一个功能安全维度的评审环节。属代码审查 Prompt 方法帖，无提炼价值，未做 /wiki-ingest 提炼。
+
 ## [2026-11-11] ingest: 郑天·关于 DeepSeek 的 SuperAgent，以及我们的实践（Flock 协同空间 / Sessionless / Quest 责任状）
 
 - 来源：`https://mp.weixin.qq.com/s/AI3cr067LM5vw2GKvmY6kQ`（微信公众号：郑天 / 《Alibaba Cloud AI Agent Handbook》）
