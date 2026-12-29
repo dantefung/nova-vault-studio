@@ -4,6 +4,83 @@ date: "2026-05-29"
 source: "llm-wiki"
 ---
 
+## [2026-12-28] ingest: 姬小光 20 个提交即展示、免反链免 badge 的导航站（按 DR 排序）
+
+- 来源：`https://x.com/_jiguang/status/2137366584377360386`（X/Twitter：姬小光）
+- 归档《姬小光：20 个提交即展示、免反链免 badge 的导航站（按 DR 排序）》至 `sources/jiguang-20-nav-sites-immediate-display.md`
+- 无配图；20 个短链全部还原（peerlist.io DR78 → hifriendbot DR4.1）
+- 内容摘要：做新站着急收录时免费导航审核往往要等很久；从外链台账挑了 20 个提交后可直接展示、不用挂反链也不用挂 badge 的站，DR 从 78 到 4.1 排列，适合先拿来快速收录增加外链，之后交给 Grok 或 Codex 自动提交。属工具清单帖，无提炼价值，未做 /wiki-ingest 提炼。
+
+## [2026-12-28] ingest: OōEli.eth 40+ 的自己给 30+ 的自己的 10 条建议（Reddit 高赞汇总）
+
+- 来源：`https://x.com/ooeli_eth/status/2137431492779557182`（X/Twitter：OōEli.eth）
+- 归档《OōEli.eth：40+ 的自己给 30+ 的自己的 10 条建议（Reddit 高赞汇总）》至 `sources/ooeli-eth-40s-advice-to-30s-reddit-top10.md`
+- 配图本地化：`images/ooeli-eth-40s-advice-to-30s-reddit-top10/`（1 张）
+- 内容摘要：整理 Reddit 评论区约 140 条回复，按点赞数选 10 条：尽早力量训练、学会直接说不、对自己人生负 100% 责任、戒酒或大幅减酒、把睡眠放优先、重新筛选朋友圈、学会做饭、尽早解决心理问题、尽早建立储蓄长期投资、不要觉得自己太晚。属经验汇总帖，无提炼价值，未做 /wiki-ingest 提炼。
+
+## [2026-12-28] ingest: 知识猫 2027 春节 AI 轻游戏赛道实战拆解（变现账本/上架路径/复刻提示词全案）
+
+- 来源：`https://x.com/GeekCatX/status/2137231613788647586`（X/Twitter：知识猫）
+- 归档《知识猫：2027 春节 AI 轻游戏赛道实战拆解》至 `sources/geekcatx-2027-spring-festival-ai-casual-game-playbook.md`
+- 配图本地化：`images/geekcatx-2027-spring-festival-ai-casual-game-playbook/`（12 张，最大 227KB）
+- 内容摘要：12 月轻量网页小游戏商业化闸门在国内五大流量平台几乎同时拉开（小红书小工具买断/抖音小站/TapTap Play/B 站 Toy/快手 Yoola）。按商业落地动线拆六块：搞钱账本、TapTap 实战、全平台上架、做哪些游戏（12 个爆款图拆解→羊年四类单品）、怎么找爆款（买量情报库/现成站点改皮/X 搜索指令/跨界解压/4399 缝合/开源 3D/官方命题赛）、核心实战（Gemini 4 Neon/Carbon 拆机制 + GPT-6.3 Astra 写 Three.js，或 Recreate-AAA 复刻）与 48 小时赛马验证纪律。附完整可复制提示词。属方法帖，未做 /wiki-ingest 提炼。
+
+## [2026-12-28] ingest: yan5xu Agent 运行环境实践分享——从本地单机、多虚拟机到云端一次性实例
+
+- 来源：`https://x.com/yan5xu/status/2137410024221925753`（X/Twitter：yan5xu）
+- 归档《yan5xu：Agent 运行环境实践分享》至 `sources/yan5xu-agent-runtime-environment-practice.md`
+- 配图本地化：`images/yan5xu-agent-runtime-environment-practice/`（8 张）
+- 内容摘要：把常驻 Harness 与电脑解耦后日常大半轻任务不再启动任何电脑；重度多端研发 22 天按需拉起 830 台云端一次性实例（主力 4 核 8G、峰值 15 并发、跑完即毁），Spot 总算力账单仅 21 美元。四阶段：单台电脑直接跑（YOLO/进程级沙盒矛盾）→本地多虚拟机（共用底层硬件重任务打死整机）→自建常驻 Harness 去沙盒化（状态归各 MCP Record System/内置 JS Code Mode/MCP 接管 Cron 与 Webhook/浏览器独立 MCP）→云端一次性沙盒（预构建镜像用完即毁/并发分片加速测试/Spot 实例/14% 中途回收断点接力）。附六种沙盒形态对照表。属方法帖，未做 /wiki-ingest 提炼。
+
+## [2026-12-28] ingest: Nooc 开源一个自用的 SEO/ASO 小工具（整合 Google/Bing/App Store 数据走 MCP）
+
+- 来源：`https://x.com/noobnooc/status/2137572082292760741`（X/Twitter：Nooc）
+- 归档《Nooc：开源一个自用的 SEO/ASO 小工具》至 `sources/noobnooc-searchkeep-seo-aso-mcp.md`
+- 无配图；短链还原（github.com/noobnooc/searchkeep）
+- 内容摘要：开源整合 Google、Bing、App Store、Google Play 数据的 SEO/ASO 小工具，通过 MCP 暴露给 AI，完全自部署到 Cloudflare 无需担心数据安全；自己持续用了两个月确实有用才发。在 Agent 里绑定 GitHub/Cloudflare、本地登录 Google/Bing/ASC 后把仓库地址甩给 Agent 就能部署，部署后接 MCP 设定时任务即可让 AI 定期分析网站和 App 数据。属工具帖，无提炼价值，未做 /wiki-ingest 提炼。
+
+## [2026-12-28] ingest: 夏木GROW 7 个给 Muse 的自媒体 GitHub 项目（情报选题文案配图视频）
+
+- 来源：`https://x.com/Tanghulu188/status/2137468596989407463`（X/Twitter：夏木GROW）
+- 归档《夏木GROW：7 个给 Muse 的自媒体 GitHub 项目》至 `sources/tanghulu188-7-muse-media-projects-github.md`
+- 配图本地化：`images/tanghulu188-7-muse-media-projects-github/`（1 张）；7 个短链全部还原
+- 内容摘要：顶级的 Muse 被很多人用成低配豆包。7 个 GitHub 项目覆盖自媒体团队日常工作：Agent Reach 全网情报系统、Muse XKit 专门 X 运营、Lieflat Less AI Tone 去文章 AI 味、Baoyu Skills 图文生产工具箱、Muse Video Prompt AI 视频导演、Remotion Skills 程序化视频、Muse Active Learning 让 Muse 学会自己找方法。文末给一段让 Muse 帮自己评估安装与搭工作流的提示词。属工具清单帖，无提炼价值，未做 /wiki-ingest 提炼。
+
+## [2026-12-28] ingest: Visual AIGC 10 个专治 AI 味的 GitHub 项目
+
+- 来源：`https://x.com/linzc6666/status/2137364623619961031`（X/Twitter：Visual AIGC）
+- 归档《Visual AIGC：10 个专治 AI 味的 GitHub 项目》至 `sources/linzc6666-10-anti-ai-taste-github-projects.md`
+- 无配图；原帖未附链接（仅项目名，未虚构链接）
+- 内容摘要：别再让 AI 自由发挥审美，全世界 Vibe Coding 出来的网站长得跟一个妈生的一样——紫色渐变、大圆角、千篇一律。10 个项目专治 AI 味：Taste Skill/Impeccable/UI UX Pro Max/Open Design/Nothing Design/Emil Kowalski Skills/Hallmark/Awesome Design MD/Design Engineer Roadmap/Impeccable Style。属工具清单帖，无提炼价值，未做 /wiki-ingest 提炼。
+
+## [2026-12-28] ingest: *ST 散工 用 Muse 做小游戏——专业流程打包成 Skill 就对了
+
+- 来源：`https://x.com/HelloLillli/status/2137425926271201728`（X/Twitter：*ST 散工）
+- 归档《*ST 散工：用 Muse 做小游戏》至 `sources/hellolillli-muse-make-mini-games-skills.md`
+- 配图本地化：`images/hellolillli-muse-make-mini-games-skills/`（1 张）；视频保留为外部 mp4 链接；2 个短链还原
+- 内容摘要：抖音小站有人一个作品百万点击、一天涨粉好几万，Muse 就能做很多小游戏直接上架。之前一句话「帮我生成一个游戏」画风敷衍玩法无聊，缺的那块叫 Skill——把专业游戏开发流程和规矩打包好 AI 照着做。①awesome-gamedev-agent-skills 18663 星（82 个 Skill，12 个引擎，带路由器，Game Loop 粗想法→可玩→试玩→迭代）②OpenGame 7886 星（25 个模板一键换皮，自动测试调数值，能发布抖音/微信小游戏）。作者装了 OpenGame，一句「用 opengame 做一款盲盒游戏」跑通全流程。属方法帖，未做 /wiki-ingest 提炼。
+
+## [2026-12-27] ingest: 泊舟 用 AI 做 UI 直接抄 4 套大厂设计规范（Apple/Google/Microsoft/IBM）
+
+- 来源：`https://x.com/bozhou_ai/status/2137130529535238498`（X/Twitter：泊舟）
+- 归档《泊舟：用 AI 做 UI 直接抄 4 套大厂设计规范》至 `sources/bozhou-ai-4-big-company-design-specs.md`
+- 配图本地化：`images/bozhou-ai-4-big-company-design-specs/`（4 张）；4 个短链还原；自引上篇 UI 流程以 blockquote + 溯源保留
+- 内容摘要：用 AI 做 UI 建议直接抄大厂作业——Apple HIG（iPhone 底部搜索栏）、Google Material 3（Android 右下角悬浮新建按钮）、Microsoft Fluent 2（上传/共享/同步进工具栏）、IBM Carbon（后台表格排序/批量操作）。把设计风格直接做成成品自己挑，喜欢哪家把链接丢给 AI 就行。属方法帖，无提炼价值，未做 /wiki-ingest 提炼。
+
+## [2026-12-27] ingest: tutu 到底什么才叫设计？什么才叫 AI 味？（长文，含去 AI 味工作流）
+
+- 来源：`https://x.com/tutuMochi/status/2137183809544319305`（X/Twitter：tutu）
+- 归档《tutu：到底什么才叫设计？什么才叫 AI 味？》至 `sources/tutumochi-what-is-design-ai-taste-longform.md`
+- 配图本地化：`images/tutumochi-what-is-design-ai-taste-longform/`（28 张）；4 个视频保留为外部 mp4 链接；去尾部落位推广（Telegram 邀请/工具链接）与万粉 Thread 推广段
+- 内容摘要：AI 生成的东西往往太精致、太完整、太用力过猛；真正拉开差距的是克制、取舍、对真实使用场景的体感。五部分：核心定义（设计=信息降噪；AI 味四病症）、微观解剖（视觉动线/字号层级/字重字距/颜色 60-30-10 与 WCAG）、风格与场景（平面/博客/工具分水岭）、进阶动态（叙事型与产品演示型动效）、实战方法论（4 步去 AI 味工作流：负向约束清单/抽象审美翻译成精确参数/AI 发散骨架人手做减法/上线前自查清单）。属方法帖，未做 /wiki-ingest 提炼。
+
+## [2026-12-26] ingest: 夏木GROW 8 个 AI 视频制作 GitHub Skills（编剧导演摄影场记质检）
+
+- 来源：`https://x.com/Tanghulu188/status/2136659516444070297`（X/Twitter：夏木GROW）
+- 归档《夏木GROW：8 个 AI 视频制作 GitHub Skills》至 `sources/tanghulu188-8-ai-video-skills-github.md`
+- 配图本地化：`images/tanghulu188-8-ai-video-skills-github/`（3 张）；9 个短链全部还原（含 cinematography）
+- 内容摘要：给 Codex 配上 8 个开源 Skill 相当于同时招了编剧、导演、摄影师、场记和视频质检员——Viral Short Script 爆款短视频策划、Video Director AI 导演、Google Flow Scripting 分镜编剧、Cinematography 摄影指导、Multiclip Continuity AI 场记、Google Flow Prompting 提示词专家、Veo Flow Prompting 视频生成指导、Veo Prompt Lint 生成前质检。其中 5 个来自同一开源项目 ai-video-prompting，可按制作阶段让 Codex 自动调用。属工具清单帖，无提炼价值，未做 /wiki-ingest 提炼。
+
 ## [2026-12-27] ingest: Wayne 给抖音小站的 20 类小游戏补充清单（含难度分级与开工提示词）
 
 - 来源：`https://x.com/CheungWaiPan5/status/2137105868437250357`（X/Twitter：Wayne）
