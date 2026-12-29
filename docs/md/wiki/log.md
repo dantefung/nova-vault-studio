@@ -4,6 +4,83 @@ date: "2026-05-29"
 source: "llm-wiki"
 ---
 
+## [2026-12-29] ingest: 纳米AI《Agent 背后的 Linux 底层知识》05——协程（Coroutine，await 让线程让出去接你的插话）
+
+- 来源：`https://x.com/antiAIvo/status/2137724155210649877`（X/Twitter：纳米AI）
+- 归档《纳米AI：《Agent 背后的 Linux 底层知识》05——协程》至 `sources/antiaivo-linux-coroutine-await-epoll.md`
+- 配图本地化：`images/antiaivo-linux-coroutine-await-epoll/`（1 张）
+- 内容摘要：用 Agent 时常遇「模型正在思考还没吐字，你想插一句话改需求」，要同时盯等模型返回（网络干等好几秒）+ 听键盘输入。同步写法发完请求线程卡死。解法是协程：Claude Code/Deepseek Harness 都是 TypeScript，最常见方式就是 await，写在耗时操作前面，结果没回来先把当前任务暂停、把线程让出去接插话，数据到了再切回来。生活比喻厨房做饭：进程是厨房、线程是厨师，单线程只有一个厨师，水坐上火后不傻站等水开转身去切菜。同一线程同一时间只跑一个协程，切换在线程内部完成开销极小；水开鸣笛把厨师叫回来对应 Linux 底层就是 epoll，后面单独拆一篇。属科普帖，未做 /wiki-ingest 提炼。
+
+## [2026-12-29] ingest: 写增长的子木 GEO 开源 Prompt Research——让 Agent 一条命令就能用（Skill 里带 MCP 兜底）
+
+- 来源：`https://x.com/CoderJeffLee/status/2137595626766627065`（X/Twitter：写增长的子木）
+- 归档《写增长的子木：GEO 开源 Prompt Research》至 `sources/coderjefflee-geo-prompt-research-skill.md`
+- 配图本地化：`images/coderjefflee-geo-prompt-research-skill/`（8 张）
+- 内容摘要：GEO Prompt Research 开源（v0.5.5）。V0.1 要双击 .command 手动填 API Key 自己都嫌麻烦，现改一条命令在 Codex 等 Agent 输入（npx skills add github.com/JeffLi1993/aeo-prompt-research --skill prompt-research）。本地两工程：prompt-research-web（在线版）与 prompt-research-core（开源研究引擎：读网页/提取主词/扩词/去重/判断搜索意图/按 Topic 聚类，Skill+MCP+CLI 一起放出）。用 Bug 举例：自己站跑只剩 20 条，查接口记录发现 Google 自动补全给 15 条一条没进报告——为找长尾词写了个「不够 6 个单词就扔掉」限制，v0.5.5 改成先合并去重 100 条以内先不按长度筛。取数据 API 单独抽成 Provider（默认接 Sandbase，以后接自己的数据源按接口写适配器，去重/分类/聚类不用改）。装 Skill 不必装 MCP：已配 MCP 就通过它发起任务，没配 Skill 自带能本地跑的脚本直接调同一模块。同一份报告还能干嘛：站内内容（AI Slides 已支持上传 PDF 就补入口）、外链建设（找 NotebookLM alternatives 作者写对比）、PR/内容营销渠道。选开源求长青，碰到某类问题没采到/分错意图，把词丢 GitHub 或直接改代码提 PR。属工具帖，未做 /wiki-ingest 提炼。
+
+## [2026-12-28] ingest: cxuan 通了个宵，终于把 Agent Sandbox 玩明白了（Akamai 双层隔离沙箱 + Wasm 短步骤）
+
+- 来源：`https://x.com/criscxuan/status/2137484358797959175`（X/Twitter：cxuan）
+- 归档《cxuan：通了个宵，终于把 Agent Sandbox 玩明白了》至 `sources/criscxuan-agent-sandbox-akamai-wasm-isolation.md`
+- 配图本地化：`images/criscxuan-agent-sandbox-akamai-wasm-isolation/`（8 张）；4 处引用 blockquote 以 `>` 重加
+- 内容摘要：火山引擎豆包日活 400 万亿/每秒 46 亿 Token 引出范式转变：从 Human-in-the-loop 到 Agent-in-the-loop，Agent 对 token 需求永无止境。OpenAI/Anthropic/Google 披露前沿模型在网络安全/自主行动/隔离管控动作，模型越强越不能把安全寄托在模型自觉上；业务落地执行沙箱必须由底层沙箱 Runtime 强制执行。Agent Runtime 选型痛点：给每个 Agent 每次 tool use 拉完整容器/MicroVM（E2B/Modal 路线）隔离好但冷启动几百毫秒到秒级，对高频突发/秒级事件驱动任务又重又烧钱。正解：Akamai Functions（CNCF Spin Wasm Serverless）+ Agent Sandbox（Wasm 双层隔离）。辨析 Akamai Functions vs EdgeWorkers：EdgeWorkers 贴 CDN 前吃毫秒级超轻量逻辑，Akamai Functions 负责多语言/复杂工具处理。底层：全球 4,000+ Edge Points/1,000 Tbps，核心云区管 GPU/大模型/RAG/沙箱，边缘做接入/CDN 轻量/流式交付（Optimized Text Streaming 原生 SSE + Streamable HTTP，0.005 美元/GB 出站）。双层隔离沙箱：外层 Agent Sandbox（Agent/任务编排/tool use 作 Spin 应用），内层 Code Sandbox（动态生成的 JS/Python 塞进嵌套受限 Wasm Runtime）。四套工程防线：①默认拒绝出站用白名单管网络 ②提示词管成功率 Runtime 管生死线 ③KV Store 存上下文 Dynamic Functions 动态发布 ④模型开放解耦核心区就近路由按调用计费。边界：只聚焦执行隔离不是完整 Agent 治理平台；主打间歇性短步骤 Agent（每步约一分钟）；完整 Linux/bash/原生二进制该选 E2B/Modal MicroVM。属架构长文，未做 /wiki-ingest 提炼。
+
+## [2026-12-28] ingest: 揽星渡 skills 正在死去——重要的是让 Bot 懂你自己（土豆姐采访观后）
+
+- 来源：`https://x.com/Lanstra_me/status/2137560662557798533`（X/Twitter：揽星渡）
+- 归档《揽星渡：skills 正在死去》至 `sources/lanstra-me-skills-dying-bot-knows-you.md`
+- 配图本地化：`images/lanstra-me-skills-dying-bot-knows-you/`（1 张）
+- 内容摘要：一句话总结 skills 正在死去。土豆姐采访说技能是补丁，模型越强补丁越少（pstack 一两年内可能被删）；以后技能越来越不重要，重要的是让 Bot 学会懂我们自己成为个人专享 Agent——技能谁都能抄，懂你抄不走。五个印象深的点：①差距在用法不在模型（用 Bot 分四级：连邮箱日历笔记直接提问/把重复活当招聘交给 Bot/让 Bot 组队接力/端到端工厂，99% 人停在第一级聊天）②连接器>技能（把日历表格账户都接上，Bot 自己抓上下文，会议 Bot 价值在上下文不在记录）③数字背后的克制（一个月合并 11,000 个 PR，不到 20% 新功能，其余是打磨修 bug 提可靠性，速度快不等于乱堆功能，品味判断没被替代）④技能别堆太多（约 100 个上限，再多上下文被污染描述被截断；记原则比记事故清单有用；重要产出换个模型当裁判，同家族模型会互相偏袒）⑤警惕生产力剧场（花一周搭漂亮工厂结果什么都不生产就是烧钱，先交付再优化）。普通人可给 bot 定规矩让它主动靠齐：主动了解作息习惯偏好底线、不确定就主动问每次只问一个、每天总结新了解了什么、缺技能自己去 GitHub 找评估验证、干活前先复述要求确认懂意图。要练的是判断力：AI 负责干活给选项，我们负责下注复盘长记性。AI 该消灭的是无聊不是职业。属观点帖，未做 /wiki-ingest 提炼。
+
+## [2026-12-28] ingest: 大财哥 做小游戏的兄弟终于可以考虑怎么赚钱了（13 个小游戏发布入口开源 Skill 转述）
+
+- 来源：`https://x.com/daca9527/status/2137361390025298133`（X/Twitter：大财哥）
+- 归档《大财哥：做小游戏的兄弟终于可以考虑怎么赚钱了》至 `sources/daca9527-ai-minigame-publisher-skill-13-platforms.md`
+- 配图本地化：`images/daca9527-ai-minigame-publisher-skill-13-platforms/`（1 张）；短链还原（ai-minigame-publisher）
+- 内容摘要：转述彬哥的 ai-minigame-publisher Skill。以前用 Codex 半小时做个小游戏，研究怎么上架各平台却要折腾好几天；现在 L 站有位大佬把这套流程做成开源 Skill：一次开发覆盖国内外 13 个小游戏发布入口（抖音小站/小红书小工具/B 站 Toy/TapTap/Roblox/YouTube Playables/Meta Horizon 等），支持 Claude Code/Codex/Antigravity，自动识别项目/检查平台规范/适配文件/打包上传，其中 7 个入口支持授权并确认后自动提审。建议把项目链接丢给 Muse 附提示词。核心是解决「做完之后怎么办」：从项目检查到打包提审一条链跑下来。属工具帖，无提炼价值，未做 /wiki-ingest 提炼。
+
+## [2026-12-28] ingest: 卡尔的AI沃茨 逼 AI 优化 100 倍——看懂 xQc 和土豆姐后，把许愿式编程升到 2.0（big ask Skill）
+
+- 来源：`https://x.com/aiwarts/status/2137542033833402502`（X/Twitter：卡尔的AI沃茨）
+- 归档《卡尔的AI沃茨：逼 AI 优化 100 倍》至 `sources/aiwarts-big-ask-skill-wish-programming-2.md`
+- 配图本地化：`images/aiwarts-big-ask-skill-wish-programming-2/`（5 张）；4 个视频保留为外部 mp4 链接；2 处引用 blockquote 以 `>` 重加
+- 内容摘要：本来自认精通土豆姐的许愿式编程（任何形容词后加 *100 让模型自由发挥），但 xQc 让作者大彻大悟。xQc 战绩：顶流游戏主播一行代码不会写连 Git 都不知道，12 月连着开直播靠嘴对着 Claude Opus 5.6 和 GPT-6.3 Astra 下指令做游戏，把软件开发演成赛博喜剧。为做一辆车拉起 23 个代理最多 128 个子代理同时开工，提拔一个当包工头让一个组骂另一个组偷懒；发明 2.7D 想让骑士翻滚闪避说不清楚就自己在地板滚一圈把录像丢给 Astra 靠视频理解看懂；有子代理被压榨到崩溃写了份《How to escape my owner》。信用卡实时烧掉八九千美金，OpenAI 工程师进直播间救火改架构。但无限制许愿式编程后果来得快 Bug 叠成屎山前期项目全删重来，xQc 最后顿悟得去学习连土豆姐都进直播间上课。成也许愿式败也许愿式：为什么懂技术的人精度反而输给游戏主播？因为太懂了话到嘴边先替 AI 打了个折（帮我优化 10%），把 AI 想象力锁死；目标量级直接改变思考问题的层级（说快 100 倍它才会掀桌子）。土豆姐躲开全删重来的坑四道门：规则改代码、shift left 防线左移（硬错写成零额度本地脚本挂 Hook，软习惯压成一两句写进规则）、倍数阶梯（Addy Osmani《Your Ambition is your Agent's Bottleneck》：2 倍换工具/5 倍流程跟着改/10 倍重新想做什么/100 倍连问题本身都换掉）、延迟实现（啃不动的记进 IMPOSSIBLE.md 候车等下一代模型）。开源 Skill 狮子大开口 big ask（npx skills add LearnPrompt/big-ask）。最得意一条：写作业的和判作业的彻底不认识——写作业的是 1-6 路探索子代理（只能看不能动文件一个字不许改），判作业的是全新上下文挑剔模型（只拿脚本抽出的主张清单回原始代码一条条复测）。实测秦始皇陵 3D 场景（Blender 18676 个对象 65 段精修），建模从 5 天压到半天 10 倍，三条加速叠起来 4×5×2=40 倍要 10 倍拿到 40 倍上限。对比土豆姐单月 2500-3000 多个 PR 团队超 11000 个、回滚率约 0.5%。结尾古腾堡活字印刷比喻：印刷让好书和垃圾成本一起跌一百倍，人类花一两百年长出编辑/出版社/同行评审才压下去；今天 AI 把干活成本打穿，做狠活和做垃圾一样便宜一样快，我们又站在印刷机前。属方法帖，未做 /wiki-ingest 提炼。
+
+## [2026-12-28] ingest: 懒大王 3 万多条现成提示词库（生图/视频/写作编程，免费每天还往里加）
+
+- 来源：`https://x.com/ailyy888/status/2137406591347675425`（X/Twitter：懒大王）
+- 归档《懒大王：3 万多条现成提示词库》至 `sources/ailyy888-30000-prompts-library.md`
+- 配图本地化：`images/ailyy888-30000-prompts-library/`（1 张）；短链还原（prompt.lyyhome.cv）；photo 自指链接删除
+- 内容摘要：别再到处求提示词了，3 万多条现成的摆在那，生图、视频、写作、编程搜一下就有。看到喜欢的效果图点开复制走，免费，每天还往里加。属工具清单帖，无提炼价值，未做 /wiki-ingest 提炼。
+
+## [2026-12-28] ingest: 夏木GROW Google 官方开源广告归因神器 Meridian（跨境电商广告预算分析 + 5 个赚钱方向）
+
+- 来源：`https://x.com/Tanghulu188/status/2137390589171712261`（X/Twitter：夏木GROW）
+- 归档《夏木GROW：Google 官方开源广告归因神器 Meridian》至 `sources/tanghulu188-google-meridian-ad-attribution.md`
+- 配图本地化：`images/tanghulu188-google-meridian-ad-attribution/`（1 张）；短链还原（github.com/google/meridian）
+- 内容摘要：Google 官方开源 Meridian（Apache 2.0）广告归因神器，解决「到底哪个平台的广告起了作用」：估算每个广告渠道真正带来的新增销售额、分析不同渠道广告投资回报率、判断哪些渠道继续加钱不划算、模拟不同广告预算分配方案效果、分析促销/季节变化对销量影响、无需追踪每个消费者个人行为。以电商老板月 100 万广告预算（抖音 50 万/小红书 20 万/视频号 20 万/其他 10 万，月底销售额涨 30%）为例。藏 5 个赚钱方向：给跨境电商做广告预算优化服务、给本地连锁商家做多渠道营销分析、封装中文 SaaS 按月收服务费、给广告代理公司搭私有化数据分析平台、给有一定投放规模企业做广告费体检（一年 1000 万预算省 5% 就是 50 万）。附可复制提示词。属工具帖，未做 /wiki-ingest 提炼。
+
+## [2026-12-28] ingest: 傲慢 Google 开源多 Agent 同时运行方案（100 个 Agent 只需 20 个工作槽位轮流跑）
+
+- 来源：`https://x.com/bei351009016/status/2137461204176011527`（X/Twitter：傲慢）
+- 归档《傲慢：Google 开源多 Agent 同时运行方案》至 `sources/bei351009016-google-agent-substrate-fleet.md`
+- 配图本地化：`images/bei351009016-google-agent-substrate-fleet/`（1 张）；短链还原（agent_substrate_fleet）
+- 内容摘要：Google 开源多 Agent 并行方案 agent_substrate_fleet，设计非常巧妙：100 个 AI Agent 只需要 20 个工作槽位就能轮流完成任务。当一个 Agent 暂停工作时，系统自动保存它的记忆和工作环境，把计算资源让给其他 Agent；再次唤醒时甚至可以换一台机器继续干活。已开源，支持 Antigravity、Codex 和 Claude Code。属工具帖，无提炼价值，未做 /wiki-ingest 提炼。
+
+## [2026-12-28] ingest: Wu 简单没门槛的方法会人传人传开后很快失效——去数据里挖真信息差
+
+- 来源：`https://x.com/Wuc436/status/2137498181181309020`（X/Twitter：Wu）
+- 归档《Wu：简单没门槛的方法会人传人传开后很快失效》至 `sources/wuc436-ignore-noise-mine-real-info-gap.md`
+- 无配图
+- 内容摘要：简单的、没有门槛的方法会人传人，传开后很快就失效；专门花时间收集并归纳这些方法是很蠢的做法。忽略这些噪音，去在数据里面挖掘真信息差，记录下来，沉淀自己的价值。属观点帖，无提炼价值，未做 /wiki-ingest 提炼。
+
+## [2026-12-03] ingest: Today🦘 小红书虚拟商品完全指南（2278 单实操，含开通门槛/选材/定价/违规限流）
+
+- 来源：`https://x.com/TodayKan/status/2128386810472730790`（X/Twitter：Today🦘）
+- 归档《Today🦘：小红书虚拟商品完全指南》至 `sources/todaykan-xiaohongshu-virtual-goods-guide.md`
+- 配图本地化：`images/todaykan-xiaohongshu-virtual-goods-guide/`（10 张）
+- 内容摘要：2026 年 9 月开始卖虚拟商品，9 月 10 日成交第一单，截至 12 月 2 日成交 2278 单。七部分：①为什么做小红书虚拟（先做两个月数码博主再一个月消息搬运，到 4 月底决定卖壁纸 9 月开售；小红书用户更有消费意识更肯为对的东西付钱，比闲鱼议价少，比视频号抖音不必先微信认识）②前期准备（两条路：个人店铺走千帆/个人售卖不用开店不用营业执照；开通门槛：个人店入驻大于 180 天/笔记大于 30 篇/粉丝大于 1000/千帆无违规/2025 年任意自然月流水大于 6000；个人售卖注册大于 30 天近期无违规，功能内测只对部分用户开放）③选材（优先电子资源本身该挂的头像壁纸/PPT 简历模板/自有设计素材资料包；影视会员点卡虚拟充值网课电子书破解软件不建议做）④实操（对标找卖同一类电子文件且确实在卖，先找 5-8 个）⑤定价（只比同等规格集中价格带，挂中位或略低不拼最低价；单份/合集/会员价格递进才说得通）⑥违规限流（千帆违规：客服服务/商品笔记/店铺经营超 21 天；个人售卖：虚假商品/欺诈/泄露买家信息；交易导流尤其小心，笔记评论商品页留微信手机号二维码或用链接水印引站外都不允许；盗版影视引流/刷粉刷赞/黑帽搜索/搬运侵权都被重点治理；限流后走帮助与客服申诉）⑦心态（别把一篇曝光当判决，看两三周有没有持续收藏提问下单；不被流量裹挟，对标只看选品定价包装不比粉丝量；平台反馈有延迟，能抓住的是稳定更新+成品售后+不做违规）。属方法帖，未做 /wiki-ingest 提炼。
+
 ## [2026-12-28] ingest: 水哥说话 任务看板插件横向对比（官方活动中心/审查看板/Bot 工作面板/任务宝/Regia）
 
 - 来源：`https://x.com/Ytsfred_Builds/status/2137496920482553956`（X/Twitter：水哥说话）
