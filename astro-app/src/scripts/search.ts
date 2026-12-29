@@ -140,11 +140,20 @@ const QUICK_COMMANDS: QuickCommand[] = [
     docOnly: true,
     run: () => document.dispatchEvent(new CustomEvent('vp:cmd-tts')),
   },
+  {
+    id: 'toggle-sidebar',
+    label: '收起 / 展开左侧目录栏',
+    hint: '\\',
+    keywords: 'sidebar collapse drawer 目录 侧边栏 收起 展开',
+    docOnly: true,
+    run: () => document.dispatchEvent(new CustomEvent('vp:cmd-sidebar')),
+  },
 ]
 
 const SHORTCUTS = [
   { keys: ['⌘K', 'Ctrl K'], label: '打开全局快速搜索与命令面板' },
   { keys: ['/'], label: '聚焦搜索（资源页为本页筛选）' },
+  { keys: ['\\'], label: '收起 / 展开左侧目录栏' },
   { keys: ['Shift+J', 'Alt+↓'], label: '跳转到下一节标题' },
   { keys: ['Shift+K', 'Alt+↑'], label: '跳转到上一节标题' },
   { keys: ['['], label: '跳转到上一篇文档' },

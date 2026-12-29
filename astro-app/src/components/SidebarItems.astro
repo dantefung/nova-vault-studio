@@ -2,8 +2,8 @@
 /**
  * 递归侧边栏条目渲染器
  *
- * - 精确匹配（norm(link) === current）才标记 aria-current="page"，彻底修复双高亮。
- * - 顶部「Wiki 知识库分层」在子页默认折叠，避免占满侧边栏上半屏。
+ * - 精确匹配（norm(link) === current）才标记 aria-current="page"，避免双高亮。
+ * - 分组标题右侧展示真实叶子文档数（.vp-sb-count）。
  */
 interface Item {
   text?: string
@@ -45,6 +45,15 @@ function hasActiveDescendant(item: Item): boolean {
   }
   return false
 }
+
+function countLeaves(item: Item): number {
+  let n = 0
+  for (const child of item.items || []) {
+    if (Array.isArray(child.items) && child.items.length > 0) n += countLeaves(child)
+    else if (child.link) n += 1
+  }
+  return n
+}
 ---
 
 {isRoot ? (
@@ -60,7 +69,10 @@ function hasActiveDescendant(item: Item): boolean {
         <div class="vp-sidebar-group">
           {hasChildren ? (
             <details class="vp-sidebar-details" open={openInit} data-initial-open={openInit ? '1' : undefined}>
-              <summary class="vp-sidebar-summary">{item.text}</summary>
+              <summary class="vp-sidebar-summary">
+                <span class="vp-sb-label">{item.text}</span>
+                <span class="vp-sb-count">{countLeaves(item)}</span>
+              </summary>
               <ul class="vp-sidebar-list">
                 {item.link && (
                   <li>
@@ -100,7 +112,10 @@ function hasActiveDescendant(item: Item): boolean {
         <li>
           {hasChildren ? (
             <details class="vp-sidebar-details" open={openInit} data-initial-open={openInit ? '1' : undefined}>
-              <summary class="vp-sidebar-summary">{child.text}</summary>
+              <summary class="vp-sidebar-summary">
+                <span class="vp-sb-label">{child.text}</span>
+                <span class="vp-sb-count">{countLeaves(child)}</span>
+              </summary>
               <ul class="vp-sidebar-list">
                 {child.link && (
                   <li>

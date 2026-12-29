@@ -1,13 +1,44 @@
 ---
 /**
- * 移动端导航抽屉
+ * 移动端导航抽屉（与桌面 6 大支柱架构同步）
  *
- * 由顶栏右侧 [data-vp-mobile-nav-open] 按钮触发。
- * 事件全部通过全局单次委托绑定，兼容 Astro View Transitions 切页。
+ * - 统一搜索入口直开 ⌘K 命令面板（消除重复内联搜索框）。
+ * - 自动展开当前所在板块，高亮激活项并显示真实计数。
+ * - 中文配色切换胶囊（浅色 / 深色 / 纸卷）。
  */
 import navData from '../generated/nav.json'
-import SearchBox from './SearchBox.astro'
-import { THEMES, THEME_META } from '../lib/theme'
+import { THEMES } from '../lib/theme'
+
+interface Props {
+  currentPath?: string
+}
+
+const { currentPath = '/' } = Astro.props
+const norm = (p: string) => p.replace(/\/+$/, '') || '/'
+const current = norm(currentPath)
+
+function isGroupActive(group: any): boolean {
+  const prefixes: string[] = Array.isArray(group.matchPrefixes)
+    ? group.matchPrefixes
+    : group.link
+      ? [group.link]
+      : []
+  return prefixes.some((p) => {
+    const l = norm(p)
+    return current === l || (l !== '/' && current.startsWith(`${l}/`))
+  })
+}
+
+function isExact(link?: string): boolean {
+  return !!link && norm(link) === current
+}
+
+const fmt = (n?: number) => (typeof n === 'number' && n > 0 ? n.toLocaleString('zh-CN') : '')
+const THEME_LABELS: Record<string, string> = {
+  light: '浅色',
+  dark: '深色',
+  sepia: '纸卷',
+}
 ---
 
 <dialog class="vp-mobile-nav" id="vp-mobile-nav" aria-label="移动端导航">
@@ -19,50 +50,81 @@ import { THEMES, THEME_META } from '../lib/theme'
       id="vp-mobile-nav-close"
       aria-label="关闭导航"
     >
-      <svg
-        viewBox="0 0 24 24"
-        width="16"
-        height="16"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.8"
-        stroke-linecap="round"
-        aria-hidden="true"
-      >
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
         <path d="M18 6 6 18M6 6l12 12" />
       </svg>
     </button>
   </div>
   <nav class="vp-mobile-nav-body" id="vp-mobile-nav-body" aria-label="站点导航">
-    <SearchBox variant="nav" />
+    <button type="button" class="vp-mobile-search-trigger" data-mobile-open-palette>
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" />
+        <path d="m20 20-3.5-3.5" />
+      </svg>
+      <span>搜索全站文档或命令…</span>
+    </button>
+
     <ul class="vp-mobile-nav-list">
       {
-        navData.nav.map((group: any) => (
-          <li>
-            {group.items?.length ? (
-              <details class="vp-mobile-nav-group">
-                <summary>{group.text}</summary>
-                <ul>
-                  <li>
-                    <a href={group.link} class="vp-mobile-nav-overview">{group.text}总览</a>
-                  </li>
-                  {group.items.map((item: any) => (
+        (navData.nav as any[]).map((group) => {
+          const active = isGroupActive(group)
+          const hasItems = Array.isArray(group.items) && group.items.length > 0
+          const hasGroups = Array.isArray(group.groups) && group.groups.length > 0
+          return (
+            <li>
+              {hasItems || hasGroups ? (
+                <details class="vp-mobile-nav-group" open={active}>
+                  <summary class:list={{ 'is-active': active }}>
+                    <span class="vp-mobile-nav-label">{group.text}</span>
+                    {fmt(group.count) && <span class="vp-mobile-nav-count">{fmt(group.count)}</span>}
+                  </summary>
+                  <ul>
                     <li>
-                      <a href={item.link}>{item.text}</a>
+                      <a
+                        href={group.link}
+                        class:list={['vp-mobile-nav-overview', { 'is-active': isExact(group.link) }]}
+                      >
+                        {group.text}总览 →
+                      </a>
                     </li>
-                  ))}
-                </ul>
-              </details>
-            ) : (
-              <a href={group.link}>{group.text}</a>
-            )}
-          </li>
-        ))
+                    {hasGroups
+                      ? group.groups.map((sg: any) => (
+                          <>
+                            <li class="vp-mobile-nav-subhead">{sg.label}</li>
+                            {(sg.items || []).map((item: any) => (
+                              <li>
+                                <a href={item.link} class:list={{ 'is-active': isExact(item.link) }}>
+                                  <span>{item.text}</span>
+                                  {fmt(item.count) && <span class="vp-mobile-nav-count">{fmt(item.count)}</span>}
+                                </a>
+                              </li>
+                            ))}
+                          </>
+                        ))
+                      : group.items.map((item: any) => (
+                          <li>
+                            <a href={item.link} class:list={{ 'is-active': isExact(item.link) }}>
+                              <span>{item.text}</span>
+                              {fmt(item.count) && <span class="vp-mobile-nav-count">{fmt(item.count)}</span>}
+                            </a>
+                          </li>
+                        ))}
+                  </ul>
+                </details>
+              ) : (
+                <a href={group.link} class:list={{ 'is-active': active }}>
+                  <span>{group.text}</span>
+                </a>
+              )}
+            </li>
+          )
+        })
       }
       <li>
         <a href="https://github.com/dantefung/nova-vault-studio" target="_blank" rel="noreferrer">GitHub ↗</a>
       </li>
     </ul>
+
     <div class="vp-mobile-nav-theme" role="group" aria-label="切换配色">
       <span class="vp-mobile-nav-theme-label">配色</span>
       <div class="vp-mobile-nav-theme-btns">
@@ -74,7 +136,7 @@ import { THEMES, THEME_META } from '../lib/theme'
               data-theme-value={t}
               aria-pressed="false"
             >
-              {THEME_META[t].label}
+              {THEME_LABELS[t] || t}
             </button>
           ))
         }
@@ -95,6 +157,12 @@ import { THEMES, THEME_META } from '../lib/theme'
       const dialog = document.getElementById('vp-mobile-nav') as HTMLDialogElement | null
       if (target.closest('[data-vp-mobile-nav-open]')) {
         if (dialog && !dialog.open) dialog.showModal()
+        return
+      }
+
+      if (target.closest('[data-mobile-open-palette]')) {
+        if (dialog?.open) dialog.close()
+        document.dispatchEvent(new CustomEvent('vp:palette-open', { detail: { mode: 'search' } }))
         return
       }
 

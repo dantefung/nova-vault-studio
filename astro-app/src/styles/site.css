@@ -215,52 +215,9 @@ html[data-theme='sepia'] .vp-theme-cycle-btn .vp-icon-sepia {
   position: relative;
 }
 
-/* 鼠标离开标题、移向 ul 的间隙也能保持展开，避免下拉「一移就消失」。
-   ::before 在标题和 ul 之间铺一层不可见的桥。 */
-.vp-nav-group::after {
-  content: '';
-  position: absolute;
-  top: 100%;
-  left: 0;
-  width: 100%;
-  height: 8px;
-}
-
-.vp-nav-group ul {
-  display: none;
-  position: absolute;
-  top: calc(100% + 4px);
-  left: 0;
-  z-index: 50;
-  min-width: 200px;
-  max-height: min(70vh, 560px);
-  overflow-y: auto;
-  margin: 0;
-  padding: 8px 0;
-  list-style: none;
-  background: var(--vp-c-bg-elv);
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 8px;
-  box-shadow: var(--vp-shadow-2);
-}
-
-.vp-nav-group:hover ul,
-.vp-nav-group:focus-within ul {
-  display: block;
-}
-
-.vp-nav-group ul li a {
-  display: block;
-  padding: 6px 16px;
-  font-size: 14px;
-  color: var(--vp-c-text-2);
-  text-decoration: none;
-}
-
-.vp-nav-group ul li a:hover,
-.vp-nav-group ul li a.is-active {
-  background: var(--vp-c-bg-soft);
-  color: var(--vp-c-brand-1);
+/* ── 顶栏下拉由 scripts/nav-menu.ts 统一管理 .is-open ── */
+.vp-nav-group {
+  position: relative;
 }
 
 /* ── 三栏布局 ─────────────────────────────────────────────── */
@@ -592,12 +549,15 @@ html-viewer iframe {
 
 /* ── 移动端与平板断点 ─────────────────────────────────────── */
 
-@media (max-width: 1240px) {
+@media (max-width: 1160px) {
   .vp-nav-links {
-    gap: 8px;
+    gap: 6px;
   }
   .vp-nav-search-label {
     display: none;
+  }
+  .vp-nav-search {
+    min-width: auto !important;
   }
 }
 
@@ -611,7 +571,8 @@ html-viewer iframe {
 }
 
 @media (max-width: 1024px) {
-  .vp-nav-links {
+  .vp-nav-links,
+  .vp-nav-right {
     display: none;
   }
   .vp-nav-mobile-actions {

@@ -30,6 +30,10 @@ interface Props {
   sidebarItems?: any[]
   sidebarRemoteSrc?: string
   sidebarTotalCount?: number
+  sidebarTitle?: string
+  sidebarKey?: string
+  sidebarLeafCount?: number
+  sidebarGroupCount?: number
   headings?: { depth: number; text: string; slug: string }[]
   readingMinutes?: number
   bare?: boolean
@@ -49,6 +53,10 @@ const {
   sidebarItems = [],
   sidebarRemoteSrc,
   sidebarTotalCount,
+  sidebarTitle,
+  sidebarKey,
+  sidebarLeafCount,
+  sidebarGroupCount,
   headings = [],
   readingMinutes,
   bare = false,
@@ -94,7 +102,7 @@ const isDocContext = isDoc || sidebar
   <body class={bodyClass}>
     <div class="vp-progress" aria-hidden="true"><div class="vp-progress-fill" id="vp-progress-fill"></div></div>
     <a class="vp-skip-link" href="#vp-main">跳到正文</a>
-    {!bare && <NavBar currentPath={currentPath} />}
+    {!bare && <NavBar currentPath={currentPath} hasSidebar={sidebar} />}
     {!bare && <AppearancePopover landingSwitcher={landingSwitcher} isDoc={isDocContext} />}
     {showDocBar && <MobileDocBar hasSidebar={sidebar} headings={headings} />}
     <div class:list={['vp-shell', { 'has-sidebar': sidebar }]}>
@@ -105,6 +113,10 @@ const isDocContext = isDoc || sidebar
             currentPath={currentPath}
             remoteSrc={sidebarRemoteSrc}
             totalCount={sidebarTotalCount}
+            sectionTitle={sidebarTitle}
+            sidebarKey={sidebarKey}
+            leafCount={sidebarLeafCount}
+            groupCount={sidebarGroupCount}
           />
         </aside>
       )}
@@ -122,7 +134,7 @@ const isDocContext = isDoc || sidebar
       </footer>
     )}
 
-    <MobileNavSheet />
+    <MobileNavSheet currentPath={currentPath} />
     <SearchPalette />
 
     {sidebar && (
@@ -197,6 +209,7 @@ const isDocContext = isDoc || sidebar
 
     <script>
       import '../scripts/theme-client.ts'
+      import '../scripts/nav-menu.ts'
       import '../scripts/reading.ts'
       import '../scripts/sidebar.ts'
       import '../scripts/islands.ts'

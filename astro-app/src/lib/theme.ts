@@ -37,6 +37,7 @@ export const DOC_WIDTH_STORAGE_KEY = 'vp-doc-width'
 export const FONT_FAMILY_STORAGE_KEY = 'vp-font-family'
 export const LINE_HEIGHT_STORAGE_KEY = 'vp-line-height'
 export const FOCUS_PARA_STORAGE_KEY = 'vp-focus-para'
+export const SIDEBAR_COLLAPSED_STORAGE_KEY = 'vp-sidebar-collapsed'
 
 export const THEME_COLOR_MAP: Record<Theme, string> = {
   light: '#ffffff',
@@ -108,6 +109,10 @@ export const THEME_INIT_SCRIPT = `
 
     if (localStorage.getItem('${FOCUS_PARA_STORAGE_KEY}') === '1') {
       root.dataset.focusPara = 'true';
+    }
+
+    if (localStorage.getItem('${SIDEBAR_COLLAPSED_STORAGE_KEY}') === '1') {
+      root.dataset.sidebarCollapsed = 'true';
     }
   } catch(e) {}
 })();

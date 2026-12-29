@@ -10,6 +10,7 @@ const DOC_WIDTH_KEY = 'vp-doc-width'
 const FONT_FAMILY_KEY = 'vp-font-family'
 const LINE_HEIGHT_KEY = 'vp-line-height'
 const FOCUS_PARA_KEY = 'vp-focus-para'
+const SIDEBAR_COLLAPSED_KEY = 'vp-sidebar-collapsed'
 
 const THEMES = ['light', 'dark', 'sepia'] as const
 const LANDING_THEMES = ['quiet', 'easton'] as const
@@ -211,6 +212,29 @@ function syncFocusParaButtons() {
   })
 }
 
+export function applySidebarCollapsed(collapsed: boolean, notify = false) {
+  const root = document.documentElement
+  if (collapsed) root.dataset.sidebarCollapsed = 'true'
+  else delete root.dataset.sidebarCollapsed
+  try {
+    if (collapsed) localStorage.setItem(SIDEBAR_COLLAPSED_KEY, '1')
+    else localStorage.removeItem(SIDEBAR_COLLAPSED_KEY)
+  } catch {}
+  syncSidebarToggleButtons()
+  if (notify) {
+    emitToast(collapsed ? '已收起目录栏 · 按 \\ 展开' : '已展开目录栏')
+  }
+}
+
+function syncSidebarToggleButtons() {
+  const collapsed = document.documentElement.dataset.sidebarCollapsed === 'true'
+  document.querySelectorAll<HTMLElement>('[data-sidebar-toggle]').forEach((btn) => {
+    btn.setAttribute('aria-expanded', String(!collapsed))
+    btn.setAttribute('aria-pressed', String(collapsed))
+    btn.classList.toggle('is-collapsed', collapsed)
+  })
+}
+
 function syncActive(attr: string, value: string) {
   document.querySelectorAll(`[${attr}]`).forEach((el) => {
     const on = el.getAttribute(attr) === value
@@ -244,6 +268,7 @@ function syncCurrent() {
   syncActive('data-line-height-value', currentLineHeight)
   syncZenButtons()
   syncFocusParaButtons()
+  syncSidebarToggleButtons()
 }
 
 const w = window as any
@@ -317,6 +342,12 @@ if (!w.__vpThemeBound) {
       return
     }
 
+    if (target.closest('[data-sidebar-toggle]')) {
+      e.preventDefault()
+      applySidebarCollapsed(document.documentElement.dataset.sidebarCollapsed !== 'true', true)
+      return
+    }
+
     const zenBtn = target.closest('#vp-zen-toggle, [data-zen-toggle]')
     if (zenBtn) {
       closeAppearancePopover()
@@ -358,8 +389,24 @@ if (!w.__vpThemeBound) {
       }
     }
 
+    if ((e.metaKey || e.ctrlKey) && e.key === '\\') {
+      if (document.getElementById('vp-sidebar')) {
+        e.preventDefault()
+        applySidebarCollapsed(document.documentElement.dataset.sidebarCollapsed !== 'true', true)
+      }
+      return
+    }
+
     if (e.metaKey || e.ctrlKey || e.altKey) return
     if (isTypingTarget(e.target) || hasOpenDialog()) return
+
+    if (e.key === '\\') {
+      if (document.getElementById('vp-sidebar')) {
+        e.preventDefault()
+        applySidebarCollapsed(document.documentElement.dataset.sidebarCollapsed !== 'true', true)
+      }
+      return
+    }
 
     if (e.key === 'z' || e.key === 'Z') {
       closeAppearancePopover()
@@ -398,6 +445,8 @@ if (!w.__vpThemeBound) {
     if (cur.dataset.lineHeight) next.dataset.lineHeight = cur.dataset.lineHeight
     if (cur.dataset.focusPara === 'true') next.dataset.focusPara = 'true'
     else delete next.dataset.focusPara
+    if (cur.dataset.sidebarCollapsed === 'true') next.dataset.sidebarCollapsed = 'true'
+    else delete next.dataset.sidebarCollapsed
 
     updateThemeColorMeta(theme, e.newDocument)
   })
@@ -417,6 +466,10 @@ if (!w.__vpThemeBound) {
   })
   document.addEventListener('vp:cmd-focus-para', () => {
     applyFocusPara(document.documentElement.dataset.focusPara !== 'true', true)
+  })
+  document.addEventListener('vp:cmd-sidebar', () => {
+    if (!document.getElementById('vp-sidebar')) return
+    applySidebarCollapsed(document.documentElement.dataset.sidebarCollapsed !== 'true', true)
   })
 
   document.addEventListener('astro:page-load', syncCurrent)

@@ -1,10 +1,11 @@
 /**
- * 侧边栏增强：
+ * 旗舰级侧边栏增强：
  *   1. 大侧边栏（>120 项）按需 fetch 外置 JSON 并内存缓存（跨页 0ms）
- *   2. 目录实时筛选输入框（自动展开命中分组，清空恢复初始展开态）
- *   3. 自动将当前激活页滚动到侧边栏可视区（不触发整页滚动）
- *   4. 移动端吸顶文档二级栏（MobileDocBar）：打开「章节目录」抽屉与「本页大纲」面板
- *   5. 兼容 Astro View Transitions（astro:page-load + astro:before-swap）
+ *   2. 目录实时筛选（安全 DOM 高亮命中词 + 无结果直通全站 ⌘K 搜索）
+ *   3. 工具栏：展开/折叠全部分组、定位当前激活文档（含闪烁提示）
+ *   4. 分组叶子文档数徽章（与 SidebarItems.astro 保持一致）
+ *   5. SPA 滚动位置记忆（sessionStorage），连续阅读章节零跳回顶部
+ *   6. 移动端吸顶文档二级栏（MobileDocBar）抽屉与大纲面板
  */
 
 interface SidebarItem {
@@ -15,6 +16,7 @@ interface SidebarItem {
 }
 
 const sidebarCache = new Map<string, SidebarItem[]>()
+const SCROLL_PREFIX = 'vp-sb-scroll:'
 
 function normPath(p: string): string {
   return p.replace(/\/+$/, '') || '/'
@@ -44,6 +46,42 @@ function hasActiveDescendant(item: SidebarItem, current: string): boolean {
   return false
 }
 
+function countLeaves(item: SidebarItem): number {
+  let n = 0
+  for (const child of item.items || []) {
+    if (Array.isArray(child.items) && child.items.length > 0) n += countLeaves(child)
+    else if (child.link) n += 1
+  }
+  return n
+}
+
+function emitToast(message: string) {
+  document.dispatchEvent(new CustomEvent('vp:toast', { detail: message }))
+}
+
+function renderHighlightedText(el: HTMLElement, raw: string, query: string) {
+  if (!query) {
+    el.textContent = raw
+    return
+  }
+  const lower = raw.toLowerCase()
+  const qLower = query.toLowerCase()
+  const idx = lower.indexOf(qLower)
+  if (idx < 0) {
+    el.textContent = raw
+    return
+  }
+  el.textContent = ''
+  if (idx > 0) el.appendChild(document.createTextNode(raw.slice(0, idx)))
+  const mark = document.createElement('mark')
+  mark.className = 'vp-sb-hl'
+  mark.textContent = raw.slice(idx, idx + query.length)
+  el.appendChild(mark)
+  if (idx + query.length < raw.length) {
+    el.appendChild(document.createTextNode(raw.slice(idx + query.length)))
+  }
+}
+
 function buildItemList(items: SidebarItem[], current: string, isRoot = false): HTMLElement {
   const container = document.createElement(isRoot ? 'div' : 'ul')
   container.className = isRoot ? 'vp-sidebar-tree' : 'vp-sidebar-list'
@@ -67,7 +105,13 @@ function buildItemList(items: SidebarItem[], current: string, isRoot = false): H
 
       const summary = document.createElement('summary')
       summary.className = 'vp-sidebar-summary'
-      summary.textContent = item.text || ''
+      const label = document.createElement('span')
+      label.className = 'vp-sb-label'
+      label.textContent = item.text || ''
+      const count = document.createElement('span')
+      count.className = 'vp-sb-count'
+      count.textContent = String(countLeaves(item))
+      summary.append(label, count)
       details.appendChild(summary)
 
       const list = buildItemList(item.items!, current, false)
@@ -105,22 +149,71 @@ function buildItemList(items: SidebarItem[], current: string, isRoot = false): H
   return container
 }
 
-function scrollActiveIntoView(container: HTMLElement | null) {
+function getScrollContainer(nav: HTMLElement): HTMLElement | null {
+  return nav.closest<HTMLElement>('.vp-sidebar') || nav.closest<HTMLElement>('#vp-doc-drawer-body')
+}
+
+function scrollActiveIntoView(container: HTMLElement | null, center = false, pulse = false) {
   if (!container) return
   const active = container.querySelector<HTMLElement>('[aria-current="page"]')
   if (!active) return
+
+  // 展开所有祖先 <details>
+  let cur: HTMLElement | null = active.parentElement
+  while (cur && container.contains(cur)) {
+    if (cur.tagName === 'DETAILS') (cur as HTMLDetailsElement).open = true
+    cur = cur.parentElement
+  }
+
   const elRect = active.getBoundingClientRect()
   const boxRect = container.getBoundingClientRect()
   if (boxRect.height <= 0) return
-  if (elRect.top < boxRect.top + 32 || elRect.bottom > boxRect.bottom - 32) {
-    container.scrollTop += elRect.top - boxRect.top - boxRect.height / 3
+
+  const headHeight = container.querySelector<HTMLElement>('.vp-sidebar-head')?.offsetHeight || 72
+  if (center || elRect.top < boxRect.top + headHeight + 8 || elRect.bottom > boxRect.bottom - 24) {
+    const targetTop =
+      container.scrollTop + elRect.top - boxRect.top - boxRect.height / 2 + elRect.height / 2
+    container.scrollTo({ top: Math.max(0, targetTop), behavior: center ? 'smooth' : 'auto' })
+  }
+
+  if (pulse) {
+    active.classList.remove('is-sb-pulse')
+    void active.offsetWidth
+    active.classList.add('is-sb-pulse')
+    setTimeout(() => active.classList.remove('is-sb-pulse'), 1400)
   }
 }
 
+function saveScrollPosition() {
+  const sidebar = document.getElementById('vp-sidebar')
+  const key = sidebar?.querySelector<HTMLElement>('.vp-sidebar-nav')?.dataset.sidebarKey
+  if (!sidebar || !key) return
+  try {
+    sessionStorage.setItem(`${SCROLL_PREFIX}${key}`, String(Math.round(sidebar.scrollTop)))
+  } catch {}
+}
+
+function restoreScrollPosition(sidebar: HTMLElement | null) {
+  if (!sidebar) return false
+  const key = sidebar.querySelector<HTMLElement>('.vp-sidebar-nav')?.dataset.sidebarKey
+  if (!key) return false
+  try {
+    const saved = sessionStorage.getItem(`${SCROLL_PREFIX}${key}`)
+    if (saved !== null) {
+      sidebar.scrollTop = Number(saved) || 0
+      return true
+    }
+  } catch {}
+  return false
+}
+
 function applyFilter(nav: HTMLElement, rawQuery: string) {
-  const q = rawQuery.trim().toLowerCase()
+  const q = rawQuery.trim()
+  const qLower = q.toLowerCase()
   const countEl = nav.querySelector<HTMLElement>('.vp-sidebar-filter-count')
   const clearBtn = nav.querySelector<HTMLButtonElement>('.vp-sidebar-filter-clear')
+  const emptyEl = nav.querySelector<HTMLElement>('.vp-sidebar-empty')
+  const globalBtn = nav.querySelector<HTMLButtonElement>('[data-sidebar-global-search]')
   if (clearBtn) clearBtn.hidden = !q
 
   const root = nav.querySelector<HTMLElement>('.vp-sidebar-tree')
@@ -133,8 +226,16 @@ function applyFilter(nav: HTMLElement, rawQuery: string) {
     ) as HTMLDetailsElement | undefined
 
     if (details) {
-      const summaryText = (details.querySelector(':scope > summary')?.textContent || '').toLowerCase()
-      const summaryMatch = !!q && summaryText.includes(q)
+      const labelEl = details.querySelector<HTMLElement>(':scope > summary > .vp-sb-label')
+      const summaryRaw =
+        labelEl?.dataset.rawText ??
+        labelEl?.textContent ??
+        details.querySelector(':scope > summary')?.textContent ??
+        ''
+      if (labelEl && !labelEl.dataset.rawText) labelEl.dataset.rawText = summaryRaw
+      const summaryMatch = !!qLower && summaryRaw.toLowerCase().includes(qLower)
+      if (labelEl) renderHighlightedText(labelEl, summaryRaw, q)
+
       const list = details.querySelector<HTMLElement>(':scope > ul')
       let childMatch = false
       if (list) {
@@ -142,8 +243,12 @@ function applyFilter(nav: HTMLElement, rawQuery: string) {
           const el = li as HTMLElement
           if (summaryMatch) {
             el.hidden = false
-            const link = el.querySelector('a')
-            if (link) visibleLinks++
+            const link = el.querySelector<HTMLAnchorElement>(':scope > a')
+            if (link) {
+              if (!link.dataset.rawText) link.dataset.rawText = link.textContent || ''
+              renderHighlightedText(link, link.dataset.rawText, q)
+              visibleLinks++
+            }
             childMatch = true
           } else {
             const hit = walkGroup(el)
@@ -152,8 +257,8 @@ function applyFilter(nav: HTMLElement, rawQuery: string) {
           }
         })
       }
-      const match = !q || summaryMatch || childMatch
-      if (q) {
+      const match = !qLower || summaryMatch || childMatch
+      if (qLower) {
         details.open = match && (childMatch || summaryMatch)
       } else {
         details.open = details.dataset.initialOpen === '1'
@@ -163,12 +268,14 @@ function applyFilter(nav: HTMLElement, rawQuery: string) {
 
     const link = node.querySelector<HTMLAnchorElement>(':scope > a')
     if (link) {
-      const text = (link.textContent || '').toLowerCase()
-      const hit = !q || text.includes(q)
+      if (!link.dataset.rawText) link.dataset.rawText = link.textContent || ''
+      const raw = link.dataset.rawText
+      const hit = !qLower || raw.toLowerCase().includes(qLower)
+      renderHighlightedText(link, raw, q)
       if (hit) visibleLinks++
       return hit
     }
-    return !q
+    return !qLower
   }
 
   Array.from(root.children).forEach((group) => {
@@ -180,6 +287,15 @@ function applyFilter(nav: HTMLElement, rawQuery: string) {
   if (countEl) {
     countEl.textContent = q ? `${visibleLinks}` : ''
     countEl.hidden = !q
+  }
+  if (emptyEl) {
+    const isEmpty = !!q && visibleLinks === 0
+    emptyEl.hidden = !isEmpty
+    if (globalBtn && isEmpty) {
+      const snippet = q.length > 18 ? `${q.slice(0, 18)}…` : q
+      globalBtn.textContent = `全站搜索「${snippet}」 →`
+      globalBtn.dataset.query = q
+    }
   }
 }
 
@@ -238,17 +354,22 @@ async function hydrateRemoteSidebar(nav: HTMLElement) {
   const input = nav.querySelector<HTMLInputElement>('.vp-sidebar-filter-input')
   if (input?.value.trim()) applyFilter(nav, input.value)
 
-  scrollActiveIntoView(nav.closest<HTMLElement>('.vp-sidebar'))
+  const container = getScrollContainer(nav)
+  if (!restoreScrollPosition(container)) {
+    scrollActiveIntoView(container, false, false)
+  } else {
+    scrollActiveIntoView(container, false, false)
+  }
 }
 
 function initSidebar() {
   const desktopNav = document.querySelector<HTMLElement>('#vp-sidebar .vp-sidebar-nav')
   if (desktopNav) {
     bindFilter(desktopNav)
-    void hydrateRemoteSidebar(desktopNav).then(() => {
-      scrollActiveIntoView(desktopNav.closest<HTMLElement>('.vp-sidebar'))
-    })
-    scrollActiveIntoView(desktopNav.closest<HTMLElement>('.vp-sidebar'))
+    const container = getScrollContainer(desktopNav)
+    restoreScrollPosition(container)
+    void hydrateRemoteSidebar(desktopNav)
+    scrollActiveIntoView(container, false, false)
   }
 }
 
@@ -260,7 +381,6 @@ function openDocDrawer() {
   const desktopNav = document.querySelector<HTMLElement>('#vp-sidebar .vp-sidebar-nav')
   if (!drawer || !body || !desktopNav) return
 
-  // 若尚未挂载或页面已切换，同步一份到抽屉
   body.innerHTML = ''
   const clone = desktopNav.cloneNode(true) as HTMLElement
   delete clone.dataset.filterBound
@@ -272,7 +392,7 @@ function openDocDrawer() {
   }
 
   if (!drawer.open) drawer.showModal()
-  setTimeout(() => scrollActiveIntoView(body), 30)
+  setTimeout(() => scrollActiveIntoView(body, false, false), 40)
 }
 
 function closeDocDrawer() {
@@ -294,6 +414,41 @@ if (!w.__vpSidebarBound) {
   document.addEventListener('click', (e) => {
     const target = e.target as HTMLElement | null
     if (!target) return
+
+    // 展开 / 折叠全部分组
+    const expandBtn = target.closest<HTMLButtonElement>('[data-sidebar-expand-all]')
+    if (expandBtn) {
+      const nav = expandBtn.closest<HTMLElement>('.vp-sidebar-nav')
+      if (!nav) return
+      const nextExpanded = expandBtn.dataset.expanded !== '1'
+      nav.querySelectorAll<HTMLDetailsElement>('.vp-sidebar-details').forEach((d) => {
+        d.open = nextExpanded
+      })
+      expandBtn.dataset.expanded = nextExpanded ? '1' : '0'
+      expandBtn.title = nextExpanded ? '折叠全部分组' : '展开全部分组'
+      expandBtn.classList.toggle('is-active', nextExpanded)
+      emitToast(nextExpanded ? '已展开全部目录分组' : '已折叠全部目录分组')
+      return
+    }
+
+    // 定位当前文档
+    const locateBtn = target.closest<HTMLButtonElement>('[data-sidebar-locate]')
+    if (locateBtn) {
+      const nav = locateBtn.closest<HTMLElement>('.vp-sidebar-nav')
+      if (!nav) return
+      const container = getScrollContainer(nav)
+      scrollActiveIntoView(container, true, true)
+      return
+    }
+
+    // 无结果直通全站搜索
+    const globalSearchBtn = target.closest<HTMLButtonElement>('[data-sidebar-global-search]')
+    if (globalSearchBtn) {
+      const q = globalSearchBtn.dataset.query || ''
+      closeDocDrawer()
+      document.dispatchEvent(new CustomEvent('vp:palette-open', { detail: { query: q } }))
+      return
+    }
 
     if (target.closest('[data-doc-drawer-open]')) {
       e.preventDefault()
@@ -337,6 +492,7 @@ if (!w.__vpSidebarBound) {
   })
 
   document.addEventListener('astro:before-swap', () => {
+    saveScrollPosition()
     closeDocDrawer()
     closeMobileOutline()
   })

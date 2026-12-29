@@ -51,17 +51,30 @@ const { html, headings, wordCount, readingMinutes, excerpt } = renderDocument(bo
 // 侧边栏：取最长前缀匹配，并附带外置 JSON 元数据
 const sidebarMap = (navData as any).sidebar ?? {}
 const sidebarMetaMap = (navData as any).sidebarMeta ?? {}
-function pickSidebar(path: string): { key: string; items: any[]; count: number; remote?: string } {
+function pickSidebar(path: string): {
+  key: string
+  items: any[]
+  title: string
+  count: number
+  leafCount: number
+  groupCount: number
+  remote?: string
+} {
   let best = ''
   for (const key of Object.keys(sidebarMap)) {
     if (path.startsWith(key) && key.length > best.length) best = key
   }
-  if (!best) return { key: '', items: [], count: 0 }
+  if (!best) {
+    return { key: '', items: [], title: '', count: 0, leafCount: 0, groupCount: 0 }
+  }
   const meta = sidebarMetaMap[best] ?? {}
   return {
     key: best,
     items: sidebarMap[best] ?? [],
+    title: meta.title ?? '',
     count: meta.count ?? 0,
+    leafCount: meta.leafCount ?? 0,
+    groupCount: meta.groupCount ?? 0,
     remote: meta.remote,
   }
 }
@@ -177,6 +190,10 @@ const next = idx >= 0 && idx < flat.length - 1 ? flat[idx + 1] : null
   sidebarItems={sidebarInfo.items}
   sidebarRemoteSrc={sidebarInfo.remote}
   sidebarTotalCount={sidebarInfo.count}
+  sidebarTitle={sidebarInfo.title}
+  sidebarKey={sidebarInfo.key}
+  sidebarLeafCount={sidebarInfo.leafCount}
+  sidebarGroupCount={sidebarInfo.groupCount}
   headings={headings}
   readingMinutes={readingMinutes}
   canonical={new URL(url, Astro.site).href}

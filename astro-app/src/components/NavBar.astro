@@ -1,111 +1,225 @@
 ---
 /**
- * 顶栏导航
+ * 顶部导航栏（6 大支柱 Mega-Menu 架构）
  *
- * 桌面端右侧集成：搜索 ⌘K、GitHub 图标、一键循环配色、阅读设置 Aa 弹层触发按钮。
- * 移动端（<=1024px）右侧集成：搜索、阅读设置 Aa、菜单按钮。
+ * - 文档页左侧提供桌面端侧边栏收起/展开开关（快捷键 \）。
+ * - 6 大支柱按语义归拢，悬停/点击展开玻璃拟态 Mega-Menu，展示真实文档计数与简介。
+ * - 由 scripts/nav-menu.ts 统一管理 hover-intent、视口边缘避让与键盘导航。
  */
 import navData from '../generated/nav.json'
 
 interface Props {
   currentPath: string
+  hasSidebar?: boolean
 }
 
-const { currentPath } = Astro.props
+const { currentPath, hasSidebar = false } = Astro.props
 const norm = (p: string) => p.replace(/\/+$/, '') || '/'
 const current = norm(currentPath)
 
-function isActive(link?: string) {
+function isGroupActive(group: any): boolean {
+  const prefixes: string[] = Array.isArray(group.matchPrefixes)
+    ? group.matchPrefixes
+    : group.link
+      ? [group.link]
+      : []
+  return prefixes.some((p) => {
+    const l = norm(p)
+    return current === l || (l !== '/' && current.startsWith(`${l}/`))
+  })
+}
+
+function isLinkActive(link?: string): boolean {
   if (!link) return false
   const l = norm(link)
-  return current === l || (l !== '/' && current.startsWith(l + '/'))
+  return current === l
 }
+
+const fmt = (n?: number) => (typeof n === 'number' && n > 0 ? n.toLocaleString('zh-CN') : '')
 ---
 
 <header class="vp-nav">
   <div class="vp-nav-inner">
-    <a href="/" class="vp-nav-brand">System Vault</a>
+    <div class="vp-nav-left">
+      {hasSidebar && (
+        <button
+          type="button"
+          class="vp-nav-icon-btn vp-sidebar-toggle-btn"
+          data-sidebar-toggle
+          aria-expanded="true"
+          aria-pressed="false"
+          aria-controls="vp-sidebar"
+          aria-label="收起或展开侧边栏"
+          title="收起 / 展开侧边栏 (\)"
+        >
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="2" />
+            <path d="M9 4v16" />
+          </svg>
+        </button>
+      )}
+      <a href="/" class="vp-nav-brand">System Vault</a>
+    </div>
+
     <nav class="vp-nav-links" aria-label="主导航">
       {
-        navData.nav.map((group: any) =>
-          group.items ? (
-            <div class="vp-nav-group">
+        (navData.nav as any[]).map((group) => {
+          const hasMenu =
+            (Array.isArray(group.items) && group.items.length > 0) ||
+            (Array.isArray(group.groups) && group.groups.length > 0)
+          const active = isGroupActive(group)
+          if (!hasMenu) {
+            return (
               <a
                 href={group.link}
-                class:list={{ 'vp-nav-group-title': true, 'is-active': isActive(group.link) }}
-              >{group.text}</a>
-              <ul>
-                {group.items.map((item: any) => (
-                  <li>
-                    <a href={item.link} class:list={{ 'is-active': isActive(item.link) }}>
-                      {item.text}
-                    </a>
-                  </li>
-                ))}
-              </ul>
+                class:list={['vp-nav-direct-link', { 'is-active': active }]}
+              >
+                {group.text}
+              </a>
+            )
+          }
+          const cols = group.cols || 1
+          return (
+            <div class="vp-nav-group" data-nav-id={group.id}>
+              <div class="vp-nav-trigger">
+                <a
+                  href={group.link}
+                  class:list={['vp-nav-group-title', { 'is-active': active }]}
+                >
+                  {group.text}
+                </a>
+                <button
+                  type="button"
+                  class:list={['vp-nav-chevron-btn', { 'is-active': active }]}
+                  data-nav-chevron
+                  aria-expanded="false"
+                  aria-haspopup="menu"
+                  aria-label={`展开${group.text}菜单`}
+                >
+                  <svg class="vp-nav-chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </button>
+              </div>
+
+              <div
+                class:list={['vp-mega-panel', { 'is-compact': !!group.compact }]}
+                role="menu"
+                data-cols={cols}
+              >
+                <div class="vp-mega-head">
+                  <div class="vp-mega-head-copy">
+                    <span class="vp-mega-title">
+                      {group.text}
+                      {fmt(group.count) && <span class="vp-mega-total">{fmt(group.count)}</span>}
+                    </span>
+                    {group.desc && <span class="vp-mega-desc">{group.desc}</span>}
+                  </div>
+                  <a href={group.link} class="vp-mega-all" role="menuitem">
+                    查看全部 →
+                  </a>
+                </div>
+
+                {Array.isArray(group.groups) && group.groups.length > 0 ? (
+                  <div class="vp-mega-groups">
+                    {group.groups.map((sg: any) => (
+                      <div class="vp-mega-group">
+                        <p class="vp-mega-group-label">{sg.label}</p>
+                        <div class="vp-mega-group-list">
+                          {(sg.items || []).map((item: any) => (
+                            <a
+                              href={item.link}
+                              role="menuitem"
+                              class:list={['vp-mega-item', { 'is-active': isLinkActive(item.link) }]}
+                            >
+                              <span class="vp-mega-item-row">
+                                <span class="vp-mega-item-title">{item.text}</span>
+                                {fmt(item.count) && <span class="vp-mega-count">{fmt(item.count)}</span>}
+                              </span>
+                              {item.desc && <span class="vp-mega-item-desc">{item.desc}</span>}
+                            </a>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div class:list={['vp-mega-grid', cols === 2 ? 'cols-2' : 'cols-1']}>
+                    {(group.items || []).map((item: any) => (
+                      <a
+                        href={item.link}
+                        role="menuitem"
+                        class:list={['vp-mega-item', { 'is-active': isLinkActive(item.link) }]}
+                      >
+                        <span class="vp-mega-item-row">
+                          <span class="vp-mega-item-title">{item.text}</span>
+                          {fmt(item.count) && <span class="vp-mega-count">{fmt(item.count)}</span>}
+                        </span>
+                        {item.desc && <span class="vp-mega-item-desc">{item.desc}</span>}
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
             </div>
-          ) : (
-            <a href={group.link} class:list={{ 'is-active': isActive(group.link) }}>
-              {group.text}
-            </a>
           )
-        )
+        })
       }
-
-      <div class="vp-nav-right">
-        <button type="button" class="vp-nav-search" data-vp-palette-open aria-label="搜索文档">
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="7" />
-            <path d="m20 20-3.5-3.5" />
-          </svg>
-          <span class="vp-nav-search-label">搜索</span>
-          <kbd>⌘K</kbd>
-        </button>
-
-        <a
-          class="vp-nav-icon-btn"
-          href="https://github.com/dantefung/nova-vault-studio"
-          target="_blank"
-          rel="noreferrer"
-          aria-label="GitHub 仓库"
-          title="GitHub 仓库"
-        >
-          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
-            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
-          </svg>
-        </a>
-
-        <button
-          type="button"
-          class="vp-nav-icon-btn vp-theme-cycle-btn"
-          data-theme-cycle
-          aria-label="切换配色（浅色 / 深色 / 纸卷）"
-          title="切换配色"
-        >
-          <svg class="vp-icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-          </svg>
-          <svg class="vp-icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-          </svg>
-          <svg class="vp-icon-sepia" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
-          </svg>
-        </button>
-
-        <button
-          type="button"
-          class="vp-nav-icon-btn vp-nav-aa-btn"
-          data-appearance-toggle
-          aria-expanded="false"
-          aria-controls="vp-appearance-popover"
-          aria-label="阅读与外观设置"
-          title="阅读与外观设置"
-        >
-          <span>Aa</span>
-        </button>
-      </div>
     </nav>
+
+    <div class="vp-nav-right">
+      <button type="button" class="vp-nav-search" data-vp-palette-open aria-label="搜索文档">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
+        <span class="vp-nav-search-label">搜索文档…</span>
+        <kbd>⌘K</kbd>
+      </button>
+
+      <a
+        class="vp-nav-icon-btn"
+        href="https://github.com/dantefung/nova-vault-studio"
+        target="_blank"
+        rel="noreferrer"
+        aria-label="GitHub 仓库"
+        title="GitHub 仓库"
+      >
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+          <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+        </svg>
+      </a>
+
+      <button
+        type="button"
+        class="vp-nav-icon-btn vp-theme-cycle-btn"
+        data-theme-cycle
+        aria-label="切换配色（浅色 / 深色 / 纸卷）"
+        title="切换配色"
+      >
+        <svg class="vp-icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+        </svg>
+        <svg class="vp-icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+        <svg class="vp-icon-sepia" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        class="vp-nav-icon-btn vp-nav-aa-btn"
+        data-appearance-toggle
+        aria-expanded="false"
+        aria-controls="vp-appearance-popover"
+        aria-label="阅读与外观设置"
+        title="阅读与外观设置"
+      >
+        <span>Aa</span>
+      </button>
+    </div>
 
     <div class="vp-nav-mobile-actions">
       <button type="button" class="vp-nav-mobile-btn" data-vp-palette-open aria-label="搜索文档" title="搜索">
