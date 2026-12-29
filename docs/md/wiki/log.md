@@ -4,6 +4,118 @@ date: "2026-05-29"
 source: "llm-wiki"
 ---
 
+## [2026-12-28] ingest: 水哥说话 任务看板插件横向对比（官方活动中心/审查看板/Bot 工作面板/任务宝/Regia）
+
+- 来源：`https://x.com/Ytsfred_Builds/status/2137496920482553956`（X/Twitter：水哥说话）
+- 归档《水哥说话：任务看板插件横向对比》至 `sources/ytsfred-builds-task-board-plugins-comparison.md`
+- 配图本地化：`images/ytsfred-builds-task-board-plugins-comparison/`（2 张）；自引上篇（转 mira）以 blockquote + 溯源保留，photo 自指链接删除
+- 内容摘要：好的任务看板四能力（全局视角/状态清晰/能直接回/跳得准）。让 bot 把五家挨个测：官方活动中心（全局视角但状态没进行中，主页一次看一个 bot，两面板该结合）、审查看板（极简但升级有 bug 跳转有问题）、Bot 工作面板（能看但回不了，甘特图用不上）、任务宝（上手成本高需配云端，事项选项点不了）、Regia（总览和事项同一面板，待命/等我处理/几个 worker 清晰，点一下进会话，发送对象改「提问的 Bot」点选项就回）。留了 Regia。属工具帖，无提炼价值，未做 /wiki-ingest 提炼。
+
+## [2026-12-28] ingest: Leaf Yeah! 微信 + Antigravity + Obsidian 搭知识库 0-100（年终汇报/PPT/群聊干货/新人手册）
+
+- 来源：`https://x.com/leaf_sanren/status/2137541467631742976`（X/Twitter：Leaf Yeah!）
+- 归档《Leaf Yeah!：微信 + Antigravity + Obsidian 搭知识库 0-100》至 `sources/leaf-sanren-wechat-antigravity-obsidian-knowledge-base-0-100.md`
+- 配图本地化：`images/leaf-sanren-wechat-antigravity-obsidian-knowledge-base-0-100/`（11 张）；4 处引用推文以 blockquote + 溯源保留；删除收费社群引流段（249 元涨价/扫码关注叶小叔101）
+- 内容摘要：35 个 AI 群近一个月 11.4 万条消息做成一个知识库，四种用法（年终汇报/群聊干货包/新人手册/接 Gemini Notebook）。8 章：一个库用 3 样（微信进料/Antigravity 干活/Obsidian 存着）、取数据（开源仓库 v-local-chat 全程本机）、建库（三种笔记互加链接，35 群连成一片）、年终汇报（只列事实→定大纲 AI 扮老板挑追问→出 PPT 图字分离）、带走包（只挑提示词/工具/做法/避坑）、新人手册（问题按次数排目录）、接 Notebook（先打包只勾要用的）、今晚就能开始（一个群 7 天 10 条事实）。附 10 段可复制指令。属方法帖，未做 /wiki-ingest 提炼。
+
+## [2026-12-28] ingest: 硅基中年 T3 Code 窥屏协作（t3-pair Skill，Neon 干活 Astra 插嘴）
+
+- 来源：`https://x.com/dasungta_zhang/status/2137540074086772760`（X/Twitter：硅基中年 | dasungta）
+- 归档《硅基中年：T3 Code 里的一种全新协作方式——窥屏协作》至 `sources/dasungta-zhang-t3-pair-peek-collaboration.md`
+- 配图本地化：`images/dasungta-zhang-t3-pair-peek-collaboration/`（2 张）
+- 内容摘要：受 YouJiacheng 启发在 T3 Code 里折腾 Skill 叫 t3-pair：Neon 喜欢埋头干活，让 Astra 偷偷窥屏，发现不对劲直接插嘴打断。一个需求 27 分钟内 Astra 插了 12 次嘴（2 次提前预警，10 次主动纠偏），全部同一轮开发中完成修复复测，不需要人介入、不用等干完再 Review。像小学老师看着学生写作业。属方法帖，未做 /wiki-ingest 提炼。
+
+## [2026-12-28] ingest: 夏木GROW 过年前用 AI 在小红书开一家虚拟照相馆（69.9 元 AI 婚纱照副业 7 步拆解）
+
+- 来源：`https://x.com/Tanghulu188/status/2137410715442987372`（X/Twitter：夏木GROW）
+- 归档《夏木GROW：过年前用 AI 在小红书开一家虚拟照相馆》至 `sources/tanghulu188-ai-wedding-photo-xiaohongshu-side-hustle.md`
+- 配图本地化：`images/tanghulu188-ai-wedding-photo-xiaohongshu-side-hustle/`（4 张）；短链还原（ai-wedding-photo-skill）
+- 内容摘要：AI 婚纱照卖 69.9 元已卖 500 份（约 3.5 万销售额），整套 AI 婚纱摄影工作流被开源到 GitHub，不用买相机/租影棚/懂摄影。7 步：找对标账号、装开源项目（9 套摄影风格每套 6-9 个镜头）、安装使用（丢给 Codex 装 ai-wedding-photo 先出一张样片）、提前做作品集、获取精准客户（站准新娘角度）、定价成交（9.9 单张到 199 多场景）、算账（客单 69.9，每天 3 单月 6291，5 单月 10485）。属方法帖，未做 /wiki-ingest 提炼。
+
+## [2026-12-28] ingest: 大帅老猿 用 ggemu-shipfast 开源仓库去接 ported2browser 的流量
+
+- 来源：`https://x.com/ezshine/status/2137471375401189631`（X/Twitter：大帅老猿）
+- 归档《大帅老猿：用 ggemu-shipfast 开源仓库去接 ported2browser 的流量》至 `sources/ezshine-ggemu-shipfast-ported2browser.md`
+- 无配图；短链还原（github.com/GGEMU-FAMILY/ggemu-shipfast）
+- 内容摘要：短推文，推荐让 Agent 用 ggemu-shipfast 开源仓库去接 ported2browser 的流量。无方法论细节。属工具帖，无提炼价值，未做 /wiki-ingest 提炼。
+
+## [2026-12-28] ingest: phodal 2026 年度总结——稀缺性迁移（编码自动化后，完成编码之后的工作）
+
+- 来源：`https://x.com/phodal/status/2137546000256602609`（X/Twitter：phodal）
+- 归档《phodal：2026 年度总结——稀缺性迁移》至 `sources/phodal-2026-annual-review-scarcity-migration.md`
+- 配图本地化：`images/phodal-2026-annual-review-scarcity-migration/`（4 张）
+- 内容摘要：家里几台 Mac 陆续变成 Agent 的 Worker，睡前安排任务第二天看 PR。离开近 12 年 Thoughtworks 到 Qoder 再到 Inspire，从技术咨询转 AI 产品研发。核心：实现想法的门槛在降低，理解问题/确认结果/决定投入的成本却没同速下降——稀缺性迁移。编程（手写代码最少一年，关注自动化验证/领域建模/同一条规则在数据库后端界面如何表达验收）、开源（Memora：找到相关代码→当时为什么这么设计/哪些方案试过/哪些结论不适用，AI 沉淀经验需筛选验证修正）、研究（Pero 科研工作流，AI for Science 生产力与判断力错位）、写作（文章欲望下降，写下来检查理解多少）、生活（AI 提高生产力没多出时间反而折腾更多 Agent）。2027 有限的注意力，少开新项目。属年度总结，未做 /wiki-ingest 提炼。
+
+## [2026-12-28] ingest: long LLM Wiki 实践——舒服的工具组合（Obsidian + Web Clipper + MinerU + QMD + 双 Agent）
+
+- 来源：`https://x.com/Xiaoni_61/status/2137504783829459340`（X/Twitter：long）
+- 归档《long：LLM Wiki 实践——舒服的工具组合》至 `sources/xiaoni-61-llm-wiki-practice.md`
+- 无配图
+- 内容摘要：知识库用 Obsidian、网页抓取用 Obsidian Web Clipper、PDF 解析用 MinerU、本地混合检索用 QMD、维护用 Claude Code/Codex 二选一配合 obsidian-skills。Obsidian 里建 raw（原始资料）和 wiki（模型整理知识）两目录，ingest/query/lint 三个流程封装成 skill，规则统一写 AGENTS.md（CLAUDE.md 加一行 @AGENTS.md 两 agent 共用）。最有意思的是 ingest：扔一篇 DAPO 论文，回头更新 GRPO/熵坍塌/RL 训练技巧笔记把 Clip-Higher 补进去；讨论出的结论直接写回 wiki。以后每天只负责扔东西，知识库自己在迭代。属方法帖，未做 /wiki-ingest 提炼。
+
+## [2026-12-28] ingest: 虾聊 从土豆姐的「不牺牲质量的提速」到 8 支 AI 小队（一张工单到底交给谁）
+
+- 来源：`https://x.com/_YN0206/status/2137437656137241043`（X/Twitter：虾聊 | Blabster）
+- 归档《虾聊：从土豆姐的「不牺牲质量的提速」到 8 支 AI 小队》至 `sources/yn0206-8-ai-squads-practice.md`
+- 配图本地化：`images/yn0206-8-ai-squads-practice/`（6 张）
+- 内容摘要：从土豆姐两条帖（不牺牲质量提速需要大量 agents/测试验证）想到实际落地后一张工单交给谁、做到哪一步必须停下来找人。截至 12/24 共 8 支小队，76 张指派工单 60 张由 3 人核心小队承接。核心小队 3 角色最多跑 3 轮（主管列范围/开发改自测/测试独立审查/主管收尾交人工验收），停止条件写死（测出范围内缺陷可交回开发，扩大范围或第三轮未过就停）。真实案例：109 行无效数据实际只有 1 行格式错（先核对再改）、只读排查先授权再动手、巡检拿不到数据诚实写无法判断、人工把关纠正目标分支。494 张工单（完成 167/待审 184/受阻 48）。给一份可照抄的最小分工表。核心四件事：范围由人确认，修改和审查分开，权限按工单给，证据不够就停。属方法帖，未做 /wiki-ingest 提炼。
+
+## [2026-12-28] ingest: 彬哥 小游戏发布流程做成开源 Skill（适配国内外 13 个发布入口，7 个自动提交审核）
+
+- 来源：`https://x.com/JBCCKDE/status/2137509048572592497`（X/Twitter：彬哥）
+- 归档《彬哥：小游戏发布流程做成开源 Skill》至 `sources/jbcckde-ai-minigame-publisher-skill.md`
+- 配图本地化：`images/jbcckde-ai-minigame-publisher-skill/`（1 张）；短链还原（ai-minigame-publisher）
+- 内容摘要：用 Codex 搓一个小游戏只要半小时，研究怎么上架各平台却要好几天，有人把发布流程做成开源 Skill。游戏开发完成后适配国内外 13 个小游戏发布入口（抖音小站/小红书小工具/B 站 Toy/TapTap/Roblox/YouTube Playables/Meta Horizon 等），支持 Claude Code/Codex/Antigravity。从项目识别、平台规则检查、兼容性适配到打包上传全流程自动，7 个入口授权后可自动提交审核。附可复制提示词。属工具帖，无提炼价值，未做 /wiki-ingest 提炼。
+
+## [2026-12-27] ingest: Aron厚玉 扒了一个做海外汉服 8 年的老站（月 40 万访客，技术糙但 SEO 打法极土极稳）
+
+- 来源：`https://x.com/aronhouyu/status/2137050126728544377`（X/Twitter：Aron厚玉）
+- 归档《Aron厚玉：扒了一个做海外汉服 8 年的老站》至 `sources/aronhouyu-hanfu-8yr-seo-site-teardown.md`
+- 配图本地化：`images/aronhouyu-hanfu-8yr-seo-site-teardown/`（2 张）；短链还原（newhanfu.com）
+- 内容摘要：每月 40 万访客，技术糙得离谱（宝塔+WordPress+WooCommerce，X 128 粉/YT 1.4K/IG 4.2K）。靠极土打法稳吃欧美汉服流量：8 年硬铺 6257 篇英文文章+1258 SKU、高频写国内古偶剧英文剧评白嫖 SEO 流量导给马面裙商城、唯一发力的社媒是 Pinterest（2.2 万粉月浏览 50.4 万）、全站零广告靠 $40-$80 平价款+$39/年会员做复购。结论：选个能吃搜索复利的细分赛道，粗糙上线持续更新 3 年就熬死 95% 同行。属方法帖，未做 /wiki-ingest 提炼。
+
+## [2026-12-29] ingest: 夏木GROW 139 个小红书运营 AI Skills 开源仓库（9 大方向，丢给 Muse 就是一支运营团队）
+
+- 来源：`https://x.com/Tanghulu188/status/2137704367226810758`（X/Twitter：夏木GROW）
+- 归档《夏木GROW：139 个小红书运营 AI Skills 开源仓库》至 `sources/tanghulu188-139-xiaohongshu-skills-repo.md`
+- 配图本地化：`images/tanghulu188-139-xiaohongshu-skills-repo/`（1 张）；短链还原（xiaohongshu-skills）
+- 内容摘要：139 个小红书 AI Skills 覆盖 9 大方向（内容创作 23/账号运营 20/电商转化 17/营销推广 16/增长策略 15/平台规则 14/工具生态 14/数据分析 12/互动运营 8），每个都有方法/步骤/常见问题/案例分析。以 AI 新年写真定制副业为例走完整流程：找对标账号→定变现产品→定内容计划→优化成交转化→复盘数据。附可复制提示词（让 Muse 当小红书运营合伙人，30 天赚第一笔 3000 元）。属工具清单帖，无提炼价值，未做 /wiki-ingest 提炼。
+
+## [2026-12-28] ingest: 意大利云面 我做了一个 AI 女生博主（困困小桃，脸/家/场景全定死的真实感方法）
+
+- 来源：`https://x.com/yiyil53167/status/2137465657986089193`（X/Twitter：意大利云面）
+- 归档《意大利云面：我做了一个 AI 女生博主》至 `sources/yiyil53167-ai-girl-blogger-kunkunxiaotao.md`
+- 配图本地化：`images/yiyil53167-ai-girl-blogger-kunkunxiaotao/`（9 张）；6 个视频保留为外部 mp4 链接；短链还原（我做了一个 AI 真人女生文章）
+- 内容摘要：不想做一张网红脸换一百个背景，要像真人：有固定脸/自己的家/日常/能走出家门去雪山。六部分：先把人定住（四视图建模改 8 版每集同一张脸）、给她一个家（六角度固定 3D 模型选角度定机位）、她能走出家门（客厅一步到雪山滑雪转场，BGM 卡点 AI 完成）、回到家里（《白日梦醒》白天自然光自家客厅跳舞猫在旁边看）、做小桃的原则（不完美才像真人：碎发/褶皱/光线不匀）、岗什卡雪峰那条怎么写（完整提示词：脸先定死/场景先定死/动作说清楚）。模型已迭代 61 次，抖音小红书都没被平台检测出是 AI。属方法帖，未做 /wiki-ingest 提炼。
+
+## [2026-12-28] ingest: @良子 开源「爆款选题蒸馏」工具（全网搜爆款/拆对标/挖评论区需求）
+
+- 来源：`https://x.com/xuliang198241/status/2137413231597527317`（X/Twitter：@良子）
+- 归档《@良子：开源「爆款选题蒸馏」工具》至 `sources/xuliang198241-viral-topic-distill-tool.md`
+- 无配图；视频保留为外部 mp4 链接；短链还原（topic.aigce.com + viral-topic-distill）
+- 内容摘要：输入想做领域，AI 帮你把同行和观众研究一遍：全网搜爆款找跑量话题、分析对标博主数据拆爆款规律、深挖评论区挖需求痛点、分析同行为什么能火、生成 10 个有数据支撑的原创选题。支持 YouTube/TikTok/Reddit/X/小红书/抖音。最值钱的是评论区需求挖掘——没人回答的问题、反复出现的抱怨、观众想看的内容都可能是突破口。提供网页版也支持装成 Claude Code Skill。属工具帖，无提炼价值，未做 /wiki-ingest 提炼。
+
+## [2026-12-28] ingest: 柒叔 Orca 源码解剖——给 Bot 绑定 Project 后到底改变了什么（Worker 体系 + 8 条实战规矩）
+
+- 来源：`https://x.com/qishu_lab/status/2137536205415956894`（X/Twitter：柒叔）
+- 归档《柒叔：Orca 源码解剖》至 `sources/qishu-lab-orca-bot-project-worker-anatomy.md`
+- 配图本地化：`images/qishu-lab-orca-bot-project-worker-anatomy/`（1 张）
+- 内容摘要：给几个长期运行的 Bot 绑上 Project，第一件事找工作目录——结果没搬家，bot.json 的 folderWorkspaceId 纹丝不动。翻 src/main/bots 才搞明白：给 Bot 绑 Project 根本不会改 cwd，只是往它身上硬叠 5 层上下文。顺带摸清 Orca 里子 Agent 真实面目：不是 Provider 原生 subagent，而是协调者 Bot 通过 orca orchestration worker-start 派出去、自带独立结构化 Chat 的 Worker 体系。拆绑定前后真实差异、Worker 怎么跑，附 8 条踩坑总结的实战规矩。属方法帖，未做 /wiki-ingest 提炼。
+
+## [2026-12-28] ingest: Ludamn Claude Project——Harness 设计的巅峰（逆向拆解，含下一代交互范式）
+
+- 来源：`https://x.com/ludamn513/status/2137524128374784121`（X/Twitter：Ludamn）
+- 归档《Ludamn：Claude Project——Harness 设计的巅峰》至 `sources/ludamn513-claude-project-harness-design.md`
+- 无配图
+- 内容摘要：逆向拆解 Claude Project 的 Harness 设计。先对齐术语（Channel/Coordinator/Thread/Session/Wake/Relay/Project Memory/Overview），再拆：节省人类上下文（用户只和 Coordinator 对话，通过 post_message 工具而非 LLM output 回复）、避免原意丢失（引用用户原始消息）、防止任务死掉（post_message + no_reply_needed 明确结束 Turn）、Turn 结束不等于任务结束（事件驱动 subscribe_pr_activity/watch_url 跨越 Turn）、和 Coordinator 对话不被后台打扰（沉默也需要原因，三种唤醒 Time Limit/Quiet/Catch-up Wake）、什么信息值得汇报（默认沉默只三类 Needs you/Finished/Failed）、Project Memory（一个主题一份文档/4KB 以内/乐观并发控制 if_version 版本令牌/信任边界/FS 与 OS 分离）。押注 Project 成下一代交互范式。属方法帖，未做 /wiki-ingest 提炼。
+
+## [2026-12-27] ingest: 逸尘 Yichen Content Archive 开源内容归档系统（16 平台单链接解析 + 三件套完全体）
+
+- 来源：`https://x.com/gengdaJ/status/2137035275918594250`（X/Twitter：逸尘）
+- 归档《逸尘：Yichen Content Archive 开源内容归档系统》至 `sources/gengdaj-yichen-content-archive-open-source.md`
+- 配图本地化：`images/gengdaj-yichen-content-archive-open-source/`（1 张）；8 个短链还原；自引上篇（Yichen Research Skill）以 blockquote + 溯源保留；删除进群引流广告段与偏离主题转发段（仅保留核心内容归档主题）
+- 内容摘要：把三方面能力补齐：①X 书签/抖音收藏/小红书收藏一次性免费导出到本地全部能让 Agent 调用；②TikTok/YouTube/小红书/视频号/公众号等 16 个国内外社媒平台单链接解析归档，丢一条链接给装好 skill 的 Agent 就能读出标题/作者/正文；③和 yichen-research-skill（调研）+ SocialBatchAPI MCP（免费层拿不到的数据按次低价调用）组成完全体，与所有主流社媒渠道打通。属工具帖，无提炼价值，未做 /wiki-ingest 提炼。
+
 ## [2026-12-28] ingest: 姬小光 20 个提交即展示、免反链免 badge 的导航站（按 DR 排序）
 
 - 来源：`https://x.com/_jiguang/status/2137366584377360386`（X/Twitter：姬小光）
