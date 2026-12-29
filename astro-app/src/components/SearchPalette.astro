@@ -1,10 +1,19 @@
 ---
 /**
- * ⌘K 快速搜索面板
+ * ⌘K 快速搜索与命令面板
  *
- * 任意页面按 ⌘K / Ctrl+K 打开；顶栏「搜索」按钮也可触发。
- * 结果渲染与行内搜索共用 scripts/search.ts 的 collectHits。
+ * 支持：分类筛选胶囊、两阶段全文检索、最近浏览/搜索、快捷导航、> 命令、? 快捷键速查。
  */
+const CATS = [
+  { key: '', label: '全部' },
+  { key: '知识库', label: '知识库' },
+  { key: '专栏', label: '专栏' },
+  { key: '指南', label: '指南' },
+  { key: '书籍', label: '书籍' },
+  { key: '教程', label: '教程' },
+  { key: 'AGI', label: 'AGI' },
+  { key: '商业', label: '商业' },
+]
 ---
 
 <dialog class="vp-palette" id="vp-palette" aria-label="快速搜索">
@@ -27,17 +36,35 @@
       <input
         type="search"
         class="vp-palette-input"
-        placeholder="搜索文档…"
-        aria-label="搜索文档"
+        placeholder="搜索文档，或输入 > 运行命令…"
+        aria-label="搜索文档或命令"
         autocomplete="off"
         spellcheck="false"
       />
+      <button type="button" class="vp-palette-clear" aria-label="清空输入" hidden>×</button>
       <kbd class="vp-palette-esc">Esc</kbd>
     </div>
+
+    <div class="vp-palette-cats" role="group" aria-label="按分类筛选">
+      {CATS.map((cat, idx) => (
+        <button
+          type="button"
+          class:list={['vp-palette-cat', { 'is-active': idx === 0 }]}
+          data-cat={cat.key}
+          aria-pressed={idx === 0 ? 'true' : 'false'}
+        >
+          {cat.label}
+        </button>
+      ))}
+    </div>
+
     <div class="vp-palette-results"></div>
+
     <div class="vp-palette-foot">
       <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
       <span><kbd>↵</kbd> 打开</span>
+      <span><kbd>&gt;</kbd> 命令</span>
+      <span><kbd>?</kbd> 快捷键</span>
       <span><kbd>esc</kbd> 关闭</span>
     </div>
   </div>
@@ -46,7 +73,6 @@
 <script>
   import { initSearchPalette } from '../scripts/search.ts'
 
-  // 兼容 Astro View Transitions：每次换页都确保面板已初始化（幂等）
   function boot() {
     const dialog = document.getElementById('vp-palette') as HTMLDialogElement | null
     if (dialog) initSearchPalette(dialog)

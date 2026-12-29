@@ -2,22 +2,27 @@
 /**
  * 资源导航页
  *
- * 对应 VitePress 时期的 ResourceNavLayout.vue。
- * 数据来自 scripts/build-resource-nav.js 生成的 resource-nav.json，
- * 与 VitePress 时期同源。
- *
- * 搜索只过滤本页资源：卡片的 textContent 就是索引，不重复维护一份数据。
+ * 卡片显示来源域名标识；吸顶分类栏位于顶栏下方（top: 60px）并随滚动高亮当前分类；
+ * 客户端脚本兼容 Astro View Transitions（astro:page-load 幂等初始化）。
  */
 import BaseLayout from '../../../../layouts/BaseLayout.astro'
 import resourceNav from '@generated/resource-nav.json'
 
 const nav = resourceNav as any
 const categories = nav.categories ?? []
-// 用实际渲染的条目数，避免 stats 口径漂移导致两处数字打架
 const totalItems = categories.reduce(
   (sum: number, c: any) => sum + (c.groups ?? []).reduce((s: number, g: any) => s + (g.items ?? []).length, 0),
   0,
 )
+
+function extractDomain(href: string): string {
+  if (!href || !/^https?:\/\//i.test(href)) return ''
+  try {
+    return new URL(href).hostname.replace(/^www\./, '')
+  } catch {
+    return ''
+  }
+}
 ---
 
 <BaseLayout
@@ -27,7 +32,7 @@ const totalItems = categories.reduce(
   landingSwitcher
   bodyClass="vp-blog-page vp-resource-page"
 >
-  <main class="vp-blog-main vp-res-main">
+  <div class="vp-blog-main vp-res-main">
     <section class="vp-blog-hero vp-res-hero">
       <h1>资源导航</h1>
       <p class="vp-blog-lead">
@@ -42,10 +47,11 @@ const totalItems = categories.reduce(
         <input
           id="res-search"
           type="search"
-          placeholder="搜索资源名称、描述或标签…"
+          placeholder="搜索资源名称、描述、域名或标签…"
           aria-label="搜索本页资源"
           autocomplete="off"
         />
+        <button type="button" id="res-clear" class="vp-res-clear" aria-label="清空搜索" hidden>×</button>
         <kbd class="vp-res-hint">/</kbd>
         <span id="res-count" class="vp-res-count" aria-live="polite"></span>
       </div>
@@ -56,33 +62,32 @@ const totalItems = categories.reduce(
     </section>
 
     <nav class="vp-res-jump" aria-label="分类快捷导航">
-      {
-        categories.map((category: any) => (
-          <a href={`#cat-${category.slug}`} data-cat={category.slug}>
-            {category.title} <span>{category.count}</span>
-          </a>
-        ))
-      }
+      {categories.map((category: any) => (
+        <a href={`#cat-${category.slug}`} data-cat={category.slug}>
+          {category.title} <span>{category.count}</span>
+        </a>
+      ))}
     </nav>
 
     <nav class="vp-blog-views" aria-label="资源视图">
-      <a href="/md/guide/ai/ai-programming-resources" class="is-active">AI 编程资源</a>
+      <a href="/md/resources/" class="is-active">AI 编程资源</a>
       <a href="/md/guide/ai/claude-code-resources">Claude Code 资源</a>
       <a href="/md/blog/">博客</a>
     </nav>
 
     <div id="res-root">
-      {
-        categories.map((category: any) => (
-          <section class="vp-blog-section vp-res-section" id={`cat-${category.slug}`} data-cat={category.slug}>
-            <h2 class="vp-blog-section-title">
-              {category.title} <small>({category.count})</small>
-            </h2>
-            {(category.groups ?? []).map((group: any) => (
-              <div class="vp-resource-group">
-                <h3 class="vp-resource-group-title">{group.title}</h3>
-                <ul class="vp-resource-list">
-                  {(group.items ?? []).map((item: any) => (
+      {categories.map((category: any) => (
+        <section class="vp-blog-section vp-res-section" id={`cat-${category.slug}`} data-cat={category.slug}>
+          <h2 class="vp-blog-section-title">
+            {category.title} <small>({category.count})</small>
+          </h2>
+          {(category.groups ?? []).map((group: any) => (
+            <div class="vp-resource-group">
+              <h3 class="vp-resource-group-title">{group.title}</h3>
+              <ul class="vp-resource-list">
+                {(group.items ?? []).map((item: any) => {
+                  const domain = extractDomain(item.href)
+                  return (
                     <li class="vp-res-item">
                       <a
                         class="vp-res-card"
@@ -97,34 +102,43 @@ const totalItems = categories.reduce(
                           </svg>
                         </span>
                         {item.desc && <span class="vp-res-card-desc">{item.desc}</span>}
-                        {item.tag && <span class="vp-res-card-tag">{item.tag}</span>}
+                        {(item.tag || domain) && (
+                          <span class="vp-res-card-foot">
+                            {item.tag ? <span class="vp-res-card-tag">{item.tag}</span> : <span />}
+                            {domain && <span class="vp-res-card-domain">{domain}</span>}
+                          </span>
+                        )}
                       </a>
                     </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </section>
-        ))
-      }
+                  )
+                })}
+              </ul>
+            </div>
+          ))}
+        </section>
+      ))}
     </div>
-  </main>
+  </div>
 </BaseLayout>
 
 <script>
-  const input = document.querySelector<HTMLInputElement>('#res-search')
-  const countEl = document.querySelector<HTMLElement>('#res-count')
-  const emptyEl = document.querySelector<HTMLElement>('#res-empty')
-  const sections = [...document.querySelectorAll<HTMLElement>('.vp-res-section')]
-  const chips = [...document.querySelectorAll<HTMLElement>('.vp-res-jump a')]
+  function initResourcePage() {
+    const input = document.querySelector<HTMLInputElement>('#res-search')
+    const clearBtn = document.querySelector<HTMLButtonElement>('#res-clear')
+    const countEl = document.querySelector<HTMLElement>('#res-count')
+    const emptyEl = document.querySelector<HTMLElement>('#res-empty')
+    const root = document.querySelector<HTMLElement>('#res-root')
+    if (!input || !countEl || !emptyEl || !root || root.dataset.resInit === '1') return
+    root.dataset.resInit = '1'
 
-  if (input && countEl && emptyEl) {
-    // 卡片的可见文本就是搜索索引，不另建数据副本
-    const total = document.querySelectorAll('.vp-res-item').length
+    const sections = [...root.querySelectorAll<HTMLElement>('.vp-res-section')]
+    const chips = [...document.querySelectorAll<HTMLElement>('.vp-res-jump a')]
+    const total = root.querySelectorAll('.vp-res-item').length
     countEl.textContent = `${total} 个资源`
 
     const apply = () => {
       const q = input.value.trim().toLowerCase()
+      if (clearBtn) clearBtn.hidden = !q
       let visible = 0
 
       sections.forEach((section) => {
@@ -134,14 +148,17 @@ const totalItems = categories.reduce(
           group.querySelectorAll<HTMLElement>('.vp-res-item').forEach((item) => {
             const hit = !q || (item.textContent ?? '').toLowerCase().includes(q)
             item.hidden = !hit
-            if (hit) { groupHits++; sectionHits++; visible++ }
+            if (hit) {
+              groupHits++
+              sectionHits++
+              visible++
+            }
           })
           group.hidden = groupHits === 0
         })
         section.hidden = sectionHits === 0
       })
 
-      // 分类 chips 跟着过滤结果走，避免点到空分类
       chips.forEach((chip) => {
         const section = document.getElementById(`cat-${chip.dataset.cat}`)
         chip.hidden = !!section?.hidden
@@ -154,7 +171,13 @@ const totalItems = categories.reduce(
     let timer: ReturnType<typeof setTimeout> | undefined
     input.addEventListener('input', () => {
       if (timer) clearTimeout(timer)
-      timer = setTimeout(apply, 100)
+      timer = setTimeout(apply, 90)
+    })
+
+    clearBtn?.addEventListener('click', () => {
+      input.value = ''
+      apply()
+      input.focus()
     })
 
     input.addEventListener('keydown', (e) => {
@@ -165,13 +188,47 @@ const totalItems = categories.reduce(
       }
     })
 
-    // 按 / 聚焦搜索框
-    document.addEventListener('keydown', (e) => {
-      const target = e.target as HTMLElement
-      if (e.key === '/' && target.tagName !== 'INPUT' && target.tagName !== 'TEXTAREA') {
+    const w = window as any
+    if (!w.__vpResKeyBound) {
+      w.__vpResKeyBound = true
+      document.addEventListener('keydown', (e) => {
+        const target = e.target as HTMLElement | null
+        if (!target) return
+        if (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable) return
+        if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return
+        const box = document.querySelector<HTMLInputElement>('#res-search')
+        if (!box) return
         e.preventDefault()
-        input.focus()
-      }
-    })
+        box.focus()
+      })
+
+      let scrollTick = false
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (scrollTick) return
+          scrollTick = true
+          requestAnimationFrame(() => {
+            scrollTick = false
+            const curRoot = document.querySelector<HTMLElement>('#res-root')
+            if (!curRoot) return
+            const secs = [...curRoot.querySelectorAll<HTMLElement>('.vp-res-section')].filter((s) => !s.hidden)
+            const curChips = [...document.querySelectorAll<HTMLElement>('.vp-res-jump a')]
+            let activeId = secs[0]?.dataset.cat || ''
+            for (const sec of secs) {
+              if (sec.getBoundingClientRect().top <= 160) activeId = sec.dataset.cat || ''
+              else break
+            }
+            curChips.forEach((chip) => {
+              chip.classList.toggle('is-active', chip.dataset.cat === activeId)
+            })
+          })
+        },
+        { passive: true }
+      )
+    }
   }
+
+  initResourcePage()
+  document.addEventListener('astro:page-load', initResourcePage)
 </script>

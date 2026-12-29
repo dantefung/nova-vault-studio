@@ -2,20 +2,24 @@
 /**
  * 博客列表页
  *
- * 对应 VitePress 时期的 BlogLayout.vue + BlogIndexLayout.vue。
- * 数据复用 docs/.vitepress/generated/blog-index.json（由 scripts/build-blog-index.js 生成），
- * 与 VitePress 时期完全同源，避免两套索引逻辑。
+ * 首屏展示最新 24 篇，支持顶部分类快筛与「加载更多」展开后续文章；
+ * 消除嵌套 <main>，提供 RSS 订阅入口与版式切换。
  */
 import BaseLayout from '../../../../layouts/BaseLayout.astro'
 import SearchBox from '../../../../components/SearchBox.astro'
 import blogIndex from '@generated/blog-index.json'
 
-const articles = (blogIndex as any).articles
-const categories = (blogIndex as any).categories
-const series = (blogIndex as any).series
+const articles = (blogIndex as any).articles ?? []
+const categories = (blogIndex as any).categories ?? []
+const series = (blogIndex as any).series ?? []
 
-const latest = articles.slice(0, 50)
+// 最多渲染前 120 篇到列表卡片区，首屏可见 24 篇
+const pool = articles.slice(0, 120)
 const featured = articles.filter((a: any) => a.featured).slice(0, 3)
+const topCategories = [...categories]
+  .sort((a: any, b: any) => (b.count || 0) - (a.count || 0))
+  .slice(0, 8)
+
 const groupByMonth = (list: any[]) => {
   const map = new Map<string, any[]>()
   for (const a of list) {
@@ -33,9 +37,10 @@ const months = groupByMonth(articles)
   title="博客"
   description="一个作者关于 AI、软件与独立创造的长期笔记。"
   landingTheme="quiet"
+  landingSwitcher
   bodyClass="vp-blog-page"
 >
-  <main class="vp-blog-main">
+  <div class="vp-blog-main">
     <section class="vp-blog-hero">
       <h1>博客</h1>
       <p class="vp-blog-lead">
@@ -49,84 +54,158 @@ const months = groupByMonth(articles)
       <a href="/md/blog/category/">分类</a>
       <a href="/md/blog/archive/">归档</a>
       <a href="/md/blog/series/">系列</a>
+      <a href="/rss.xml" class="vp-blog-rss-link" target="_blank" rel="noreferrer">RSS 订阅 ↗</a>
     </nav>
 
-    {
-      featured.length > 0 && (
-        <section class="vp-blog-section">
-          <h2 class="vp-blog-section-title">精选</h2>
-          <div class="vp-blog-grid">
-            {featured.map((a: any) => (
-              <a class="vp-article-card" href={a.path}>
-                <small>{a.categoryTitle} · {a.date}</small>
-                <h3>{a.title}</h3>
-                <p>{a.excerpt}</p>
-              </a>
-            ))}
-          </div>
-        </section>
-      )
-    }
-
-    <section class="vp-blog-section">
-      <h2 class="vp-blog-section-title">最新发布</h2>
-      <div class="vp-blog-grid">
-        {
-          latest.map((a: any) => (
+    {featured.length > 0 && (
+      <section class="vp-blog-section">
+        <h2 class="vp-blog-section-title">精选</h2>
+        <div class="vp-blog-grid">
+          {featured.map((a: any) => (
             <a class="vp-article-card" href={a.path}>
               <small>{a.categoryTitle} · {a.date}</small>
               <h3>{a.title}</h3>
               <p>{a.excerpt}</p>
             </a>
-          ))
-        }
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section class="vp-blog-section" id="vp-blog-latest">
+      <h2 class="vp-blog-section-title">最新发布</h2>
+
+      <div class="vp-blog-filter-bar" role="group" aria-label="按分类筛选">
+        <button type="button" class="vp-blog-filter-chip is-active" data-blog-cat="">
+          全部
+        </button>
+        {topCategories.map((c: any) => (
+          <button type="button" class="vp-blog-filter-chip" data-blog-cat={c.slug}>
+            {c.title}
+          </button>
+        ))}
+      </div>
+
+      <div class="vp-blog-grid" id="vp-blog-grid">
+        {pool.map((a: any, idx: number) => (
+          <a
+            class="vp-article-card"
+            href={a.path}
+            data-cat={a.category}
+            hidden={idx >= 24}
+          >
+            <small>{a.categoryTitle} · {a.date}</small>
+            <h3>{a.title}</h3>
+            <p>{a.excerpt}</p>
+          </a>
+        ))}
+      </div>
+
+      <div class="vp-blog-load-more-wrap">
+        <button type="button" class="vp-blog-load-more" id="vp-blog-load-more">
+          加载更多
+        </button>
       </div>
     </section>
 
     <section class="vp-blog-section">
       <h2 class="vp-blog-section-title">分类</h2>
       <ul class="vp-blog-categories">
-        {
-          categories.map((c: any) => (
-            <li>
-              <a href={`/md/blog/category/${c.slug}/`}>
-                {c.title} <span>({c.count})</span>
-              </a>
-            </li>
-          ))
-        }
+        {categories.map((c: any) => (
+          <li>
+            <a href={`/md/blog/category/${c.slug}/`}>
+              {c.title} <span>({c.count})</span>
+            </a>
+          </li>
+        ))}
       </ul>
     </section>
 
-    {
-      series.length > 0 && (
-        <section class="vp-blog-section">
-          <h2 class="vp-blog-section-title">系列</h2>
-          <ul class="vp-blog-categories">
-            {series.map((s: any) => (
-              <li>
-                <a href={`/md/blog/series/${s.slug}/`}>
-                  {s.title} <span>({s.count})</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )
-    }
+    {series.length > 0 && (
+      <section class="vp-blog-section">
+        <h2 class="vp-blog-section-title">系列</h2>
+        <ul class="vp-blog-categories">
+          {series.map((s: any) => (
+            <li>
+              <a href={`/md/blog/series/${s.slug}/`}>
+                {s.title} <span>({s.count})</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
 
     <section class="vp-blog-section">
       <h2 class="vp-blog-section-title">归档</h2>
       <ul class="vp-blog-archive">
-        {
-          months.map(([month, list]) => (
-            <li>
-              <a href={`/md/blog/archive/#${month}`}>{month}</a>
-              <span>({list.length})</span>
-            </li>
-          ))
-        }
+        {months.map(([month, list]) => (
+          <li>
+            <a href={`/md/blog/archive/#${month}`}>{month}</a>
+            <span>({list.length})</span>
+          </li>
+        ))}
       </ul>
     </section>
-  </main>
+  </div>
 </BaseLayout>
+
+<script>
+  function initBlogIndex() {
+    const grid = document.getElementById('vp-blog-grid')
+    const moreBtn = document.getElementById('vp-blog-load-more') as HTMLButtonElement | null
+    const filterBar = document.querySelector<HTMLElement>('.vp-blog-filter-bar')
+    if (!grid || grid.dataset.init === '1') return
+    grid.dataset.init = '1'
+
+    const cards = Array.from(grid.querySelectorAll<HTMLElement>('.vp-article-card'))
+    let activeCat = ''
+    let limit = 24
+
+    const paint = () => {
+      let matched = 0
+      let shown = 0
+      cards.forEach((card) => {
+        const hit = !activeCat || card.dataset.cat === activeCat
+        if (hit) {
+          matched++
+          const show = matched <= limit
+          card.hidden = !show
+          if (show) shown++
+        } else {
+          card.hidden = true
+        }
+      })
+      if (moreBtn) {
+        const remain = matched - shown
+        if (remain > 0) {
+          moreBtn.hidden = false
+          moreBtn.textContent = `加载更多（剩余 ${remain} 篇）`
+        } else {
+          moreBtn.hidden = true
+        }
+      }
+    }
+
+    filterBar?.addEventListener('click', (e) => {
+      const btn = (e.target as Element | null)?.closest<HTMLButtonElement>('[data-blog-cat]')
+      if (!btn) return
+      activeCat = btn.dataset.blogCat || ''
+      limit = 24
+      filterBar.querySelectorAll('.vp-blog-filter-chip').forEach((b) => {
+        b.classList.toggle('is-active', b === btn)
+      })
+      paint()
+    })
+
+    moreBtn?.addEventListener('click', () => {
+      limit += 24
+      paint()
+    })
+
+    paint()
+  }
+
+  initBlogIndex()
+  document.addEventListener('astro:page-load', initBlogIndex)
+</script>

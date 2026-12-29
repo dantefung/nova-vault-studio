@@ -50,21 +50,36 @@ function extractExcerpt(body) {
     }
     if (line.startsWith('#')) continue
     if (line.startsWith('```')) continue
+    if (line.startsWith('---')) continue
     if (line.startsWith('|')) continue
     if (line.startsWith('>')) continue
     if (line.startsWith('![')) continue
     if (line.startsWith('<')) continue
+    if (/^:::\s*\w*/.test(line)) continue
     // 去掉 markdown 行内标记
     const text = line
       .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+      .replace(/\[\[[^\]|]+\|([^\]]+)\]\]/g, '$1')
+      .replace(/\[\[([^\]]+)\]\]/g, '$1')
       .replace(/[*_`~]/g, '')
-      .replace(/\[\[[^\]|]+\]/g, '')
       .trim()
     if (!text) continue
     out.push(text)
-    if (out.join(' ').length > 160) break
+    if (out.join(' ').length > 140) break
   }
-  return out.join(' ').slice(0, 200)
+  return out.join(' ').slice(0, 140)
+}
+
+function extractDate(fm) {
+  const raw = frontmatterValue(fm, 'date')
+  if (!raw) return ''
+  const iso = raw.match(/^(\d{4}-\d{2}-\d{2})/)
+  if (iso) return iso[1]
+  const zh = raw.match(/^(\d{4})年(\d{1,2})月(\d{1,2})日/)
+  if (zh) {
+    return `${zh[1]}-${zh[2].padStart(2, '0')}-${zh[3].padStart(2, '0')}`
+  }
+  return ''
 }
 
 /**
@@ -127,8 +142,9 @@ function walk(dir, rel = '') {
     entries.push({
       t: title,
       u: url,
-      d: frontmatterValue(fm, 'description') || '',
+      d: frontmatterValue(fm, 'description') || extractExcerpt(body),
       c: SECTION_LABELS[section] ?? '',
+      dt: extractDate(fm),
       x: extractPlainText(body),
     })
   }
@@ -138,12 +154,13 @@ walk(SRC)
 
 fs.mkdirSync(OUT_DIR, { recursive: true })
 
-// 元数据文件：标题 / 链接 / 摘要 / 分类（无 body）
+// 元数据文件：标题 / 链接 / 摘要 / 分类 / 日期（无 body）
 const meta = entries.map((e) => ({
   t: e.t,
   u: e.u,
   d: e.d,
   c: e.c,
+  dt: e.dt,
 }))
 fs.writeFileSync(path.join(OUT_DIR, 'search-index.json'), JSON.stringify(meta), 'utf8')
 

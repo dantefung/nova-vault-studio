@@ -2,12 +2,13 @@
 /**
  * 侧边栏
  *
- * 数据来自 src/generated/nav.json（由 scripts/build-astro-nav.mjs 生成，
- * 与 VitePress 时期共用 scripts/lib/sidebar-core.mjs 的生成逻辑）。
- *
- * VitePress 的侧边栏是客户端渲染的折叠树，这里同样用 <details> 承载折叠状态，
- * 保证无 JS 时也能展开阅读。
+ * - <=120 项：直接通过 SidebarItems 递归全量 SSR。
+ * - >120 项（remoteSrc 存在）：服务端仅输出精简邻近窗口 + 分层入口（<2KB HTML），
+ *   客户端由 scripts/sidebar.ts 从缓存 JSON 异步水合完整目录树，彻底消除 335KB–638KB HTML 膨胀。
+ * - totalCount >= 12 或存在 remoteSrc 时，顶部提供实时目录筛选框。
  */
+import SidebarItems from './SidebarItems.astro'
+
 interface Item {
   text?: string
   link?: string
@@ -18,71 +19,107 @@ interface Item {
 interface Props {
   items: Item[]
   currentPath: string
+  remoteSrc?: string
+  totalCount?: number
 }
 
-const { items, currentPath } = Astro.props
+const { items, currentPath, remoteSrc, totalCount = 0 } = Astro.props
 
-const norm = (p: string) => p.replace(/\/+$/, '')
+const norm = (p: string) => p.replace(/\/+$/, '') || '/'
 const current = norm(currentPath)
+const showFilter = !!remoteSrc || totalCount >= 12
 
-function isActive(link?: string) {
-  if (!link) return false
-  const l = norm(link)
-  return current === l || current.startsWith(l + '/')
+function flatten(list: Item[]): { text: string; link: string }[] {
+  const out: { text: string; link: string }[] = []
+  for (const it of list || []) {
+    if (it.link && it.text) out.push({ text: it.text, link: it.link })
+    if (Array.isArray(it.items) && it.items.length > 0) out.push(...flatten(it.items))
+  }
+  return out
+}
+
+// 大侧栏首屏精简窗口：只输出当前页前后 ±6 篇 + 第一个精简分层组（若存在）
+let windowLinks: { text: string; link: string }[] = []
+let compactFirstGroup: Item | null = null
+if (remoteSrc) {
+  if (items.length > 0 && items[0]?.text?.includes('分层') && Array.isArray(items[0].items)) {
+    compactFirstGroup = items[0]
+  }
+  const rest = compactFirstGroup ? items.slice(1) : items
+  const flat = flatten(rest)
+  const idx = flat.findIndex((x) => norm(x.link) === current)
+  const start = idx >= 0 ? Math.max(0, idx - 6) : 0
+  const end = idx >= 0 ? Math.min(flat.length, idx + 7) : Math.min(flat.length, 12)
+  windowLinks = flat.slice(start, end)
 }
 ---
 
-<nav class="vp-sidebar-nav" aria-label="侧边栏">
-  {
-    items.map((item) => (
-      <div class="vp-sidebar-group">
-        {/* 同时有 link 和 children 时，不要在 details 外再渲染一遍同名链接 —— 
-            那样「核心概念」等分组会出现两次（一次链接、一次带箭头的 summary）。
-            分组入口改为子列表第一项「<分组>总览」，summary 只负责折叠。 */}
-        {item.items && item.items.length > 0 ? null : item.link ? (
-          <a class="vp-sidebar-link" href={item.link} aria-current={isActive(item.link) ? 'page' : undefined}>
-            {item.text}
-          </a>
-        ) : (
-          <span class="vp-sidebar-title">{item.text}</span>
-        )}
-        {item.items && item.items.length > 0 && (
-          <details class="vp-sidebar-details" open={item.items.some((i) => isActive(i.link))}>
-            <summary class="vp-sidebar-summary">{item.text}</summary>
-            <ul class="vp-sidebar-list">
-              {item.link && (
-                <li>
-                  <a class="vp-sidebar-link vp-sidebar-overview" href={item.link} aria-current={isActive(item.link) ? 'page' : undefined}>
-                    {item.text}总览
-                  </a>
-                </li>
-              )}
-              {item.items.map((child) => (
-                <li>
-                  {child.items && child.items.length > 0 ? (
-                    <details class="vp-sidebar-details" open={child.items.some((i) => isActive(i.link))}>
-                      <summary class="vp-sidebar-summary">{child.text}</summary>
-                      <ul class="vp-sidebar-list">
-                        {child.items.map((leaf) => (
-                          <li>
-                            <a class="vp-sidebar-link" href={leaf.link} aria-current={isActive(leaf.link) ? 'page' : undefined}>
-                              {leaf.text}
-                            </a>
-                          </li>
-                        ))}
-                      </ul>
-                    </details>
-                  ) : (
-                    <a class="vp-sidebar-link" href={child.link} aria-current={isActive(child.link) ? 'page' : undefined}>
+<nav
+  class:list={['vp-sidebar-nav', { 'is-hydrating': !!remoteSrc }]}
+  aria-label="侧边栏"
+  data-sidebar-src={remoteSrc}
+>
+  {showFilter && (
+    <div class="vp-sidebar-filter-wrap">
+      <svg class="vp-sidebar-filter-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" />
+        <path d="m20 20-3.5-3.5" />
+      </svg>
+      <input
+        type="search"
+        class="vp-sidebar-filter-input"
+        placeholder="筛选目录…"
+        aria-label="筛选侧边栏目录"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <span class="vp-sidebar-filter-count" hidden></span>
+      <button type="button" class="vp-sidebar-filter-clear" aria-label="清空筛选" hidden>×</button>
+    </div>
+  )}
+
+  {remoteSrc ? (
+    <div class="vp-sidebar-remote-mount">
+      <div class="vp-sidebar-tree">
+        {compactFirstGroup && (
+          <div class="vp-sidebar-group">
+            <details class="vp-sidebar-details">
+              <summary class="vp-sidebar-summary">{compactFirstGroup.text}</summary>
+              <ul class="vp-sidebar-list">
+                {compactFirstGroup.items!.map((child) => (
+                  <li>
+                    <a
+                      class="vp-sidebar-link"
+                      href={child.link}
+                      aria-current={child.link && norm(child.link) === current ? 'page' : undefined}
+                    >
                       {child.text}
                     </a>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </details>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          </div>
         )}
+        <div class="vp-sidebar-group">
+          <span class="vp-sidebar-title">邻近章节（共 {totalCount} 项）</span>
+          <ul class="vp-sidebar-list">
+            {windowLinks.map((item) => (
+              <li>
+                <a
+                  class="vp-sidebar-link"
+                  href={item.link}
+                  aria-current={norm(item.link) === current ? 'page' : undefined}
+                >
+                  {item.text}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
-    ))
-  }
+    </div>
+  ) : (
+    <SidebarItems items={items} current={current} isRoot />
+  )}
 </nav>

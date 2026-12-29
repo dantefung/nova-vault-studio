@@ -10,7 +10,7 @@ const series = (blogIndex as any).series
 
 <BaseLayout title="博客系列" description="按系列浏览文章。" landingTheme="quiet"
   landingSwitcher bodyClass="vp-blog-page">
-  <main class="vp-blog-main">
+  <div class="vp-blog-main">
     <section class="vp-blog-hero">
       <h1>系列</h1>
       <p class="vp-blog-lead">共 {series.length} 个系列。</p>
@@ -34,5 +34,5 @@ const series = (blogIndex as any).series
         }
       </ul>
     </section>
-  </main>
+  </div>
 </BaseLayout>

@@ -1,14 +1,14 @@
 /**
- * 站内搜索
+ * 站内搜索与 ⌘K 命令面板
  *
- * 索引由 scripts/build-astro-search-index.mjs 在构建期生成：
- *   - search-index.json      元数据（标题 / 链接 / 摘要 / 分类），~0.6MB
- *   - search-body.{n}.json   正文纯文本（每 500 条一个段），按需加载
- *
- * 匹配策略（与用户直觉一致）：
- *   1. 元数据匹配：标题 / 摘要 / 分类做子串匹配，快，先出结果
- *   2. 正文匹配：查询拆成词元（中文 bigram + 英文词），逐段 AND 匹配，
- *      命中「记忆 跨会话」这种多词短语，不需要用户猜对分词边界
+ * 修复与升级：
+ *   1. 正文大小写修复：缓存 { raw, lower }，匹配走 lower，摘取片段走 raw。
+ *   2. 多词元数据匹配：查询拆词后支持跨标题/摘要/分类联合命中（如 "claude hook"）。
+ *   3. 竞态防抖：searchSeq 丢弃过期异步响应，杜绝慢请求覆盖新结果。
+ *   4. 两阶段渐进检索：先 <10ms 返回元数据命中，不足 8 条再并发查正文并附高亮片段。
+ *   5. ⌘K 面板支持：分类筛选胶囊、最近浏览、最近搜索、快捷导航、> 快捷命令、? 快捷键速查。
+ *   6. SPA 无刷新跳转（触发原生 <a> 点击交由 Astro ClientRouter 处理）。
+ *   7. 消除外部点击监听器泄漏。
  */
 
 interface SearchEntry {
@@ -16,18 +16,101 @@ interface SearchEntry {
   t: string
   /** url */
   u: string
-  /** description */
+  /** description / excerpt */
   d: string
   /** category */
   c: string
+  /** ISO date YYYY-MM-DD */
+  dt?: string
+}
+
+interface SearchHit extends SearchEntry {
+  snippet?: string
+}
+
+interface BodySegData {
+  raw: string[]
+  lower: string[]
+}
+
+interface QuickCommand {
+  id: string
+  label: string
+  hint: string
+  keywords: string
+  run: () => void
 }
 
 const BODY_SEG = 500
+const RECENT_DOCS_KEY = 'vp-recent-docs'
+const RECENT_SEARCHES_KEY = 'vp-recent-searches'
+const MAX_RESULTS = 15
+
+const QUICK_LINKS = [
+  { t: '首页', u: '/', c: '导航' },
+  { t: '开始阅读 · 指南', u: '/md/guide/getting-started', c: '指南' },
+  { t: '资源导航', u: '/md/resources/', c: '资源' },
+  { t: '博客最新', u: '/md/blog/', c: '博客' },
+  { t: 'Wiki 知识库', u: '/md/wiki/', c: '知识库' },
+  { t: '深度专栏', u: '/md/columns/', c: '专栏' },
+  { t: '书籍库', u: '/md/books/', c: '书籍' },
+]
+
+const QUICK_COMMANDS: QuickCommand[] = [
+  {
+    id: 'theme-light',
+    label: '切换到浅色配色（Light）',
+    hint: '主题',
+    keywords: 'theme light 浅色 白天',
+    run: () => document.dispatchEvent(new CustomEvent('vp:cmd-theme', { detail: 'light' })),
+  },
+  {
+    id: 'theme-dark',
+    label: '切换到深色配色（Dark）',
+    hint: '主题',
+    keywords: 'theme dark 深色 暗色 夜间',
+    run: () => document.dispatchEvent(new CustomEvent('vp:cmd-theme', { detail: 'dark' })),
+  },
+  {
+    id: 'theme-sepia',
+    label: '切换到纸卷配色（Sepia）',
+    hint: '主题',
+    keywords: 'theme sepia 纸卷 护眼 暖色',
+    run: () => document.dispatchEvent(new CustomEvent('vp:cmd-theme', { detail: 'sepia' })),
+  },
+  {
+    id: 'toggle-zen',
+    label: '切换专注模式（禅模式）',
+    hint: 'Z',
+    keywords: 'zen focus 禅 专注 沉浸 阅读',
+    run: () => document.dispatchEvent(new CustomEvent('vp:cmd-zen')),
+  },
+  {
+    id: 'cycle-font',
+    label: '切换正文字号（标准 / 舒适 / 紧凑）',
+    hint: 'Aa',
+    keywords: 'font size 字号 字体 放大',
+    run: () => document.dispatchEvent(new CustomEvent('vp:cmd-font-size')),
+  },
+]
+
+const SHORTCUTS = [
+  { keys: ['⌘K', 'Ctrl K'], label: '打开全局快速搜索与命令面板' },
+  { keys: ['/'], label: '聚焦搜索（资源页为本页筛选）' },
+  { keys: ['['], label: '跳转到上一篇文档' },
+  { keys: [']'], label: '跳转到下一篇文档' },
+  { keys: ['Z'], label: '进入 / 退出专注禅模式' },
+  { keys: ['Esc'], label: '关闭弹窗 / 退出专注模式' },
+  { keys: ['←', '→'], label: '灯箱预览中切换上/下一张图片' },
+  { keys: ['?'], label: '显示键盘快捷键速查' },
+]
 
 let cache: SearchEntry[] | null = null
 let loading: Promise<SearchEntry[]> | null = null
+let searchSeq = 0
+let activeCategory = ''
 
-const bodySegCache = new Map<number, Promise<string>>()
+const bodySegCache = new Map<number, Promise<BodySegData>>()
 
 function loadIndex(): Promise<SearchEntry[]> {
   if (cache) return Promise.resolve(cache)
@@ -35,27 +118,28 @@ function loadIndex(): Promise<SearchEntry[]> {
     loading = fetch('/search-index.json')
       .then((r) => r.json())
       .then((data: SearchEntry[]) => {
-        cache = data
-        return data
+        cache = Array.isArray(data) ? data : []
+        return cache
       })
       .catch(() => [] as SearchEntry[])
   }
   return loading
 }
 
-/** 按需加载正文段（每 500 条一个文件） */
-function loadBodySegment(segIdx: number): Promise<string> {
+function loadBodySegment(segIdx: number): Promise<BodySegData> {
   const cached = bodySegCache.get(segIdx)
   if (cached) return cached
   const p = fetch(`/search-body.${String(segIdx).padStart(3, '0')}.json`)
     .then((r) => r.json())
-    .then((s: string) => s)
-    .catch(() => '')
+    .then((s: string) => {
+      const raw = typeof s === 'string' ? s.split('\n') : []
+      return { raw, lower: raw.map((line) => line.toLowerCase()) }
+    })
+    .catch(() => ({ raw: [], lower: [] }))
   bodySegCache.set(segIdx, p)
   return p
 }
 
-/** 查询分词：中文按确定性 bigram，英文/数字按词，与构建脚本一致 */
 function tokenize(text: string): string[] {
   const out: string[] = []
   const lower = text.toLowerCase()
@@ -86,22 +170,8 @@ function tokenize(text: string): string[] {
   return out
 }
 
-/** 打分：标题命中权重最高，其次摘要，再次分类，正文命中最低 */
-function score(entry: SearchEntry, query: string): number {
-  const q = query.toLowerCase()
-  const t = entry.t.toLowerCase()
-  const d = entry.d.toLowerCase()
-
-  if (t === q) return 1000
-  if (t.startsWith(q)) return 500
-  if (t.includes(q)) return 300
-  if (d.includes(q)) return 100
-  if (entry.c.toLowerCase().includes(q)) return 50
-  return 0
-}
-
 function escapeHtml(s: string): string {
-  return s.replace(/[&<>"']/g, (c) => {
+  return String(s).replace(/[&<>"']/g, (c) => {
     switch (c) {
       case '&': return '&amp;'
       case '<': return '&lt;'
@@ -112,50 +182,143 @@ function escapeHtml(s: string): string {
   })
 }
 
+function escapeRegExp(s: string): string {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+}
+
 function highlight(text: string, query: string): string {
   const safe = escapeHtml(text)
-  if (!query) return safe
-  const idx = safe.toLowerCase().indexOf(query.toLowerCase())
-  if (idx < 0) return safe
-  return `${safe.slice(0, idx)}<mark>${safe.slice(idx, idx + query.length)}</mark>${safe.slice(idx + query.length)}`
+  const q = query.trim()
+  if (!q) return safe
+
+  const parts = Array.from(
+    new Set([q, ...q.split(/\s+/).filter((p) => p.length >= 2)])
+  ).sort((a, b) => b.length - a.length)
+
+  if (!parts.length) return safe
+  const pattern = parts.map((p) => escapeRegExp(escapeHtml(p))).join('|')
+  try {
+    const re = new RegExp(`(${pattern})`, 'gi')
+    return safe.replace(re, '<mark>$1</mark>')
+  } catch {
+    return safe
+  }
 }
 
-/** 查询核心：元数据优先，正文兜底。行内搜索与 ⌘K 面板共用同一套逻辑。 */
-async function collectHits(items: SearchEntry[], q: string): Promise<SearchEntry[]> {
-  const metaHits = items
-    .map((entry, i) => ({ entry, i, s: score(entry, q) }))
+function scoreMeta(entry: SearchEntry, qLower: string, terms: string[]): number {
+  const t = (entry.t || '').toLowerCase()
+  const d = (entry.d || '').toLowerCase()
+  const c = (entry.c || '').toLowerCase()
+  const u = (entry.u || '').toLowerCase()
+
+  if (t === qLower) return 1000
+  if (t.startsWith(qLower)) return 520
+  if (t.includes(qLower)) return 340
+  if (terms.length > 1 && terms.every((term) => t.includes(term))) return 260
+  if (d.includes(qLower)) return 160
+  const combined = `${t} ${d} ${c} ${u}`
+  if (terms.length > 0 && terms.every((term) => combined.includes(term))) return 120
+  if (c.includes(qLower)) return 60
+  return 0
+}
+
+function collectMetaHits(items: SearchEntry[], q: string, category: string): SearchHit[] {
+  const qLower = q.toLowerCase()
+  const terms = qLower.split(/\s+/).filter(Boolean)
+  const filtered = category ? items.filter((e) => e.c === category) : items
+  return filtered
+    .map((entry) => ({ entry, s: scoreMeta(entry, qLower, terms) }))
     .filter((x) => x.s > 0)
     .sort((a, b) => b.s - a.s)
+    .slice(0, MAX_RESULTS)
+    .map((x) => x.entry)
+}
 
-  let bodyHits: SearchEntry[] = []
-  if (metaHits.length === 0) {
-    const tokens = [...new Set(tokenize(q))]
-    if (tokens.length) {
-      // 并发加载全部正文段（串行时 30MB 要逐段拉，用户等不及）
-      const segCount = Math.ceil(items.length / BODY_SEG)
-      const segs = await Promise.all(
-        Array.from({ length: segCount }, (_, i) => loadBodySegment(i))
-      )
-      const matched: number[] = []
-      for (let segIdx = 0; segIdx < segCount; segIdx++) {
-        const segText = segs[segIdx]
-        if (!segText) continue
-        const lines = segText.split('\n')
-        const start = segIdx * BODY_SEG
-        for (let local = 0; local < lines.length; local++) {
-          const line = lines[local]
-          if (!line) continue
-          // 逐 token AND 匹配
-          if (tokens.every((tok) => line.includes(tok))) matched.push(start + local)
-        }
+function makeSnippet(rawLine: string, lowerLine: string, terms: string[]): string {
+  let pos = -1
+  for (const term of terms) {
+    const idx = lowerLine.indexOf(term)
+    if (idx >= 0 && (pos < 0 || idx < pos)) pos = idx
+  }
+  if (pos < 0) return rawLine.slice(0, 120)
+  const start = Math.max(0, pos - 32)
+  const end = Math.min(rawLine.length, pos + 92)
+  const prefix = start > 0 ? '…' : ''
+  const suffix = end < rawLine.length ? '…' : ''
+  return `${prefix}${rawLine.slice(start, end).trim()}${suffix}`
+}
+
+async function collectBodyHits(
+  items: SearchEntry[],
+  q: string,
+  category: string,
+  excludeUrls: Set<string>
+): Promise<SearchHit[]> {
+  const qLower = q.toLowerCase()
+  const wordTerms = qLower.split(/\s+/).filter((x) => x.length >= 2)
+  const tokens = [...new Set(tokenize(qLower))]
+  if (!tokens.length) return []
+
+  const segCount = Math.ceil(items.length / BODY_SEG)
+  const segs = await Promise.all(Array.from({ length: segCount }, (_, i) => loadBodySegment(i)))
+  const hits: SearchHit[] = []
+
+  for (let segIdx = 0; segIdx < segCount; segIdx++) {
+    const seg = segs[segIdx]
+    const start = segIdx * BODY_SEG
+    for (let local = 0; local < seg.lower.length; local++) {
+      const idx = start + local
+      const entry = items[idx]
+      if (!entry) continue
+      if (category && entry.c !== category) continue
+      if (excludeUrls.has(entry.u)) continue
+      const lower = seg.lower[local]
+      if (!lower) continue
+      if (tokens.every((tok) => lower.includes(tok))) {
+        hits.push({
+          ...entry,
+          snippet: makeSnippet(seg.raw[local] || '', lower, wordTerms.length ? wordTerms : tokens),
+        })
+        if (hits.length >= MAX_RESULTS) return hits
       }
-      bodyHits = matched.map((i) => items[i])
     }
   }
-
-  // 合并结果（元数据优先，正文兜底）
-  return [...metaHits.map((x) => x.entry), ...bodyHits].slice(0, 12)
+  return hits
 }
+
+function readRecentSearches(): string[] {
+  try {
+    const raw = localStorage.getItem(RECENT_SEARCHES_KEY)
+    const arr = raw ? JSON.parse(raw) : []
+    return Array.isArray(arr) ? arr.filter((x) => typeof x === 'string').slice(0, 5) : []
+  } catch {
+    return []
+  }
+}
+
+function recordRecentSearch(q: string) {
+  const clean = q.trim()
+  if (clean.length < 2 || clean.startsWith('>')) return
+  try {
+    const list = readRecentSearches().filter((x) => x.toLowerCase() !== clean.toLowerCase())
+    list.unshift(clean)
+    localStorage.setItem(RECENT_SEARCHES_KEY, JSON.stringify(list.slice(0, 5)))
+  } catch {}
+}
+
+function readRecentDocs(): { t: string; u: string; c: string }[] {
+  try {
+    const raw = localStorage.getItem(RECENT_DOCS_KEY)
+    const arr = raw ? JSON.parse(raw) : []
+    return Array.isArray(arr) ? arr.slice(0, 4) : []
+  } catch {
+    return []
+  }
+}
+
+/* ── 行内搜索框 ────────────────────────────────────────────── */
+
+let inlineOutsideBound = false
 
 export function initSearch(root: HTMLElement) {
   if (root.dataset.searchInit === '1') return
@@ -165,60 +328,71 @@ export function initSearch(root: HTMLElement) {
   const results = root.querySelector<HTMLElement>('.vp-search-results')
   if (!input || !results) return
 
-  let items: SearchEntry[] = []
-  let ready = false
+  if (!inlineOutsideBound) {
+    inlineOutsideBound = true
+    document.addEventListener('click', (e) => {
+      const target = e.target as Node | null
+      document.querySelectorAll<HTMLElement>('.vp-search').forEach((box) => {
+        if (!target || !box.contains(target)) {
+          const r = box.querySelector<HTMLElement>('.vp-search-results')
+          if (r) r.hidden = true
+        }
+      })
+    })
+  }
 
-  const render = async (query: string) => {
-    if (!query.trim()) {
-      results.hidden = true
-      results.innerHTML = ''
-      return
-    }
-    const q = query.trim()
-    const hits = await collectHits(items, q)
-
-    if (!hits.length) {
+  const renderHits = (hits: SearchHit[], q: string, pendingBody = false) => {
+    if (!hits.length && !pendingBody) {
       results.innerHTML = '<p class="vp-search-empty">没有匹配的结果</p>'
       results.hidden = false
       return
     }
-
-    results.innerHTML = hits
+    const itemsHtml = hits
       .map(
         (entry) => `
         <a class="vp-search-item" href="${entry.u}">
           <span class="vp-search-item-title">${highlight(entry.t, q)}</span>
-          <span class="vp-search-item-desc">${highlight(entry.d.slice(0, 120), q)}</span>
+          <span class="vp-search-item-desc">${highlight((entry.snippet || entry.d || '').slice(0, 130), q)}</span>
         </a>`
       )
       .join('')
+    const statusHtml = pendingBody ? '<p class="vp-search-loading">正在检索正文全文…</p>' : ''
+    results.innerHTML = itemsHtml + statusHtml
     results.hidden = false
   }
 
-  const ensureIndex = async () => {
-    if (ready) return
-    items = await loadIndex()
-    ready = true
+  const run = async (query: string) => {
+    const q = query.trim()
+    if (!q) {
+      results.hidden = true
+      results.innerHTML = ''
+      return
+    }
+    const seq = ++searchSeq
+    const items = await loadIndex()
+    if (seq !== searchSeq) return
+
+    const metaHits = collectMetaHits(items, q, '')
+    const needBody = metaHits.length < 8 && q.length >= 2
+    renderHits(metaHits, q, needBody)
+
+    if (needBody) {
+      const exclude = new Set(metaHits.map((x) => x.u))
+      const bodyHits = await collectBodyHits(items, q, '', exclude)
+      if (seq !== searchSeq) return
+      renderHits([...metaHits, ...bodyHits].slice(0, MAX_RESULTS), q, false)
+    }
   }
 
   let timer: ReturnType<typeof setTimeout> | undefined
   input.addEventListener('input', () => {
     if (timer) clearTimeout(timer)
-    timer = setTimeout(async () => {
-      await ensureIndex()
-      render(input.value)
-    }, 120)
+    timer = setTimeout(() => void run(input.value), 100)
   })
 
-  input.addEventListener('focus', async () => {
-    await ensureIndex()
-    if (input.value.trim()) render(input.value)
-  })
-
-  document.addEventListener('click', (e) => {
-    if (!root.contains(e.target as Node)) {
-      results.hidden = true
-    }
+  input.addEventListener('focus', () => {
+    void loadIndex()
+    if (input.value.trim()) void run(input.value)
   })
 
   input.addEventListener('keydown', (e) => {
@@ -229,36 +403,23 @@ export function initSearch(root: HTMLElement) {
   })
 }
 
-/**
- * ⌘K / Ctrl+K 快速搜索面板。
- *
- * 与行内搜索共用 collectHits，只是把结果放进一个模态框，
- * 并支持 ↑↓ 选择、Enter 跳转、Esc 关闭。
- *
- * 兼容 Astro View Transitions：换页后 #vp-palette 可能被替换，
- * 所以全局监听只绑一次，打开时按 id 现取当前 DOM 里的 dialog。
- */
-let paletteItems: SearchEntry[] = []
-let paletteReady = false
+/* ── ⌘K 命令面板 ──────────────────────────────────────────── */
+
 let paletteGlobalsBound = false
+let paletteMode: 'search' | 'shortcuts' = 'search'
 
-async function paletteEnsureIndex() {
-  if (paletteReady) return
-  paletteItems = await loadIndex()
-  paletteReady = true
-}
-
-function paletteOpen() {
+function paletteOpen(opts?: { query?: string; mode?: 'search' | 'shortcuts' }) {
   const dialog = document.getElementById('vp-palette') as HTMLDialogElement | null
   if (!dialog) return
+  paletteMode = opts?.mode || 'search'
   if (!dialog.open) dialog.showModal()
+
   const input = dialog.querySelector<HTMLInputElement>('.vp-palette-input')
-  const results = dialog.querySelector<HTMLElement>('.vp-palette-results')
   if (input) {
-    input.value = ''
+    input.value = opts?.query || ''
     input.focus()
+    input.dispatchEvent(new Event('vp:palette-refresh'))
   }
-  if (results) results.innerHTML = ''
 }
 
 export function initSearchPalette(dialog: HTMLDialogElement) {
@@ -266,65 +427,288 @@ export function initSearchPalette(dialog: HTMLDialogElement) {
   dialog.dataset.paletteInit = '1'
 
   const input = dialog.querySelector<HTMLInputElement>('.vp-palette-input')
+  const clearBtn = dialog.querySelector<HTMLButtonElement>('.vp-palette-clear')
   const results = dialog.querySelector<HTMLElement>('.vp-palette-results')
+  const catBar = dialog.querySelector<HTMLElement>('.vp-palette-cats')
   if (!input || !results) return
 
   let active = 0
-  let lastHits: SearchEntry[] = []
 
-  const paint = () => {
-    const links = Array.from(results.querySelectorAll<HTMLElement>('.vp-palette-item'))
-    links.forEach((el, i) => el.classList.toggle('is-active', i === active))
-    links[active]?.scrollIntoView({ block: 'nearest' })
+  const getSelectable = () =>
+    Array.from(results.querySelectorAll<HTMLElement>('.vp-palette-item'))
+
+  const paintActive = () => {
+    const els = getSelectable()
+    if (!els.length) return
+    active = Math.max(0, Math.min(active, els.length - 1))
+    els.forEach((el, i) => el.classList.toggle('is-active', i === active))
+    els[active]?.scrollIntoView({ block: 'nearest' })
   }
 
-  const render = async () => {
-    const q = input.value.trim()
-    if (!q) {
-      results.innerHTML = ''
-      lastHits = []
+  const renderShortcuts = () => {
+    if (catBar) catBar.hidden = true
+    results.innerHTML = `
+      <div class="vp-palette-group">
+        <p class="vp-palette-group-title">键盘快捷键</p>
+        <div class="vp-shortcuts-grid">
+          ${SHORTCUTS.map(
+            (s) => `
+            <div class="vp-shortcut-row">
+              <span class="vp-shortcut-label">${escapeHtml(s.label)}</span>
+              <span class="vp-shortcut-keys">${s.keys.map((k) => `<kbd>${escapeHtml(k)}</kbd>`).join('')}</span>
+            </div>`
+          ).join('')}
+        </div>
+      </div>`
+  }
+
+  const renderCommands = (filter: string) => {
+    const f = filter.toLowerCase()
+    const list = QUICK_COMMANDS.filter(
+      (cmd) =>
+        !f ||
+        cmd.label.toLowerCase().includes(f) ||
+        cmd.keywords.toLowerCase().includes(f)
+    )
+    if (!list.length) {
+      results.innerHTML = '<p class="vp-palette-empty">没有匹配的命令</p>'
       return
     }
-    await paletteEnsureIndex()
-    lastHits = await collectHits(paletteItems, q)
+    results.innerHTML = `
+      <div class="vp-palette-group">
+        <p class="vp-palette-group-title">快捷命令</p>
+        ${list
+          .map(
+            (cmd, i) => `
+          <button type="button" class="vp-palette-item vp-palette-cmd${i === 0 ? ' is-active' : ''}" data-cmd-id="${cmd.id}">
+            <span class="vp-palette-item-title">${escapeHtml(cmd.label)}</span>
+            <span class="vp-palette-item-cat">${escapeHtml(cmd.hint)}</span>
+          </button>`
+          )
+          .join('')}
+      </div>`
     active = 0
-    if (!lastHits.length) {
-      results.innerHTML = '<p class="vp-palette-empty">没有匹配的结果</p>'
+  }
+
+  const renderEmptyState = () => {
+    if (catBar) catBar.hidden = false
+    const recentDocs = readRecentDocs()
+    const recentSearches = readRecentSearches()
+    const parts: string[] = []
+
+    if (recentDocs.length) {
+      parts.push(`
+        <div class="vp-palette-group">
+          <p class="vp-palette-group-title">最近浏览</p>
+          ${recentDocs
+            .map(
+              (d) => `
+            <a class="vp-palette-item" href="${escapeHtml(d.u)}">
+              <span class="vp-palette-item-title">${escapeHtml(d.t)}</span>
+              <span class="vp-palette-item-cat">${escapeHtml(d.c)}</span>
+            </a>`
+            )
+            .join('')}
+        </div>`)
+    }
+
+    if (recentSearches.length) {
+      parts.push(`
+        <div class="vp-palette-group">
+          <div class="vp-palette-group-head">
+            <p class="vp-palette-group-title">最近搜索</p>
+            <button type="button" class="vp-palette-mini-btn" data-clear-searches>清空</button>
+          </div>
+          <div class="vp-palette-history">
+            ${recentSearches
+              .map(
+                (q) =>
+                  `<button type="button" class="vp-palette-history-chip" data-fill-query="${escapeHtml(q)}">${escapeHtml(q)}</button>`
+              )
+              .join('')}
+          </div>
+        </div>`)
+    }
+
+    parts.push(`
+      <div class="vp-palette-group">
+        <p class="vp-palette-group-title">快捷导航</p>
+        ${QUICK_LINKS.map(
+          (l) => `
+          <a class="vp-palette-item" href="${l.u}">
+            <span class="vp-palette-item-title">${escapeHtml(l.t)}</span>
+            <span class="vp-palette-item-cat">${escapeHtml(l.c)}</span>
+          </a>`
+        ).join('')}
+      </div>`)
+
+    parts.push(`
+      <div class="vp-palette-group">
+        <p class="vp-palette-group-title">快捷命令（输入 &gt; 筛选）</p>
+        ${QUICK_COMMANDS.slice(0, 4)
+          .map(
+            (cmd) => `
+          <button type="button" class="vp-palette-item vp-palette-cmd" data-cmd-id="${cmd.id}">
+            <span class="vp-palette-item-title">${escapeHtml(cmd.label)}</span>
+            <span class="vp-palette-item-cat">${escapeHtml(cmd.hint)}</span>
+          </button>`
+          )
+          .join('')}
+      </div>`)
+
+    results.innerHTML = parts.join('')
+    active = 0
+    paintActive()
+  }
+
+  const renderHits = (hits: SearchHit[], q: string, pendingBody = false) => {
+    if (catBar) catBar.hidden = false
+    if (!hits.length && !pendingBody) {
+      results.innerHTML = `<p class="vp-palette-empty">未找到「${escapeHtml(q)}」相关文档${activeCategory ? '（试试切换为「全部」）' : ''}</p>`
       return
     }
-    results.innerHTML = lastHits
+    const itemsHtml = hits
       .map(
         (entry, i) => `
-        <a class="vp-palette-item${i === 0 ? ' is-active' : ''}" href="${entry.u}">
+        <a class="vp-palette-item${i === 0 ? ' is-active' : ''}" href="${escapeHtml(entry.u)}" data-record-query="${escapeHtml(q)}">
           <span class="vp-palette-item-title">${highlight(entry.t, q)}</span>
-          <span class="vp-palette-item-desc">${highlight(entry.d.slice(0, 140), q)}</span>
-          <span class="vp-palette-item-cat">${escapeHtml(entry.c)}</span>
+          <span class="vp-palette-item-desc">${highlight((entry.snippet || entry.d || '').slice(0, 140), q)}</span>
+          <span class="vp-palette-item-cat">${escapeHtml(entry.dt ? `${entry.c} · ${entry.dt}` : entry.c)}</span>
         </a>`
       )
       .join('')
-    paint()
+    const statusHtml = pendingBody ? '<p class="vp-palette-loading">正在检索正文全文…</p>' : ''
+    results.innerHTML = itemsHtml + statusHtml
+    active = 0
+    paintActive()
+  }
+
+  const render = async () => {
+    const raw = input.value
+    const q = raw.trim()
+    if (clearBtn) clearBtn.hidden = !q
+
+    if (paletteMode === 'shortcuts' && !q) {
+      renderShortcuts()
+      return
+    }
+    paletteMode = 'search'
+
+    if (q.startsWith('>')) {
+      if (catBar) catBar.hidden = true
+      renderCommands(q.slice(1).trim())
+      return
+    }
+
+    if (!q) {
+      renderEmptyState()
+      return
+    }
+
+    const seq = ++searchSeq
+    const items = await loadIndex()
+    if (seq !== searchSeq) return
+
+    const metaHits = collectMetaHits(items, q, activeCategory)
+    const needBody = metaHits.length < 8 && q.length >= 2
+    renderHits(metaHits, q, needBody)
+
+    if (needBody) {
+      const exclude = new Set(metaHits.map((x) => x.u))
+      const bodyHits = await collectBodyHits(items, q, activeCategory, exclude)
+      if (seq !== searchSeq) return
+      renderHits([...metaHits, ...bodyHits].slice(0, MAX_RESULTS), q, false)
+    }
+  }
+
+  const syncCats = () => {
+    catBar?.querySelectorAll<HTMLButtonElement>('[data-cat]').forEach((btn) => {
+      const on = (btn.dataset.cat || '') === activeCategory
+      btn.classList.toggle('is-active', on)
+      btn.setAttribute('aria-pressed', String(on))
+    })
   }
 
   let timer: ReturnType<typeof setTimeout> | undefined
   input.addEventListener('input', () => {
     if (timer) clearTimeout(timer)
-    timer = setTimeout(render, 120)
+    timer = setTimeout(() => void render(), 90)
+  })
+  input.addEventListener('vp:palette-refresh', () => {
+    syncCats()
+    void render()
+  })
+
+  clearBtn?.addEventListener('click', () => {
+    input.value = ''
+    input.focus()
+    void render()
+  })
+
+  catBar?.addEventListener('click', (e) => {
+    const btn = (e.target as Element | null)?.closest<HTMLButtonElement>('[data-cat]')
+    if (!btn) return
+    activeCategory = btn.dataset.cat || ''
+    syncCats()
+    input.focus()
+    void render()
+  })
+
+  results.addEventListener('click', (e) => {
+    const target = e.target as Element | null
+    if (!target) return
+
+    if (target.closest('[data-clear-searches]')) {
+      try {
+        localStorage.removeItem(RECENT_SEARCHES_KEY)
+      } catch {}
+      renderEmptyState()
+      return
+    }
+
+    const chip = target.closest<HTMLButtonElement>('[data-fill-query]')
+    if (chip) {
+      input.value = chip.dataset.fillQuery || ''
+      input.focus()
+      void render()
+      return
+    }
+
+    const cmdBtn = target.closest<HTMLButtonElement>('[data-cmd-id]')
+    if (cmdBtn) {
+      const cmd = QUICK_COMMANDS.find((c) => c.id === cmdBtn.dataset.cmdId)
+      if (cmd) {
+        dialog.close()
+        cmd.run()
+      }
+      return
+    }
+
+    const link = target.closest<HTMLAnchorElement>('a.vp-palette-item')
+    if (link) {
+      const q = link.dataset.recordQuery || input.value
+      recordRecentSearch(q)
+      dialog.close()
+    }
   })
 
   input.addEventListener('keydown', (e) => {
+    const els = getSelectable()
     if (e.key === 'ArrowDown') {
       e.preventDefault()
-      if (!lastHits.length) return
-      active = Math.min(active + 1, lastHits.length - 1)
-      paint()
+      if (!els.length) return
+      active = (active + 1) % els.length
+      paintActive()
     } else if (e.key === 'ArrowUp') {
       e.preventDefault()
-      if (!lastHits.length) return
-      active = Math.max(active - 1, 0)
-      paint()
+      if (!els.length) return
+      active = (active - 1 + els.length) % els.length
+      paintActive()
     } else if (e.key === 'Enter') {
-      const target = lastHits[active]
-      if (target) window.location.assign(target.u)
+      const el = els[active]
+      if (!el) return
+      e.preventDefault()
+      el.click()
     }
   })
 
@@ -332,14 +716,15 @@ export function initSearchPalette(dialog: HTMLDialogElement) {
     if (e.target === dialog) dialog.close()
   })
 
-  // 全局监听只绑一次：⌘K 打开 + 顶栏「搜索」按钮触发
+  syncCats()
+
   if (paletteGlobalsBound) return
   paletteGlobalsBound = true
 
   document.addEventListener('keydown', (e) => {
     if ((e.metaKey || e.ctrlKey) && !e.shiftKey && e.key.toLowerCase() === 'k') {
       e.preventDefault()
-      paletteOpen()
+      paletteOpen({ mode: 'search' })
     }
   })
 
@@ -347,7 +732,16 @@ export function initSearchPalette(dialog: HTMLDialogElement) {
     const trigger = (e.target as Element | null)?.closest?.('[data-vp-palette-open]')
     if (trigger) {
       e.preventDefault()
-      paletteOpen()
+      paletteOpen({ mode: 'search' })
     }
+  })
+
+  document.addEventListener('vp:palette-open', (e: any) => {
+    paletteOpen(e.detail)
+  })
+
+  document.addEventListener('astro:before-swap', () => {
+    const d = document.getElementById('vp-palette') as HTMLDialogElement | null
+    if (d?.open) d.close()
   })
 }

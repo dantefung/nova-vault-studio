@@ -6,12 +6,13 @@ import rehypeRaw from 'rehype-raw'
 import rehypeStringify from 'rehype-stringify'
 import { visit } from 'unist-util-visit'
 import rehypeSlug from 'rehype-slug'
+import hljs from 'highlight.js'
 import docIndex from '../generated/doc-index.json'
 
 /**
  * Markdown 渲染管线。
  *
- * Astro 内置的 remark 管线不含 VitePress 的这些能力，这里补齐：
+ * 补齐并升级 VitePress 的全部内容能力：
  *   1. wikilink  `[[concepts/foo]]` -> `/md/wiki/concepts/foo`
  *   2. 相对 .md 链接 `](./sources/x.md)` -> 解析成绝对路径
  *   3. 相对图片 `](../images/x.png)` -> 按 md 文件位置解析成绝对路径
@@ -19,46 +20,150 @@ import docIndex from '../generated/doc-index.json'
  *   5. mermaid 代码块 -> <div class="mermaid">（客户端渲染）
  *   6. markmap 代码块 -> <svg class="markmap-svg">（客户端渲染）
  *   7. VitePress 自定义组件 <PdfViewer> / <HtmlViewer> / <PdfList>
- *      -> 通用自定义元素，由 astro-islands 里的实现接管
  *   8. `<script setup>` / `<template>` —— VitePress 的 Vue 专用块，移除
- *
- * 为什么不用 Astro 内置管线：自定义组件与 wikilink 的行为差异太大，
- * 自建管线能保证 Astro 与 VitePress 渲染结果一致。
+ *   9. 构建期代码语法高亮（highlight.js）+ 语言标签 + 一键复制按钮
+ *  10. 基于 HAST 的精确标题大纲提取 + 可点击 `#` 章节锚点
+ *  11. 宽表格横向滚动容器、图片懒加载、外链新窗口属性
+ *  12. 字数统计、阅读时长估算与摘要兜底
  */
 
+export interface DocHeading {
+  depth: number
+  text: string
+  slug: string
+}
+
+export interface RenderedDocument {
+  html: string
+  headings: DocHeading[]
+  wordCount: number
+  readingMinutes: number
+  excerpt: string
+}
+
 const WIKI_LINK_RE = /\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g
-const COMPONENT_MAP = {
+const COMPONENT_MAP: Record<string, string> = {
   PdfViewer: 'pdf-viewer',
   HtmlViewer: 'html-viewer',
   PdfList: 'pdf-list',
 }
 
+const LANG_LABELS: Record<string, string> = {
+  ts: 'TypeScript',
+  typescript: 'TypeScript',
+  tsx: 'TSX',
+  js: 'JavaScript',
+  javascript: 'JavaScript',
+  jsx: 'JSX',
+  mjs: 'JavaScript',
+  cjs: 'JavaScript',
+  sh: 'Bash',
+  bash: 'Bash',
+  zsh: 'Shell',
+  shell: 'Shell',
+  console: 'Shell',
+  py: 'Python',
+  python: 'Python',
+  yml: 'YAML',
+  yaml: 'YAML',
+  md: 'Markdown',
+  markdown: 'Markdown',
+  json: 'JSON',
+  json5: 'JSON5',
+  jsonc: 'JSONC',
+  text: 'Text',
+  plaintext: 'Text',
+  txt: 'Text',
+  html: 'HTML',
+  css: 'CSS',
+  scss: 'SCSS',
+  sql: 'SQL',
+  java: 'Java',
+  go: 'Go',
+  golang: 'Go',
+  rs: 'Rust',
+  rust: 'Rust',
+  c: 'C',
+  cpp: 'C++',
+  'c++': 'C++',
+  csharp: 'C#',
+  cs: 'C#',
+  xml: 'XML',
+  svg: 'SVG',
+  toml: 'TOML',
+  ini: 'INI',
+  env: 'ENV',
+  powershell: 'PowerShell',
+  ps1: 'PowerShell',
+  dockerfile: 'Dockerfile',
+  docker: 'Dockerfile',
+  diff: 'Diff',
+  lisp: 'Lisp',
+  nginx: 'Nginx',
+  graphql: 'GraphQL',
+  http: 'HTTP',
+  vue: 'Vue',
+  astro: 'Astro',
+  kotlin: 'Kotlin',
+  swift: 'Swift',
+  ruby: 'Ruby',
+  php: 'PHP',
+}
+
+const OWN_ORIGINS = [
+  'https://docs.moneylab.ccwu.cc',
+  'https://vault.moneylab.ccwu.cc',
+]
+
 /** 全站文档 id 集合（由 scripts/build-astro-doc-index.mjs 生成） */
 const DOC_IDS = new Set((docIndex as { ids: string[] }).ids)
 
+function escapeAttr(s: string): string {
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+}
+
+function formatLangLabel(lang: string): string {
+  if (!lang) return 'Code'
+  const lower = lang.toLowerCase()
+  return LANG_LABELS[lower] ?? lang
+}
+
+function nodeText(node: any): string {
+  if (!node) return ''
+  if (node.type === 'text') return node.value || ''
+  if (Array.isArray(node.children)) {
+    return node.children
+      .filter((c: any) => {
+        const cls = c?.properties?.className
+        if (Array.isArray(cls) && cls.includes('vp-heading-anchor')) return false
+        return true
+      })
+      .map(nodeText)
+      .join('')
+  }
+  return ''
+}
+
 /**
- * wikilink 目标解析。
- *
- * 站内 wikilink 有两种约定：
- *   1. `[[concepts/foo]]`     —— 相对 wiki 根（docs/md/wiki/）
- *   2. `[[../foo]]` / `[[./x]]` —— 相对当前文件所在目录
- *
- * 解析不出来（目标文件不存在）时返回 null，调用方保留纯文本 ——
- * VitePress 不支持 wikilink，原本就是原样显示，转成死链反而是倒退。
+ * wikilink 目标解析（与 scripts/build-astro-doc-index.mjs 保持一致）。
  */
 function resolveWikilink(target: string, currentUrl: string): string | null {
-  const clean = target.trim().replace(/\.md$/, '')
+  const clean = target.trim().replace(/#.*$/, '').replace(/\.md$/, '')
   if (!clean) return null
-
-  // 明显不是 wikilink 的内容（数学表达式、代码片段、@提及等）
   if (/^@/.test(clean)) return null
 
   const candidates: string[] = []
 
   if (clean.startsWith('./') || clean.startsWith('../')) {
-    // 相对当前文件目录
-    const currentDir = currentUrl.replace(/^\/md\//, '').replace(/\/+$/, '').split('/').slice(0, -1).join('/')
-    const segs = `${currentDir}/${clean}`.split('/')
+    const currentDir = currentUrl.replace(/^\/md\//, '').replace(/\/+$/, '')
+    const baseDir = currentUrl.endsWith('/')
+      ? currentDir
+      : currentDir.split('/').slice(0, -1).join('/')
+    const segs = `${baseDir}/${clean}`.split('/')
     const out: string[] = []
     for (const s of segs) {
       if (s === '' || s === '.') continue
@@ -70,36 +175,28 @@ function resolveWikilink(target: string, currentUrl: string): string | null {
     }
     candidates.push(out.join('/'))
   } else {
-    // 相对 wiki 根
     candidates.push(`wiki/${clean}`)
   }
 
   for (const id of candidates) {
     const normalized = id.replace(/\/index$/, '')
-    if (DOC_IDS.has(id) || DOC_IDS.has(normalized)) {
-      const url = id.startsWith('wiki/') ? `/md/${id}` : `/md/${id}`
-      return url.replace(/\/index$/, '/')
-    }
+    if (DOC_IDS.has(id)) return `/md/${id}`.replace(/\/index$/, '/')
+    if (DOC_IDS.has(normalized)) return `/md/${normalized}`.replace(/\/index$/, '/')
+    if (DOC_IDS.has(`${normalized}/index`)) return `/md/${normalized}/`
   }
   return null
 }
 
 /**
  * 相对路径解析。
- *
- * baseUrl 是当前文档的 URL，两种形态对应的「所在目录」不同：
- *   - 普通文档  /md/wiki/sources/foo   -> 所在目录是 /md/wiki/sources
- *   - 目录索引  /md/books/xxx/        -> 所在目录就是 /md/books/xxx 本身
- * VitePress 按源文件所在目录解析相对链接，这里保持同样语义，
- * 否则 index.md 里的 ./book/x.md 会被解析到少一层的路径上。
  */
-function resolveRelative(baseUrl, url) {
+function resolveRelative(baseUrl: string, url: string) {
   const isIndex = baseUrl.endsWith('/')
   const baseDir = isIndex
     ? baseUrl.replace(/\/+$/, '')
     : baseUrl.replace(/\/+$/, '').split('/').slice(0, -1).join('/')
   const segments = `${baseDir}/${url}`.split('/')
-  const out = []
+  const out: string[] = []
   for (const seg of segments) {
     if (seg === '' || seg === '.') continue
     if (seg === '..') {
@@ -111,16 +208,10 @@ function resolveRelative(baseUrl, url) {
   return out.join('/')
 }
 
-/**
- * wikilink `[[concepts/foo]]` -> 站内链接节点
- *
- * 注意：这里必须直接产出 mdast 的 link 节点，
- * 不能把 text 里的内容改写成 markdown 语法 —— remark 在解析阶段就把
- * text 节点定型了，事后改写 text 内容只会得到字面量 "[x](y)"。
- */
-const wikilinkPlugin = (options) => (tree) => {
+/** wikilink `[[concepts/foo]]` -> 站内链接节点 */
+const wikilinkPlugin = (options: { currentUrl: string }) => (tree: any) => {
   const currentUrl = options.currentUrl || ''
-  visit(tree, 'text', (node: any, index, parent: any) => {
+  visit(tree, 'text', (node: any, index: number | undefined, parent: any) => {
     if (!parent || index === undefined) return
     const value: string = node.value
     if (!value.includes('[[')) return
@@ -133,7 +224,6 @@ const wikilinkPlugin = (options) => (tree) => {
     let m: RegExpExecArray | null
     while ((m = WIKI_LINK_RE.exec(value)) !== null) {
       const href = resolveWikilink(m[1], currentUrl)
-      // 解析不出来就保留原文，不制造死链
       if (!href) continue
 
       matched = true
@@ -161,31 +251,35 @@ const wikilinkPlugin = (options) => (tree) => {
 }
 
 /** 相对 .md 链接 -> 绝对路径 */
-const relativeLinkPlugin = (options) => (tree) => {
+const relativeLinkPlugin = (options: { currentUrl: string }) => (tree: any) => {
   const currentUrl = options.currentUrl
   if (!currentUrl) return
-  visit(tree, 'link', (node) => {
-    const url = node.url || ''
-    if (!url.endsWith('.md')) return
-    if (url.startsWith('/') || /^[a-z]+:/i.test(url)) return
-    node.url = '/' + resolveRelative(currentUrl, url).replace(/\.md$/, '').replace(/\/index$/, '/')
+  visit(tree, 'link', (node: any) => {
+    const url: string = node.url || ''
+    if (!url || url.startsWith('/') || /^[a-z]+:/i.test(url) || url.startsWith('#')) return
+    const hashIdx = url.indexOf('#')
+    const pathPart = hashIdx >= 0 ? url.slice(0, hashIdx) : url
+    const hashPart = hashIdx >= 0 ? url.slice(hashIdx) : ''
+    if (!pathPart.endsWith('.md')) return
+    node.url =
+      '/' + resolveRelative(currentUrl, pathPart).replace(/\.md$/, '').replace(/\/index$/, '/') + hashPart
   })
 }
 
-/** 相对图片 -> 绝对路径（与 VitePress 的解析规则一致） */
-const imagePathPlugin = (options) => (tree) => {
+/** 相对图片 -> 绝对路径 */
+const imagePathPlugin = (options: { currentUrl: string }) => (tree: any) => {
   const currentUrl = options.currentUrl
   if (!currentUrl) return
-  visit(tree, 'image', (node) => {
-    const url = node.url || ''
+  visit(tree, 'image', (node: any) => {
+    const url: string = node.url || ''
     if (!url || url.startsWith('/') || /^[a-z]+:/i.test(url) || url.startsWith('#')) return
     node.url = '/' + resolveRelative(currentUrl, url)
   })
 }
 
 /** ```mermaid -> <div class="mermaid"> */
-const mermaidPlugin = () => (tree) => {
-  visit(tree, 'code', (node, index, parent) => {
+const mermaidPlugin = () => (tree: any) => {
+  visit(tree, 'code', (node: any, index: number | undefined, parent: any) => {
     if (!parent || index === undefined) return
     if (node.lang !== 'mermaid') return
     parent.children[index] = {
@@ -196,13 +290,10 @@ const mermaidPlugin = () => (tree) => {
   })
 }
 
-/**
- * ```markmap -> markmap 占位 svg（与 VitePress 的 markdown-it 插件产物一致）
- * 客户端由 astro-islands/markmap.ts 渲染。
- */
-const markmapPlugin = () => (tree) => {
+/** ```markmap -> markmap 占位 svg */
+const markmapPlugin = () => (tree: any) => {
   let seq = 0
-  visit(tree, 'code', (node, index, parent) => {
+  visit(tree, 'code', (node: any, index: number | undefined, parent: any) => {
     if (!parent || index === undefined) return
     if (node.lang !== 'markmap') return
     const params = (node.meta || '').trim()
@@ -220,12 +311,9 @@ const markmapPlugin = () => (tree) => {
   })
 }
 
-/**
- * VitePress 自定义组件 -> 通用自定义元素。
- * 组件本体由 astro-islands 的实现负责（pdf-viewer / html-viewer / pdf-list）。
- */
-const vitepressComponentPlugin = () => (tree) => {
-  visit(tree, 'html', (node, index, parent) => {
+/** VitePress 自定义组件 -> 通用自定义元素 */
+const vitepressComponentPlugin = () => (tree: any) => {
+  visit(tree, 'html', (node: any, index: number | undefined, parent: any) => {
     if (!parent || index === undefined) return
     const value = node.value.trim()
     const m = value.match(/^<([A-Z][A-Za-z]*)\b([\s\S]*?)\/?>(?:<\/([A-Z][A-Za-z]*)>)?$/)
@@ -233,10 +321,9 @@ const vitepressComponentPlugin = () => (tree) => {
     const tag = COMPONENT_MAP[m[1]]
     if (!tag) return
 
-    // 同时支持 src="x" 与 Vue 绑定写法 :src="x"
-    const props = []
+    const props: string[] = []
     const attrRe = /(?::)?([\w-]+)\s*=\s*"([^"]*)"/g
-    let am
+    let am: RegExpExecArray | null
     while ((am = attrRe.exec(m[2] || '')) !== null) {
       const key = am[1].toLowerCase()
       props.push(`data-${key}="${am[2]}"`)
@@ -250,10 +337,10 @@ const vitepressComponentPlugin = () => (tree) => {
 }
 
 /** 移除 VitePress 的 Vue 专用块（<script setup> / <template>） */
-const vueBlockPlugin = () => (tree) => {
-  visit(tree, 'html', (node, index, parent) => {
+const vueBlockPlugin = () => (tree: any) => {
+  visit(tree, 'html', (node: any, index: number | undefined, parent: any) => {
     if (!parent || index === undefined) return
-    const value = node.value
+    const value: string = node.value
     if (/^\s*<script setup\b[\s\S]*?<\/script>\s*$/i.test(value)) {
       parent.children[index] = { type: 'text', value: '' }
       return
@@ -265,25 +352,12 @@ const vueBlockPlugin = () => (tree) => {
   })
 }
 
-/**
- * `::: type 标题 ... :::` 容器块。
- *
- * remark 没有 markdown-it-container 的等价物。VitePress 的容器块在源码里是
- * 「::: info 标题」起头、若干段落、最后一行「:::」结束的整体块。
- * remark 会把整个块解析成**一个段落**（行内文本），因此这里按段落处理：
- * 首段文本以 ::: type 开头时，把整段的文本按行切开重建为容器结构。
- */
-const CONTAINER_TYPE_RE = /^(info|tip|warning|danger|details|raw)\b\s*(.*)$/
-
-const containerPlugin = () => (tree) => {
-  visit(tree, 'paragraph', (node, index, parent) => {
+/** `::: type 标题 ... :::` 容器块 */
+const containerPlugin = () => (tree: any) => {
+  visit(tree, 'paragraph', (node: any, index: number | undefined, parent: any) => {
     if (!parent || index === undefined) return
-    // 容器块在 remark 里是单个段落，文本里带换行
-    const text = node.children
-      .filter((c) => c.type === 'text')
-      .map((c) => c.value)
-      .join('')
-    const raw = node.children.length === 1 && node.children[0].type === 'text' ? node.children[0].value : null
+    const raw =
+      node.children.length === 1 && node.children[0].type === 'text' ? node.children[0].value : null
     if (raw === null) return
 
     const lines = raw.split('\n')
@@ -294,11 +368,10 @@ const containerPlugin = () => (tree) => {
     const type = m[1]
     const title = m[2].trim()
     const bodyLines = lines.slice(1)
-    // 去掉结尾的 :::
     while (bodyLines.length && /^:::\s*$/.test(bodyLines[bodyLines.length - 1].trim())) bodyLines.pop()
     const bodyText = bodyLines.join('\n')
 
-    const children = []
+    const children: any[] = []
     if (title) {
       children.push({
         type: 'paragraph',
@@ -318,11 +391,7 @@ const containerPlugin = () => (tree) => {
   })
 }
 
-/**
- * 解析一段 markdown 为 mdast 子节点列表。
- * 容器块内部内容需要重新走一遍完整管线（链接/图片/wikilink 解析都要生效）。
- */
-function parseInlineMarkdown(content) {
+function parseInlineMarkdown(content: string) {
   const p = unified()
     .use(remarkParse)
     .use(remarkGfm)
@@ -334,21 +403,230 @@ function parseInlineMarkdown(content) {
     .use(vitepressComponentPlugin)
     .use(vueBlockPlugin)
   const tree = p.parse(content)
-  const hast = p.runSync(tree, { path: PARSE_CONTEXT.currentUrl })
+  const hast: any = p.runSync(tree, { path: PARSE_CONTEXT.currentUrl })
   return hast.children
+}
+
+/* ── Rehype 增强插件 ─────────────────────────────────────── */
+
+/** 构建期语法高亮 + 代码块头部与一键复制按钮 */
+const rehypeCodeBlocks = () => (tree: any) => {
+  visit(tree, 'element', (node: any, index: number | undefined, parent: any) => {
+    if (!parent || index === undefined) return
+    if (node.tagName !== 'pre') return
+    const parentCls = parent?.properties?.className
+    if (Array.isArray(parentCls) && parentCls.includes('vp-code-block')) return
+
+    const codeChild = (node.children || []).find(
+      (c: any) => c?.type === 'element' && c.tagName === 'code'
+    )
+    if (!codeChild) return
+
+    const clsList: string[] = Array.isArray(codeChild.properties?.className)
+      ? codeChild.properties.className.map(String)
+      : typeof codeChild.properties?.className === 'string'
+        ? codeChild.properties.className.split(/\s+/)
+        : []
+
+    if (clsList.includes('mermaid') || clsList.includes('markmap-svg')) return
+
+    const langMatch = clsList.find((c) => c.startsWith('language-'))
+    const rawLang = langMatch ? langMatch.slice('language-'.length).toLowerCase() : ''
+    const codeText = nodeText(codeChild)
+
+    let innerCodeNode: any = codeChild
+    if (rawLang && codeText.length < 120000 && hljs.getLanguage(rawLang)) {
+      try {
+        const result = hljs.highlight(codeText, { language: rawLang, ignoreIllegals: true })
+        innerCodeNode = {
+          type: 'raw',
+          value: `<code class="hljs language-${escapeAttr(rawLang)}">${result.value}</code>`,
+        }
+      } catch {
+        innerCodeNode = codeChild
+      }
+    }
+
+    const label = formatLangLabel(rawLang)
+    const wrapper = {
+      type: 'element',
+      tagName: 'div',
+      properties: {
+        className: ['vp-code-block'],
+        'data-lang': rawLang || 'text',
+      },
+      children: [
+        {
+          type: 'element',
+          tagName: 'div',
+          properties: { className: ['vp-code-header'] },
+          children: [
+            {
+              type: 'element',
+              tagName: 'span',
+              properties: { className: ['vp-code-lang'] },
+              children: [{ type: 'text', value: label }],
+            },
+            {
+              type: 'element',
+              tagName: 'button',
+              properties: {
+                type: 'button',
+                className: ['vp-code-copy'],
+                'aria-label': '复制代码',
+              },
+              children: [{ type: 'text', value: '复制' }],
+            },
+          ],
+        },
+        {
+          type: 'element',
+          tagName: 'pre',
+          properties: { className: ['vp-code'] },
+          children: [innerCodeNode],
+        },
+      ],
+    }
+
+    parent.children[index] = wrapper
+  })
+}
+
+/** 从 HAST 精确提取 h2-h4 标题并注入可点击 `#` 章节锚点 */
+const rehypeHeadingsPlugin = (headings: DocHeading[]) => (tree: any) => {
+  visit(tree, 'element', (node: any) => {
+    const tag = node.tagName
+    if (tag !== 'h2' && tag !== 'h3' && tag !== 'h4') return
+    const id = typeof node.properties?.id === 'string' ? node.properties.id : ''
+    const text = nodeText(node).trim()
+    if (!id || !text) return
+
+    headings.push({ depth: Number(tag[1]), text, slug: id })
+
+    if (!Array.isArray(node.children)) node.children = []
+    node.children.push({
+      type: 'element',
+      tagName: 'a',
+      properties: {
+        className: ['vp-heading-anchor'],
+        href: `#${id}`,
+        'aria-label': `复制章节链接：${text}`,
+        'data-anchor-link': '',
+      },
+      children: [{ type: 'text', value: '#' }],
+    })
+  })
+}
+
+/** 将顶层 <table> 包装进横向滚动容器 */
+const rehypeTableWrap = () => (tree: any) => {
+  visit(tree, 'element', (node: any, index: number | undefined, parent: any) => {
+    if (!parent || index === undefined) return
+    if (node.tagName !== 'table') return
+    const parentCls = parent?.properties?.className
+    if (Array.isArray(parentCls) && parentCls.includes('vp-table-wrap')) return
+    parent.children[index] = {
+      type: 'element',
+      tagName: 'div',
+      properties: { className: ['vp-table-wrap'] },
+      children: [node],
+    }
+    return index + 1
+  })
+}
+
+/** 图片懒加载与异步解码 */
+const rehypeEnhanceMedia = () => (tree: any) => {
+  visit(tree, 'element', (node: any) => {
+    if (node.tagName !== 'img') return
+    if (!node.properties) node.properties = {}
+    if (!node.properties.loading) node.properties.loading = 'lazy'
+    if (!node.properties.decoding) node.properties.decoding = 'async'
+  })
+}
+
+/** 外部链接自动补充新标签与安全属性 */
+const rehypeExternalLinks = () => (tree: any) => {
+  visit(tree, 'element', (node: any) => {
+    if (node.tagName !== 'a') return
+    const href = typeof node.properties?.href === 'string' ? node.properties.href : ''
+    if (!/^https?:\/\//i.test(href)) return
+    if (OWN_ORIGINS.some((origin) => href.startsWith(origin))) return
+
+    node.properties.target = '_blank'
+    node.properties.rel = 'noopener noreferrer'
+    const existing = node.properties.className
+    if (Array.isArray(existing)) {
+      if (!existing.includes('vp-ext-link')) existing.push('vp-ext-link')
+    } else if (typeof existing === 'string') {
+      node.properties.className = [existing, 'vp-ext-link']
+    } else {
+      node.properties.className = ['vp-ext-link']
+    }
+  })
+}
+
+/* ── 字数、阅读时长与摘要 ────────────────────────────────── */
+
+function countWords(body: string): { wordCount: number; readingMinutes: number } {
+  const plain = body
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/~~~[\s\S]*?~~~/g, ' ')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/<[^>]+>/g, ' ')
+  const cjk = (plain.match(/[\u3400-\u9fff\u3040-\u30ff]/g) || []).length
+  const latin = (plain.replace(/[\u3400-\u9fff\u3040-\u30ff]/g, ' ').match(/[A-Za-z0-9_]+/g) || [])
+    .length
+  const wordCount = cjk + latin
+  const readingMinutes = Math.max(1, Math.round(cjk / 400 + latin / 200))
+  return { wordCount, readingMinutes }
+}
+
+function buildExcerpt(body: string): string {
+  const lines = body.split('\n')
+  const out: string[] = []
+  let inCode = false
+  for (const raw of lines) {
+    const line = raw.trim()
+    if (line.startsWith('```') || line.startsWith('~~~')) {
+      inCode = !inCode
+      continue
+    }
+    if (inCode) continue
+    if (!line) {
+      if (out.length) break
+      continue
+    }
+    if (line.startsWith('#')) continue
+    if (line.startsWith('---')) continue
+    if (line.startsWith('|')) continue
+    if (line.startsWith('>')) continue
+    if (line.startsWith('![')) continue
+    if (line.startsWith('<')) continue
+    if (/^:::\s*\w*/.test(line)) continue
+    const text = line
+      .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+      .replace(/\[\[[^\]|]+\|([^\]]+)\]\]/g, '$1')
+      .replace(/\[\[([^\]]+)\]\]/g, '$1')
+      .replace(/[*_`~]/g, '')
+      .trim()
+    if (!text) continue
+    out.push(text)
+    if (out.join(' ').length > 160) break
+  }
+  return out.join(' ').slice(0, 160)
 }
 
 /** 解析上下文（容器块内部解析需要知道当前文件 URL） */
 const PARSE_CONTEXT = { currentUrl: '' }
 
 /**
- * 渲染一篇 markdown 为 HTML。
- *
- * @param {string} body        markdown 正文（不含 frontmatter）
- * @param {string} currentUrl  该文档的站点 URL，用于解析相对链接与图片
+ * 渲染完整文档，同时产出 HAST 级精确大纲、字数、阅读时长与摘要。
  */
-export function renderMarkdown(body, currentUrl) {
+export function renderDocument(body: string, currentUrl: string): RenderedDocument {
   PARSE_CONTEXT.currentUrl = currentUrl
+  const headings: DocHeading[] = []
 
   const processor = unified()
     .use(remarkParse)
@@ -363,26 +641,47 @@ export function renderMarkdown(body, currentUrl) {
     .use(containerPlugin)
     .use(remarkRehype, { allowDangerousHtml: true })
     .use(rehypeRaw)
+    .use(rehypeCodeBlocks)
+    .use(rehypeTableWrap)
+    .use(rehypeEnhanceMedia)
+    .use(rehypeExternalLinks)
     .use(rehypeSlug)
+    .use(rehypeHeadingsPlugin, headings)
     .use(rehypeStringify, { allowDangerousHtml: true })
 
   const mdast = processor.parse(body)
-  const hast = processor.runSync(mdast, { path: currentUrl })
-  return processor.stringify(hast)
+  const hast: any = processor.runSync(mdast, { path: currentUrl })
+  const html = processor.stringify(hast)
+  const { wordCount, readingMinutes } = countWords(body)
+  const excerpt = buildExcerpt(body)
+
+  return { html, headings, wordCount, readingMinutes, excerpt }
+}
+
+/** 兼容旧签名：渲染一篇 markdown 为 HTML */
+export function renderMarkdown(body: string, currentUrl: string): string {
+  return renderDocument(body, currentUrl).html
 }
 
 /** 抽取标题（frontmatter 缺失时兜底） */
-export function extractTitle(body) {
+export function extractTitle(body: string) {
   const m = body.match(/^#\s+(.+)$/m)
   return m ? m[1].trim() : null
 }
 
-/** 抽取标题层级（用于右侧大纲） */
-export function extractHeadings(body) {
-  const headings = []
-  const re = /^(#{1,6})\s+(.+)$/gm
-  let m
-  while ((m = re.exec(body)) !== null) {
+/** 抽取标题层级（用于旧调用方兜底，排除围栏代码块） */
+export function extractHeadings(body: string): DocHeading[] {
+  const headings: DocHeading[] = []
+  let inCode = false
+  for (const line of body.split('\n')) {
+    const trimmed = line.trim()
+    if (trimmed.startsWith('```') || trimmed.startsWith('~~~')) {
+      inCode = !inCode
+      continue
+    }
+    if (inCode) continue
+    const m = line.match(/^(#{1,6})\s+(.+)$/)
+    if (!m) continue
     const depth = m[1].length
     const text = m[2].trim()
     const slug = text

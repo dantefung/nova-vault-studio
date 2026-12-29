@@ -96,14 +96,53 @@ a:hover {
 .vp-nav-links {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 14px;
   flex: 1;
-  /* 不能用 overflow-x: auto —— CSS 规范会连带把 overflow-y 计算成 auto，
-     导致 .vp-nav-group ul 的下拉被裁剪在 27px 高的导航条里，完全点不到。
-     导航项数量固定，去掉滚动即可；窄屏由 MobileNavSheet 接管。 */
   min-width: 0;
-  flex-wrap: wrap;
-  row-gap: 4px;
+  flex-wrap: nowrap;
+}
+
+.vp-nav-mobile-actions {
+  display: none;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.vp-nav-mobile-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  color: var(--vp-c-text-2);
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.vp-nav-mobile-btn:hover {
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-1);
+}
+
+.vp-icon-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  color: var(--vp-c-text-2);
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.vp-icon-close:hover {
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-1);
 }
 
 .vp-nav-links > a,
@@ -477,9 +516,10 @@ a:hover {
 }
 
 .vp-comments {
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 0 24px 64px;
+  max-width: 100%;
+  margin: 2.5rem 0 0;
+  padding: 1.5rem 0 0;
+  border-top: 1px solid var(--vp-c-divider);
 }
 
 /* ── 客户端组件占位（PDF / HTML / PDF 列表） ───────────────── */
@@ -500,7 +540,16 @@ html-viewer iframe {
   border-radius: 8px;
 }
 
-/* ── 移动端 ───────────────────────────────────────────────── */
+/* ── 移动端与平板断点 ─────────────────────────────────────── */
+
+@media (max-width: 1200px) {
+  .vp-nav-links {
+    gap: 8px;
+  }
+  .vp-nav-search-label {
+    display: none;
+  }
+}
 
 @media (max-width: 1100px) {
   .vp-shell.has-sidebar {
@@ -511,7 +560,13 @@ html-viewer iframe {
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 960px) {
+  .vp-nav-links {
+    display: none;
+  }
+  .vp-nav-mobile-actions {
+    display: flex;
+  }
   .vp-shell,
   .vp-shell.has-sidebar {
     grid-template-columns: minmax(0, 1fr);
@@ -520,16 +575,19 @@ html-viewer iframe {
   .vp-sidebar {
     display: none;
   }
-  /* 桌面导航在窄屏会折成 3 行并溢出到视口上方（top: -13px），
-     移动端导航完全交给下方 ☰ 抽屉（见 MobileNavSheet.astro）。 */
-  .vp-nav-links {
-    display: none;
-  }
   .vp-nav-inner {
     padding: 0 16px;
   }
+}
+
+@media (max-width: 768px) {
   .vp-doc-title {
     font-size: 26px;
+  }
+  .vp-footer-inner {
+    flex-direction: column;
+    gap: 6px;
+    text-align: center;
   }
 }
 
@@ -624,4 +682,43 @@ html-viewer iframe {
 .vp-mobile-nav-overview {
   font-weight: 600;
   color: var(--vp-c-brand-1) !important;
+}
+
+.vp-mobile-nav-theme {
+  margin-top: 18px;
+  padding: 12px 8px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.vp-mobile-nav-theme-label {
+  font-size: 13px;
+  color: var(--vp-c-text-2);
+}
+
+.vp-mobile-nav-theme-btns {
+  display: inline-flex;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 9px;
+  background: var(--vp-c-bg-soft);
+}
+
+.vp-mobile-theme-pill {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--vp-c-text-2);
+  background: transparent;
+  cursor: pointer;
+}
+
+.vp-mobile-theme-pill.is-active,
+.vp-mobile-theme-pill[aria-pressed='true'] {
+  background: var(--vp-c-bg-elv);
+  color: var(--ui-accent-ink, var(--vp-c-brand-1));
+  font-weight: 600;
+  box-shadow: var(--vp-shadow-1);
 }

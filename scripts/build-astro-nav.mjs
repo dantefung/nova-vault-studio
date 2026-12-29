@@ -25,8 +25,61 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(__dirname, '..')
 const OUT_DIR = path.join(ROOT, 'astro-app/src/generated')
 const OUT_FILE = path.join(OUT_DIR, 'nav.json')
+const SIDEBAR_PUBLIC_DIR = path.join(ROOT, 'astro-app/public/sidebar')
+const LARGE_SIDEBAR_THRESHOLD = 120
 
-// 与 docs/.vitepress/config.js 的 themeConfig.sidebar 保持一致
+// Wiki 分层总览（每个子层顶部带一份精简入口，避免把 1800+ 篇塞进所有 Wiki 页 HTML）
+const wikiLayerLinks = [
+  { text: '知识库总览', link: '/md/wiki/' },
+  { text: '核心概念', link: '/md/wiki/concepts/' },
+  { text: '模式与方法论', link: '/md/wiki/patterns/' },
+  { text: '产品与工具', link: '/md/wiki/products/' },
+  { text: '原始文档 (Sources)', link: '/md/wiki/sources/' },
+  { text: '精读摘要 (Summaries)', link: '/md/wiki/summaries/' },
+  { text: '对比分析', link: '/md/wiki/comparisons/' },
+  { text: '实体索引 (Entities)', link: '/md/wiki/entities/' },
+  { text: '日记', link: '/md/wiki/journal/' },
+  { text: '稍后读', link: '/md/wiki/read-later/' },
+]
+
+const WIKI_LAYERS = [
+  { key: '/md/wiki/concepts/', dir: 'docs/md/wiki/concepts', label: '核心概念' },
+  { key: '/md/wiki/patterns/', dir: 'docs/md/wiki/patterns', label: '模式与方法论' },
+  { key: '/md/wiki/products/', dir: 'docs/md/wiki/products', label: '产品与工具' },
+  { key: '/md/wiki/sources/', dir: 'docs/md/wiki/sources', label: '原始文档 (Sources)' },
+  { key: '/md/wiki/summaries/', dir: 'docs/md/wiki/summaries', label: '精读摘要 (Summaries)' },
+  { key: '/md/wiki/comparisons/', dir: 'docs/md/wiki/comparisons', label: '对比分析' },
+  { key: '/md/wiki/entities/', dir: 'docs/md/wiki/entities', label: '实体索引 (Entities)' },
+  { key: '/md/wiki/journal/', dir: 'docs/md/wiki/journal', label: '日记' },
+  { key: '/md/wiki/read-later/', dir: 'docs/md/wiki/read-later', label: '稍后读' },
+]
+
+// 过滤掉没有 index.md 的目录，避免在分层导航里产生死链（子目录文章本身仍生成独立侧边栏）
+const existingWikiLayerLinks = wikiLayerLinks.filter((item) => {
+  if (item.link === '/md/wiki/') return true
+  const rel = 'docs' + item.link.replace(/\/$/, '')
+  return fs.existsSync(path.join(ROOT, rel, 'index.md'))
+})
+
+const wikiSidebars = {}
+for (const layer of WIKI_LAYERS) {
+  if (!fs.existsSync(path.join(ROOT, layer.dir))) continue
+  const layerItems = generateSidebar(layer.dir, layer.key)
+  wikiSidebars[layer.key] = [
+    {
+      text: 'Wiki 知识库分层',
+      collapsed: true,
+      items: existingWikiLayerLinks,
+    },
+    {
+      text: layer.label,
+      collapsed: false,
+      items: layerItems,
+    },
+  ]
+}
+
+// 与 docs/.vitepress/config.js 的 themeConfig.sidebar 保持一致（Wiki 已按层拆分）
 const sidebar = {
   '/md/guide/': generateSidebar('docs/md/guide', '/md/guide/'),
   '/md/sitelog/features/': generateSidebar('docs/md/sitelog/features', '/md/sitelog/features/'),
@@ -38,15 +91,9 @@ const sidebar = {
   '/md/agi/': generateSidebar('docs/md/agi', '/md/agi/'),
   '/md/books/': generateBookNavItems('docs/md/books', '/md/books/'),
   '/md/wiki/': [
-    { text: 'Wiki 知识库', items: [{ text: '知识库总览', link: '/md/wiki/' }] },
-    { text: '核心概念', collapsed: false, items: generateSidebar('docs/md/wiki/concepts', '/md/wiki/concepts/') },
-    { text: '模式与方法论', collapsed: false, items: generateSidebar('docs/md/wiki/patterns', '/md/wiki/patterns/') },
-    { text: '产品与工具', collapsed: false, items: generateSidebar('docs/md/wiki/products', '/md/wiki/products/') },
-    { text: '原始文档 (Sources)', collapsed: false, items: generateSidebar('docs/md/wiki/sources', '/md/wiki/sources/') },
-    { text: '对比分析', collapsed: false, items: generateSidebar('docs/md/wiki/comparisons', '/md/wiki/comparisons/') },
-    { text: '日记', collapsed: false, items: generateSidebar('docs/md/wiki/journal', '/md/wiki/journal/') },
-    { text: '稍后读', collapsed: false, items: generateSidebar('docs/md/wiki/read-later', '/md/wiki/read-later/') },
+    { text: 'Wiki 知识库分层', items: existingWikiLayerLinks },
   ],
+  ...wikiSidebars,
   '/md/business/': generateSidebar('docs/md/business', '/md/business/'),
   '/md/columns/': generateSidebar('docs/md/columns', '/md/columns/'),
   '/md/slides/': generateSidebar('docs/md/slides', '/md/slides/'),
@@ -137,10 +184,45 @@ const nav = [
   { text: '幻灯片', link: '/md/slides/', items: [{ text: '演示文稿', link: '/md/slides/' }] },
 ]
 
-const payload = { nav, sidebar }
+function countItems(items) {
+  let total = 0
+  for (const item of items || []) {
+    total += 1
+    if (Array.isArray(item.items) && item.items.length > 0) {
+      total += countItems(item.items)
+    }
+  }
+  return total
+}
+
+const sidebarMeta = {}
+let remoteCount = 0
+fs.rmSync(SIDEBAR_PUBLIC_DIR, { recursive: true, force: true })
+fs.mkdirSync(SIDEBAR_PUBLIC_DIR, { recursive: true })
+
+for (const [key, items] of Object.entries(sidebar)) {
+  const count = countItems(items)
+  if (count > LARGE_SIDEBAR_THRESHOLD) {
+    const slug = key.replace(/^\/+|\/+$/g, '').replace(/\//g, '-')
+    const remotePath = `/sidebar/${slug}.json`
+    fs.writeFileSync(
+      path.join(SIDEBAR_PUBLIC_DIR, `${slug}.json`),
+      JSON.stringify(items),
+      'utf8'
+    )
+    sidebarMeta[key] = { count, remote: remotePath }
+    remoteCount++
+  } else {
+    sidebarMeta[key] = { count }
+  }
+}
+
+const payload = { nav, sidebar, sidebarMeta }
 
 fs.mkdirSync(OUT_DIR, { recursive: true })
 fs.writeFileSync(OUT_FILE, JSON.stringify(payload, null, 2), 'utf8')
 
 const sidebarKeys = Object.keys(sidebar).length
-console.log(`[build-astro-nav] nav: ${nav.length} 组, sidebar: ${sidebarKeys} 个扫描根 -> ${path.relative(ROOT, OUT_FILE)}`)
+console.log(
+  `[build-astro-nav] nav: ${nav.length} 组, sidebar: ${sidebarKeys} 个扫描根 (${remoteCount} 个外置 JSON -> public/sidebar/) -> ${path.relative(ROOT, OUT_FILE)}`
+)

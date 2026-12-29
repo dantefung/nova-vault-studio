@@ -1,11 +1,9 @@
 ---
 /**
  * 404 页
- *
- * VitePress 时期由 DefaultTheme 自动提供（404.html）。
- * Astro 需要显式声明，静态托管下由 Vercel / Nginx 自动兜底到该文件。
  */
 import BaseLayout from '../layouts/BaseLayout.astro'
+import SearchBox from '../components/SearchBox.astro'
 ---
 
 <BaseLayout
@@ -14,15 +12,19 @@ import BaseLayout from '../layouts/BaseLayout.astro'
   landingTheme="quiet"
   bodyClass="vp-404-page"
 >
-  <main class="vp-404-main">
+  <div class="vp-404-main">
     <h1>404</h1>
     <p>你访问的页面不存在，或者已经被移动到别处了。</p>
+    <div class="vp-404-search">
+      <SearchBox variant="hero" />
+    </div>
     <div class="vp-404-actions">
       <a href="/">回到首页</a>
       <a href="/md/guide/getting-started">从指南开始</a>
       <a href="/md/wiki/">浏览知识库</a>
+      <button type="button" class="vp-404-cmd" data-vp-palette-open>⌘K 搜索全文</button>
     </div>
-  </main>
+  </div>
 </BaseLayout>
 
 <style>
@@ -45,6 +47,13 @@ import BaseLayout from '../layouts/BaseLayout.astro'
     color: var(--vp-c-text-2);
   }
 
+  .vp-404-search {
+    display: flex;
+    justify-content: center;
+    margin: 0 0 24px;
+    text-align: left;
+  }
+
   .vp-404-actions {
     display: flex;
     justify-content: center;
@@ -52,15 +61,19 @@ import BaseLayout from '../layouts/BaseLayout.astro'
     flex-wrap: wrap;
   }
 
-  .vp-404-actions a {
+  .vp-404-actions a,
+  .vp-404-cmd {
     padding: 8px 16px;
     border: 1px solid var(--vp-c-divider);
     border-radius: 8px;
+    background: var(--vp-c-bg-elv);
     font-size: 14px;
     color: var(--vp-c-text-2);
+    cursor: pointer;
   }
 
-  .vp-404-actions a:hover {
+  .vp-404-actions a:hover,
+  .vp-404-cmd:hover {
     border-color: var(--vp-c-brand-1);
     color: var(--vp-c-brand-1);
   }

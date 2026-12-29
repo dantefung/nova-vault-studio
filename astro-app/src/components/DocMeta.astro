@@ -1,35 +1,104 @@
 ---
 /**
- * 文档页顶部元信息（标题、日期、来源、作者）
- *
- * 对应 VitePress 时期的 ArticleHero.vue / ArticleMeta.vue。
+ * 文档页顶部元信息：面包屑、标题、导语、日期/阅读时长/字数/作者/来源/原文链接、复制操作、标签。
  */
+interface BreadcrumbItem {
+  label: string
+  href?: string
+}
+
 interface Props {
   title: string
   url: string
-  date?: Date
+  date?: Date | string
   source?: string
+  sourceUrl?: string
   author?: string
   description?: string
+  tags?: string[]
+  wordCount?: number
+  readingMinutes?: number
+  breadcrumbs?: BreadcrumbItem[]
 }
 
-const { title, url, date, source, author, description } = Astro.props
+const {
+  title,
+  date,
+  source,
+  sourceUrl,
+  author,
+  description,
+  tags = [],
+  wordCount,
+  readingMinutes,
+  breadcrumbs = [],
+} = Astro.props
 
 const dateStr = date
-  ? (date instanceof Date ? date.toISOString().slice(0, 10) : String(date))
+  ? date instanceof Date
+    ? date.toISOString().slice(0, 10)
+    : String(date).slice(0, 10)
   : ''
+
+const safeSourceUrl = sourceUrl && /^https?:\/\//i.test(sourceUrl.trim()) ? sourceUrl.trim() : ''
 ---
 
 <div class="vp-doc-hero">
+  {breadcrumbs.length > 0 && (
+    <nav class="vp-breadcrumbs" aria-label="面包屑导航">
+      <ol>
+        {breadcrumbs.map((bc, idx) => (
+          <li>
+            {idx > 0 && <span class="vp-bc-sep" aria-hidden="true">/</span>}
+            {bc.href ? <a href={bc.href}>{bc.label}</a> : <span>{bc.label}</span>}
+          </li>
+        ))}
+      </ol>
+    </nav>
+  )}
+
   <h1 class="vp-doc-title">{title}</h1>
   {description && <p class="vp-doc-lead">{description}</p>}
-  {
-    (dateStr || source || author) && (
-      <div class="vp-doc-meta">
-        {dateStr && <span class="vp-doc-meta-item">发布于 {dateStr}</span>}
-        {author && <span class="vp-doc-meta-item">作者 {author}</span>}
-        {source && <span class="vp-doc-meta-item">来源 {source}</span>}
-      </div>
-    )
-  }
+
+  <div class="vp-doc-meta-row">
+    <div class="vp-doc-meta">
+      {dateStr && <span class="vp-doc-meta-item">{dateStr}</span>}
+      {readingMinutes && (
+        <span class="vp-doc-meta-item">
+          约 {readingMinutes} 分钟{wordCount ? ` · ${wordCount.toLocaleString('zh-CN')} 字` : ''}
+        </span>
+      )}
+      {author && <span class="vp-doc-meta-item">{author}</span>}
+      {source && <span class="vp-doc-meta-item">{source}</span>}
+      {safeSourceUrl && (
+        <a
+          class="vp-doc-meta-item vp-doc-origin-link"
+          href={safeSourceUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          查看原文 ↗
+        </a>
+      )}
+    </div>
+
+    <div class="vp-doc-actions">
+      <button type="button" class="vp-doc-action-btn" data-doc-copy-url title="复制页面链接">
+        复制链接
+      </button>
+      <button type="button" class="vp-doc-action-btn" data-doc-copy-md data-title={title} title="复制 Markdown 引用">
+        MD 引用
+      </button>
+    </div>
+  </div>
+
+  {tags.length > 0 && (
+    <div class="vp-doc-tags" aria-label="文章标签">
+      {tags.map((tag) => (
+        <button type="button" class="vp-doc-tag" data-tag={tag}>
+          #{tag}
+        </button>
+      ))}
+    </div>
+  )}
 </div>

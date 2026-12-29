@@ -2,14 +2,8 @@
 /**
  * 站点基础布局
  *
- * 对应 VitePress 时期的 MyLayout.vue + DefaultTheme.Layout：
- * 承担 html 骨架、主题（light/dark/sepia）、顶栏、侧边栏、右侧大纲、页脚、Giscus。
- *
- * 与 VitePress 时期的关键差异：
- * Astro 是静态输出，没有 SSR 阶段可读 cookie/localStorage。
- * 这恰恰消除了 VitePress 1.6.4 「首页白屏」的根因 ——
- * 那次白屏是服务端渲染的分支与客户端期望不一致导致的。
- * 现在主题只通过 html 上的 data-theme 属性表达，纯 CSS 切换，无结构变化。
+ * 承担 html 骨架、主题（light/dark/sepia）、字号、禅模式、顶栏、侧边栏、
+ * 移动端吸顶文档栏、右侧大纲、灯箱、全局搜索面板、页脚与浮动工具条。
  */
 import '../styles/site.css'
 import '../styles/pages.css'
@@ -21,12 +15,12 @@ import '../styles/modern.css'
 import Sidebar from '../components/Sidebar.astro'
 import NavBar from '../components/NavBar.astro'
 import Outline from '../components/Outline.astro'
+import MobileDocBar from '../components/MobileDocBar.astro'
 import ThemeSwitcher from '../components/ThemeSwitcher.astro'
 import LandingThemeSwitcher from '../components/LandingThemeSwitcher.astro'
 import MobileNavSheet from '../components/MobileNavSheet.astro'
 import ZenToggle from '../components/ZenToggle.astro'
 import SearchPalette from '../components/SearchPalette.astro'
-import Giscus from '../components/Giscus.astro'
 import { THEME_INIT_SCRIPT } from '../lib/theme'
 
 interface Props {
@@ -34,20 +28,26 @@ interface Props {
   description?: string
   /** 当前落地页风格（quiet / easton） */
   landingTheme?: string
-  /** 是否提供落地页版式切换（首页 / 博客 / 资源页为 true；文档页没有版式可切） */
+  /** 是否提供落地页版式切换 */
   landingSwitcher?: boolean
   /** 是否渲染文档侧边栏 */
   sidebar?: boolean
   /** 侧边栏数据 */
   sidebarItems?: any[]
+  /** 大侧边栏外置 JSON 地址 */
+  sidebarRemoteSrc?: string
+  /** 侧边栏总条目数 */
+  sidebarTotalCount?: number
   /** 右侧大纲 */
   headings?: { depth: number; text: string; slug: string }[]
-  /** 是否隐藏顶栏（landing / blog 页面自带顶栏） */
+  /** 是否隐藏顶栏 */
   bare?: boolean
   /** 额外 class */
   bodyClass?: string
-  /** 是否显示 Giscus 评论 */
+  /** 保留兼容 prop（Giscus 现已内置于文档页 <article> 内） */
   comments?: boolean
+  /** 是否为文档页（显示字号调节按钮） */
+  isDoc?: boolean
   /** OG 图片 */
   ogImage?: string
   /** canonical URL */
@@ -61,48 +61,55 @@ const {
   landingSwitcher = false,
   sidebar = false,
   sidebarItems = [],
+  sidebarRemoteSrc,
+  sidebarTotalCount,
   headings = [],
   bare = false,
   bodyClass = '',
-  comments = false,
+  isDoc = false,
   ogImage,
   canonical,
 } = Astro.props
 
 const pageTitle = title ? `${title} | System Vault` : 'System Vault — 系统知识库'
 const currentPath = Astro.url.pathname
+const showDocBar = sidebar || headings.filter((h) => h.depth >= 2 && h.depth <= 3).length > 0
+const showFontToggle = isDoc || sidebar
 ---
 
 <!doctype html>
-<html lang="zh-CN" data-theme="light" data-landing-theme={landingTheme}>
+<html lang="zh-CN" data-theme="light" data-landing-theme={landingTheme} data-font-size="md">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    {/* Astro View Transitions：页面间无刷新淡入，现代 Astro 的标志性能力 */}
     <ClientRouter />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     {canonical && <link rel="canonical" href={canonical} />}
     <link rel="icon" type="image/png" href="/favicon.png" />
-    <meta name="theme-color" content="#3c8772" />
+    <link rel="alternate" type="application/rss+xml" title="System Vault 博客" href="/rss.xml" />
+    <meta name="theme-color" content="#ffffff" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title || 'System Vault'} />
     <meta property="og:description" content={description} />
     {ogImage && <meta property="og:image" content={ogImage} />}
     <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
-    {/* 防闪烁：主题在首屏渲染前同步应用，与 VitePress 时期同一策略 */}
     <script is:inline set:html={THEME_INIT_SCRIPT}></script>
   </head>
   <body class={bodyClass}>
-    {/* 阅读进度条（顶部细线） */}
     <div class="vp-progress" aria-hidden="true"><div class="vp-progress-fill" id="vp-progress-fill"></div></div>
-    {/* 键盘用户第一个 Tab 停靠点：跳过顶栏和 100+ 条侧边栏链接直达正文 */}
     <a class="vp-skip-link" href="#vp-main">跳到正文</a>
     {!bare && <NavBar currentPath={currentPath} />}
+    {showDocBar && <MobileDocBar hasSidebar={sidebar} headings={headings} />}
     <div class:list={['vp-shell', { 'has-sidebar': sidebar }]}>
       {sidebar && (
         <aside class="vp-sidebar" id="vp-sidebar">
-          <Sidebar items={sidebarItems} currentPath={currentPath} />
+          <Sidebar
+            items={sidebarItems}
+            currentPath={currentPath}
+            remoteSrc={sidebarRemoteSrc}
+            totalCount={sidebarTotalCount}
+          />
         </aside>
       )}
       <main class="vp-main" id="vp-main">
@@ -118,22 +125,83 @@ const currentPath = Astro.url.pathname
         </div>
       </footer>
     )}
-    {comments && <div class="vp-comments"><Giscus /></div>}
+
+    <MobileNavSheet />
     <SearchPalette />
+
+    {sidebar && (
+      <dialog class="vp-doc-drawer" id="vp-doc-drawer" aria-label="章节目录">
+        <div class="vp-doc-drawer-head">
+          <span class="vp-doc-drawer-title">章节目录</span>
+          <button
+            type="button"
+            class="vp-icon-close"
+            data-doc-drawer-close
+            aria-label="关闭章节目录"
+          >
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <div class="vp-doc-drawer-body" id="vp-doc-drawer-body"></div>
+      </dialog>
+    )}
+
+    <dialog class="vp-lightbox" id="vp-lightbox" aria-label="图片预览">
+      <div class="vp-lightbox-bar">
+        <span class="vp-lightbox-counter"></span>
+        <button type="button" class="vp-lightbox-btn" data-lightbox-close aria-label="关闭预览">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <button type="button" class="vp-lightbox-nav is-prev" data-lightbox-prev aria-label="上一张" hidden>‹</button>
+      <div class="vp-lightbox-stage"></div>
+      <button type="button" class="vp-lightbox-nav is-next" data-lightbox-next aria-label="下一张" hidden>›</button>
+      <p class="vp-lightbox-caption"></p>
+    </dialog>
+
+    <div class="vp-toast" id="vp-toast" role="status" aria-live="polite"></div>
+
     <div class="vp-float-tools">
+      <button
+        type="button"
+        class="vp-btt-btn"
+        id="vp-back-to-top"
+        aria-label="回到顶部"
+        title="回到顶部"
+      >
+        <svg class="vp-btt-ring" viewBox="0 0 36 36" aria-hidden="true">
+          <circle class="vp-btt-ring-track" cx="18" cy="18" r="16" />
+          <circle class="vp-btt-ring-fill" cx="18" cy="18" r="16" />
+        </svg>
+        <svg class="vp-btt-arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 19V5M5 12l7-7 7 7" />
+        </svg>
+      </button>
+      {showFontToggle && (
+        <button
+          type="button"
+          class="inline-flex size-8 items-center justify-center rounded-[9px] border border-line/70 bg-surface-elv/78 text-muted text-[12px] font-semibold backdrop-blur-[14px] backdrop-saturate-150 shadow-[var(--ui-shadow)] transition-colors duration-150 hover:bg-ink/8 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          data-font-size-toggle
+          aria-label="切换正文字号"
+          title="正文字号：标准（点击切换）"
+        >
+          Aa
+        </button>
+      )}
       <ZenToggle />
       {landingSwitcher && <LandingThemeSwitcher />}
       <ThemeSwitcher />
-      <MobileNavSheet />
     </div>
+
     <script>
       import '../scripts/theme-client.ts'
       import '../scripts/reading.ts'
-    </script>
-    <script>
+      import '../scripts/sidebar.ts'
       import '../scripts/islands.ts'
-      import '../scripts/mermaid.ts'
-      import '../scripts/markmap.ts'
       import { initMermaid } from '../scripts/mermaid.ts'
       import { initMarkmap } from '../scripts/markmap.ts'
 

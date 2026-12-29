@@ -12,7 +12,7 @@ const categories = (blogIndex as any).categories
 
 <BaseLayout title="博客分类" description="按分类浏览全部文章。" landingTheme="quiet"
   landingSwitcher bodyClass="vp-blog-page">
-  <main class="vp-blog-main">
+  <div class="vp-blog-main">
     <section class="vp-blog-hero">
       <h1>分类</h1>
       <p class="vp-blog-lead">共 {categories.length} 个分类。</p>
@@ -36,5 +36,5 @@ const categories = (blogIndex as any).categories
         }
       </ul>
     </section>
-  </main>
+  </div>
 </BaseLayout>

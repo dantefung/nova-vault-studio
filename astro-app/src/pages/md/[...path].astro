@@ -2,34 +2,24 @@
 /**
  * 文档页路由
  *
- * 覆盖全站 3999 篇文档。路径与 VitePress 时期保持一致：
- *   docs/md/wiki/sources/foo.md  ->  /md/wiki/sources/foo
- *   docs/md/wiki/index.md        ->  /md/wiki/
- *
- * 渲染走 src/lib/markdown.ts 的自定义管线（处理 wikilink / VitePress 专有组件 / 相对路径）。
+ * 覆盖全站 5000+ 篇文档，保持与 VitePress 时期一致的 /md/** URL 形状。
+ * 使用 renderDocument 一次性产出语法高亮 HTML、精确大纲、字数/阅读时长与摘要；
+ * 大侧边栏采用首屏精简窗口 + 客户端缓存水合；文末集成反向链接与 Giscus 评论。
  */
 import { getCollection } from 'astro:content'
 import BaseLayout from '../../layouts/BaseLayout.astro'
 import DocMeta from '../../components/DocMeta.astro'
+import Giscus from '../../components/Giscus.astro'
 import { entryToUrl, resolveTitle } from '../../lib/content'
-import { renderMarkdown, extractHeadings } from '../../lib/markdown'
+import { renderDocument } from '../../lib/markdown'
 import navData from '../../generated/nav.json'
+import docIndex from '../../generated/doc-index.json'
+import backlinksData from '../../generated/backlinks.json'
 
 export async function getStaticPaths() {
   const entries = await getCollection('docs')
-
-  // 这些前缀由专用路由处理（博客、归档、分类、系列、资源导航），
-  // 与 VitePress 时期 MyLayout.vue 的路由分流保持一致。
   const SPECIAL = /^(blog(\/|$)|resources(\/|$))/
 
-  // build.format: 'file' 下，路由路径直接决定产物文件名：
-  //   wiki/sources/foo   -> md/wiki/sources/foo.html
-  //   wiki/index         -> md/wiki/index.html   （对应 URL /md/wiki/）
-  // 与 VitePress 时期的产物形状完全一致（VitePress：普通页面 .html、
-  // 目录索引页 index.html），Cloudflare Pages 打开即干净 URL。
-  //
-  // 少数目录同时存在 foo.md 与 foo/index.md（内容相同的重复文件），
-  // 映射到同一路由会冲突，这里保留目录版（与 VitePress 行为一致）。
   const byPath = new Map<string, any>()
   for (const entry of entries) {
     if (SPECIAL.test(entry.id)) continue
@@ -38,45 +28,126 @@ export async function getStaticPaths() {
     if (!existing) {
       byPath.set(path, entry)
     } else if (existing.id.endsWith('/index') && !entry.id.endsWith('/index')) {
-      // 已有目录版，保留目录版
       continue
     } else {
-      // 当前是目录版，替换掉扁平版
       byPath.set(path, entry)
     }
   }
 
   return Array.from(byPath.values()).map((entry) => ({
-    // index 结尾的 id 保留 /index，产出 index.html（目录页形态）
     params: { path: entry.id },
     props: { entry },
   }))
 }
 
 const { entry } = Astro.props
-
 const url = entryToUrl(entry)
-// loader 已经把 frontmatter 剥掉，body 就是正文
 const body = (entry as any).body ?? ''
 const data = (entry.data ?? {}) as any
 
 const title = resolveTitle(entry, body)
-const headings = extractHeadings(body)
-const html = renderMarkdown(body, url)
+const { html, headings, wordCount, readingMinutes, excerpt } = renderDocument(body, url)
 
-// 侧边栏：取最长前缀匹配的那一棵
-function pickSidebar(path: string): any[] {
-  const map = navData.sidebar as any
+// 侧边栏：取最长前缀匹配，并附带外置 JSON 元数据
+const sidebarMap = (navData as any).sidebar ?? {}
+const sidebarMetaMap = (navData as any).sidebarMeta ?? {}
+function pickSidebar(path: string): { key: string; items: any[]; count: number; remote?: string } {
   let best = ''
-  for (const key of Object.keys(map)) {
+  for (const key of Object.keys(sidebarMap)) {
     if (path.startsWith(key) && key.length > best.length) best = key
   }
-  return best ? map[best] : []
+  if (!best) return { key: '', items: [], count: 0 }
+  const meta = sidebarMetaMap[best] ?? {}
+  return {
+    key: best,
+    items: sidebarMap[best] ?? [],
+    count: meta.count ?? 0,
+    remote: meta.remote,
+  }
 }
 
-const sidebarItems = pickSidebar(url)
-const description = data.description ?? ''
+const sidebarInfo = pickSidebar(url)
+const description = data.description || excerpt || ''
+const tags: string[] = Array.isArray(data.tags)
+  ? data.tags.map((t: any) => String(t).trim()).filter(Boolean)
+  : typeof data.tags === 'string'
+    ? data.tags.split(/[,，]/).map((t: string) => t.trim()).filter(Boolean)
+    : []
 
+// 面包屑：仅当中间目录在 DOC_IDS 中真实存在时才加 href，确保 0 新增死链
+const DOC_IDS = new Set((docIndex as { ids: string[] }).ids)
+const SEG_LABELS: Record<string, string> = {
+  guide: '指南',
+  wiki: '知识库',
+  sources: '原始文档',
+  concepts: '核心概念',
+  patterns: '模式与方法论',
+  products: '产品与工具',
+  summaries: '精读摘要',
+  comparisons: '对比分析',
+  entities: '实体索引',
+  journal: '日记',
+  'read-later': '稍后读',
+  columns: '专栏',
+  books: '书籍',
+  business: '商业',
+  tutorial: '教程',
+  agi: 'AGI 教程',
+  slides: '幻灯片',
+  sitelog: '站点日志',
+  prompts: '提示词',
+  'agentic-engineer': 'Agentic Engineer',
+  'vibe-coding': 'Vibe Coding',
+  'vibe-coding-cn': 'Vibe Coding CN',
+  'harness-engineering': 'Harness Engineering',
+  'indie-hub': 'Indie Hub',
+  seo: 'SEO 建站',
+  opc: 'OPC 一人公司',
+  investment: '投资',
+  drawing: '绘图指南',
+  'lenny-newsletter': 'Lenny 通讯',
+  'java-best-practices': 'Java 最佳实践',
+  ai: 'AI',
+  'claude-code': 'Claude Code',
+  cs: 'CS 基础',
+  dev: '开发工具',
+  os: '操作系统',
+  terminal: '终端工具',
+  research: '研究方法',
+  career: '职业发展',
+  openclaw: 'OpenClaw',
+  vm: '虚拟机',
+}
+
+function buildBreadcrumbs(docUrl: string): { label: string; href?: string }[] {
+  const clean = docUrl.replace(/^\/md\//, '').replace(/\/+$/, '')
+  const parts = clean.split('/').filter(Boolean)
+  if (parts.length === 0) return []
+
+  // 最后一段是当前页本身，只显示父级（最多 3 级）
+  const parentParts = docUrl.endsWith('/') ? parts.slice(0, -1) : parts.slice(0, -1)
+  const crumbs: { label: string; href?: string }[] = [{ label: '首页', href: '/' }]
+  for (let i = 0; i < Math.min(parentParts.length, 3); i++) {
+    const seg = parentParts[i]
+    const relId = parentParts.slice(0, i + 1).join('/')
+    const hasIndex = DOC_IDS.has(`${relId}/index`)
+    const hasPage = DOC_IDS.has(relId)
+    const href = hasIndex ? `/md/${relId}/` : hasPage ? `/md/${relId}` : undefined
+    crumbs.push({
+      label: SEG_LABELS[seg] ?? seg,
+      href,
+    })
+  }
+  return crumbs
+}
+
+const breadcrumbs = buildBreadcrumbs(url)
+
+// 反向链接
+const backlinks =
+  (backlinksData as Record<string, { title: string; url: string; section: string }[]>)[url] ?? []
+
+// 上一篇 / 下一篇
 type FlatLink = { text: string; link: string }
 function flattenLinks(items: any[]): FlatLink[] {
   const out: FlatLink[] = []
@@ -86,9 +157,9 @@ function flattenLinks(items: any[]): FlatLink[] {
   }
   return out
 }
-const flat = flattenLinks(sidebarItems)
-const current = url.endsWith('/') ? url : url
-const idx = flat.findIndex((x) => x.link === current || x.link === current + '/' || x.link.replace(/\/$/, '') === current.replace(/\/$/, ''))
+const flat = flattenLinks(sidebarInfo.items)
+const normUrl = url.replace(/\/$/, '')
+const idx = flat.findIndex((x) => x.link.replace(/\/$/, '') === normUrl)
 const prev = idx > 0 ? flat[idx - 1] : null
 const next = idx >= 0 && idx < flat.length - 1 ? flat[idx + 1] : null
 ---
@@ -97,10 +168,12 @@ const next = idx >= 0 && idx < flat.length - 1 ? flat[idx + 1] : null
   title={title}
   description={description}
   landingTheme="easton"
-  sidebar={sidebarItems.length > 0}
-  sidebarItems={sidebarItems}
+  isDoc
+  sidebar={sidebarInfo.items.length > 0}
+  sidebarItems={sidebarInfo.items}
+  sidebarRemoteSrc={sidebarInfo.remote}
+  sidebarTotalCount={sidebarInfo.count}
   headings={headings}
-  comments
   canonical={new URL(url, Astro.site).href}
 >
   <article class="vp-doc" id="vp-doc">
@@ -109,10 +182,32 @@ const next = idx >= 0 && idx < flat.length - 1 ? flat[idx + 1] : null
       url={url}
       date={data.date}
       source={data.source}
+      sourceUrl={data.url}
       author={data.author}
-      description={description}
+      description={data.description}
+      tags={tags}
+      wordCount={wordCount}
+      readingMinutes={readingMinutes}
+      breadcrumbs={breadcrumbs}
     />
     <div class="vp-doc-content" set:html={html} />
+
+    {backlinks.length > 0 && (
+      <section class="vp-backlinks" aria-label="反向链接">
+        <h2 class="vp-backlinks-title">
+          知识连接 · 被以下文档引用 <span>({backlinks.length})</span>
+        </h2>
+        <div class="vp-backlinks-grid">
+          {backlinks.map((bl) => (
+            <a class="vp-backlink-card" href={bl.url}>
+              <span class="vp-backlink-name">{bl.title}</span>
+              <span class="vp-backlink-sec">{bl.section}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
     {(prev || next) && (
       <nav class="article-footer-nav" aria-label="文章导航">
         {prev ? (
@@ -129,5 +224,9 @@ const next = idx >= 0 && idx < flat.length - 1 ? flat[idx + 1] : null
         ) : <span class="article-footer-nav-spacer" />}
       </nav>
     )}
+
+    <div class="vp-comments">
+      <Giscus />
+    </div>
   </article>
 </BaseLayout>

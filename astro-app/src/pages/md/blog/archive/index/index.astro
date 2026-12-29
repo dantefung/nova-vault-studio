@@ -1,8 +1,6 @@
 ---
 /**
- * 博客归档页（按年月分组）
- *
- * 对应 VitePress 时期的 ArchiveLayout.vue。
+ * 博客归档页（按年月分组 + 顶部年月快跳）
  */
 import BaseLayout from '../../../../../layouts/BaseLayout.astro'
 import blogIndex from '@generated/blog-index.json'
@@ -26,7 +24,7 @@ const months = [...groups.entries()].sort((a, b) => b[0].localeCompare(a[0]))
   landingSwitcher
   bodyClass="vp-blog-page"
 >
-  <main class="vp-blog-main">
+  <div class="vp-blog-main">
     <section class="vp-blog-hero">
       <h1>归档</h1>
       <p class="vp-blog-lead">共 {articles.length} 篇，按年月倒序。</p>
@@ -39,24 +37,28 @@ const months = [...groups.entries()].sort((a, b) => b[0].localeCompare(a[0]))
       <a href="/md/blog/series/">系列</a>
     </nav>
 
-    {
-      months.map(([month, list]) => (
-        <section class="vp-blog-section" id={month}>
-          <h2 class="vp-blog-section-title">
-            {month} <small>({list.length})</small>
-          </h2>
-          <ul class="vp-blog-list">
-            {list.map((a: any) => (
-              <li>
-                <a href={a.path}>{a.title}</a>
-                <span class="vp-blog-list-meta">
-                  {a.categoryTitle} · {a.date}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))
-    }
-  </main>
+    <nav class="vp-archive-jump" aria-label="年月快跳">
+      {months.map(([month, list]) => (
+        <a href={`#${month}`}>{month} ({list.length})</a>
+      ))}
+    </nav>
+
+    {months.map(([month, list]) => (
+      <section class="vp-blog-section" id={month}>
+        <h2 class="vp-blog-section-title">
+          {month} <small>({list.length})</small>
+        </h2>
+        <ul class="vp-blog-list">
+          {list.map((a: any) => (
+            <li>
+              <a href={a.path}>{a.title}</a>
+              <span class="vp-blog-list-meta">
+                {a.categoryTitle} · {a.date}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
 </BaseLayout>

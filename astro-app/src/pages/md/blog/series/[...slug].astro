@@ -27,9 +27,10 @@ const articles = index.articles.filter((a: any) => a.series === series.slug)
   title={`${series.title} · 博客系列`}
   description={`系列「${series.title}」的 ${articles.length} 篇文章。`}
   landingTheme="quiet"
+  landingSwitcher
   bodyClass="vp-blog-page"
 >
-  <main class="vp-blog-main">
+  <div class="vp-blog-main">
     <section class="vp-blog-hero">
       <h1>{series.title}</h1>
       <p class="vp-blog-lead">共 {articles.length} 篇。</p>
@@ -54,5 +55,5 @@ const articles = index.articles.filter((a: any) => a.series === series.slug)
         ))
       }
     </ul>
-  </main>
+  </div>
 </BaseLayout>

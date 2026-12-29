@@ -2,8 +2,8 @@
 /**
  * Giscus 评论
  *
- * VitePress 时期用 @giscus/vue 组件；Astro 侧直接用 giscus 的 Web Component，
- * 免掉 Vue 运行时。主题变化时重新渲染，保持与 VitePress 时期一致。
+ * 兼容 Astro View Transitions：每次进入带 #vp-giscus 的文档页自动挂载。
+ * 切换主题时优先通过 postMessage 无刷新切换 Giscus 配色。
  */
 ---
 
@@ -14,7 +14,8 @@
 
   const mount = () => {
     const host = document.getElementById('vp-giscus')
-    if (!host) return
+    if (!host || host.dataset.mounted === '1') return
+    host.dataset.mounted = '1'
     const theme = document.documentElement.dataset.theme || 'light'
     host.innerHTML = ''
     const script = document.createElement('script')
@@ -35,9 +36,27 @@
     host.appendChild(script)
   }
 
+  const w = window as any
+  if (!w.__vpGiscusBound) {
+    w.__vpGiscusBound = true
+    document.addEventListener('astro:page-load', mount)
+    document.addEventListener('vp:theme-change', () => {
+      const theme = giscusTheme(document.documentElement.dataset.theme || 'light')
+      const iframe = document.querySelector<HTMLIFrameElement>('iframe.giscus-frame')
+      if (iframe?.contentWindow) {
+        iframe.contentWindow.postMessage(
+          { giscus: { setConfig: { theme } } },
+          'https://giscus.app'
+        )
+      } else {
+        const host = document.getElementById('vp-giscus')
+        if (host) {
+          delete host.dataset.mounted
+          mount()
+        }
+      }
+    })
+  }
+
   mount()
-  document.addEventListener('vp:theme-change', () => {
-    // 主题切换后重挂载，让评论区跟随配色
-    setTimeout(mount, 50)
-  })
 </script>

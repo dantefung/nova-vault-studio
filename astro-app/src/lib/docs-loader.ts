@@ -60,7 +60,23 @@ const docsLoader = {
     for (const relPath of files) {
       const fullPath = path.join(basePath, relPath)
       const raw = fs.readFileSync(fullPath, 'utf8')
-      const { content, data } = matter(raw)
+      let content = raw
+      let data: Record<string, any> = {}
+      try {
+        const parsed = matter(raw)
+        content = parsed.content
+        data = parsed.data
+      } catch (err: any) {
+        logger.warn(`frontmatter 解析失败，已降级处理: ${relPath} (${err?.reason || err?.message || err})`)
+        const m = raw.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').match(/^---\n([\s\S]*?)\n---\n?/)
+        if (m) {
+          content = raw.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').slice(m[0].length)
+          for (const line of m[1].split('\n')) {
+            const kv = line.match(/^([\w-]+):\s*(.*)$/)
+            if (kv) data[kv[1]] = kv[2].trim().replace(/^["']|["']$/g, '')
+          }
+        }
+      }
 
       const id = relPath.replace(/\.md$/, '')
       // parseData 返回的是「解析并校验后的 data 本身」，不是 { data } 包装

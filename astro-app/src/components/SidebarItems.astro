@@ -1,0 +1,120 @@
+---
+/**
+ * 递归侧边栏条目渲染器
+ *
+ * 支持任意目录深度（修复旧实现 3 层截断），保留中间层目录总览链接，
+ * 并递归判断任意深度的激活态以展开所有祖先 <details>。
+ */
+interface Item {
+  text?: string
+  link?: string
+  items?: Item[]
+  collapsed?: boolean
+}
+
+interface Props {
+  items: Item[]
+  current: string
+  isRoot?: boolean
+}
+
+const { items, current, isRoot = false } = Astro.props
+
+const norm = (p: string) => p.replace(/\/+$/, '') || '/'
+
+function isActive(link?: string): boolean {
+  if (!link) return false
+  const l = norm(link)
+  return current === l || (l !== '/' && current.startsWith(`${l}/`))
+}
+
+function hasActiveDescendant(item: Item): boolean {
+  if (isActive(item.link)) return true
+  if (Array.isArray(item.items)) {
+    return item.items.some((child) => hasActiveDescendant(child))
+  }
+  return false
+}
+---
+
+{isRoot ? (
+  <div class="vp-sidebar-tree">
+    {items.map((item) => {
+      const hasChildren = Array.isArray(item.items) && item.items.length > 0
+      const openInit = hasChildren && (hasActiveDescendant(item) || item.collapsed === false)
+      return (
+        <div class="vp-sidebar-group">
+          {hasChildren ? (
+            <details class="vp-sidebar-details" open={openInit} data-initial-open={openInit ? '1' : undefined}>
+              <summary class="vp-sidebar-summary">{item.text}</summary>
+              <ul class="vp-sidebar-list">
+                {item.link && (
+                  <li>
+                    <a
+                      class="vp-sidebar-link vp-sidebar-overview"
+                      href={item.link}
+                      aria-current={norm(item.link) === current ? 'page' : undefined}
+                    >
+                      {item.text}总览
+                    </a>
+                  </li>
+                )}
+                <Astro.self items={item.items!} current={current} isRoot={false} />
+              </ul>
+            </details>
+          ) : item.link ? (
+            <a
+              class="vp-sidebar-link"
+              href={item.link}
+              aria-current={isActive(item.link) ? 'page' : undefined}
+            >
+              {item.text}
+            </a>
+          ) : (
+            <span class="vp-sidebar-title">{item.text}</span>
+          )}
+        </div>
+      )
+    })}
+  </div>
+) : (
+  <>
+    {items.map((child) => {
+      const hasChildren = Array.isArray(child.items) && child.items.length > 0
+      const openInit = hasChildren && (hasActiveDescendant(child) || child.collapsed === false)
+      return (
+        <li>
+          {hasChildren ? (
+            <details class="vp-sidebar-details" open={openInit} data-initial-open={openInit ? '1' : undefined}>
+              <summary class="vp-sidebar-summary">{child.text}</summary>
+              <ul class="vp-sidebar-list">
+                {child.link && (
+                  <li>
+                    <a
+                      class="vp-sidebar-link vp-sidebar-overview"
+                      href={child.link}
+                      aria-current={norm(child.link) === current ? 'page' : undefined}
+                    >
+                      {child.text}总览
+                    </a>
+                  </li>
+                )}
+                <Astro.self items={child.items!} current={current} isRoot={false} />
+              </ul>
+            </details>
+          ) : child.link ? (
+            <a
+              class="vp-sidebar-link"
+              href={child.link}
+              aria-current={isActive(child.link) ? 'page' : undefined}
+            >
+              {child.text}
+            </a>
+          ) : (
+            <span class="vp-sidebar-title">{child.text}</span>
+          )}
+        </li>
+      )
+    })}
+  </>
+)}

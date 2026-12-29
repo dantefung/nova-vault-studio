@@ -1,0 +1,65 @@
+---
+/**
+ * 移动端 / 平板端吸顶文档二级栏
+ *
+ * - <= 960px 且有侧边栏：左侧显示「章节目录」触发抽屉 #vp-doc-drawer
+ * - <= 1100px 且有本页大纲：右侧显示「本页大纲 · 当前章节」折叠下拉面板
+ */
+interface Heading {
+  depth: number
+  text: string
+  slug: string
+}
+
+interface Props {
+  hasSidebar?: boolean
+  headings?: Heading[]
+}
+
+const { hasSidebar = false, headings = [] } = Astro.props
+const items = headings.filter((h) => h.depth >= 2 && h.depth <= 3)
+---
+
+{(hasSidebar || items.length > 0) && (
+  <div class="vp-mobile-doc-bar" role="region" aria-label="文档快捷导航">
+    <div class="vp-mobile-doc-bar-inner">
+      {hasSidebar ? (
+        <button type="button" class="vp-mobile-doc-btn is-dir" data-doc-drawer-open>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 6h16M4 12h10M4 18h14" />
+          </svg>
+          <span>章节目录</span>
+        </button>
+      ) : (
+        <span />
+      )}
+
+      {items.length > 0 && (
+        <button
+          type="button"
+          class="vp-mobile-doc-btn is-outline"
+          data-mobile-outline-toggle
+          aria-expanded="false"
+          aria-controls="vp-mobile-outline-panel"
+        >
+          <span id="vp-mobile-outline-current">本页大纲</span>
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </button>
+      )}
+    </div>
+
+    {items.length > 0 && (
+      <div class="vp-mobile-outline-panel" id="vp-mobile-outline-panel" hidden>
+        <ul class="vp-mobile-outline-list">
+          {items.map((h) => (
+            <li class={`depth-${h.depth}`}>
+              <a href={`#${h.slug}`}>{h.text}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+  </div>
+)}

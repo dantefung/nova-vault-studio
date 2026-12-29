@@ -105,6 +105,7 @@ html[data-zen] .vp-outline,
 html[data-zen] .vp-footer,
 html[data-zen] .vp-comments,
 html[data-zen] .vp-skip-link,
+html[data-zen] .vp-mobile-doc-bar,
 html[data-zen] .vp-float-tools > *:not(.vp-zen-toggle) {
   display: none !important;
 }

@@ -1,15 +1,14 @@
 /**
- * 主题状态管理（VitePress 时期 useTheme.js 的 Astro 版本）
+ * 主题、字号与阅读模式状态管理
  *
- * 两套主题体系：
- *   1. 站点主题 vp-theme：light / dark / sepia —— 影响全文配色
- *   2. 落地页主题 landing-theme：quiet / easton —— 影响首页与文档内页的版式
+ * 维度：
+ *   1. 站点配色 vp-theme：light / dark / sepia
+ *   2. 落地页版式 landing-theme：quiet / easton
+ *   3. 正文字号 vp-font-size：sm / md / lg
+ *   4. 禅模式 vp-zen：on/off
  *
- * 关键点：两套主题都必须在首屏渲染前同步应用（inline script），
- * 否则会出现 VitePress 1.6.4 时期的「首页白屏」——
- * 那次白屏的根因就是 SSR 阶段读不到 localStorage/cookie，
- * 渲染出与客户端不一致的 DOM。Astro 侧改为「CSS 变量 + data 属性」，
- * 主题切换只改 html 上的属性，不触发任何 DOM 结构变化，从根上消除这类问题。
+ * 所有状态均通过 html 上的 data-* 属性表达，并在 <head> 内联脚本中首屏同步恢复，
+ * View Transitions 切页前由 theme-client.ts 的 astro:before-swap 同步到新文档。
  */
 
 export const THEMES = ['light', 'dark', 'sepia'] as const
@@ -18,9 +17,19 @@ export type Theme = (typeof THEMES)[number]
 export const LANDING_THEMES = ['quiet', 'easton'] as const
 export type LandingTheme = (typeof LANDING_THEMES)[number]
 
+export const FONT_SIZES = ['sm', 'md', 'lg'] as const
+export type FontSize = (typeof FONT_SIZES)[number]
+
 export const THEME_STORAGE_KEY = 'vp-theme'
 export const LANDING_STORAGE_KEY = 'vp-landing-theme'
 export const ZEN_STORAGE_KEY = 'vp-zen'
+export const FONT_SIZE_STORAGE_KEY = 'vp-font-size'
+
+export const THEME_COLOR_MAP: Record<Theme, string> = {
+  light: '#ffffff',
+  dark: '#1b1b1f',
+  sepia: '#f5f0e8',
+}
 
 export const THEME_META: Record<Theme, { label: string; desc: string }> = {
   light: { label: 'Light', desc: '默认浅色' },
@@ -30,38 +39,54 @@ export const THEME_META: Record<Theme, { label: string; desc: string }> = {
 
 export const LANDING_THEME_META: Record<LandingTheme, { label: string; desc: string }> = {
   quiet: { label: 'Quiet', desc: '极简版式' },
-  easton: { label: 'Easton', desc: 'Easton 文档内页风格' },
+  easton: { label: 'Easton', desc: '暖纸衬线版式' },
+}
+
+export const FONT_SIZE_META: Record<FontSize, { label: string }> = {
+  sm: { label: '紧凑' },
+  md: { label: '标准' },
+  lg: { label: '舒适' },
 }
 
 /**
- * 首屏同步脚本。
- *
- * 在 <head> 里同步执行（不带 defer），保证首帧就是最终主题，不闪白。
- * 逻辑与 VitePress 时期 config.js 的 head script 保持一致。
+ * 首屏同步脚本（inline 执行，消除闪烁）。
  */
 export const THEME_INIT_SCRIPT = `
 (function(){
   try {
+    var root = document.documentElement;
     var t = localStorage.getItem('${THEME_STORAGE_KEY}');
     if (!t || ['light','dark','sepia'].indexOf(t) === -1) {
       t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     }
-    document.documentElement.dataset.theme = t;
-    if (t === 'dark') document.documentElement.classList.add('dark');
+    root.dataset.theme = t;
+    if (t === 'dark') root.classList.add('dark');
+    else root.classList.remove('dark');
+
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) {
+      var map = { light: '#ffffff', dark: '#1b1b1f', sepia: '#f5f0e8' };
+      mc.setAttribute('content', map[t] || '#ffffff');
+    }
 
     var l = localStorage.getItem('${LANDING_STORAGE_KEY}');
     if (!l || ['quiet','easton'].indexOf(l) === -1) l = 'quiet';
-    document.documentElement.dataset.landingTheme = l;
+    root.dataset.landingTheme = l;
 
     if (localStorage.getItem('${ZEN_STORAGE_KEY}') === '1') {
-      document.documentElement.dataset.zen = 'true';
+      root.dataset.zen = 'true';
     }
+
+    var fs = localStorage.getItem('${FONT_SIZE_STORAGE_KEY}');
+    if (!fs || ['sm','md','lg'].indexOf(fs) === -1) fs = 'md';
+    root.dataset.fontSize = fs;
   } catch(e) {}
 })();
 `
 
-/** Giscus 评论主题映射（与 VitePress 时期 getGiscusTheme 一致） */
+/** Giscus 评论主题映射 */
 export function giscusTheme(theme: string): string {
   if (theme === 'dark') return 'dark_dimmed'
+  if (theme === 'sepia') return 'light'
   return 'light'
 }

@@ -2,43 +2,20 @@
 /**
  * 移动端导航抽屉
  *
- * VitePress 时期的 MobileNavSheet.vue 用 Vue 组件 + body class 实现；
- * 这里改为原生 <dialog>，无框架依赖，行为一致。
- *
- * 导航项直接从 generated/nav.json 服务端渲染 —— 之前 <nav> 是空的、
- * 没有任何 JS 往里填内容，导致点开汉堡后是一个空抽屉，移动端完全无法导航。
+ * 由顶栏右侧 [data-vp-mobile-nav-open] 按钮触发。
+ * 事件全部通过全局单次委托绑定，兼容 Astro View Transitions 切页。
  */
 import navData from '../generated/nav.json'
 import SearchBox from './SearchBox.astro'
+import { THEMES, THEME_META } from '../lib/theme'
 ---
-
-<button
-  type="button"
-  class="inline-flex size-8 items-center justify-center rounded-[9px] border border-line/70 bg-surface-elv/78 text-ink backdrop-blur-[14px] backdrop-saturate-150 shadow-[var(--ui-shadow)] transition-colors duration-150 hover:bg-ink/8 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-  id="vp-mobile-nav-toggle"
-  aria-label="打开导航"
-  title="导航"
->
-  <svg
-    viewBox="0 0 24 24"
-    width="16"
-    height="16"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="1.7"
-    stroke-linecap="round"
-    aria-hidden="true"
-  >
-    <path d="M3 6h18M3 12h18M3 18h18" />
-  </svg>
-</button>
 
 <dialog class="vp-mobile-nav" id="vp-mobile-nav" aria-label="移动端导航">
   <div class="vp-mobile-nav-head">
     <span class="vp-mobile-nav-brand">System Vault</span>
     <button
       type="button"
-      class="inline-flex size-8 items-center justify-center rounded-[9px] text-muted transition-colors duration-150 hover:bg-ink/8 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      class="vp-icon-close"
       id="vp-mobile-nav-close"
       aria-label="关闭导航"
     >
@@ -48,7 +25,7 @@ import SearchBox from './SearchBox.astro'
         height="16"
         fill="none"
         stroke="currentColor"
-        stroke-width="1.7"
+        stroke-width="1.8"
         stroke-linecap="round"
         aria-hidden="true"
       >
@@ -86,26 +63,56 @@ import SearchBox from './SearchBox.astro'
         <a href="https://github.com/dantefung/nova-vault-studio" target="_blank" rel="noreferrer">GitHub ↗</a>
       </li>
     </ul>
+    <div class="vp-mobile-nav-theme" role="group" aria-label="切换配色">
+      <span class="vp-mobile-nav-theme-label">配色</span>
+      <div class="vp-mobile-nav-theme-btns">
+        {
+          THEMES.map((t) => (
+            <button
+              type="button"
+              class="vp-mobile-theme-pill"
+              data-theme-value={t}
+              aria-pressed="false"
+            >
+              {THEME_META[t].label}
+            </button>
+          ))
+        }
+      </div>
+    </div>
   </nav>
 </dialog>
 
 <script>
-  const toggle = document.getElementById('vp-mobile-nav-toggle')
-  const dialog = document.getElementById('vp-mobile-nav') as HTMLDialogElement | null
-  const close = document.getElementById('vp-mobile-nav-close')
+  const w = window as any
+  if (!w.__vpMobileNavBound) {
+    w.__vpMobileNavBound = true
 
-  toggle?.addEventListener('click', () => {
-    dialog?.showModal()
-  })
-  close?.addEventListener('click', () => {
-    dialog?.close()
-  })
-  // 点击遮罩关闭
-  dialog?.addEventListener('click', (e) => {
-    if (e.target === dialog) dialog.close()
-  })
-  // 点导航链接后关闭，避免返回时抽屉仍开着
-  dialog?.querySelectorAll('a').forEach((a) => {
-    a.addEventListener('click', () => dialog.close())
-  })
+    document.addEventListener('click', (e) => {
+      const target = e.target as Element | null
+      if (!target) return
+
+      const dialog = document.getElementById('vp-mobile-nav') as HTMLDialogElement | null
+      if (target.closest('[data-vp-mobile-nav-open]')) {
+        if (dialog && !dialog.open) dialog.showModal()
+        return
+      }
+
+      if (!dialog?.open) return
+
+      if (target === dialog || target.closest('#vp-mobile-nav-close')) {
+        dialog.close()
+        return
+      }
+
+      if (target.closest('a')) {
+        dialog.close()
+      }
+    })
+
+    document.addEventListener('astro:before-swap', () => {
+      const dialog = document.getElementById('vp-mobile-nav') as HTMLDialogElement | null
+      if (dialog?.open) dialog.close()
+    })
+  }
 </script>

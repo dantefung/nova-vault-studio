@@ -1,26 +1,13 @@
 /**
  * 自定义元素客户端实现
  *
- * Markdown 管线把 VitePress 的 Vue 组件转成了自定义元素：
- *   <pdf-viewer data-src="...">       —— PDF 预览
- *   <html-viewer data-src="...">      —— HTML 演示稿 iframe
- *   <pdf-list data-dir="...">         —— 书籍 PDF 目录
- *
- * 这里用原生 Custom Elements 实现，不引入框架运行时。
+ *   <pdf-viewer data-src="...">   —— PDF 预览（自动适配宽度 / 页码跳转 / 键盘翻页 / 全屏）
+ *   <html-viewer data-src="...">  —— HTML 演示稿 iframe（标题栏 / 全屏演示）
+ *   <pdf-list data-dir="...">     —— 书籍 PDF 目录（支持即时书名筛选）
  */
 
 /* ── PDF 预览 ─────────────────────────────────────────────── */
 
-/**
- * PDF 的可访问地址。
- *
- * 三种来源：
- *   1. `repo-path="docs/md/books/x.pdf"` —— VitePress 时期的写法。
- *      生产环境指向 GitHub Raw（仓库里的 PDF 有 360MB，直接进 CDN 不现实），
- *      开发环境用本地相对路径。
- *   2. `src="./x.pdf"` —— 相对当前文档的路径，解析成站点绝对路径。
- *   3. `src="/md/..."` —— 已是站点绝对路径，原样使用。
- */
 function pdfSrc(el: HTMLElement): string {
   const src = el.getAttribute('data-src') || ''
   const repoPath = el.getAttribute('data-repo-path')
@@ -34,13 +21,11 @@ function pdfSrc(el: HTMLElement): string {
   }
 
   if (repoPath) {
-    // 开发环境：仓库路径 -> 站点路径
     return '/' + repoPath.replace(/^docs\//, '').split('/').map(encodeURIComponent).join('/')
   }
 
   if (!src) return ''
 
-  // 相对路径：相对当前页面 URL 解析
   if (src.startsWith('./') || src.startsWith('../')) {
     const base = window.location.pathname
     const url = new URL(src, new URL(base, window.location.origin))
@@ -50,17 +35,6 @@ function pdfSrc(el: HTMLElement): string {
   return src
 }
 
-/**
- * PDF 渲染器（pdf.js → canvas）。
- *
- * 为什么不用 iframe 指向 PDF：
- *   GitHub Raw 响应头带 `x-frame-options: deny`，浏览器直接拒绝嵌 iframe；
- *   而且它把 PDF 返成 `application/octet-stream`，即便能嵌也会触发下载。
- *   pdf.js 自己 fetch 字节再画到 canvas —— Raw 允许跨域（ACAO: *），
- *   所以这条路对任意大小、任意路径的 PDF 都成立。
- *
- * 这也正是 VitePress 时期 PdfViewer.vue 的做法，移植时降级成 iframe 才坏的。
- */
 interface PdfDoc {
   numPages: number
   getPage(n: number): Promise<{
@@ -69,9 +43,6 @@ interface PdfDoc {
   }>
 }
 
-// public/pdf.worker.min.mjs 是 pdfjs-dist/legacy/build/pdf.worker.min.mjs 的副本，
-// 由 package.json 的 prebuild 脚本同步。同源绝对路径，pdf.js v6 会直接
-// new Worker(src, { type: "module" }) 执行它。
 const workerUrl = '/pdf.worker.min.mjs'
 
 let pdfjsPromise: Promise<typeof import('pdfjs-dist/legacy/build/pdf.mjs')> | null = null
@@ -79,7 +50,6 @@ let pdfjsPromise: Promise<typeof import('pdfjs-dist/legacy/build/pdf.mjs')> | nu
 function loadPdfjs() {
   if (!pdfjsPromise) {
     pdfjsPromise = import('pdfjs-dist/legacy/build/pdf.mjs').then((pdfjs) => {
-      // worker 必须是真正可执行的 module 脚本：同源绝对路径，见上方说明
       pdfjs.GlobalWorkerOptions.workerSrc = workerUrl
       return pdfjs
     })
@@ -87,39 +57,61 @@ function loadPdfjs() {
   return pdfjsPromise
 }
 
-/** 挂一个 PDF 播放器到容器里，返回 { destroy } 以便换文档时清理 */
 async function mountPdfViewer(
   container: HTMLElement,
   src: string,
   title: string
 ): Promise<{ destroy: () => void }> {
   container.textContent = ''
+  container.tabIndex = 0
+
   const bar = document.createElement('div')
   bar.className = 'pdf-viewer-bar'
 
-  const mk = (label: string, cls = '') => {
+  const mkBtn = (label: string, ariaLabel: string, cls = '') => {
     const b = document.createElement('button')
     b.type = 'button'
     b.className = `pdf-viewer-btn ${cls}`.trim()
     b.textContent = label
+    b.title = ariaLabel
+    b.setAttribute('aria-label', ariaLabel)
     bar.appendChild(b)
     return b
   }
-  const prev = mk('‹', 'pdf-viewer-prev')
-  const indicator = document.createElement('span')
-  indicator.className = 'pdf-viewer-indicator'
-  const next = mk('›', 'pdf-viewer-next')
-  const zoomOut = mk('−', 'pdf-viewer-zoom')
+
+  const prev = mkBtn('‹', '上一页', 'pdf-viewer-prev')
+
+  const pageBox = document.createElement('span')
+  pageBox.className = 'pdf-viewer-page-box'
+  const pageInput = document.createElement('input')
+  pageInput.type = 'number'
+  pageInput.min = '1'
+  pageInput.value = '1'
+  pageInput.className = 'pdf-viewer-page-input'
+  pageInput.setAttribute('aria-label', '跳转到页码')
+  const pageTotal = document.createElement('span')
+  pageTotal.className = 'pdf-viewer-indicator'
+  pageTotal.textContent = '/ —'
+  pageBox.append(pageInput, pageTotal)
+  bar.appendChild(pageBox)
+
+  const next = mkBtn('›', '下一页', 'pdf-viewer-next')
+  const zoomOut = mkBtn('−', '缩小', 'pdf-viewer-zoom')
   const zoomLabel = document.createElement('span')
   zoomLabel.className = 'pdf-viewer-zoom-label'
-  const zoomIn = mk('+', 'pdf-viewer-zoom')
+  zoomLabel.textContent = '100%'
+  bar.appendChild(zoomLabel)
+  const zoomIn = mkBtn('+', '放大', 'pdf-viewer-zoom')
+  const fitBtn = mkBtn('适宽', '适应容器宽度', 'pdf-viewer-fit')
+  const fsBtn = mkBtn('全屏', '全屏阅读', 'pdf-viewer-fs')
+
   const open = document.createElement('a')
   open.href = src
   open.target = '_blank'
   open.rel = 'noreferrer'
   open.className = 'pdf-viewer-open'
   open.textContent = '新标签页打开 ↗'
-  bar.append(prev, indicator, next, zoomOut, zoomLabel, zoomIn, open)
+  bar.appendChild(open)
 
   const wrap = document.createElement('div')
   wrap.className = 'pdf-canvas-wrap'
@@ -129,17 +121,27 @@ async function mountPdfViewer(
 
   const status = document.createElement('p')
   status.className = 'pdf-viewer-status'
-  status.textContent = '正在加载 PDF…'
+  status.textContent = `正在加载 ${title || 'PDF'}…`
 
   container.append(bar, wrap, status)
 
   let doc: PdfDoc | null = null
   let page = 1
-  let scale = 1.25
+  let scale = 1.0
+  let destroyed = false
   let renderTask: { cancel(): void } | null = null
 
+  const computeFitScale = async (): Promise<number> => {
+    if (!doc) return 1
+    const first = await doc.getPage(page)
+    const baseVp = first.getViewport({ scale: 1 })
+    const avail = Math.max(260, (wrap.clientWidth || container.clientWidth || 720) - 28)
+    const fit = avail / Math.max(1, baseVp.width)
+    return Math.min(1.8, Math.max(0.5, Number(fit.toFixed(2))))
+  }
+
   const render = async () => {
-    if (!doc) return
+    if (!doc || destroyed) return
     renderTask?.cancel()
     const pdfPage = await doc.getPage(page)
     const viewport = pdfPage.getViewport({ scale })
@@ -148,51 +150,92 @@ async function mountPdfViewer(
     canvas.height = Math.floor(viewport.height * dpr)
     canvas.style.width = `${Math.floor(viewport.width)}px`
     canvas.style.height = `${Math.floor(viewport.height)}px`
-    // pdf.js v6 用 canvas 参数（canvasContext 只是兼容旧版），它自己会按
-    // canvas.width/height 与 CSS 尺寸处理 DPR
     renderTask = pdfPage.render({ canvas, viewport })
     try {
       await renderTask.promise
       status.textContent = ''
       wrap.scrollTop = 0
     } catch {
-      /* 翻页时取消上一次渲染，忽略 */
+      /* 翻页取消或卸载时忽略 */
     }
-    indicator.textContent = `${page} / ${doc.numPages}`
+    pageInput.value = String(page)
+    pageTotal.textContent = `/ ${doc.numPages}`
+    pageInput.max = String(doc.numPages)
+    prev.disabled = page <= 1
+    next.disabled = page >= doc.numPages
     zoomLabel.textContent = `${Math.round(scale * 100)}%`
+  }
+
+  const go = (n: number) => {
+    if (!doc || Number.isNaN(n)) return
+    page = Math.min(Math.max(1, Math.floor(n)), doc.numPages)
+    void render()
   }
 
   try {
     const pdfjs = await loadPdfjs()
     const task = pdfjs.getDocument({ url: src, withCredentials: false })
     doc = (await task.promise) as unknown as PdfDoc
-    title = title || ''
+    if (destroyed) return { destroy: () => {} }
+    scale = await computeFitScale()
     await render()
   } catch (err) {
-    status.innerHTML = `<strong>PDF 加载失败：</strong>${String(err).slice(0, 160)}`
-    status.classList.add('is-error')
+    if (!destroyed) {
+      status.innerHTML = `<strong>PDF 加载失败：</strong>${String(err).slice(0, 160)}`
+      status.classList.add('is-error')
+    }
   }
 
-  const go = (n: number) => {
-    if (!doc) return
-    page = Math.min(Math.max(1, n), doc.numPages)
-    void render()
-  }
   prev.addEventListener('click', () => go(page - 1))
   next.addEventListener('click', () => go(page + 1))
+  pageInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      go(Number(pageInput.value))
+      pageInput.blur()
+    }
+  })
+  pageInput.addEventListener('change', () => go(Number(pageInput.value)))
   zoomOut.addEventListener('click', () => {
-    scale = Math.max(0.5, scale - 0.25)
+    scale = Math.max(0.5, Number((scale - 0.2).toFixed(2)))
     void render()
   })
   zoomIn.addEventListener('click', () => {
-    scale = Math.min(3, scale + 0.25)
+    scale = Math.min(3, Number((scale + 0.2).toFixed(2)))
     void render()
   })
+  fitBtn.addEventListener('click', async () => {
+    scale = await computeFitScale()
+    void render()
+  })
+  fsBtn.addEventListener('click', () => {
+    if (document.fullscreenElement === container) {
+      document.exitFullscreen?.().catch(() => {})
+    } else {
+      container.requestFullscreen?.().catch(() => {})
+    }
+  })
+  container.addEventListener('keydown', (e) => {
+    if ((e.target as HTMLElement)?.tagName === 'INPUT') return
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault()
+      go(page - 1)
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault()
+      go(page + 1)
+    }
+  })
 
-  return { destroy: () => renderTask?.cancel() }
+  return {
+    destroy: () => {
+      destroyed = true
+      renderTask?.cancel()
+    },
+  }
 }
 
 class PdfViewer extends HTMLElement {
+  private handle: { destroy: () => void } | null = null
+
   connectedCallback() {
     if (this.dataset.vpReady) return
     this.dataset.vpReady = '1'
@@ -200,7 +243,14 @@ class PdfViewer extends HTMLElement {
     const src = pdfSrc(this)
     const title = this.getAttribute('data-title') || 'PDF 预览'
     this.classList.add('pdf-viewer-root')
-    void mountPdfViewer(this, src, title)
+    void mountPdfViewer(this, src, title).then((h) => {
+      this.handle = h
+    })
+  }
+
+  disconnectedCallback() {
+    this.handle?.destroy()
+    this.handle = null
   }
 }
 
@@ -222,14 +272,28 @@ class HtmlViewer extends HTMLElement {
     frame.setAttribute('allow', 'clipboard-write; fullscreen')
 
     const bar = document.createElement('div')
-    bar.className = 'pdf-viewer-bar'
+    bar.className = 'pdf-viewer-bar html-viewer-bar'
+
+    const name = document.createElement('span')
+    name.className = 'html-viewer-title'
+    name.textContent = title
+
+    const fsBtn = document.createElement('button')
+    fsBtn.type = 'button'
+    fsBtn.className = 'pdf-viewer-btn'
+    fsBtn.textContent = '全屏演示'
+    fsBtn.addEventListener('click', () => {
+      frame.requestFullscreen?.().catch(() => {})
+    })
+
     const link = document.createElement('a')
     link.href = src
     link.target = '_blank'
     link.rel = 'noreferrer'
-    link.textContent = '全屏打开 ↗'
-    bar.appendChild(link)
+    link.className = 'pdf-viewer-open'
+    link.textContent = '新标签页打开 ↗'
 
+    bar.append(name, fsBtn, link)
     this.append(bar, frame)
   }
 }
@@ -267,17 +331,35 @@ class PdfList extends HTMLElement {
         heading.textContent = dir ? `${dir.replace(/[-_]/g, ' ')} 目录` : 'PDF 书籍'
         sidebar.appendChild(heading)
 
+        const filterInput = document.createElement('input')
+        filterInput.type = 'search'
+        filterInput.className = 'pdf-list-filter'
+        filterInput.placeholder = '筛选书籍…'
+        filterInput.setAttribute('aria-label', '筛选书籍')
+        sidebar.appendChild(filterInput)
+
         const list = document.createElement('ul')
         list.className = 'pdf-list-tree'
         sidebar.appendChild(list)
+
+        const viewer = document.createElement('div')
+        viewer.className = 'pdf-list-viewer'
+        const empty = document.createElement('p')
+        empty.className = 'pdf-list-empty'
+        empty.textContent = '请从左侧选择一个 PDF 进行预览。'
+        viewer.appendChild(empty)
 
         const cats = dir
           ? [dir]
           : Array.from(groups.keys()).sort((a, b) => a.localeCompare(b, 'zh-Hans-CN'))
 
         let current: { destroy: () => void } | null = null
+        const items: HTMLLIElement[] = []
+
         for (const cat of cats) {
-          const entries = (groups.get(cat) ?? []).sort((a, b) => a.name.localeCompare(b.name, 'zh-Hans-CN'))
+          const entries = (groups.get(cat) ?? []).sort((a, b) =>
+            a.name.localeCompare(b.name, 'zh-Hans-CN')
+          )
           for (const entry of entries) {
             const li = document.createElement('li')
             const btn = document.createElement('button')
@@ -306,15 +388,16 @@ class PdfList extends HTMLElement {
             })
             li.appendChild(btn)
             list.appendChild(li)
+            items.push(li)
           }
         }
 
-        const viewer = document.createElement('div')
-        viewer.className = 'pdf-list-viewer'
-        const empty = document.createElement('p')
-        empty.className = 'pdf-list-empty'
-        empty.textContent = '请从左侧选择一个 PDF 进行预览。'
-        viewer.appendChild(empty)
+        filterInput.addEventListener('input', () => {
+          const q = filterInput.value.trim().toLowerCase()
+          items.forEach((li) => {
+            li.hidden = !!q && !(li.textContent || '').toLowerCase().includes(q)
+          })
+        })
 
         this.append(sidebar, viewer)
       })
