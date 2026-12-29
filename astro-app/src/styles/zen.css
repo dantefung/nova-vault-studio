@@ -16,10 +16,10 @@
   letter-spacing: 0.01em;
 }
 
-/* 中文书卷式段落：首行缩进两格，段间距克制，读起来成段不散 */
+/* 现代舒适段落：取消生硬首行缩进，拉开段距 */
 .vp-doc .vp-doc-content > p {
-  margin: 0.6em 0;
-  text-indent: 2em;
+  margin: 1em 0;
+  text-indent: 0;
   color: var(--vp-c-text-1);
 }
 
@@ -48,14 +48,41 @@
 /* 正文首个 h1 与 DocMeta 标题重复时收紧上边距 */
 .vp-doc .vp-doc-content > h1:first-child { margin-top: 0.5em; }
 
-/* 列表 */
+/* 列表：显式恢复 vp-base.css 重置掉的项目符号与数字序号 */
 .vp-doc .vp-doc-content ul,
 .vp-doc .vp-doc-content ol {
-  margin: 1em 0;
+  margin: 0.9em 0;
   padding-left: 1.6em;
 }
-.vp-doc .vp-doc-content li { margin: 0.4em 0; }
+.vp-doc .vp-doc-content ul {
+  list-style-type: disc;
+  padding-left: 1.55em;
+}
+.vp-doc .vp-doc-content ul ul { list-style-type: circle; }
+.vp-doc .vp-doc-content ul ul ul { list-style-type: square; }
+.vp-doc .vp-doc-content ol {
+  list-style-type: decimal;
+  padding-left: 1.65em;
+}
+.vp-doc .vp-doc-content ol ol { list-style-type: lower-alpha; }
+.vp-doc .vp-doc-content li { margin: 0.42em 0; }
+.vp-doc .vp-doc-content li > ul,
+.vp-doc .vp-doc-content li > ol {
+  margin: 0.35em 0;
+}
 .vp-doc .vp-doc-content li::marker { color: var(--vp-c-brand-1); }
+.vp-doc .vp-doc-content ul.contains-task-list,
+.vp-doc .vp-doc-content li.task-list-item {
+  list-style: none;
+}
+.vp-doc .vp-doc-content ul.contains-task-list {
+  padding-left: 0.25em;
+}
+.vp-doc .vp-doc-content li.task-list-item input[type='checkbox'] {
+  margin-right: 0.55em;
+  accent-color: var(--ui-accent, var(--vp-c-brand-1));
+  vertical-align: -1px;
+}
 
 /* 引用块：品牌色左边框 + 柔和背景 */
 .vp-doc .vp-doc-content blockquote {
@@ -106,7 +133,8 @@ html[data-zen] .vp-footer,
 html[data-zen] .vp-comments,
 html[data-zen] .vp-skip-link,
 html[data-zen] .vp-mobile-doc-bar,
-html[data-zen] .vp-float-tools > *:not(.vp-zen-toggle) {
+html[data-zen] .vp-appearance-popover,
+html[data-zen] .vp-float-corner > *:not(.vp-zen-exit-pill) {
   display: none !important;
 }
 

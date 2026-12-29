@@ -2,8 +2,8 @@
 /**
  * 递归侧边栏条目渲染器
  *
- * 支持任意目录深度（修复旧实现 3 层截断），保留中间层目录总览链接，
- * 并递归判断任意深度的激活态以展开所有祖先 <details>。
+ * - 精确匹配（norm(link) === current）才标记 aria-current="page"，彻底修复双高亮。
+ * - 顶部「Wiki 知识库分层」在子页默认折叠，避免占满侧边栏上半屏。
  */
 interface Item {
   text?: string
@@ -22,14 +22,24 @@ const { items, current, isRoot = false } = Astro.props
 
 const norm = (p: string) => p.replace(/\/+$/, '') || '/'
 
-function isActive(link?: string): boolean {
+function isExact(link?: string): boolean {
+  return !!link && norm(link) === current
+}
+
+function isInBranch(link?: string): boolean {
   if (!link) return false
   const l = norm(link)
   return current === l || (l !== '/' && current.startsWith(`${l}/`))
 }
 
+function isLayerGroup(item: Item): boolean {
+  return !!item.text?.includes('分层')
+}
+
 function hasActiveDescendant(item: Item): boolean {
-  if (isActive(item.link)) return true
+  if (isExact(item.link)) return true
+  if (isLayerGroup(item)) return false
+  if (isInBranch(item.link)) return true
   if (Array.isArray(item.items)) {
     return item.items.some((child) => hasActiveDescendant(child))
   }
@@ -41,7 +51,11 @@ function hasActiveDescendant(item: Item): boolean {
   <div class="vp-sidebar-tree">
     {items.map((item) => {
       const hasChildren = Array.isArray(item.items) && item.items.length > 0
-      const openInit = hasChildren && (hasActiveDescendant(item) || item.collapsed === false)
+      const openInit =
+        hasChildren &&
+        (isLayerGroup(item)
+          ? items.length === 1
+          : hasActiveDescendant(item) || item.collapsed === false)
       return (
         <div class="vp-sidebar-group">
           {hasChildren ? (
@@ -53,7 +67,7 @@ function hasActiveDescendant(item: Item): boolean {
                     <a
                       class="vp-sidebar-link vp-sidebar-overview"
                       href={item.link}
-                      aria-current={norm(item.link) === current ? 'page' : undefined}
+                      aria-current={isExact(item.link) ? 'page' : undefined}
                     >
                       {item.text}总览
                     </a>
@@ -66,7 +80,7 @@ function hasActiveDescendant(item: Item): boolean {
             <a
               class="vp-sidebar-link"
               href={item.link}
-              aria-current={isActive(item.link) ? 'page' : undefined}
+              aria-current={isExact(item.link) ? 'page' : undefined}
             >
               {item.text}
             </a>
@@ -93,7 +107,7 @@ function hasActiveDescendant(item: Item): boolean {
                     <a
                       class="vp-sidebar-link vp-sidebar-overview"
                       href={child.link}
-                      aria-current={norm(child.link) === current ? 'page' : undefined}
+                      aria-current={isExact(child.link) ? 'page' : undefined}
                     >
                       {child.text}总览
                     </a>
@@ -106,7 +120,7 @@ function hasActiveDescendant(item: Item): boolean {
             <a
               class="vp-sidebar-link"
               href={child.link}
-              aria-current={isActive(child.link) ? 'page' : undefined}
+              aria-current={isExact(child.link) ? 'page' : undefined}
             >
               {child.text}
             </a>

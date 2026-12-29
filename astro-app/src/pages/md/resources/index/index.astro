@@ -39,6 +39,12 @@ function extractDomain(href: string): string {
         共 {totalItems} 个资源，分布在 {categories.length} 个分类。
       </p>
 
+      <nav class="vp-blog-views" aria-label="资源视图" style="margin: 16px 0 18px; padding-bottom: 12px;">
+        <a href="/md/resources/" class="is-active">AI 编程资源</a>
+        <a href="/md/guide/ai/claude-code-resources">Claude Code 资源</a>
+        <a href="/md/blog/">博客</a>
+      </nav>
+
       <div class="vp-res-searchbar">
         <svg class="vp-res-search-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
           <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" />
@@ -67,12 +73,6 @@ function extractDomain(href: string): string {
           {category.title} <span>{category.count}</span>
         </a>
       ))}
-    </nav>
-
-    <nav class="vp-blog-views" aria-label="资源视图">
-      <a href="/md/resources/" class="is-active">AI 编程资源</a>
-      <a href="/md/guide/ai/claude-code-resources">Claude Code 资源</a>
-      <a href="/md/blog/">博客</a>
     </nav>
 
     <div id="res-root">
@@ -219,8 +219,15 @@ function extractDomain(href: string): string {
               if (sec.getBoundingClientRect().top <= 160) activeId = sec.dataset.cat || ''
               else break
             }
+            const jumpBar = document.querySelector<HTMLElement>('.vp-res-jump')
             curChips.forEach((chip) => {
-              chip.classList.toggle('is-active', chip.dataset.cat === activeId)
+              const on = chip.dataset.cat === activeId
+              const changed = chip.classList.contains('is-active') !== on
+              chip.classList.toggle('is-active', on)
+              if (on && changed && jumpBar) {
+                const targetLeft = chip.offsetLeft - jumpBar.clientWidth / 2 + chip.offsetWidth / 2
+                jumpBar.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' })
+              }
             })
           })
         },

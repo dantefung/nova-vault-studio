@@ -84,7 +84,14 @@ html[data-theme='sepia'] {
   color: var(--vp-c-text-3);
 }
 
-.vp-code-copy {
+.vp-code-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.vp-code-copy,
+.vp-code-wrap-btn {
   padding: 3px 9px;
   border: 1px solid var(--vp-c-divider);
   border-radius: 6px;
@@ -96,15 +103,28 @@ html[data-theme='sepia'] {
   transition: color 0.15s, border-color 0.15s, background 0.15s;
 }
 
-.vp-code-copy:hover {
+.vp-code-copy:hover,
+.vp-code-wrap-btn:hover {
   border-color: var(--ui-accent, var(--vp-c-brand-1));
   color: var(--ui-accent-ink, var(--vp-c-brand-1));
+}
+
+.vp-code-wrap-btn[aria-pressed='true'] {
+  border-color: var(--ui-accent, var(--vp-c-brand-1));
+  color: var(--ui-accent-ink, var(--vp-c-brand-1));
+  background: var(--ui-accent-soft, var(--vp-c-brand-soft));
 }
 
 .vp-code-copy.is-copied {
   border-color: var(--vp-c-green-1);
   color: var(--vp-c-green-1);
   background: var(--vp-c-green-soft);
+}
+
+.vp-code-block.is-wrapped > pre > code {
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .vp-doc .vp-doc-content .vp-code-block > pre,

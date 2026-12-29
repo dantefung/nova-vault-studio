@@ -2,8 +2,8 @@
 /**
  * 落地页（首页）
  *
- * 所有板块计数全部取自真实构建数据；新增回访用户「继续阅读」条（零首屏抖动）；
- * 消除嵌套 <main>（外层使用 <div class="vp-landing-main">）。
+ * 10 张卡片按 4 + 4 + (2+2) 完整矩形排布；计数千分位格式化；
+ * 内嵌 ⌘K 键帽至搜索框，新增「随机一篇 ↻」漫游入口、「继续阅读」进度条与「我的收藏」。
  */
 import { getCollection } from 'astro:content'
 import BaseLayout from '../layouts/BaseLayout.astro'
@@ -20,6 +20,8 @@ for (const e of entries) {
   sectionCounts.set(sec, (sectionCounts.get(sec) ?? 0) + 1)
 }
 
+const fmt = (n: number) => n.toLocaleString('zh-CN')
+
 const resourceTotal = ((resourceNav as any).categories ?? []).reduce(
   (sum: number, c: any) =>
     sum + (c.groups ?? []).reduce((s: number, g: any) => s + (g.items ?? []).length, 0),
@@ -28,16 +30,16 @@ const resourceTotal = ((resourceNav as any).categories ?? []).reduce(
 const blogTotal = ((blogIndex as any).articles ?? []).length
 
 const libraryEntries = [
-  { label: '指南', description: '从基础配置到日常工作流，先从这里开始。', href: '/md/guide/getting-started', featured: true, count: `${sectionCounts.get('guide') ?? 0} 篇` },
-  { label: 'Wiki', description: '把概念、模式与实践连接成可复用的知识。', href: '/md/wiki/', count: `${sectionCounts.get('wiki') ?? 0} 篇` },
-  { label: '专栏', description: '围绕 AI、开发与独立创造的长期思考。', href: '/md/columns/', count: `${sectionCounts.get('columns') ?? 0} 篇` },
-  { label: '书籍', description: '适合慢读、反复查阅与持续积累的书架。', href: '/md/books/', count: `${sectionCounts.get('books') ?? 0} 篇` },
-  { label: '教程', description: '按步骤完成具体事情的实践材料。', href: '/md/tutorial/', count: `${sectionCounts.get('tutorial') ?? 0} 篇` },
-  { label: 'AGI', description: '关于智能系统、模型与未来工作的记录。', href: '/md/agi/', count: `${sectionCounts.get('agi') ?? 0} 篇` },
-  { label: '商业', description: '市场、模式、投资与产品判断。', href: '/md/business/', count: `${sectionCounts.get('business') ?? 0} 篇` },
-  { label: 'Slides', description: '可横向阅读的演示与视觉化内容。', href: '/md/slides/', count: `${sectionCounts.get('slides') ?? 0} 篇` },
-  { label: '资源导航', description: '工具、平台、Skill 与教程的可筛选目录。', href: '/md/resources/', count: `${resourceTotal} 项` },
-  { label: '博客', description: '按时间、分类与系列浏览全部精选笔记。', href: '/md/blog/', count: `${blogTotal} 篇` },
+  { label: '指南', description: '从基础配置到日常工作流，先从这里开始。', href: '/md/guide/getting-started', featured: true, count: `${fmt(sectionCounts.get('guide') ?? 0)} 篇` },
+  { label: 'Wiki', description: '把概念、模式与实践连接成可复用的知识。', href: '/md/wiki/', count: `${fmt(sectionCounts.get('wiki') ?? 0)} 篇` },
+  { label: '专栏', description: '围绕 AI、开发与独立创造的长期思考。', href: '/md/columns/', count: `${fmt(sectionCounts.get('columns') ?? 0)} 篇` },
+  { label: '书籍', description: '适合慢读、反复查阅与持续积累的书架。', href: '/md/books/', count: `${fmt(sectionCounts.get('books') ?? 0)} 篇` },
+  { label: '教程', description: '按步骤完成具体事情的实践材料。', href: '/md/tutorial/', count: `${fmt(sectionCounts.get('tutorial') ?? 0)} 篇` },
+  { label: 'AGI', description: '关于智能系统、模型与未来工作的记录。', href: '/md/agi/', count: `${fmt(sectionCounts.get('agi') ?? 0)} 篇` },
+  { label: '商业', description: '市场、模式、投资与产品判断。', href: '/md/business/', count: `${fmt(sectionCounts.get('business') ?? 0)} 篇` },
+  { label: 'Slides', description: '可横向阅读的演示与视觉化内容。', href: '/md/slides/', count: `${fmt(sectionCounts.get('slides') ?? 0)} 篇` },
+  { label: '资源导航', description: '工具、平台、Skill 与教程的可筛选目录，按域名与分类快速定位。', href: '/md/resources/', count: `${fmt(resourceTotal)} 项`, wide: true },
+  { label: '博客', description: '按时间、分类与系列浏览全部精选笔记，支持 RSS 订阅与快筛。', href: '/md/blog/', count: `${fmt(blogTotal)} 篇`, wide: true },
 ]
 
 function timeOf(entry: any): number {
@@ -97,14 +99,22 @@ function formatMeta(entry: any): string {
         AI、开发、商业、书籍与长期学习的工作记录。安静地阅读，清楚地找到下一步。
       </p>
       <p class="vp-library-stats-line">
-        已收录 {entries.length.toLocaleString('zh-CN')} 篇文档 · {resourceTotal.toLocaleString('zh-CN')} 个精选资源 · 按 <kbd>⌘K</kbd> 秒查全文
+        已收录 {fmt(entries.length)} 篇文档 · {fmt(resourceTotal)} 个精选资源
       </p>
       <div class="vp-library-actions">
         <SearchBox variant="hero" />
         <a href="/md/guide/getting-started" class="vp-library-action">开始阅读 <span aria-hidden="true">→</span></a>
         <a href="/md/resources/" class="vp-library-action-ghost">浏览资源库</a>
-        <button type="button" class="vp-library-action-ghost" data-vp-palette-open>⌘K 命令面板</button>
+        <button type="button" class="vp-library-action-ghost" data-random-doc>随机一篇 ↻</button>
       </div>
+    </section>
+
+    <section class="vp-library-section vp-continue-section" id="vp-home-bookmarks" hidden aria-labelledby="vp-bookmarks-title">
+      <div class="vp-library-heading">
+        <p class="vp-library-kicker">SAVED FOR LATER</p>
+        <h2 id="vp-bookmarks-title">我的收藏</h2>
+      </div>
+      <div class="vp-continue-grid" id="vp-home-bookmarks-grid"></div>
     </section>
 
     <section class="vp-library-section vp-continue-section" id="vp-continue-reading" hidden aria-labelledby="vp-continue-title">
@@ -123,7 +133,10 @@ function formatMeta(entry: any): string {
       <div class="vp-library-grid">
         {
           libraryEntries.map((entry) => (
-            <a href={entry.href} class:list={['vp-library-entry', { 'is-featured': entry.featured }]}>
+            <a
+              href={entry.href}
+              class:list={['vp-library-entry', { 'is-featured': entry.featured, 'is-wide': entry.wide }]}
+            >
               <span class="vp-library-entry-label">{entry.label}</span>
               <span class="vp-library-entry-count">{entry.count}</span>
               <span class="vp-library-entry-description">{entry.description}</span>
@@ -157,38 +170,80 @@ function formatMeta(entry: any): string {
 </BaseLayout>
 
 <script>
-  function renderContinueReading() {
+  function renderHomePersonal() {
+    // 1. 我的收藏
+    const bmSec = document.getElementById('vp-home-bookmarks')
+    const bmGrid = document.getElementById('vp-home-bookmarks-grid')
+    if (bmSec && bmGrid) {
+      try {
+        const raw = localStorage.getItem('vp-bookmarks')
+        const list = raw ? JSON.parse(raw) : []
+        bmGrid.innerHTML = ''
+        if (Array.isArray(list) && list.length > 0) {
+          list.slice(0, 6).forEach((item: any) => {
+            if (!item?.u || !item?.t) return
+            const a = document.createElement('a')
+            a.className = 'vp-continue-card'
+            a.href = item.u
+            const t = document.createElement('span')
+            t.className = 'vp-continue-title'
+            t.textContent = item.t
+            const c = document.createElement('span')
+            c.className = 'vp-continue-cat'
+            c.textContent = `${item.c || '文档'} · ★ 已收藏`
+            a.append(t, c)
+            bmGrid.appendChild(a)
+          })
+        }
+        bmSec.hidden = bmGrid.children.length === 0
+      } catch {
+        bmSec.hidden = true
+      }
+    }
+
+    // 2. 继续阅读（附带阅读进度条）
     const section = document.getElementById('vp-continue-reading')
     const grid = document.getElementById('vp-continue-grid')
     if (!section || !grid) return
     try {
       const raw = localStorage.getItem('vp-recent-docs')
       const list = raw ? JSON.parse(raw) : []
-      if (!Array.isArray(list) || list.length === 0) {
-        section.hidden = true
-        return
-      }
+      const progRaw = localStorage.getItem('vp-read-progress')
+      const progMap = progRaw ? JSON.parse(progRaw) : {}
       grid.innerHTML = ''
-      list.slice(0, 3).forEach((item: any) => {
-        if (!item?.u || !item?.t) return
-        const a = document.createElement('a')
-        a.className = 'vp-continue-card'
-        a.href = item.u
-        const t = document.createElement('span')
-        t.className = 'vp-continue-title'
-        t.textContent = item.t
-        const c = document.createElement('span')
-        c.className = 'vp-continue-cat'
-        c.textContent = item.c || '文档'
-        a.append(t, c)
-        grid.appendChild(a)
-      })
+      if (Array.isArray(list) && list.length > 0) {
+        list.slice(0, 3).forEach((item: any) => {
+          if (!item?.u || !item?.t) return
+          const prog = progMap?.[item.u]
+          const pct = prog && typeof prog.pct === 'number' && prog.pct >= 5 ? Math.min(100, prog.pct) : 0
+          const a = document.createElement('a')
+          a.className = 'vp-continue-card'
+          a.href = item.u
+          const t = document.createElement('span')
+          t.className = 'vp-continue-title'
+          t.textContent = item.t
+          const c = document.createElement('span')
+          c.className = 'vp-continue-cat'
+          c.textContent = pct ? `${item.c || '文档'} · 已读 ${pct}%` : item.c || '文档'
+          a.append(t, c)
+          if (pct > 0) {
+            const bar = document.createElement('span')
+            bar.className = 'vp-continue-progress'
+            const fill = document.createElement('span')
+            fill.style.width = `${pct}%`
+            bar.appendChild(fill)
+            a.appendChild(bar)
+          }
+          grid.appendChild(a)
+        })
+      }
       section.hidden = grid.children.length === 0
     } catch {
       section.hidden = true
     }
   }
 
-  renderContinueReading()
-  document.addEventListener('astro:page-load', renderContinueReading)
+  renderHomePersonal()
+  document.addEventListener('astro:page-load', renderHomePersonal)
+  document.addEventListener('vp:bookmarks-change', renderHomePersonal)
 </script>

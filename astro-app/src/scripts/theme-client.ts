@@ -1,26 +1,27 @@
 /**
- * 主题、版式、禅模式与字号的客户端统一控制器
- *
- * 关键修复：
- *   1. 监听 astro:before-swap，在 View Transitions 替换 DOM 前把当前
- *      data-theme / class.dark / data-landing-theme / data-zen / data-font-size
- *      与 meta[name="theme-color"] 复制到 newDocument，切页 0 闪烁不掉状态。
- *   2. 统一接管禅模式（点击 + Z 键 + Esc 退出），屏蔽 Ctrl/Cmd+Z 撤销误触。
- *   3. 支持正文字号三档循环切换（标准 → 舒适 → 紧凑）。
+ * 主题、版式、禅模式、字号、栏宽与阅读设置弹层的统一控制器
  */
 
 const THEME_KEY = 'vp-theme'
 const LANDING_KEY = 'vp-landing-theme'
 const ZEN_KEY = 'vp-zen'
 const FONT_SIZE_KEY = 'vp-font-size'
+const DOC_WIDTH_KEY = 'vp-doc-width'
 
 const THEMES = ['light', 'dark', 'sepia'] as const
 const LANDING_THEMES = ['quiet', 'easton'] as const
-const FONT_SIZES = ['md', 'lg', 'sm'] as const
+const FONT_SIZES = ['sm', 'md', 'lg'] as const
+const FONT_SIZE_CYCLE = ['md', 'lg', 'sm'] as const
+const DOC_WIDTHS = ['normal', 'wide'] as const
+
 const FONT_SIZE_LABELS: Record<string, string> = {
   sm: '紧凑',
   md: '标准',
   lg: '舒适',
+}
+const DOC_WIDTH_LABELS: Record<string, string> = {
+  normal: '标准',
+  wide: '宽栏',
 }
 const THEME_COLOR_MAP: Record<string, string> = {
   light: '#ffffff',
@@ -48,6 +49,25 @@ function updateThemeColorMeta(theme: string, doc: Document = document) {
   if (mc) mc.setAttribute('content', THEME_COLOR_MAP[theme] || '#ffffff')
 }
 
+function closeAppearancePopover() {
+  const pop = document.getElementById('vp-appearance-popover')
+  if (!pop || pop.hidden) return
+  pop.hidden = true
+  document.querySelectorAll('[data-appearance-toggle]').forEach((btn) => {
+    btn.setAttribute('aria-expanded', 'false')
+  })
+}
+
+function toggleAppearancePopover() {
+  const pop = document.getElementById('vp-appearance-popover')
+  if (!pop) return
+  const nextOpen = pop.hidden
+  pop.hidden = !nextOpen
+  document.querySelectorAll('[data-appearance-toggle]').forEach((btn) => {
+    btn.setAttribute('aria-expanded', String(nextOpen))
+  })
+}
+
 export function applyTheme(name: string, notify = false) {
   if (!(THEMES as readonly string[]).includes(name)) return
   const root = document.documentElement
@@ -63,6 +83,13 @@ export function applyTheme(name: string, notify = false) {
     const label = name === 'dark' ? '深色' : name === 'sepia' ? '纸卷' : '浅色'
     emitToast(`已切换至${label}配色`)
   }
+}
+
+export function cycleTheme() {
+  const current = document.documentElement.dataset.theme || 'light'
+  const idx = (THEMES as readonly string[]).indexOf(current)
+  const next = THEMES[(idx + 1) % THEMES.length]
+  applyTheme(next, true)
 }
 
 export function applyLandingTheme(name: string, notify = false) {
@@ -98,7 +125,7 @@ export function applyFontSize(size: string, notify = false) {
   try {
     localStorage.setItem(FONT_SIZE_KEY, size)
   } catch {}
-  syncFontSizeButtons()
+  syncActive('data-font-size-value', size)
   if (notify) {
     emitToast(`正文字号：${FONT_SIZE_LABELS[size] || size}`)
   }
@@ -106,9 +133,21 @@ export function applyFontSize(size: string, notify = false) {
 
 export function cycleFontSize() {
   const current = document.documentElement.dataset.fontSize || 'md'
-  const idx = (FONT_SIZES as readonly string[]).indexOf(current)
-  const next = FONT_SIZES[(idx + 1) % FONT_SIZES.length]
+  const idx = (FONT_SIZE_CYCLE as readonly string[]).indexOf(current)
+  const next = FONT_SIZE_CYCLE[(idx + 1) % FONT_SIZE_CYCLE.length]
   applyFontSize(next, true)
+}
+
+export function applyDocWidth(width: string, notify = false) {
+  if (!(DOC_WIDTHS as readonly string[]).includes(width)) return
+  document.documentElement.dataset.docWidth = width
+  try {
+    localStorage.setItem(DOC_WIDTH_KEY, width)
+  } catch {}
+  syncActive('data-doc-width-value', width)
+  if (notify) {
+    emitToast(`正文栏宽：${DOC_WIDTH_LABELS[width] || width}`)
+  }
 }
 
 function syncActive(attr: string, value: string) {
@@ -123,17 +162,6 @@ function syncZenButtons() {
   const on = document.documentElement.dataset.zen === 'true'
   document.querySelectorAll<HTMLElement>('#vp-zen-toggle, [data-zen-toggle]').forEach((btn) => {
     btn.setAttribute('aria-pressed', String(on))
-    btn.title = on ? '退出专注模式（Esc / Z）' : '专注模式（快捷键 Z）'
-  })
-}
-
-function syncFontSizeButtons() {
-  const current = document.documentElement.dataset.fontSize || 'md'
-  const label = FONT_SIZE_LABELS[current] || '标准'
-  document.querySelectorAll<HTMLElement>('[data-font-size-toggle]').forEach((btn) => {
-    btn.title = `正文字号：${label}（点击切换）`
-    btn.setAttribute('aria-label', `切换正文字号，当前为${label}`)
-    btn.dataset.currentSize = current
   })
 }
 
@@ -141,15 +169,17 @@ function syncCurrent() {
   const root = document.documentElement
   const currentTheme = root.dataset.theme || 'light'
   const currentLanding = root.dataset.landingTheme || 'quiet'
+  const currentFontSize = root.dataset.fontSize || 'md'
+  const currentDocWidth = root.dataset.docWidth || 'normal'
   root.classList.toggle('dark', currentTheme === 'dark')
   updateThemeColorMeta(currentTheme)
   syncActive('data-theme-value', currentTheme)
   syncActive('data-landing-theme-value', currentLanding)
+  syncActive('data-font-size-value', currentFontSize)
+  syncActive('data-doc-width-value', currentDocWidth)
   syncZenButtons()
-  syncFontSizeButtons()
 }
 
-// 模块级单次绑定，避免 View Transitions 换页后重复注册监听
 const w = window as any
 if (!w.__vpThemeBound) {
   w.__vpThemeBound = true
@@ -157,6 +187,17 @@ if (!w.__vpThemeBound) {
   document.addEventListener('click', (e) => {
     const target = e.target as Element | null
     if (!target) return
+
+    if (target.closest('[data-appearance-toggle]')) {
+      e.preventDefault()
+      toggleAppearancePopover()
+      return
+    }
+
+    if (target.closest('[data-theme-cycle]')) {
+      cycleTheme()
+      return
+    }
 
     const themeBtn = target.closest('[data-theme-value]')
     if (themeBtn) {
@@ -170,23 +211,64 @@ if (!w.__vpThemeBound) {
       return
     }
 
+    const fsValBtn = target.closest('[data-font-size-value]')
+    if (fsValBtn) {
+      applyFontSize(fsValBtn.getAttribute('data-font-size-value')!, true)
+      return
+    }
+
+    const dwValBtn = target.closest('[data-doc-width-value]')
+    if (dwValBtn) {
+      applyDocWidth(dwValBtn.getAttribute('data-doc-width-value')!, true)
+      return
+    }
+
     const zenBtn = target.closest('#vp-zen-toggle, [data-zen-toggle]')
     if (zenBtn) {
+      closeAppearancePopover()
       applyZen(document.documentElement.dataset.zen !== 'true', true)
+      return
+    }
+
+    if (target.closest('[data-doc-print]')) {
+      closeAppearancePopover()
+      setTimeout(() => window.print(), 80)
+      return
+    }
+
+    if (target.closest('[data-shortcuts-open]')) {
+      closeAppearancePopover()
+      document.dispatchEvent(new CustomEvent('vp:palette-open', { detail: { mode: 'shortcuts' } }))
       return
     }
 
     const fsBtn = target.closest('[data-font-size-toggle]')
     if (fsBtn) {
       cycleFontSize()
+      return
+    }
+
+    // 点击弹层外部自动关闭
+    const pop = document.getElementById('vp-appearance-popover')
+    if (pop && !pop.hidden && !pop.contains(target)) {
+      closeAppearancePopover()
     }
   })
 
   document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      const pop = document.getElementById('vp-appearance-popover')
+      if (pop && !pop.hidden) {
+        closeAppearancePopover()
+        return
+      }
+    }
+
     if (e.metaKey || e.ctrlKey || e.altKey) return
     if (isTypingTarget(e.target) || hasOpenDialog()) return
 
     if (e.key === 'z' || e.key === 'Z') {
+      closeAppearancePopover()
       applyZen(document.documentElement.dataset.zen !== 'true', true)
       return
     }
@@ -196,8 +278,8 @@ if (!w.__vpThemeBound) {
     }
   })
 
-  // View Transitions：在 DOM 替换前同步所有状态属性到新文档，彻底消除掉主题/掉禅模式/闪烁
   document.addEventListener('astro:before-swap', (e: any) => {
+    closeAppearancePopover()
     const cur = document.documentElement
     const next = e.newDocument?.documentElement
     if (!next) return
@@ -210,6 +292,7 @@ if (!w.__vpThemeBound) {
     if (cur.dataset.zen === 'true') next.dataset.zen = 'true'
     else delete next.dataset.zen
     if (cur.dataset.fontSize) next.dataset.fontSize = cur.dataset.fontSize
+    if (cur.dataset.docWidth) next.dataset.docWidth = cur.dataset.docWidth
 
     updateThemeColorMeta(theme, e.newDocument)
   })

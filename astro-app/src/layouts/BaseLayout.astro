@@ -2,8 +2,8 @@
 /**
  * 站点基础布局
  *
- * 承担 html 骨架、主题（light/dark/sepia）、字号、禅模式、顶栏、侧边栏、
- * 移动端吸顶文档栏、右侧大纲、灯箱、全局搜索面板、页脚与浮动工具条。
+ * 主题/版式/字号/栏宽/专注模式/打印已统一收口到顶栏 AppearancePopover，
+ * 右下角仅保留滚动后才出现的环形回顶按钮与禅模式退出胶囊，零视觉遮挡。
  */
 import '../styles/site.css'
 import '../styles/pages.css'
@@ -14,43 +14,28 @@ import '../styles/landing-theme.css'
 import '../styles/modern.css'
 import Sidebar from '../components/Sidebar.astro'
 import NavBar from '../components/NavBar.astro'
+import AppearancePopover from '../components/AppearancePopover.astro'
 import Outline from '../components/Outline.astro'
 import MobileDocBar from '../components/MobileDocBar.astro'
-import ThemeSwitcher from '../components/ThemeSwitcher.astro'
-import LandingThemeSwitcher from '../components/LandingThemeSwitcher.astro'
 import MobileNavSheet from '../components/MobileNavSheet.astro'
-import ZenToggle from '../components/ZenToggle.astro'
 import SearchPalette from '../components/SearchPalette.astro'
 import { THEME_INIT_SCRIPT } from '../lib/theme'
 
 interface Props {
   title?: string
   description?: string
-  /** 当前落地页风格（quiet / easton） */
   landingTheme?: string
-  /** 是否提供落地页版式切换 */
   landingSwitcher?: boolean
-  /** 是否渲染文档侧边栏 */
   sidebar?: boolean
-  /** 侧边栏数据 */
   sidebarItems?: any[]
-  /** 大侧边栏外置 JSON 地址 */
   sidebarRemoteSrc?: string
-  /** 侧边栏总条目数 */
   sidebarTotalCount?: number
-  /** 右侧大纲 */
   headings?: { depth: number; text: string; slug: string }[]
-  /** 是否隐藏顶栏 */
   bare?: boolean
-  /** 额外 class */
   bodyClass?: string
-  /** 保留兼容 prop（Giscus 现已内置于文档页 <article> 内） */
   comments?: boolean
-  /** 是否为文档页（显示字号调节按钮） */
   isDoc?: boolean
-  /** OG 图片 */
   ogImage?: string
-  /** canonical URL */
   canonical?: string
 }
 
@@ -74,11 +59,17 @@ const {
 const pageTitle = title ? `${title} | System Vault` : 'System Vault — 系统知识库'
 const currentPath = Astro.url.pathname
 const showDocBar = sidebar || headings.filter((h) => h.depth >= 2 && h.depth <= 3).length > 0
-const showFontToggle = isDoc || sidebar
+const isDocContext = isDoc || sidebar
 ---
 
 <!doctype html>
-<html lang="zh-CN" data-theme="light" data-landing-theme={landingTheme} data-font-size="md">
+<html
+  lang="zh-CN"
+  data-theme="light"
+  data-landing-theme={landingTheme}
+  data-font-size="md"
+  data-doc-width="normal"
+>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -100,6 +91,7 @@ const showFontToggle = isDoc || sidebar
     <div class="vp-progress" aria-hidden="true"><div class="vp-progress-fill" id="vp-progress-fill"></div></div>
     <a class="vp-skip-link" href="#vp-main">跳到正文</a>
     {!bare && <NavBar currentPath={currentPath} />}
+    {!bare && <AppearancePopover landingSwitcher={landingSwitcher} isDoc={isDocContext} />}
     {showDocBar && <MobileDocBar hasSidebar={sidebar} headings={headings} />}
     <div class:list={['vp-shell', { 'has-sidebar': sidebar }]}>
       {sidebar && (
@@ -163,9 +155,15 @@ const showFontToggle = isDoc || sidebar
       <p class="vp-lightbox-caption"></p>
     </dialog>
 
+    <div class="vp-resume-bar" id="vp-resume-bar" hidden role="status" aria-live="polite">
+      <span class="vp-resume-text">上次读到 0%</span>
+      <button type="button" class="vp-resume-jump" data-resume-jump>继续阅读</button>
+      <button type="button" class="vp-resume-close" data-resume-close aria-label="关闭续读提示">×</button>
+    </div>
+
     <div class="vp-toast" id="vp-toast" role="status" aria-live="polite"></div>
 
-    <div class="vp-float-tools">
+    <div class="vp-float-corner">
       <button
         type="button"
         class="vp-btt-btn"
@@ -181,20 +179,16 @@ const showFontToggle = isDoc || sidebar
           <path d="M12 19V5M5 12l7-7 7 7" />
         </svg>
       </button>
-      {showFontToggle && (
-        <button
-          type="button"
-          class="inline-flex size-8 items-center justify-center rounded-[9px] border border-line/70 bg-surface-elv/78 text-muted text-[12px] font-semibold backdrop-blur-[14px] backdrop-saturate-150 shadow-[var(--ui-shadow)] transition-colors duration-150 hover:bg-ink/8 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-          data-font-size-toggle
-          aria-label="切换正文字号"
-          title="正文字号：标准（点击切换）"
-        >
-          Aa
-        </button>
-      )}
-      <ZenToggle />
-      {landingSwitcher && <LandingThemeSwitcher />}
-      <ThemeSwitcher />
+      <button
+        type="button"
+        class="vp-zen-exit-pill"
+        id="vp-zen-toggle"
+        data-zen-toggle
+        aria-label="退出专注模式"
+        aria-pressed="false"
+      >
+        退出专注 · Esc
+      </button>
     </div>
 
     <script>

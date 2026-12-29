@@ -20,14 +20,24 @@ function normPath(p: string): string {
   return p.replace(/\/+$/, '') || '/'
 }
 
-function isLinkActive(link: string | undefined, current: string): boolean {
+function isExactLink(link: string | undefined, current: string): boolean {
+  return !!link && normPath(link) === current
+}
+
+function isInBranch(link: string | undefined, current: string): boolean {
   if (!link) return false
   const l = normPath(link)
   return current === l || (l !== '/' && current.startsWith(`${l}/`))
 }
 
+function isLayerGroup(item: SidebarItem): boolean {
+  return !!item.text?.includes('分层')
+}
+
 function hasActiveDescendant(item: SidebarItem, current: string): boolean {
-  if (isLinkActive(item.link, current)) return true
+  if (isExactLink(item.link, current)) return true
+  if (isLayerGroup(item)) return false
+  if (isInBranch(item.link, current)) return true
   if (Array.isArray(item.items)) {
     return item.items.some((child) => hasActiveDescendant(child, current))
   }
@@ -46,7 +56,10 @@ function buildItemList(items: SidebarItem[], current: string, isRoot = false): H
     if (hasChildren) {
       const details = document.createElement('details')
       details.className = 'vp-sidebar-details'
-      const openInit = hasActiveDescendant(item, current) || item.collapsed === false
+      const openInit =
+        isRoot && isLayerGroup(item)
+          ? items.length === 1
+          : hasActiveDescendant(item, current) || item.collapsed === false
       if (openInit) {
         details.open = true
         details.dataset.initialOpen = '1'
@@ -64,7 +77,7 @@ function buildItemList(items: SidebarItem[], current: string, isRoot = false): H
         overviewA.className = 'vp-sidebar-link vp-sidebar-overview'
         overviewA.href = item.link
         overviewA.textContent = `${item.text || ''}总览`
-        if (normPath(item.link) === current) overviewA.setAttribute('aria-current', 'page')
+        if (isExactLink(item.link, current)) overviewA.setAttribute('aria-current', 'page')
         overviewLi.appendChild(overviewA)
         list.insertBefore(overviewLi, list.firstChild)
       }
@@ -75,7 +88,7 @@ function buildItemList(items: SidebarItem[], current: string, isRoot = false): H
       a.className = 'vp-sidebar-link'
       a.href = item.link
       a.textContent = item.text || ''
-      if (normPath(item.link) === current || isLinkActive(item.link, current)) {
+      if (isExactLink(item.link, current)) {
         a.setAttribute('aria-current', 'page')
       }
       wrapper.appendChild(a)

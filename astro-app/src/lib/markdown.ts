@@ -469,13 +469,31 @@ const rehypeCodeBlocks = () => (tree: any) => {
             },
             {
               type: 'element',
-              tagName: 'button',
-              properties: {
-                type: 'button',
-                className: ['vp-code-copy'],
-                'aria-label': '复制代码',
-              },
-              children: [{ type: 'text', value: '复制' }],
+              tagName: 'div',
+              properties: { className: ['vp-code-actions'] },
+              children: [
+                {
+                  type: 'element',
+                  tagName: 'button',
+                  properties: {
+                    type: 'button',
+                    className: ['vp-code-wrap-btn'],
+                    'aria-pressed': 'false',
+                    'aria-label': '切换代码自动换行',
+                  },
+                  children: [{ type: 'text', value: '换行' }],
+                },
+                {
+                  type: 'element',
+                  tagName: 'button',
+                  properties: {
+                    type: 'button',
+                    className: ['vp-code-copy'],
+                    'aria-label': '复制代码',
+                  },
+                  children: [{ type: 'text', value: '复制' }],
+                },
+              ],
             },
           ],
         },

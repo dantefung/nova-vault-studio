@@ -38,11 +38,13 @@ interface QuickCommand {
   label: string
   hint: string
   keywords: string
+  docOnly?: boolean
   run: () => void
 }
 
 const BODY_SEG = 500
 const RECENT_DOCS_KEY = 'vp-recent-docs'
+const BOOKMARKS_KEY = 'vp-bookmarks'
 const RECENT_SEARCHES_KEY = 'vp-recent-searches'
 const MAX_RESULTS = 15
 
@@ -57,6 +59,21 @@ const QUICK_LINKS = [
 ]
 
 const QUICK_COMMANDS: QuickCommand[] = [
+  {
+    id: 'random-doc',
+    label: '随机漫游：打开一篇随机文档',
+    hint: '漫游',
+    keywords: 'random lucky 随机 漫游 探索 随便',
+    run: () => document.dispatchEvent(new CustomEvent('vp:cmd-random')),
+  },
+  {
+    id: 'toggle-bookmark',
+    label: '收藏 / 取消收藏当前文档',
+    hint: '★',
+    keywords: 'bookmark star save 收藏 书签',
+    docOnly: true,
+    run: () => document.dispatchEvent(new CustomEvent('vp:cmd-bookmark')),
+  },
   {
     id: 'theme-light',
     label: '切换到浅色配色（Light）',
@@ -316,6 +333,31 @@ function readRecentDocs(): { t: string; u: string; c: string }[] {
   }
 }
 
+function readBookmarks(): { t: string; u: string; c: string }[] {
+  try {
+    const raw = localStorage.getItem(BOOKMARKS_KEY)
+    const arr = raw ? JSON.parse(raw) : []
+    return Array.isArray(arr) ? arr.slice(0, 6) : []
+  } catch {
+    return []
+  }
+}
+
+async function openRandomDoc() {
+  const items = await loadIndex()
+  if (!items.length) return
+  const cur = window.location.pathname
+  const candidates = items.filter((it) => it.u && it.u !== cur)
+  const pool = candidates.length ? candidates : items
+  const pick = pool[Math.floor(Math.random() * pool.length)]
+  if (!pick?.u) return
+  const a = document.createElement('a')
+  a.href = pick.u
+  document.body.appendChild(a)
+  a.click()
+  a.remove()
+}
+
 /* ── 行内搜索框 ────────────────────────────────────────────── */
 
 let inlineOutsideBound = false
@@ -464,11 +506,13 @@ export function initSearchPalette(dialog: HTMLDialogElement) {
 
   const renderCommands = (filter: string) => {
     const f = filter.toLowerCase()
+    const isDocPage = !!document.querySelector('.vp-doc-title')
     const list = QUICK_COMMANDS.filter(
       (cmd) =>
-        !f ||
-        cmd.label.toLowerCase().includes(f) ||
-        cmd.keywords.toLowerCase().includes(f)
+        (!cmd.docOnly || isDocPage) &&
+        (!f ||
+          cmd.label.toLowerCase().includes(f) ||
+          cmd.keywords.toLowerCase().includes(f))
     )
     if (!list.length) {
       results.innerHTML = '<p class="vp-palette-empty">没有匹配的命令</p>'
@@ -492,9 +536,27 @@ export function initSearchPalette(dialog: HTMLDialogElement) {
 
   const renderEmptyState = () => {
     if (catBar) catBar.hidden = false
+    const bookmarks = readBookmarks()
     const recentDocs = readRecentDocs()
     const recentSearches = readRecentSearches()
+    const isDocPage = !!document.querySelector('.vp-doc-title')
     const parts: string[] = []
+
+    if (bookmarks.length) {
+      parts.push(`
+        <div class="vp-palette-group">
+          <p class="vp-palette-group-title">我的收藏 ★</p>
+          ${bookmarks
+            .map(
+              (d) => `
+            <a class="vp-palette-item" href="${escapeHtml(d.u)}">
+              <span class="vp-palette-item-title">${escapeHtml(d.t)}</span>
+              <span class="vp-palette-item-cat">${escapeHtml(d.c)}</span>
+            </a>`
+            )
+            .join('')}
+        </div>`)
+    }
 
     if (recentDocs.length) {
       parts.push(`
@@ -545,7 +607,8 @@ export function initSearchPalette(dialog: HTMLDialogElement) {
     parts.push(`
       <div class="vp-palette-group">
         <p class="vp-palette-group-title">快捷命令（输入 &gt; 筛选）</p>
-        ${QUICK_COMMANDS.slice(0, 4)
+        ${QUICK_COMMANDS.filter((c) => !c.docOnly || isDocPage)
+          .slice(0, 5)
           .map(
             (cmd) => `
           <button type="button" class="vp-palette-item vp-palette-cmd" data-cmd-id="${cmd.id}">
@@ -567,6 +630,9 @@ export function initSearchPalette(dialog: HTMLDialogElement) {
       results.innerHTML = `<p class="vp-palette-empty">未找到「${escapeHtml(q)}」相关文档${activeCategory ? '（试试切换为「全部」）' : ''}</p>`
       return
     }
+    const countHeader = hits.length
+      ? `<p class="vp-palette-result-count">找到 ${hits.length} 篇相关文档${pendingBody ? ' · 正在检索正文…' : ''}</p>`
+      : ''
     const itemsHtml = hits
       .map(
         (entry, i) => `
@@ -574,11 +640,12 @@ export function initSearchPalette(dialog: HTMLDialogElement) {
           <span class="vp-palette-item-title">${highlight(entry.t, q)}</span>
           <span class="vp-palette-item-desc">${highlight((entry.snippet || entry.d || '').slice(0, 140), q)}</span>
           <span class="vp-palette-item-cat">${escapeHtml(entry.dt ? `${entry.c} · ${entry.dt}` : entry.c)}</span>
+          <span class="vp-palette-enter" aria-hidden="true">↵</span>
         </a>`
       )
       .join('')
-    const statusHtml = pendingBody ? '<p class="vp-palette-loading">正在检索正文全文…</p>' : ''
-    results.innerHTML = itemsHtml + statusHtml
+    const statusHtml = !hits.length && pendingBody ? '<p class="vp-palette-loading">正在检索正文全文…</p>' : ''
+    results.innerHTML = countHeader + itemsHtml + statusHtml
     active = 0
     paintActive()
   }
@@ -738,6 +805,10 @@ export function initSearchPalette(dialog: HTMLDialogElement) {
 
   document.addEventListener('vp:palette-open', (e: any) => {
     paletteOpen(e.detail)
+  })
+
+  document.addEventListener('vp:cmd-random', () => {
+    void openRandomDoc()
   })
 
   document.addEventListener('astro:before-swap', () => {

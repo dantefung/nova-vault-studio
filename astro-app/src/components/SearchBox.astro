@@ -1,12 +1,6 @@
 ---
 /**
- * 站内搜索
- *
- * VitePress 时期用内置 local search（minisearch 全量索引），
- * 站内 3999 篇文档全部进索引，Vercel 构建时内存压力大到需要降级为 partial 模式。
- *
- * Astro 侧改为：构建期生成一份精简索引（标题 + 摘要 + 路径），
- * 客户端做前缀/子串匹配。索引小、加载快、无需服务端。
+ * 站内搜索框（hero 变体内嵌可点击 ⌘K 键帽）
  */
 interface Props {
   variant?: 'hero' | 'nav'
@@ -23,13 +17,23 @@ const { variant = 'nav' } = Astro.props
     aria-label="搜索文档"
     autocomplete="off"
   />
+  {variant === 'hero' && (
+    <button
+      type="button"
+      class="vp-search-kbd"
+      data-vp-palette-open
+      title="打开命令面板（⌘K / Ctrl+K）"
+      aria-label="打开命令面板"
+    >
+      ⌘K
+    </button>
+  )}
   <div class="vp-search-results" hidden></div>
 </div>
 
 <script>
   import { initSearch } from '../scripts/search.ts'
 
-  // 兼容 Astro View Transitions：换页后重新初始化（initSearch 幂等）
   function boot() {
     document.querySelectorAll<HTMLElement>('.vp-search').forEach((root) => {
       initSearch(root)

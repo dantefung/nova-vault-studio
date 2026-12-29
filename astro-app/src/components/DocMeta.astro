@@ -1,6 +1,6 @@
 ---
 /**
- * 文档页顶部元信息：面包屑、标题、导语、日期/阅读时长/字数/作者/来源/原文链接、复制操作、标签。
+ * 文档页顶部元信息：面包屑、标题、导语、克制文字元信息行、收藏/复制操作与标签。
  */
 interface BreadcrumbItem {
   label: string
@@ -23,6 +23,7 @@ interface Props {
 
 const {
   title,
+  url,
   date,
   source,
   sourceUrl,
@@ -41,6 +42,14 @@ const dateStr = date
   : ''
 
 const safeSourceUrl = sourceUrl && /^https?:\/\//i.test(sourceUrl.trim()) ? sourceUrl.trim() : ''
+
+const metaParts: string[] = []
+if (dateStr) metaParts.push(dateStr)
+if (readingMinutes) {
+  metaParts.push(`约 ${readingMinutes} 分钟${wordCount ? ` · ${wordCount.toLocaleString('zh-CN')} 字` : ''}`)
+}
+if (author) metaParts.push(author)
+if (source) metaParts.push(source)
 ---
 
 <div class="vp-doc-hero">
@@ -62,17 +71,15 @@ const safeSourceUrl = sourceUrl && /^https?:\/\//i.test(sourceUrl.trim()) ? sour
 
   <div class="vp-doc-meta-row">
     <div class="vp-doc-meta">
-      {dateStr && <span class="vp-doc-meta-item">{dateStr}</span>}
-      {readingMinutes && (
-        <span class="vp-doc-meta-item">
-          约 {readingMinutes} 分钟{wordCount ? ` · ${wordCount.toLocaleString('zh-CN')} 字` : ''}
-        </span>
-      )}
-      {author && <span class="vp-doc-meta-item">{author}</span>}
-      {source && <span class="vp-doc-meta-item">{source}</span>}
+      {metaParts.map((part, idx) => (
+        <>
+          {idx > 0 && <span class="vp-doc-meta-dot" aria-hidden="true">·</span>}
+          <span class="vp-doc-meta-text">{part}</span>
+        </>
+      ))}
       {safeSourceUrl && (
         <a
-          class="vp-doc-meta-item vp-doc-origin-link"
+          class="vp-doc-origin-link"
           href={safeSourceUrl}
           target="_blank"
           rel="noopener noreferrer"
@@ -83,6 +90,17 @@ const safeSourceUrl = sourceUrl && /^https?:\/\//i.test(sourceUrl.trim()) ? sour
     </div>
 
     <div class="vp-doc-actions">
+      <button
+        type="button"
+        class="vp-doc-action-btn vp-bookmark-btn"
+        data-doc-bookmark
+        data-url={url}
+        data-title={title}
+        aria-pressed="false"
+        title="收藏到本地书架"
+      >
+        收藏
+      </button>
       <button type="button" class="vp-doc-action-btn" data-doc-copy-url title="复制页面链接">
         复制链接
       </button>

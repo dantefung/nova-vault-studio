@@ -105,24 +105,49 @@ function parseFrontmatter(content) {
   return fm
 }
 
-/** 取文件首段纯文本作为 excerpt。 */
+/** 取文件首段纯文本作为 excerpt，清除 <!-- more --> 等 HTML 注释与 Markdown 标记。 */
 function extractExcerpt(content) {
-  // 先去掉 frontmatter
-  const body = content.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '')
+  const body = content
+    .replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '')
+    .replace(/<!--[\s\S]*?-->/g, '')
   const lines = body.split(/\r?\n/)
   const buf = []
+  let inCode = false
   for (const line of lines) {
     const t = line.trim()
+    if (t.startsWith('```') || t.startsWith('~~~')) {
+      inCode = !inCode
+      continue
+    }
+    if (inCode) continue
     if (!t) {
       if (buf.length) break
       continue
     }
-    if (t.startsWith('#') || t.startsWith('!') || t.startsWith('>')) continue
-    buf.push(t.replace(/[*_`>]+/g, '').trim())
-    if (buf.join('').length > 200) break
+    if (
+      t.startsWith('#') ||
+      t.startsWith('!') ||
+      t.startsWith('>') ||
+      t.startsWith('|') ||
+      t.startsWith('---') ||
+      t.startsWith('<') ||
+      /^:::\s*\w*/.test(t)
+    ) {
+      continue
+    }
+    const clean = t
+      .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+      .replace(/\[\[[^\]|]+\|([^\]]+)\]\]/g, '$1')
+      .replace(/\[\[([^\]]+)\]\]/g, '$1')
+      .replace(/[*_`~]+/g, '')
+      .replace(/\s+/g, ' ')
+      .trim()
+    if (!clean) continue
+    buf.push(clean)
+    if (buf.join(' ').length > 160) break
   }
   const text = buf.join(' ').replace(/\s+/g, ' ').trim()
-  return text.length > 200 ? text.slice(0, 200) + '…' : text
+  return text.length > 160 ? text.slice(0, 160) + '…' : text
 }
 
 /** 估算阅读时长（中文按 500 字 / 分钟；空白视为非字符）。 */

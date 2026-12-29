@@ -102,10 +102,60 @@ a:hover {
   flex-wrap: nowrap;
 }
 
+.vp-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  flex: none;
+}
+
+.vp-nav-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  color: var(--vp-c-text-2);
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.vp-nav-icon-btn:hover {
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-1);
+}
+
+.vp-nav-aa-btn {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.vp-theme-cycle-btn svg {
+  display: none;
+}
+
+html[data-theme='light'] .vp-theme-cycle-btn .vp-icon-sun,
+html:not([data-theme]) .vp-theme-cycle-btn .vp-icon-sun {
+  display: block;
+}
+
+html[data-theme='dark'] .vp-theme-cycle-btn .vp-icon-moon {
+  display: block;
+}
+
+html[data-theme='sepia'] .vp-theme-cycle-btn .vp-icon-sepia {
+  display: block;
+}
+
 .vp-nav-mobile-actions {
   display: none;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
   margin-left: auto;
 }
 
@@ -231,10 +281,10 @@ a:hover {
 
 .vp-sidebar {
   position: sticky;
-  top: 64px;
-  max-height: calc(100vh - 64px);
+  top: 60px;
+  max-height: calc(100vh - 60px);
   overflow-y: auto;
-  padding: 24px 16px 48px 0;
+  padding: 20px 16px 48px 0;
   font-size: 14px;
   border-right: 1px solid var(--vp-c-divider);
 }
@@ -246,10 +296,10 @@ a:hover {
 
 .vp-outline {
   position: sticky;
-  top: 64px;
-  max-height: calc(100vh - 64px);
+  top: 60px;
+  max-height: calc(100vh - 60px);
   overflow-y: auto;
-  padding: 32px 0 48px 16px;
+  padding: 28px 0 48px 16px;
   font-size: 13px;
   border-left: 1px solid var(--vp-c-divider);
 }
@@ -542,7 +592,7 @@ html-viewer iframe {
 
 /* ── 移动端与平板断点 ─────────────────────────────────────── */
 
-@media (max-width: 1200px) {
+@media (max-width: 1240px) {
   .vp-nav-links {
     gap: 8px;
   }
@@ -560,13 +610,19 @@ html-viewer iframe {
   }
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1024px) {
   .vp-nav-links {
     display: none;
   }
   .vp-nav-mobile-actions {
     display: flex;
   }
+  .vp-nav-inner {
+    padding: 0 16px;
+  }
+}
+
+@media (max-width: 960px) {
   .vp-shell,
   .vp-shell.has-sidebar {
     grid-template-columns: minmax(0, 1fr);
@@ -574,9 +630,6 @@ html-viewer iframe {
   }
   .vp-sidebar {
     display: none;
-  }
-  .vp-nav-inner {
-    padding: 0 16px;
   }
 }
 

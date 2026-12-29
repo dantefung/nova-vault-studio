@@ -20,10 +20,14 @@ export type LandingTheme = (typeof LANDING_THEMES)[number]
 export const FONT_SIZES = ['sm', 'md', 'lg'] as const
 export type FontSize = (typeof FONT_SIZES)[number]
 
+export const DOC_WIDTHS = ['normal', 'wide'] as const
+export type DocWidth = (typeof DOC_WIDTHS)[number]
+
 export const THEME_STORAGE_KEY = 'vp-theme'
 export const LANDING_STORAGE_KEY = 'vp-landing-theme'
 export const ZEN_STORAGE_KEY = 'vp-zen'
 export const FONT_SIZE_STORAGE_KEY = 'vp-font-size'
+export const DOC_WIDTH_STORAGE_KEY = 'vp-doc-width'
 
 export const THEME_COLOR_MAP: Record<Theme, string> = {
   light: '#ffffff',
@@ -80,6 +84,10 @@ export const THEME_INIT_SCRIPT = `
     var fs = localStorage.getItem('${FONT_SIZE_STORAGE_KEY}');
     if (!fs || ['sm','md','lg'].indexOf(fs) === -1) fs = 'md';
     root.dataset.fontSize = fs;
+
+    var dw = localStorage.getItem('${DOC_WIDTH_STORAGE_KEY}');
+    if (!dw || ['normal','wide'].indexOf(dw) === -1) dw = 'normal';
+    root.dataset.docWidth = dw;
   } catch(e) {}
 })();
 `

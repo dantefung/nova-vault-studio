@@ -2,19 +2,22 @@
  * 阅读体验增强：
  *   1. 顶部阅读进度条 + 回到顶部圆形进度按钮（单次 rAF 节流滚动监听）
  *   2. 右侧大纲 ScrollSpy（自动高亮 + 滚入大纲可视区 + 同步移动端当前章节）
- *   3. 代码块一键复制 + 章节锚点复制 + 页面链接 / Markdown 引用复制
- *   4. 标签点击直达 ⌘K 搜索
- *   5. 图片与 Mermaid SVG 灯箱（缩放 / 上下张 / 键盘 ← → Esc）
- *   6. 最近浏览记录（localStorage，供首页「继续阅读」与 ⌘K 空态展示）
- *   7. 键盘阅读快捷键（[ 上一篇 / ] 下一篇 / / 搜索 / ? 快捷键速查）
- *   8. 轻提示 Toast
- *
- * 严格兼容 Astro View Transitions：所有全局事件仅绑定一次，绝不泄漏监听。
+ *   3. 代码块一键复制 + 代码块自动换行切换 + 章节锚点复制 + 页面/MD 引用复制
+ *   4. 本地收藏（localStorage['vp-bookmarks']）
+ *   5. 长文阅读进度记忆与续读条（localStorage['vp-read-progress']）
+ *   6. 标签直达 ⌘K 搜索 + 随机漫游按钮转发
+ *   7. 图片与 Mermaid SVG 灯箱（缩放 / 上下张 / 键盘 ← → Esc）
+ *   8. 最近浏览记录（localStorage['vp-recent-docs']）
+ *   9. 键盘阅读快捷键（[ 上一篇 / ] 下一篇 / / 搜索 / ? 快捷键速查）
  */
 
 const RECENT_DOCS_KEY = 'vp-recent-docs'
+const BOOKMARKS_KEY = 'vp-bookmarks'
+const READ_PROGRESS_KEY = 'vp-read-progress'
 const MAX_RECENT_DOCS = 10
-const RING_CIRCUMFERENCE = 2 * Math.PI * 16 // r=16 -> ~100.53
+const MAX_BOOKMARKS = 50
+const MAX_PROGRESS = 50
+const RING_CIRCUMFERENCE = 2 * Math.PI * 16
 
 const SECTION_LABELS: Record<string, string> = {
   guide: '指南',
@@ -30,14 +33,22 @@ const SECTION_LABELS: Record<string, string> = {
   resources: '资源',
 }
 
-export interface RecentDocItem {
+export interface DocRecord {
   t: string
   u: string
   c: string
   ts: number
 }
 
+interface ProgressRecord {
+  pct: number
+  y: number
+  ts: number
+}
+
 let toastTimer: ReturnType<typeof setTimeout> | undefined
+let resumeTimer: ReturnType<typeof setTimeout> | undefined
+let progressSaveTimer: ReturnType<typeof setTimeout> | undefined
 let rafPending = false
 let spyLinks: HTMLAnchorElement[] = []
 let spyTargets: HTMLElement[] = []
@@ -63,7 +74,7 @@ async function copyText(text: string): Promise<boolean> {
       return true
     }
   } catch {
-    /* fallback below */
+    /* fallback */
   }
   try {
     const ta = document.createElement('textarea')
@@ -92,6 +103,119 @@ function hasOpenDialog(): boolean {
   return !!document.querySelector('dialog[open]')
 }
 
+function sectionOf(url: string): string {
+  const seg = url.replace(/^\/md\//, '').split('/')[0] || ''
+  return SECTION_LABELS[seg] ?? seg
+}
+
+/* ── 本地收藏 ─────────────────────────────────────────────── */
+
+function readBookmarks(): DocRecord[] {
+  try {
+    const raw = localStorage.getItem(BOOKMARKS_KEY)
+    const list = raw ? JSON.parse(raw) : []
+    return Array.isArray(list) ? list : []
+  } catch {
+    return []
+  }
+}
+
+function saveBookmarks(list: DocRecord[]) {
+  try {
+    localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(list.slice(0, MAX_BOOKMARKS)))
+  } catch {}
+}
+
+function syncBookmarkButtons() {
+  const curUrl = window.location.pathname
+  const saved = readBookmarks().some((item) => item.u === curUrl)
+  document.querySelectorAll<HTMLButtonElement>('[data-doc-bookmark]').forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(saved))
+    btn.classList.toggle('is-bookmarked', saved)
+    btn.textContent = saved ? '已收藏 ★' : '收藏'
+    btn.title = saved ? '点击取消收藏' : '收藏到本地书架'
+  })
+}
+
+function toggleCurrentBookmark() {
+  const titleEl = document.querySelector<HTMLElement>('.vp-doc-title')
+  const url = window.location.pathname
+  if (!titleEl || !url.startsWith('/md/')) {
+    showToast('仅文档页支持收藏')
+    return
+  }
+  const title = titleEl.textContent?.trim() || document.title
+  const list = readBookmarks()
+  const idx = list.findIndex((item) => item.u === url)
+  if (idx >= 0) {
+    list.splice(idx, 1)
+    saveBookmarks(list)
+    showToast('已取消收藏')
+  } else {
+    list.unshift({ t: title, u: url, c: sectionOf(url), ts: Date.now() })
+    saveBookmarks(list)
+    showToast('已加入本地收藏')
+  }
+  syncBookmarkButtons()
+  document.dispatchEvent(new CustomEvent('vp:bookmarks-change'))
+}
+
+/* ── 阅读进度记忆与续读条 ─────────────────────────────────── */
+
+function readProgressMap(): Record<string, ProgressRecord> {
+  try {
+    const raw = localStorage.getItem(READ_PROGRESS_KEY)
+    const obj = raw ? JSON.parse(raw) : {}
+    return obj && typeof obj === 'object' ? obj : {}
+  } catch {
+    return {}
+  }
+}
+
+function scheduleSaveProgress(pct: number) {
+  if (!document.querySelector('.vp-doc-title')) return
+  const scrollable = document.documentElement.scrollHeight - window.innerHeight
+  if (scrollable < window.innerHeight * 1.2) return // 仅长文（总高 > 2.2 屏）记录
+  if (progressSaveTimer) clearTimeout(progressSaveTimer)
+  progressSaveTimer = setTimeout(() => {
+    const url = window.location.pathname
+    if (!url.startsWith('/md/')) return
+    const map = readProgressMap()
+    map[url] = { pct: Math.round(pct), y: Math.round(window.scrollY), ts: Date.now() }
+    const entries = Object.entries(map)
+      .sort((a, b) => (b[1]?.ts || 0) - (a[1]?.ts || 0))
+      .slice(0, MAX_PROGRESS)
+    try {
+      localStorage.setItem(READ_PROGRESS_KEY, JSON.stringify(Object.fromEntries(entries)))
+    } catch {}
+  }, 500)
+}
+
+function hideResumeBar() {
+  const bar = document.getElementById('vp-resume-bar')
+  if (bar) bar.hidden = true
+  if (resumeTimer) clearTimeout(resumeTimer)
+}
+
+function maybeShowResumeBar() {
+  hideResumeBar()
+  if (!document.querySelector('.vp-doc-title')) return
+  if (window.scrollY > 100) return
+  const url = window.location.pathname
+  const saved = readProgressMap()[url]
+  if (!saved || saved.pct < 12 || saved.pct > 92 || saved.y < 300) return
+
+  const bar = document.getElementById('vp-resume-bar')
+  const label = bar?.querySelector<HTMLElement>('.vp-resume-text')
+  const jumpBtn = bar?.querySelector<HTMLButtonElement>('[data-resume-jump]')
+  if (!bar || !label || !jumpBtn) return
+
+  label.textContent = `上次读到 ${saved.pct}%`
+  jumpBtn.dataset.resumeY = String(saved.y)
+  bar.hidden = false
+  resumeTimer = setTimeout(hideResumeBar, 7000)
+}
+
 /* ── 进度条 + 回到顶部 + ScrollSpy ────────────────────────── */
 
 function refreshSpyTargets() {
@@ -106,8 +230,7 @@ function refreshSpyTargets() {
       /* keep raw */
     }
     const el = id ? document.getElementById(id) : null
-    if (el) spyTargets.push(el)
-    else spyTargets.push(document.createElement('span')) // 占位保持下标一致
+    spyTargets.push(el || document.createElement('span'))
   })
 }
 
@@ -128,6 +251,13 @@ function paintScrollUI() {
       ring.style.strokeDasharray = `${RING_CIRCUMFERENCE}`
       ring.style.strokeDashoffset = `${RING_CIRCUMFERENCE * (1 - pct / 100)}`
     }
+  }
+
+  if (window.scrollY > 180) {
+    hideResumeBar()
+  }
+  if (window.scrollY > 80) {
+    scheduleSaveProgress(pct)
   }
 
   if (spyLinks.length && spyTargets.length) {
@@ -174,18 +304,13 @@ function recordRecentDoc() {
   const url = window.location.pathname
   if (!title || !url.startsWith('/md/')) return
 
-  const seg = url.replace(/^\/md\//, '').split('/')[0] || ''
-  const category = SECTION_LABELS[seg] ?? seg
-
   try {
     const raw = localStorage.getItem(RECENT_DOCS_KEY)
-    const list: RecentDocItem[] = raw ? JSON.parse(raw) : []
+    const list: DocRecord[] = raw ? JSON.parse(raw) : []
     const filtered = Array.isArray(list) ? list.filter((item) => item && item.u !== url) : []
-    filtered.unshift({ t: title, u: url, c: category, ts: Date.now() })
+    filtered.unshift({ t: title, u: url, c: sectionOf(url), ts: Date.now() })
     localStorage.setItem(RECENT_DOCS_KEY, JSON.stringify(filtered.slice(0, MAX_RECENT_DOCS)))
-  } catch {
-    /* ignore storage quota */
-  }
+  } catch {}
 }
 
 /* ── 灯箱 ─────────────────────────────────────────────────── */
@@ -260,6 +385,8 @@ function onPageLoad() {
   refreshSpyTargets()
   paintScrollUI()
   recordRecentDoc()
+  syncBookmarkButtons()
+  maybeShowResumeBar()
 }
 
 const w = window as any
@@ -272,11 +399,15 @@ if (!w.__vpReadingBound) {
   document.addEventListener('astro:before-swap', () => {
     const lb = getLightbox()
     if (lb?.open) lb.close()
+    hideResumeBar()
+    if (progressSaveTimer) clearTimeout(progressSaveTimer)
   })
 
   document.addEventListener('vp:toast', (e: any) => {
     if (typeof e.detail === 'string') showToast(e.detail)
   })
+
+  document.addEventListener('vp:cmd-bookmark', toggleCurrentBookmark)
 
   document.addEventListener('vp:lightbox-open', (e: any) => {
     const d = e.detail
@@ -293,7 +424,45 @@ if (!w.__vpReadingBound) {
       return
     }
 
-    // 2. 代码一键复制
+    // 2. 续读条
+    const resumeJump = target.closest<HTMLButtonElement>('[data-resume-jump]')
+    if (resumeJump) {
+      const y = Number(resumeJump.dataset.resumeY || 0)
+      hideResumeBar()
+      if (y > 0) window.scrollTo({ top: y, behavior: 'smooth' })
+      return
+    }
+    if (target.closest('[data-resume-close]')) {
+      hideResumeBar()
+      return
+    }
+
+    // 3. 本地收藏
+    if (target.closest('[data-doc-bookmark]')) {
+      toggleCurrentBookmark()
+      return
+    }
+
+    // 4. 随机漫游
+    if (target.closest('[data-random-doc]')) {
+      e.preventDefault()
+      document.dispatchEvent(new CustomEvent('vp:cmd-random'))
+      return
+    }
+
+    // 5. 代码块自动换行
+    const wrapBtn = target.closest<HTMLButtonElement>('.vp-code-wrap-btn')
+    if (wrapBtn) {
+      const block = wrapBtn.closest('.vp-code-block')
+      if (block) {
+        const wrapped = block.classList.toggle('is-wrapped')
+        wrapBtn.setAttribute('aria-pressed', String(wrapped))
+        wrapBtn.textContent = wrapped ? '不换行' : '换行'
+      }
+      return
+    }
+
+    // 6. 代码一键复制
     const copyBtn = target.closest<HTMLButtonElement>('.vp-code-copy')
     if (copyBtn) {
       const block = copyBtn.closest('.vp-code-block')
@@ -313,7 +482,7 @@ if (!w.__vpReadingBound) {
       return
     }
 
-    // 3. 章节锚点复制
+    // 7. 章节锚点复制
     const anchor = target.closest<HTMLAnchorElement>('.vp-heading-anchor')
     if (anchor) {
       e.preventDefault()
@@ -326,22 +495,23 @@ if (!w.__vpReadingBound) {
       return
     }
 
-    // 4. 页面链接复制
+    // 8. 页面链接复制
     if (target.closest('[data-doc-copy-url]')) {
       if (await copyText(window.location.href)) showToast('已复制页面链接')
       return
     }
 
-    // 5. Markdown 引用复制
+    // 9. Markdown 引用复制
     const mdBtn = target.closest<HTMLElement>('[data-doc-copy-md]')
     if (mdBtn) {
-      const title = mdBtn.dataset.title || document.querySelector('.vp-doc-title')?.textContent?.trim() || document.title
+      const title =
+        mdBtn.dataset.title || document.querySelector('.vp-doc-title')?.textContent?.trim() || document.title
       const md = `[${title}](${window.location.href})`
       if (await copyText(md)) showToast('已复制 Markdown 引用')
       return
     }
 
-    // 6. 标签直达 ⌘K 搜索
+    // 10. 标签直达 ⌘K 搜索
     const tagBtn = target.closest<HTMLElement>('.vp-doc-tag[data-tag]')
     if (tagBtn) {
       const tag = tagBtn.dataset.tag || ''
@@ -349,7 +519,7 @@ if (!w.__vpReadingBound) {
       return
     }
 
-    // 7. 灯箱关闭/切换/缩放
+    // 11. 灯箱
     const lb = getLightbox()
     if (lb?.open) {
       if (target === lb || target.closest('[data-lightbox-close]')) {
@@ -372,14 +542,13 @@ if (!w.__vpReadingBound) {
       }
     }
 
-    // 8. 正文图片打开灯箱（跳过链接内图标和小图）
+    // 12. 正文图片打开灯箱
     const img = target.closest<HTMLImageElement>('.vp-doc-content img')
     if (img && !img.closest('a') && (img.naturalWidth >= 48 || img.width >= 48)) {
       openImageLightbox(img)
     }
   })
 
-  // 全局键盘快捷键
   document.addEventListener('keydown', (e) => {
     const lb = getLightbox()
     if (lb?.open) {
@@ -411,7 +580,6 @@ if (!w.__vpReadingBound) {
         next.click()
       }
     } else if (e.key === '/') {
-      // 资源导航页有专属筛选框 #res-search，让它接管 `/`
       if (document.getElementById('res-search')) return
       e.preventDefault()
       document.dispatchEvent(new CustomEvent('vp:palette-open', { detail: { mode: 'search' } }))

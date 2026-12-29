@@ -1,0 +1,94 @@
+---
+/**
+ * 顶栏阅读与外观设置弹层
+ *
+ * 替代原本堆叠在右下角的浮层工具条，消除对正文、大纲与移动端的遮挡。
+ * 所有控件由 scripts/theme-client.ts 统一事件委托控制。
+ */
+import { THEMES, THEME_META, LANDING_THEMES, LANDING_THEME_META } from '../lib/theme'
+
+interface Props {
+  landingSwitcher?: boolean
+  isDoc?: boolean
+}
+
+const { landingSwitcher = false, isDoc = false } = Astro.props
+---
+
+<div
+  class="vp-appearance-popover"
+  id="vp-appearance-popover"
+  role="dialog"
+  aria-label="阅读与外观设置"
+  hidden
+>
+  <div class="vp-ap-section">
+    <p class="vp-ap-label">配色主题</p>
+    <div class="vp-ap-segmented" role="group" aria-label="配色主题">
+      {THEMES.map((t) => (
+        <button
+          type="button"
+          class="vp-ap-seg-btn"
+          data-theme-value={t}
+          aria-pressed="false"
+        >
+          {t === 'light' ? '浅色' : t === 'dark' ? '深色' : '纸卷'}
+        </button>
+      ))}
+    </div>
+  </div>
+
+  {landingSwitcher && (
+    <div class="vp-ap-section">
+      <p class="vp-ap-label">页面版式</p>
+      <div class="vp-ap-segmented" role="group" aria-label="页面版式">
+        {LANDING_THEMES.map((t) => (
+          <button
+            type="button"
+            class="vp-ap-seg-btn"
+            data-landing-theme-value={t}
+            aria-pressed="false"
+            title={LANDING_THEME_META[t].desc}
+          >
+            {t === 'quiet' ? 'Quiet 极简' : 'Easton 暖纸'}
+          </button>
+        ))}
+      </div>
+    </div>
+  )}
+
+  <div class="vp-ap-section">
+    <p class="vp-ap-label">正文字号</p>
+    <div class="vp-ap-segmented" role="group" aria-label="正文字号">
+      <button type="button" class="vp-ap-seg-btn" data-font-size-value="sm" aria-pressed="false">紧凑</button>
+      <button type="button" class="vp-ap-seg-btn" data-font-size-value="md" aria-pressed="false">标准</button>
+      <button type="button" class="vp-ap-seg-btn" data-font-size-value="lg" aria-pressed="false">舒适</button>
+    </div>
+  </div>
+
+  {isDoc && (
+    <div class="vp-ap-section">
+      <p class="vp-ap-label">正文栏宽</p>
+      <div class="vp-ap-segmented" role="group" aria-label="正文栏宽">
+        <button type="button" class="vp-ap-seg-btn" data-doc-width-value="normal" aria-pressed="false">标准</button>
+        <button type="button" class="vp-ap-seg-btn" data-doc-width-value="wide" aria-pressed="false">宽栏</button>
+      </div>
+    </div>
+  )}
+
+  <div class="vp-ap-actions">
+    <button type="button" class="vp-ap-action-btn" data-zen-toggle aria-pressed="false">
+      <span>专注模式</span>
+      <kbd>Z</kbd>
+    </button>
+    {isDoc && (
+      <button type="button" class="vp-ap-action-btn" data-doc-print>
+        <span>打印 / PDF</span>
+      </button>
+    )}
+    <button type="button" class="vp-ap-action-btn" data-shortcuts-open>
+      <span>快捷键</span>
+      <kbd>?</kbd>
+    </button>
+  </div>
+</div>

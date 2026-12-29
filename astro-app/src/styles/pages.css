@@ -52,14 +52,16 @@
 .vp-library-action {
   padding: 9px 18px;
   border-radius: 8px;
-  background: var(--vp-c-brand-1);
-  color: #fff;
+  background: var(--ui-btn-bg, var(--vp-c-brand-1));
+  color: var(--ui-btn-fg, #fff);
   font-size: 15px;
+  font-weight: 500;
+  transition: background 0.15s ease;
 }
 
 .vp-library-action:hover {
-  background: var(--vp-c-brand-2);
-  color: #fff;
+  background: var(--ui-btn-bg-hover, var(--vp-c-brand-2));
+  color: var(--ui-btn-fg, #fff);
 }
 
 .vp-library-section {
@@ -106,6 +108,16 @@
 .vp-library-entry.is-featured {
   border-color: var(--vp-c-brand-1);
   background: var(--vp-c-brand-soft);
+}
+
+.vp-library-entry.is-wide {
+  grid-column: span 2;
+}
+
+@media (max-width: 768px) {
+  .vp-library-entry.is-wide {
+    grid-column: span 1;
+  }
 }
 
 .vp-library-entry-label {
@@ -411,14 +423,27 @@
   top: 60px;
   z-index: 20;
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
   gap: 8px;
-  margin: 18px 0 4px;
-  padding: 10px 0;
-  background: color-mix(in oklab, var(--vp-c-bg) 88%, transparent);
+  margin: 14px 0 8px;
+  padding: 8px 24px 8px 0;
+  background: color-mix(in oklab, var(--vp-c-bg) 90%, transparent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid color-mix(in oklab, var(--vp-c-divider) 65%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 28px), transparent 100%);
+  mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 28px), transparent 100%);
+}
+
+.vp-res-jump::-webkit-scrollbar {
+  display: none;
+}
+
+.vp-res-jump a {
+  flex: none;
+  white-space: nowrap;
 }
 
 .vp-res-jump a.is-active {
@@ -579,6 +604,31 @@
   max-width: 480px;
 }
 
+.vp-search[data-variant='hero'] .vp-search-input {
+  padding-right: 52px;
+}
+
+.vp-search-kbd {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  padding: 2px 7px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 6px;
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-3);
+  font-size: 11px;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.vp-search-kbd:hover {
+  border-color: var(--ui-accent, var(--vp-c-brand-1));
+  color: var(--ui-accent-ink, var(--vp-c-brand-1));
+}
+
 /* 顶栏里的搜索：紧凑靠右，不与导航项抢宽度 */
 .vp-nav .vp-search {
   flex: 0 0 180px;
@@ -688,7 +738,15 @@
 .vp-palette-results {
   flex: 1;
   overflow-y: auto;
-  padding: 6px;
+  padding: 6px 6px 14px;
+  scroll-padding-bottom: 14px;
+}
+
+.vp-palette-result-count {
+  margin: 0 0 4px;
+  padding: 4px 12px;
+  font-size: 11.5px;
+  color: var(--vp-c-text-3);
 }
 
 .vp-palette-item {
@@ -699,10 +757,25 @@
   padding: 9px 12px;
   border-radius: 8px;
   text-decoration: none;
+  border-left: 2px solid transparent;
 }
 
 .vp-palette-item.is-active {
   background: var(--vp-c-bg-soft);
+  border-left-color: var(--ui-accent, var(--vp-c-brand-1));
+}
+
+.vp-palette-enter {
+  position: absolute;
+  right: 12px;
+  bottom: 8px;
+  font-size: 11px;
+  color: var(--ui-accent-ink, var(--vp-c-brand-1));
+  opacity: 0;
+}
+
+.vp-palette-item.is-active .vp-palette-enter {
+  opacity: 0.9;
 }
 
 .vp-palette-item-title {
@@ -1073,15 +1146,32 @@
 }
 
 .vp-continue-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 4px;
-  padding: 14px 16px;
+  padding: 14px 16px 16px;
   border: 1px solid var(--vp-c-divider);
   border-radius: 10px;
   background: var(--vp-c-bg-elv);
   color: var(--vp-c-text-1);
+  overflow: hidden;
   transition: border-color 0.15s, transform 0.15s;
+}
+
+.vp-continue-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--vp-c-bg-soft);
+}
+
+.vp-continue-progress > span {
+  display: block;
+  height: 100%;
+  background: var(--ui-accent, var(--vp-c-brand-1));
 }
 
 .vp-continue-card:hover {
@@ -1235,6 +1325,15 @@
 .vp-archive-jump a:hover {
   border-color: var(--vp-c-brand-1);
   color: var(--vp-c-brand-1);
+}
+
+/* 隐藏原生 WebKit 搜索清除叉，避免与自定义清空按钮重复出现 */
+.vp-palette-input::-webkit-search-cancel-button,
+.vp-res-searchbar input::-webkit-search-cancel-button,
+.vp-sidebar-filter-input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
 }
 
 /* ── ⌘K 命令面板增强样式 ─────────────────────────────────── */
