@@ -124,9 +124,13 @@ function buildBreadcrumbs(docUrl: string): { label: string; href?: string }[] {
   const parts = clean.split('/').filter(Boolean)
   if (parts.length === 0) return []
 
-  // 最后一段是当前页本身，只显示父级（最多 3 级）
+  // 最后一段是当前页本身，只显示父级（最多 3 级）；顶层板块首页补上当前板块名
   const parentParts = docUrl.endsWith('/') ? parts.slice(0, -1) : parts.slice(0, -1)
   const crumbs: { label: string; href?: string }[] = [{ label: '首页', href: '/' }]
+  if (parentParts.length === 0) {
+    crumbs.push({ label: SEG_LABELS[parts[0]] ?? parts[0] })
+    return crumbs
+  }
   for (let i = 0; i < Math.min(parentParts.length, 3); i++) {
     const seg = parentParts[i]
     const relId = parentParts.slice(0, i + 1).join('/')
@@ -174,6 +178,7 @@ const next = idx >= 0 && idx < flat.length - 1 ? flat[idx + 1] : null
   sidebarRemoteSrc={sidebarInfo.remote}
   sidebarTotalCount={sidebarInfo.count}
   headings={headings}
+  readingMinutes={readingMinutes}
   canonical={new URL(url, Astro.site).href}
 >
   <article class="vp-doc" id="vp-doc">

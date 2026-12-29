@@ -324,11 +324,17 @@ class PdfList extends HTMLElement {
           groups.set(item.category, list)
         }
 
+        const cats = dir
+          ? [dir]
+          : Array.from(groups.keys()).sort((a, b) => a.localeCompare(b, 'zh-Hans-CN'))
+
+        const total = cats.reduce((sum, cat) => sum + (groups.get(cat) ?? []).length, 0)
+
         const sidebar = document.createElement('div')
         sidebar.className = 'pdf-list-sidebar'
 
         const heading = document.createElement('h3')
-        heading.textContent = dir ? `${dir.replace(/[-_]/g, ' ')} 目录` : 'PDF 书籍'
+        heading.textContent = dir ? `${dir.replace(/[-_]/g, ' ')} 目录 (${total})` : `PDF 书籍 (${total})`
         sidebar.appendChild(heading)
 
         const filterInput = document.createElement('input')
@@ -342,24 +348,40 @@ class PdfList extends HTMLElement {
         list.className = 'pdf-list-tree'
         sidebar.appendChild(list)
 
+        const noMatch = document.createElement('p')
+        noMatch.className = 'pdf-list-no-match'
+        noMatch.hidden = true
+        noMatch.textContent = '没有匹配的书籍'
+        sidebar.appendChild(noMatch)
+
         const viewer = document.createElement('div')
         viewer.className = 'pdf-list-viewer'
-        const empty = document.createElement('p')
-        empty.className = 'pdf-list-empty'
-        empty.textContent = '请从左侧选择一个 PDF 进行预览。'
-        viewer.appendChild(empty)
-
-        const cats = dir
-          ? [dir]
-          : Array.from(groups.keys()).sort((a, b) => a.localeCompare(b, 'zh-Hans-CN'))
 
         let current: { destroy: () => void } | null = null
-        const items: HTMLLIElement[] = []
+        const items: { li: HTMLLIElement; cat: string }[] = []
+        const catHeads: { li: HTMLLIElement; cat: string }[] = []
+        let firstBtn: HTMLButtonElement | null = null
+        let firstEntryName = ''
 
         for (const cat of cats) {
           const entries = (groups.get(cat) ?? []).sort((a, b) =>
             a.name.localeCompare(b.name, 'zh-Hans-CN')
           )
+          if (!entries.length) continue
+
+          if (cats.length > 1) {
+            const head = document.createElement('li')
+            head.className = 'pdf-list-cat-head'
+            head.dataset.catGroup = cat
+            const nameSpan = document.createElement('span')
+            nameSpan.textContent = cat
+            const countSpan = document.createElement('span')
+            countSpan.textContent = String(entries.length)
+            head.append(nameSpan, countSpan)
+            list.appendChild(head)
+            catHeads.push({ li: head, cat })
+          }
+
           for (const entry of entries) {
             const li = document.createElement('li')
             const btn = document.createElement('button')
@@ -386,17 +408,55 @@ class PdfList extends HTMLElement {
                 current = c
               })
             })
+            if (!firstBtn) {
+              firstBtn = btn
+              firstEntryName = entry.name
+            }
             li.appendChild(btn)
             list.appendChild(li)
-            items.push(li)
+            items.push({ li, cat })
           }
         }
 
+        const emptyCard = document.createElement('div')
+        emptyCard.className = 'pdf-list-empty-card'
+        const emptyTitle = document.createElement('p')
+        emptyTitle.className = 'pdf-list-empty-title'
+        emptyTitle.textContent = `共收录 ${total} 本 PDF 书籍`
+        const emptyDesc = document.createElement('p')
+        emptyDesc.className = 'pdf-list-empty-desc'
+        emptyDesc.textContent = '从左侧目录选择任意书籍即可直接预览，支持缩放、跳页、键盘翻页与全屏阅读。'
+        emptyCard.append(emptyTitle, emptyDesc)
+        if (firstBtn) {
+          const btnToClick = firstBtn
+          const quickBtn = document.createElement('button')
+          quickBtn.type = 'button'
+          quickBtn.className = 'pdf-list-quick-btn'
+          quickBtn.textContent = `预览第一本：${firstEntryName} →`
+          quickBtn.addEventListener('click', () => btnToClick.click())
+          emptyCard.appendChild(quickBtn)
+        }
+        viewer.appendChild(emptyCard)
+
         filterInput.addEventListener('input', () => {
           const q = filterInput.value.trim().toLowerCase()
-          items.forEach((li) => {
-            li.hidden = !!q && !(li.textContent || '').toLowerCase().includes(q)
+          const catVisible = new Map<string, number>()
+          let visibleTotal = 0
+
+          items.forEach(({ li, cat }) => {
+            const match = !q || (li.textContent || '').toLowerCase().includes(q)
+            li.hidden = !match
+            if (match) {
+              visibleTotal++
+              catVisible.set(cat, (catVisible.get(cat) ?? 0) + 1)
+            }
           })
+
+          catHeads.forEach(({ li, cat }) => {
+            li.hidden = (catVisible.get(cat) ?? 0) === 0
+          })
+
+          noMatch.hidden = visibleTotal > 0
         })
 
         this.append(sidebar, viewer)

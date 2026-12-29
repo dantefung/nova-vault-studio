@@ -11,7 +11,7 @@
  *   7. 消除外部点击监听器泄漏。
  */
 
-interface SearchEntry {
+export interface SearchEntry {
   /** title */
   t: string
   /** url */
@@ -129,7 +129,7 @@ let activeCategory = ''
 
 const bodySegCache = new Map<number, Promise<BodySegData>>()
 
-function loadIndex(): Promise<SearchEntry[]> {
+export function loadIndex(): Promise<SearchEntry[]> {
   if (cache) return Promise.resolve(cache)
   if (!loading) {
     loading = fetch('/search-index.json')

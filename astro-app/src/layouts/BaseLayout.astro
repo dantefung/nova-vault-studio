@@ -31,6 +31,7 @@ interface Props {
   sidebarRemoteSrc?: string
   sidebarTotalCount?: number
   headings?: { depth: number; text: string; slug: string }[]
+  readingMinutes?: number
   bare?: boolean
   bodyClass?: string
   comments?: boolean
@@ -49,6 +50,7 @@ const {
   sidebarRemoteSrc,
   sidebarTotalCount,
   headings = [],
+  readingMinutes,
   bare = false,
   bodyClass = '',
   isDoc = false,
@@ -107,7 +109,7 @@ const isDocContext = isDoc || sidebar
       <main class="vp-main" id="vp-main">
         <slot />
       </main>
-      {headings.length > 0 && <Outline headings={headings} />}
+      {headings.length > 0 && <Outline headings={headings} readingMinutes={readingMinutes} />}
     </div>
     {!bare && (
       <footer class="vp-footer">
@@ -196,6 +198,8 @@ const isDocContext = isDoc || sidebar
       import '../scripts/reading.ts'
       import '../scripts/sidebar.ts'
       import '../scripts/islands.ts'
+      import '../scripts/link-preview.ts'
+      import '../scripts/table-enhancer.ts'
       import { initMermaid } from '../scripts/mermaid.ts'
       import { initMarkmap } from '../scripts/markmap.ts'
 

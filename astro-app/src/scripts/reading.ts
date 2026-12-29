@@ -253,6 +253,22 @@ function paintScrollUI() {
     }
   }
 
+  const outlineProgress = document.getElementById('vp-outline-progress')
+  if (outlineProgress) {
+    const outlineEl = outlineProgress.closest<HTMLElement>('.vp-outline')
+    const minutes = Number(outlineEl?.dataset.readingMinutes || 0)
+    if (pct >= 98) {
+      outlineProgress.textContent = '已读完 ✓'
+    } else if (pct >= 2) {
+      outlineProgress.textContent =
+        minutes >= 3
+          ? `${Math.round(pct)}% · 余 ${Math.max(1, Math.round(minutes * (1 - pct / 100)))}m`
+          : `${Math.round(pct)}%`
+    } else {
+      outlineProgress.textContent = minutes >= 2 ? `约 ${minutes} 分钟` : ''
+    }
+  }
+
   if (window.scrollY > 180) {
     hideResumeBar()
   }
@@ -458,6 +474,19 @@ if (!w.__vpReadingBound) {
         const wrapped = block.classList.toggle('is-wrapped')
         wrapBtn.setAttribute('aria-pressed', String(wrapped))
         wrapBtn.textContent = wrapped ? '不换行' : '换行'
+      }
+      return
+    }
+
+    // 5.5 长代码块展开 / 收起
+    const expandBtn = target.closest<HTMLButtonElement>('.vp-code-expand-btn')
+    if (expandBtn) {
+      const block = expandBtn.closest('.vp-code-block')
+      if (block) {
+        const collapsed = block.classList.toggle('is-collapsed')
+        const lines = expandBtn.dataset.lines || ''
+        expandBtn.setAttribute('aria-expanded', String(!collapsed))
+        expandBtn.textContent = collapsed ? `展开全部 ${lines} 行 ▾` : '收起代码 ▴'
       }
       return
     }

@@ -448,62 +448,99 @@ const rehypeCodeBlocks = () => (tree: any) => {
     }
 
     const label = formatLangLabel(rawLang)
+    const lineCount = codeText.replace(/\n$/, '').split('\n').length
+    const collapsible = lineCount >= 28
+    const metaChildren: any[] = [
+      {
+        type: 'element',
+        tagName: 'span',
+        properties: { className: ['vp-code-lang'] },
+        children: [{ type: 'text', value: label }],
+      },
+    ]
+    if (lineCount >= 10) {
+      metaChildren.push({
+        type: 'element',
+        tagName: 'span',
+        properties: { className: ['vp-code-lines'] },
+        children: [{ type: 'text', value: `${lineCount} 行` }],
+      })
+    }
+
+    const blockChildren: any[] = [
+      {
+        type: 'element',
+        tagName: 'div',
+        properties: { className: ['vp-code-header'] },
+        children: [
+          {
+            type: 'element',
+            tagName: 'div',
+            properties: { className: ['vp-code-meta'] },
+            children: metaChildren,
+          },
+          {
+            type: 'element',
+            tagName: 'div',
+            properties: { className: ['vp-code-actions'] },
+            children: [
+              {
+                type: 'element',
+                tagName: 'button',
+                properties: {
+                  type: 'button',
+                  className: ['vp-code-wrap-btn'],
+                  'aria-pressed': 'false',
+                  'aria-label': '切换代码自动换行',
+                },
+                children: [{ type: 'text', value: '换行' }],
+              },
+              {
+                type: 'element',
+                tagName: 'button',
+                properties: {
+                  type: 'button',
+                  className: ['vp-code-copy'],
+                  'aria-label': '复制代码',
+                },
+                children: [{ type: 'text', value: '复制' }],
+              },
+            ],
+          },
+        ],
+      },
+      {
+        type: 'element',
+        tagName: 'pre',
+        properties: { className: ['vp-code'] },
+        children: [innerCodeNode],
+      },
+    ]
+
+    if (collapsible) {
+      blockChildren.push({
+        type: 'element',
+        tagName: 'button',
+        properties: {
+          type: 'button',
+          className: ['vp-code-expand-btn'],
+          'aria-expanded': 'false',
+          'data-lines': String(lineCount),
+        },
+        children: [{ type: 'text', value: `展开全部 ${lineCount} 行 ▾` }],
+      })
+    }
+
     const wrapper = {
       type: 'element',
       tagName: 'div',
       properties: {
-        className: ['vp-code-block'],
+        className: collapsible
+          ? ['vp-code-block', 'is-collapsible', 'is-collapsed']
+          : ['vp-code-block'],
         'data-lang': rawLang || 'text',
       },
-      children: [
-        {
-          type: 'element',
-          tagName: 'div',
-          properties: { className: ['vp-code-header'] },
-          children: [
-            {
-              type: 'element',
-              tagName: 'span',
-              properties: { className: ['vp-code-lang'] },
-              children: [{ type: 'text', value: label }],
-            },
-            {
-              type: 'element',
-              tagName: 'div',
-              properties: { className: ['vp-code-actions'] },
-              children: [
-                {
-                  type: 'element',
-                  tagName: 'button',
-                  properties: {
-                    type: 'button',
-                    className: ['vp-code-wrap-btn'],
-                    'aria-pressed': 'false',
-                    'aria-label': '切换代码自动换行',
-                  },
-                  children: [{ type: 'text', value: '换行' }],
-                },
-                {
-                  type: 'element',
-                  tagName: 'button',
-                  properties: {
-                    type: 'button',
-                    className: ['vp-code-copy'],
-                    'aria-label': '复制代码',
-                  },
-                  children: [{ type: 'text', value: '复制' }],
-                },
-              ],
-            },
-          ],
-        },
-        {
-          type: 'element',
-          tagName: 'pre',
-          properties: { className: ['vp-code'] },
-          children: [innerCodeNode],
-        },
-      ],
+      children: blockChildren,
     }
 
     parent.children[index] = wrapper

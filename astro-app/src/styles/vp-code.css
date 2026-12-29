@@ -75,6 +75,13 @@ html[data-theme='sepia'] {
   background: color-mix(in oklab, var(--vp-c-bg-soft) 55%, var(--vp-code-block-bg));
 }
 
+.vp-code-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
 .vp-code-lang {
   font-family: var(--vp-font-family-mono);
   font-size: 11px;
@@ -82,6 +89,14 @@ html[data-theme='sepia'] {
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--vp-c-text-3);
+}
+
+.vp-code-lines {
+  font-family: var(--vp-font-family-mono);
+  font-size: 10.5px;
+  color: var(--vp-c-text-3);
+  opacity: 0.85;
+  font-variant-numeric: tabular-nums;
 }
 
 .vp-code-actions {
@@ -125,6 +140,32 @@ html[data-theme='sepia'] {
   white-space: pre-wrap;
   word-break: break-word;
   overflow-wrap: anywhere;
+}
+
+.vp-code-block.is-collapsed > pre {
+  max-height: 360px;
+  overflow-y: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+}
+
+.vp-code-expand-btn {
+  display: block;
+  width: 100%;
+  padding: 8px 14px;
+  border: none;
+  border-top: 1px solid color-mix(in oklab, var(--vp-c-divider) 75%, transparent);
+  background: color-mix(in oklab, var(--vp-c-bg-soft) 72%, var(--vp-code-block-bg));
+  color: var(--vp-c-text-2);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s;
+}
+
+.vp-code-expand-btn:hover {
+  color: var(--ui-accent-ink, var(--vp-c-brand-1));
+  background: var(--ui-accent-soft, var(--vp-c-brand-soft));
 }
 
 .vp-doc .vp-doc-content .vp-code-block > pre,

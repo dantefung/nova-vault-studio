@@ -34,6 +34,7 @@ function attachControls(container: HTMLElement, mm: any) {
     } else {
       container.requestFullscreen?.().catch(() => {})
     }
+    setTimeout(() => mm.fit?.(), 120)
   })
 
   container.appendChild(bar)
@@ -56,7 +57,7 @@ async function renderMarkmapsNow() {
     const markdown = decodeURIComponent(code)
     try {
       const { root } = transformer.transform(markdown)
-      const mm = Markmap.create(el as any, undefined as any, root)
+      const mm = Markmap.create(el as any, { fitRatio: 0.9, paddingX: 16 }, root)
       ;(el as any).__markmap_inited__ = true
       const container = el.closest<HTMLElement>('.markmap-container')
       if (container) attachControls(container, mm)

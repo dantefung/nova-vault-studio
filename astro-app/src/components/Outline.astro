@@ -10,17 +10,21 @@ interface Heading {
 
 interface Props {
   headings: Heading[]
+  readingMinutes?: number
 }
 
-const { headings } = Astro.props
+const { headings, readingMinutes } = Astro.props
 // VitePress 的大纲只取 h2/h3
 const items = headings.filter((h) => h.depth >= 2 && h.depth <= 3)
 ---
 
 {
   items.length > 0 && (
-    <aside class="vp-outline" aria-label="本页大纲">
-      <p class="vp-outline-title">本页大纲</p>
+    <aside class="vp-outline" aria-label="本页大纲" data-reading-minutes={readingMinutes || undefined}>
+      <div class="vp-outline-head">
+        <p class="vp-outline-title">本页大纲</p>
+        <span class="vp-outline-progress" id="vp-outline-progress"></span>
+      </div>
       <ul class="vp-outline-list">
         {items.map((h) => (
           <li class={`vp-outline-item depth-${h.depth}`}>

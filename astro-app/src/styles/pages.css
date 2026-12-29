@@ -975,6 +975,77 @@
   min-width: 0;
 }
 
+.pdf-list-cat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 12px 0 4px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--vp-c-text-3);
+}
+
+.pdf-list-cat-head:first-child {
+  margin-top: 2px;
+}
+
+.pdf-list-no-match {
+  margin: 12px 0 4px;
+  padding: 10px 8px;
+  font-size: 12.5px;
+  color: var(--vp-c-text-3);
+  text-align: center;
+}
+
+.pdf-list-empty-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 10px;
+  min-height: 220px;
+  padding: 28px;
+  border: 1px dashed var(--vp-c-divider);
+  border-radius: 12px;
+  background: color-mix(in oklab, var(--vp-c-bg-soft) 55%, var(--vp-c-bg-elv));
+}
+
+.pdf-list-empty-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--vp-c-text-1);
+}
+
+.pdf-list-empty-desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--vp-c-text-2);
+  max-width: 52ch;
+}
+
+.pdf-list-quick-btn {
+  margin-top: 4px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  background: var(--ui-btn-bg, var(--vp-c-brand-1));
+  color: var(--ui-btn-fg, #fff);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.pdf-list-quick-btn:hover {
+  background: var(--ui-btn-bg-hover, var(--vp-c-brand-2));
+}
+
 .pdf-list-empty {
   color: var(--vp-c-text-3);
   font-size: 14px;
@@ -1330,7 +1401,9 @@
 /* 隐藏原生 WebKit 搜索清除叉，避免与自定义清空按钮重复出现 */
 .vp-palette-input::-webkit-search-cancel-button,
 .vp-res-searchbar input::-webkit-search-cancel-button,
-.vp-sidebar-filter-input::-webkit-search-cancel-button {
+.vp-sidebar-filter-input::-webkit-search-cancel-button,
+.pdf-list-filter::-webkit-search-cancel-button,
+.vp-table-filter-input::-webkit-search-cancel-button {
   -webkit-appearance: none;
   appearance: none;
   display: none;
@@ -1351,6 +1424,7 @@
 }
 
 .vp-palette-cats {
+  flex: none;
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
@@ -1545,4 +1619,44 @@
   font-weight: 600;
   color: var(--vp-c-text-1);
   margin-right: auto;
+}
+
+@media (max-width: 640px) {
+  .vp-palette {
+    width: calc(100vw - 20px);
+    max-height: 82dvh;
+    margin: 7vh auto 0;
+  }
+  .vp-palette-box {
+    max-height: 82dvh;
+  }
+  .vp-palette-cats {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 8px 12px;
+  }
+  .vp-palette-cats::-webkit-scrollbar {
+    display: none;
+  }
+  .vp-palette-cat {
+    flex: none;
+    white-space: nowrap;
+  }
+  .vp-palette-item-title {
+    padding-right: 72px;
+  }
+  .vp-palette-foot {
+    display: none;
+  }
+  .vp-res-hint {
+    display: none;
+  }
+  .vp-res-searchbar {
+    padding: 0 12px;
+    gap: 8px;
+  }
+  .vp-res-count {
+    font-size: 12px;
+  }
 }
