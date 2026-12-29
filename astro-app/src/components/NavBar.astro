@@ -28,14 +28,6 @@ function isGroupActive(group: any): boolean {
     return current === l || (l !== '/' && current.startsWith(`${l}/`))
   })
 }
-
-function isLinkActive(link?: string): boolean {
-  if (!link) return false
-  const l = norm(link)
-  return current === l
-}
-
-const fmt = (n?: number) => (typeof n === 'number' && n > 0 ? n.toLocaleString('zh-CN') : '')
 ---
 
 <header class="vp-nav">
@@ -106,61 +98,8 @@ const fmt = (n?: number) => (typeof n === 'number' && n > 0 ? n.toLocaleString('
                 class:list={['vp-mega-panel', { 'is-compact': !!group.compact }]}
                 role="menu"
                 data-cols={cols}
-              >
-                <div class="vp-mega-head">
-                  <div class="vp-mega-head-copy">
-                    <span class="vp-mega-title">
-                      {group.text}
-                      {fmt(group.count) && <span class="vp-mega-total">{fmt(group.count)}</span>}
-                    </span>
-                    {group.desc && <span class="vp-mega-desc">{group.desc}</span>}
-                  </div>
-                  <a href={group.link} class="vp-mega-all" role="menuitem">
-                    查看全部 →
-                  </a>
-                </div>
-
-                {Array.isArray(group.groups) && group.groups.length > 0 ? (
-                  <div class="vp-mega-groups">
-                    {group.groups.map((sg: any) => (
-                      <div class="vp-mega-group">
-                        <p class="vp-mega-group-label">{sg.label}</p>
-                        <div class="vp-mega-group-list">
-                          {(sg.items || []).map((item: any) => (
-                            <a
-                              href={item.link}
-                              role="menuitem"
-                              class:list={['vp-mega-item', { 'is-active': isLinkActive(item.link) }]}
-                            >
-                              <span class="vp-mega-item-row">
-                                <span class="vp-mega-item-title">{item.text}</span>
-                                {fmt(item.count) && <span class="vp-mega-count">{fmt(item.count)}</span>}
-                              </span>
-                              {item.desc && <span class="vp-mega-item-desc">{item.desc}</span>}
-                            </a>
-                          ))}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <div class:list={['vp-mega-grid', cols === 2 ? 'cols-2' : 'cols-1']}>
-                    {(group.items || []).map((item: any) => (
-                      <a
-                        href={item.link}
-                        role="menuitem"
-                        class:list={['vp-mega-item', { 'is-active': isLinkActive(item.link) }]}
-                      >
-                        <span class="vp-mega-item-row">
-                          <span class="vp-mega-item-title">{item.text}</span>
-                          {fmt(item.count) && <span class="vp-mega-count">{fmt(item.count)}</span>}
-                        </span>
-                        {item.desc && <span class="vp-mega-item-desc">{item.desc}</span>}
-                      </a>
-                    ))}
-                  </div>
-                )}
-              </div>
+                data-mega-id={group.id}
+              ></div>
             </div>
           )
         })

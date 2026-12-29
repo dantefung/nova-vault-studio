@@ -1,12 +1,9 @@
 ---
 /**
- * 移动端导航抽屉（与桌面 6 大支柱架构同步）
+ * 移动端导航抽屉（轻量外壳 + 按需水合 /nav-menu.json）
  *
- * - 统一搜索入口直开 ⌘K 命令面板（消除重复内联搜索框）。
- * - 自动展开当前所在板块，高亮激活项并显示真实计数。
- * - 中文配色切换胶囊（浅色 / 深色 / 纸卷）。
+ * 将 8KB 菜单列表从 5,133 张静态页 HTML 中剥离，点击菜单按钮时复用 nav-menu.ts 的共享缓存渲染。
  */
-import navData from '../generated/nav.json'
 import { THEMES } from '../lib/theme'
 
 interface Props {
@@ -14,26 +11,6 @@ interface Props {
 }
 
 const { currentPath = '/' } = Astro.props
-const norm = (p: string) => p.replace(/\/+$/, '') || '/'
-const current = norm(currentPath)
-
-function isGroupActive(group: any): boolean {
-  const prefixes: string[] = Array.isArray(group.matchPrefixes)
-    ? group.matchPrefixes
-    : group.link
-      ? [group.link]
-      : []
-  return prefixes.some((p) => {
-    const l = norm(p)
-    return current === l || (l !== '/' && current.startsWith(`${l}/`))
-  })
-}
-
-function isExact(link?: string): boolean {
-  return !!link && norm(link) === current
-}
-
-const fmt = (n?: number) => (typeof n === 'number' && n > 0 ? n.toLocaleString('zh-CN') : '')
 const THEME_LABELS: Record<string, string> = {
   light: '浅色',
   dark: '深色',
@@ -41,7 +18,7 @@ const THEME_LABELS: Record<string, string> = {
 }
 ---
 
-<dialog class="vp-mobile-nav" id="vp-mobile-nav" aria-label="移动端导航">
+<dialog class="vp-mobile-nav" id="vp-mobile-nav" aria-label="移动端导航" data-current-path={currentPath}>
   <div class="vp-mobile-nav-head">
     <span class="vp-mobile-nav-brand">System Vault</span>
     <button
@@ -64,66 +41,7 @@ const THEME_LABELS: Record<string, string> = {
       <span>搜索全站文档或命令…</span>
     </button>
 
-    <ul class="vp-mobile-nav-list">
-      {
-        (navData.nav as any[]).map((group) => {
-          const active = isGroupActive(group)
-          const hasItems = Array.isArray(group.items) && group.items.length > 0
-          const hasGroups = Array.isArray(group.groups) && group.groups.length > 0
-          return (
-            <li>
-              {hasItems || hasGroups ? (
-                <details class="vp-mobile-nav-group" open={active}>
-                  <summary class:list={{ 'is-active': active }}>
-                    <span class="vp-mobile-nav-label">{group.text}</span>
-                    {fmt(group.count) && <span class="vp-mobile-nav-count">{fmt(group.count)}</span>}
-                  </summary>
-                  <ul>
-                    <li>
-                      <a
-                        href={group.link}
-                        class:list={['vp-mobile-nav-overview', { 'is-active': isExact(group.link) }]}
-                      >
-                        {group.text}总览 →
-                      </a>
-                    </li>
-                    {hasGroups
-                      ? group.groups.map((sg: any) => (
-                          <>
-                            <li class="vp-mobile-nav-subhead">{sg.label}</li>
-                            {(sg.items || []).map((item: any) => (
-                              <li>
-                                <a href={item.link} class:list={{ 'is-active': isExact(item.link) }}>
-                                  <span>{item.text}</span>
-                                  {fmt(item.count) && <span class="vp-mobile-nav-count">{fmt(item.count)}</span>}
-                                </a>
-                              </li>
-                            ))}
-                          </>
-                        ))
-                      : group.items.map((item: any) => (
-                          <li>
-                            <a href={item.link} class:list={{ 'is-active': isExact(item.link) }}>
-                              <span>{item.text}</span>
-                              {fmt(item.count) && <span class="vp-mobile-nav-count">{fmt(item.count)}</span>}
-                            </a>
-                          </li>
-                        ))}
-                  </ul>
-                </details>
-              ) : (
-                <a href={group.link} class:list={{ 'is-active': active }}>
-                  <span>{group.text}</span>
-                </a>
-              )}
-            </li>
-          )
-        })
-      }
-      <li>
-        <a href="https://github.com/dantefung/nova-vault-studio" target="_blank" rel="noreferrer">GitHub ↗</a>
-      </li>
-    </ul>
+    <ul class="vp-mobile-nav-list" id="vp-mobile-nav-list"></ul>
 
     <div class="vp-mobile-nav-theme" role="group" aria-label="切换配色">
       <span class="vp-mobile-nav-theme-label">配色</span>
@@ -146,6 +64,127 @@ const THEME_LABELS: Record<string, string> = {
 </dialog>
 
 <script>
+  import { loadNavMenu, type NavMenuItem, type NavPillar } from '../scripts/nav-menu.ts'
+
+  const norm = (p: string) => p.replace(/\/+$/, '') || '/'
+  const fmt = (n?: number) => (typeof n === 'number' && n > 0 ? n.toLocaleString('zh-CN') : '')
+
+  function isGroupActive(group: NavPillar, current: string): boolean {
+    const prefixes = Array.isArray(group.matchPrefixes)
+      ? group.matchPrefixes
+      : group.link
+        ? [group.link]
+        : []
+    return prefixes.some((p) => {
+      const l = norm(p)
+      return current === l || (l !== '/' && current.startsWith(`${l}/`))
+    })
+  }
+
+  function makeLinkLi(item: NavMenuItem, current: string): HTMLLIElement {
+    const li = document.createElement('li')
+    const a = document.createElement('a')
+    a.href = item.link
+    if (norm(item.link) === current) a.classList.add('is-active')
+    const textSpan = document.createElement('span')
+    textSpan.textContent = item.text
+    a.appendChild(textSpan)
+    const cStr = fmt(item.count)
+    if (cStr) {
+      const badge = document.createElement('span')
+      badge.className = 'vp-mobile-nav-count'
+      badge.textContent = cStr
+      a.appendChild(badge)
+    }
+    li.appendChild(a)
+    return li
+  }
+
+  async function renderMobileNav(dialog: HTMLDialogElement) {
+    const list = dialog.querySelector<HTMLUListElement>('#vp-mobile-nav-list')
+    if (!list) return
+    const current = norm(window.location.pathname)
+    const menu = await loadNavMenu()
+    list.textContent = ''
+
+    for (const group of menu) {
+      const li = document.createElement('li')
+      const active = isGroupActive(group, current)
+      const hasItems = Array.isArray(group.items) && group.items.length > 0
+      const hasGroups = Array.isArray(group.groups) && group.groups.length > 0
+
+      if (hasItems || hasGroups) {
+        const details = document.createElement('details')
+        details.className = 'vp-mobile-nav-group'
+        if (active) details.open = true
+
+        const summary = document.createElement('summary')
+        if (active) summary.classList.add('is-active')
+
+        const label = document.createElement('span')
+        label.className = 'vp-mobile-nav-label'
+        label.textContent = group.text
+        summary.appendChild(label)
+
+        const cStr = fmt(group.count)
+        if (cStr) {
+          const badge = document.createElement('span')
+          badge.className = 'vp-mobile-nav-count'
+          badge.textContent = cStr
+          summary.appendChild(badge)
+        }
+
+        const ul = document.createElement('ul')
+        const ovLi = document.createElement('li')
+        const ovA = document.createElement('a')
+        ovA.href = group.link
+        ovA.className = 'vp-mobile-nav-overview'
+        if (norm(group.link) === current) ovA.classList.add('is-active')
+        ovA.textContent = `${group.text}总览 →`
+        ovLi.appendChild(ovA)
+        ul.appendChild(ovLi)
+
+        if (hasGroups) {
+          for (const sg of group.groups!) {
+            const sub = document.createElement('li')
+            sub.className = 'vp-mobile-nav-subhead'
+            sub.textContent = sg.label
+            ul.appendChild(sub)
+            for (const item of sg.items || []) {
+              ul.appendChild(makeLinkLi(item, current))
+            }
+          }
+        } else {
+          for (const item of group.items!) {
+            ul.appendChild(makeLinkLi(item, current))
+          }
+        }
+
+        details.append(summary, ul)
+        li.appendChild(details)
+      } else {
+        const a = document.createElement('a')
+        a.href = group.link
+        if (active) a.classList.add('is-active')
+        const span = document.createElement('span')
+        span.textContent = group.text
+        a.appendChild(span)
+        li.appendChild(a)
+      }
+
+      list.appendChild(li)
+    }
+
+    const ghLi = document.createElement('li')
+    const ghA = document.createElement('a')
+    ghA.href = 'https://github.com/dantefung/nova-vault-studio'
+    ghA.target = '_blank'
+    ghA.rel = 'noreferrer'
+    ghA.textContent = 'GitHub ↗'
+    ghLi.appendChild(ghA)
+    list.appendChild(ghLi)
+  }
+
   const w = window as any
   if (!w.__vpMobileNavBound) {
     w.__vpMobileNavBound = true
@@ -156,7 +195,11 @@ const THEME_LABELS: Record<string, string> = {
 
       const dialog = document.getElementById('vp-mobile-nav') as HTMLDialogElement | null
       if (target.closest('[data-vp-mobile-nav-open]')) {
-        if (dialog && !dialog.open) dialog.showModal()
+        if (dialog && !dialog.open) {
+          void renderMobileNav(dialog).then(() => {
+            if (!dialog.open) dialog.showModal()
+          })
+        }
         return
       }
 

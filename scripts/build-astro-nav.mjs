@@ -386,8 +386,13 @@ const payload = { nav, sidebar, sidebarMeta }
 
 fs.mkdirSync(OUT_DIR, { recursive: true })
 fs.writeFileSync(OUT_FILE, JSON.stringify(payload, null, 2), 'utf8')
+fs.writeFileSync(
+  path.join(ROOT, 'astro-app/public/nav-menu.json'),
+  JSON.stringify(nav),
+  'utf8'
+)
 
 const sidebarKeys = Object.keys(sidebar).length
 console.log(
-  `[build-astro-nav] nav: ${nav.length} 大支柱, sidebar: ${sidebarKeys} 个扫描根 (${remoteCount} 个外置 JSON -> public/sidebar/) -> ${path.relative(ROOT, OUT_FILE)}`
+  `[build-astro-nav] nav: ${nav.length} 大支柱 (-> public/nav-menu.json), sidebar: ${sidebarKeys} 个扫描根 (${remoteCount} 个外置 JSON -> public/sidebar/) -> ${path.relative(ROOT, OUT_FILE)}`
 )
