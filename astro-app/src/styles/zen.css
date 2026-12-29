@@ -24,6 +24,15 @@
 }
 
 /* 标题层级：字号递减、字重区分、上方留白下方收紧 */
+.vp-doc .vp-doc-title,
+.vp-doc .vp-doc-content h2,
+.vp-doc .vp-doc-content h3 {
+  text-wrap: balance;
+}
+.vp-doc .vp-doc-content p,
+.vp-doc .vp-doc-content li {
+  text-wrap: pretty;
+}
 .vp-doc .vp-doc-content h1,
 .vp-doc .vp-doc-content h2,
 .vp-doc .vp-doc-content h3,
@@ -92,6 +101,131 @@
   border-radius: 0 8px 8px 0;
   background: color-mix(in srgb, var(--vp-c-brand-1) 6%, var(--vp-c-bg));
   color: var(--vp-c-text-2);
+}
+
+/* 嵌套多段落呼吸感（引用块、列表项、提示块、折叠卡片） */
+.vp-doc .vp-doc-content blockquote p + p,
+.vp-doc .vp-doc-content li p + p,
+.vp-doc .vp-doc-content .vp-block p + p,
+.vp-doc .vp-doc-content details p + p {
+  margin-top: 0.72em;
+}
+
+/* 加粗、按键帽与高亮标记 */
+.vp-doc .vp-doc-content strong {
+  font-weight: 650;
+  color: var(--vp-c-text-1);
+}
+.vp-doc .vp-doc-content kbd {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 1px solid var(--vp-c-border);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: var(--vp-c-bg-elv);
+  font-family: var(--ui-mono);
+  font-size: 0.82em;
+  line-height: 1.45;
+  color: var(--vp-c-text-1);
+  vertical-align: 1px;
+}
+.vp-doc .vp-doc-content mark:not(.vp-user-hl) {
+  padding: 0.08em 0.28em;
+  border-radius: 4px;
+  background: color-mix(in srgb, #f5c542 36%, transparent);
+  color: var(--vp-c-text-1);
+}
+
+/* 折叠详情卡片 <details> / <summary> */
+.vp-doc .vp-doc-content details {
+  margin: 1.3em 0;
+  padding: 10px 14px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--vp-c-bg-soft) 65%, var(--vp-c-bg-elv));
+}
+.vp-doc .vp-doc-content details > summary {
+  position: relative;
+  padding: 2px 4px 2px 18px;
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+.vp-doc .vp-doc-content details > summary::-webkit-details-marker {
+  display: none;
+}
+.vp-doc .vp-doc-content details > summary::before {
+  content: '▸';
+  position: absolute;
+  left: 2px;
+  color: var(--ui-accent, var(--vp-c-brand-1));
+  transition: transform 0.16s ease;
+}
+.vp-doc .vp-doc-content details[open] > summary::before {
+  transform: rotate(90deg);
+}
+.vp-doc .vp-doc-content details[open] > summary {
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+
+/* 编辑风插图与图注 */
+.vp-doc .vp-doc-content figure.vp-figure {
+  margin: 1.8em auto;
+  text-align: center;
+}
+.vp-doc .vp-doc-content figure.vp-figure img {
+  margin: 0 auto;
+}
+.vp-doc .vp-doc-content figure.vp-figure figcaption {
+  margin-top: 8px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--vp-c-text-3);
+}
+
+/* 深色模式图片柔和护眼 */
+html[data-theme='dark'] .vp-doc-content img {
+  filter: brightness(0.9) contrast(1.04);
+  transition: filter 0.2s ease;
+}
+html[data-theme='dark'] .vp-doc-content img:hover {
+  filter: brightness(1) contrast(1);
+}
+
+/* 书卷衬线字体与三档行间距 */
+html[data-font-family='serif'] .vp-doc .vp-doc-title,
+html[data-font-family='serif'] .vp-doc .vp-doc-lead,
+html[data-font-family='serif'] .vp-doc .vp-doc-content {
+  font-family: var(--ui-font-serif);
+}
+html[data-font-family='serif'] .vp-doc .vp-doc-content pre,
+html[data-font-family='serif'] .vp-doc .vp-doc-content code,
+html[data-font-family='serif'] .vp-doc .vp-doc-content kbd {
+  font-family: var(--ui-mono);
+}
+html[data-font-family='serif'] .vp-doc .vp-doc-content .vp-code-header,
+html[data-font-family='serif'] .vp-doc .vp-doc-content .vp-code-expand-btn,
+html[data-font-family='serif'] .vp-doc .vp-doc-content .vp-table-toolbar,
+html[data-font-family='serif'] .vp-doc .vp-doc-content .pdf-list-root {
+  font-family: var(--ui-font);
+}
+
+html[data-line-height='compact'] .vp-doc .vp-doc-content { line-height: 1.62; }
+html[data-line-height='normal'] .vp-doc .vp-doc-content { line-height: 1.78; }
+html[data-line-height='relaxed'] .vp-doc .vp-doc-content { line-height: 1.98; }
+
+/* 段落聚焦聚光灯模式 */
+html[data-focus-para='true'] .vp-doc .vp-doc-content > :not(.is-spotlight-active) {
+  opacity: 0.34;
+  transition: opacity 0.2s ease;
+}
+html[data-focus-para='true'] .vp-doc .vp-doc-content > .is-spotlight-active,
+html[data-focus-para='true'] .vp-doc .vp-doc-content > :hover {
+  opacity: 1;
 }
 
 /* 行内代码：不再与粗体混淆，加柔和底色与字重 */

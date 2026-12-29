@@ -197,6 +197,16 @@ const next = idx >= 0 && idx < flat.length - 1 ? flat[idx + 1] : null
     />
     <div class="vp-doc-content" set:html={html} />
 
+    <div class="vp-doc-endbar" aria-label="阅读完成操作">
+      <span class="vp-doc-endbar-label" data-doc-finished-badge>阅读完成</span>
+      <div class="vp-doc-endbar-actions">
+        <button type="button" class="vp-doc-action-btn vp-bookmark-btn" data-doc-bookmark aria-pressed="false">收藏</button>
+        <button type="button" class="vp-doc-action-btn" data-notes-drawer-open>划线笔记<span data-notes-count></span></button>
+        <button type="button" class="vp-doc-action-btn" data-random-doc>随机下一篇 ↻</button>
+        <button type="button" class="vp-doc-action-btn" data-scroll-top>回到顶部 ↑</button>
+      </div>
+    </div>
+
     {backlinks.length > 0 && (
       <section class="vp-backlinks" aria-label="反向链接">
         <h2 class="vp-backlinks-title">

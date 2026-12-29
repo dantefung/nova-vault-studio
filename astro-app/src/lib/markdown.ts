@@ -590,13 +590,54 @@ const rehypeTableWrap = () => (tree: any) => {
   })
 }
 
-/** 图片懒加载与异步解码 */
+const GENERIC_ALT_RE =
+  /^(?:image|img|pic|picture|photo|screenshot|figure|fig|插图|图片|配图|截图|示意图|图\s*\d+)[\s_\-\d]*$/i
+const IMG_EXT_RE = /\.(?:png|jpe?g|webp|gif|svg|avif|bmp)$/i
+
+function isMeaningfulAlt(alt: string): boolean {
+  const s = alt.trim()
+  if (s.length < 4 || s.length > 160) return false
+  if (IMG_EXT_RE.test(s)) return false
+  if (GENERIC_ALT_RE.test(s)) return false
+  if (/https?:\/\//i.test(s) || s.includes('/')) return false
+  return true
+}
+
+/** 图片懒加载与异步解码 + 独立有意义 alt 图片升级为 <figure>/<figcaption> */
 const rehypeEnhanceMedia = () => (tree: any) => {
   visit(tree, 'element', (node: any) => {
     if (node.tagName !== 'img') return
     if (!node.properties) node.properties = {}
     if (!node.properties.loading) node.properties.loading = 'lazy'
     if (!node.properties.decoding) node.properties.decoding = 'async'
+  })
+
+  visit(tree, 'element', (node: any, index: number | undefined, parent: any) => {
+    if (!parent || index === undefined) return
+    if (node.tagName !== 'p') return
+    const nonEmpty = (node.children || []).filter(
+      (c: any) => !(c.type === 'text' && !String(c.value || '').trim())
+    )
+    if (nonEmpty.length !== 1) return
+    const only = nonEmpty[0]
+    if (only.type !== 'element' || only.tagName !== 'img') return
+    const alt = String(only.properties?.alt || '').trim()
+    if (!isMeaningfulAlt(alt)) return
+
+    parent.children[index] = {
+      type: 'element',
+      tagName: 'figure',
+      properties: { className: ['vp-figure'] },
+      children: [
+        only,
+        {
+          type: 'element',
+          tagName: 'figcaption',
+          properties: {},
+          children: [{ type: 'text', value: alt }],
+        },
+      ],
+    }
   })
 }
 

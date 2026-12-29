@@ -44,6 +44,7 @@ interface ProgressRecord {
   pct: number
   y: number
   ts: number
+  completed?: boolean
 }
 
 let toastTimer: ReturnType<typeof setTimeout> | undefined
@@ -172,16 +173,29 @@ function readProgressMap(): Record<string, ProgressRecord> {
   }
 }
 
+function syncFinishedBadges(completedNow = false) {
+  const url = window.location.pathname
+  const saved = readProgressMap()[url]
+  const done = completedNow || !!saved?.completed || (saved?.pct ?? 0) >= 94
+  document.querySelectorAll<HTMLElement>('[data-doc-finished-badge]').forEach((el) => {
+    el.textContent = done ? '✓ 已读完' : '阅读完成'
+    el.classList.toggle('is-finished', done)
+  })
+}
+
 function scheduleSaveProgress(pct: number) {
   if (!document.querySelector('.vp-doc-title')) return
   const scrollable = document.documentElement.scrollHeight - window.innerHeight
-  if (scrollable < window.innerHeight * 1.2) return // 仅长文（总高 > 2.2 屏）记录
+  if (scrollable < window.innerHeight * 1.2 && pct < 94) return // 仅长文或已读完记录
   if (progressSaveTimer) clearTimeout(progressSaveTimer)
   progressSaveTimer = setTimeout(() => {
     const url = window.location.pathname
     if (!url.startsWith('/md/')) return
     const map = readProgressMap()
-    map[url] = { pct: Math.round(pct), y: Math.round(window.scrollY), ts: Date.now() }
+    const prev = map[url]
+    const completed = pct >= 94 || !!prev?.completed
+    map[url] = { pct: Math.round(pct), y: Math.round(window.scrollY), ts: Date.now(), completed }
+    if (completed) syncFinishedBadges(true)
     const entries = Object.entries(map)
       .sort((a, b) => (b[1]?.ts || 0) - (a[1]?.ts || 0))
       .slice(0, MAX_PROGRESS)
@@ -189,6 +203,73 @@ function scheduleSaveProgress(pct: number) {
       localStorage.setItem(READ_PROGRESS_KEY, JSON.stringify(Object.fromEntries(entries)))
     } catch {}
   }, 500)
+}
+
+function updateSpotlightByViewport() {
+  if (document.documentElement.dataset.focusPara !== 'true') {
+    document.querySelectorAll('.vp-doc-content > .is-spotlight-active').forEach((el) => {
+      el.classList.remove('is-spotlight-active')
+    })
+    return
+  }
+  const content = document.querySelector<HTMLElement>('.vp-doc-content')
+  if (!content) return
+  const children = Array.from(content.children) as HTMLElement[]
+  if (!children.length) return
+
+  const anchorY = window.innerHeight * 0.42
+  let best: HTMLElement | null = null
+  let bestDist = Infinity
+  for (const el of children) {
+    const r = el.getBoundingClientRect()
+    if (r.height === 0) continue
+    if (r.top <= anchorY && r.bottom >= anchorY) {
+      best = el
+      break
+    }
+    const dist = Math.abs(r.top + r.height / 2 - anchorY)
+    if (dist < bestDist) {
+      bestDist = dist
+      best = el
+    }
+  }
+  if (!best) return
+  children.forEach((el) => el.classList.toggle('is-spotlight-active', el === best))
+}
+
+function jumpToHeading(dir: 1 | -1) {
+  const headings = Array.from(document.querySelectorAll<HTMLElement>('.vp-doc-content h2, .vp-doc-content h3'))
+  if (!headings.length) return
+  const curY = window.scrollY
+  const threshold = 92
+  let target: HTMLElement | undefined
+
+  if (dir === 1) {
+    target = headings.find((h) => h.getBoundingClientRect().top > threshold + 16)
+  } else {
+    for (let i = headings.length - 1; i >= 0; i--) {
+      if (headings[i].getBoundingClientRect().top < threshold - 24) {
+        target = headings[i]
+        break
+      }
+    }
+  }
+  if (!target && dir === -1 && curY > 200) {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+    return
+  }
+  if (!target) return
+  target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  target.classList.remove('is-heading-flash')
+  void target.offsetWidth
+  target.classList.add('is-heading-flash')
+  setTimeout(() => target?.classList.remove('is-heading-flash'), 1200)
+  if (document.documentElement.dataset.focusPara === 'true') {
+    const content = document.querySelector<HTMLElement>('.vp-doc-content')
+    if (content) {
+      Array.from(content.children).forEach((el) => el.classList.toggle('is-spotlight-active', el === target))
+    }
+  }
 }
 
 function hideResumeBar() {
@@ -269,11 +350,20 @@ function paintScrollUI() {
     }
   }
 
+  const mobilePct = document.getElementById('vp-mobile-outline-pct')
+  if (mobilePct) {
+    mobilePct.textContent = pct >= 1 ? `${Math.round(pct)}%` : ''
+  }
+
   if (window.scrollY > 180) {
     hideResumeBar()
   }
-  if (window.scrollY > 80) {
+  if (window.scrollY > 80 || pct >= 94) {
     scheduleSaveProgress(pct)
+  }
+  if (pct >= 94) syncFinishedBadges(true)
+  if (document.documentElement.dataset.focusPara === 'true') {
+    updateSpotlightByViewport()
   }
 
   if (spyLinks.length && spyTargets.length) {
@@ -285,6 +375,8 @@ function paintScrollUI() {
       if (top <= 116) activeIdx = i
       else break
     }
+    const mobileLinks = document.querySelectorAll<HTMLAnchorElement>('#vp-mobile-outline-panel a')
+    mobileLinks.forEach((a, i) => a.classList.toggle('is-active', i === activeIdx))
     spyLinks.forEach((a, i) => {
       const on = i === activeIdx
       if (a.classList.contains('is-active') === on) return
@@ -402,6 +494,8 @@ function onPageLoad() {
   paintScrollUI()
   recordRecentDoc()
   syncBookmarkButtons()
+  syncFinishedBadges(false)
+  updateSpotlightByViewport()
   maybeShowResumeBar()
 }
 
@@ -424,6 +518,22 @@ if (!w.__vpReadingBound) {
   })
 
   document.addEventListener('vp:cmd-bookmark', toggleCurrentBookmark)
+  document.addEventListener('vp:focus-para-change', () => updateSpotlightByViewport())
+
+  document.addEventListener(
+    'pointerover',
+    (e) => {
+      if (document.documentElement.dataset.focusPara !== 'true') return
+      const block = (e.target as Element | null)?.closest<HTMLElement>('.vp-doc-content > *')
+      if (!block) return
+      const content = block.parentElement
+      if (!content) return
+      Array.from(content.children).forEach((el) => {
+        el.classList.toggle('is-spotlight-active', el === block)
+      })
+    },
+    { passive: true }
+  )
 
   document.addEventListener('vp:lightbox-open', (e: any) => {
     const d = e.detail
@@ -435,7 +545,7 @@ if (!w.__vpReadingBound) {
     if (!target) return
 
     // 1. 回到顶部
-    if (target.closest('#vp-back-to-top')) {
+    if (target.closest('#vp-back-to-top') || target.closest('[data-scroll-top]')) {
       window.scrollTo({ top: 0, behavior: 'smooth' })
       return
     }
@@ -593,8 +703,51 @@ if (!w.__vpReadingBound) {
       return
     }
 
-    if (e.metaKey || e.ctrlKey || e.altKey) return
+    if (e.metaKey || e.ctrlKey) return
     if (isTypingTarget(e.target) || hasOpenDialog()) return
+
+    if (e.altKey && e.key === 'ArrowDown') {
+      e.preventDefault()
+      jumpToHeading(1)
+      return
+    }
+    if (e.altKey && e.key === 'ArrowUp') {
+      e.preventDefault()
+      jumpToHeading(-1)
+      return
+    }
+    if (e.altKey) return
+
+    if (e.shiftKey && (e.key === 'J' || e.key === 'j')) {
+      e.preventDefault()
+      jumpToHeading(1)
+      return
+    }
+    if (e.shiftKey && (e.key === 'K' || e.key === 'k')) {
+      e.preventDefault()
+      jumpToHeading(-1)
+      return
+    }
+
+    if (e.key === 'b' || e.key === 'B') {
+      if (document.querySelector('.vp-doc-title')) {
+        e.preventDefault()
+        toggleCurrentBookmark()
+      }
+      return
+    }
+    if (e.key === 'h' || e.key === 'H') {
+      e.preventDefault()
+      document.dispatchEvent(new CustomEvent('vp:cmd-notes'))
+      return
+    }
+    if (e.key === 'r' || e.key === 'R') {
+      if (document.querySelector('.vp-doc-content')) {
+        e.preventDefault()
+        document.dispatchEvent(new CustomEvent('vp:cmd-tts'))
+      }
+      return
+    }
 
     if (e.key === '[') {
       const prev = document.querySelector<HTMLAnchorElement>('.article-footer-nav-item.is-prev')

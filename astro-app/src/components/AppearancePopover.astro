@@ -67,13 +67,32 @@ const { landingSwitcher = false, isDoc = false } = Astro.props
   </div>
 
   {isDoc && (
-    <div class="vp-ap-section vp-ap-desktop-only">
-      <p class="vp-ap-label">正文栏宽</p>
-      <div class="vp-ap-segmented" role="group" aria-label="正文栏宽">
-        <button type="button" class="vp-ap-seg-btn" data-doc-width-value="normal" aria-pressed="false">标准</button>
-        <button type="button" class="vp-ap-seg-btn" data-doc-width-value="wide" aria-pressed="false">宽栏</button>
+    <>
+      <div class="vp-ap-section">
+        <p class="vp-ap-label">正文字体</p>
+        <div class="vp-ap-segmented" role="group" aria-label="正文字体">
+          <button type="button" class="vp-ap-seg-btn" data-font-family-value="sans" aria-pressed="false">无衬线</button>
+          <button type="button" class="vp-ap-seg-btn" data-font-family-value="serif" aria-pressed="false">书卷衬线</button>
+        </div>
       </div>
-    </div>
+
+      <div class="vp-ap-section">
+        <p class="vp-ap-label">行间距</p>
+        <div class="vp-ap-segmented" role="group" aria-label="行间距">
+          <button type="button" class="vp-ap-seg-btn" data-line-height-value="compact" aria-pressed="false">紧凑</button>
+          <button type="button" class="vp-ap-seg-btn" data-line-height-value="normal" aria-pressed="false">标准</button>
+          <button type="button" class="vp-ap-seg-btn" data-line-height-value="relaxed" aria-pressed="false">舒展</button>
+        </div>
+      </div>
+
+      <div class="vp-ap-section vp-ap-desktop-only">
+        <p class="vp-ap-label">正文栏宽</p>
+        <div class="vp-ap-segmented" role="group" aria-label="正文栏宽">
+          <button type="button" class="vp-ap-seg-btn" data-doc-width-value="normal" aria-pressed="false">标准</button>
+          <button type="button" class="vp-ap-seg-btn" data-doc-width-value="wide" aria-pressed="false">宽栏</button>
+        </div>
+      </div>
+    </>
   )}
 
   <div class="vp-ap-actions">
@@ -82,9 +101,23 @@ const { landingSwitcher = false, isDoc = false } = Astro.props
       <kbd>Z</kbd>
     </button>
     {isDoc && (
-      <button type="button" class="vp-ap-action-btn" data-doc-print>
-        <span>打印 / PDF</span>
-      </button>
+      <>
+        <button type="button" class="vp-ap-action-btn" data-focus-para-toggle aria-pressed="false">
+          <span>段落聚焦</span>
+          <kbd>F</kbd>
+        </button>
+        <button type="button" class="vp-ap-action-btn" data-notes-drawer-open>
+          <span>划线与笔记<span data-notes-count></span></span>
+          <kbd>H</kbd>
+        </button>
+        <button type="button" class="vp-ap-action-btn" data-tts-toggle aria-pressed="false">
+          <span data-tts-label>朗读文章</span>
+          <kbd>R</kbd>
+        </button>
+        <button type="button" class="vp-ap-action-btn" data-doc-print>
+          <span>打印 / PDF</span>
+        </button>
+      </>
     )}
     <button type="button" class="vp-ap-action-btn" data-shortcuts-open>
       <span>快捷键</span>

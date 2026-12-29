@@ -224,7 +224,12 @@ function formatMeta(entry: any): string {
           t.textContent = item.t
           const c = document.createElement('span')
           c.className = 'vp-continue-cat'
-          c.textContent = pct ? `${item.c || '文档'} · 已读 ${pct}%` : item.c || '文档'
+          const done = !!prog?.completed || pct >= 95
+          c.textContent = done
+            ? `${item.c || '文档'} · 已读完 ✓`
+            : pct
+              ? `${item.c || '文档'} · 已读 ${pct}%`
+              : item.c || '文档'
           a.append(t, c)
           if (pct > 0) {
             const bar = document.createElement('span')

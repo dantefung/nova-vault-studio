@@ -7,12 +7,17 @@ const LANDING_KEY = 'vp-landing-theme'
 const ZEN_KEY = 'vp-zen'
 const FONT_SIZE_KEY = 'vp-font-size'
 const DOC_WIDTH_KEY = 'vp-doc-width'
+const FONT_FAMILY_KEY = 'vp-font-family'
+const LINE_HEIGHT_KEY = 'vp-line-height'
+const FOCUS_PARA_KEY = 'vp-focus-para'
 
 const THEMES = ['light', 'dark', 'sepia'] as const
 const LANDING_THEMES = ['quiet', 'easton'] as const
 const FONT_SIZES = ['sm', 'md', 'lg'] as const
 const FONT_SIZE_CYCLE = ['md', 'lg', 'sm'] as const
 const DOC_WIDTHS = ['normal', 'wide'] as const
+const FONT_FAMILIES = ['sans', 'serif'] as const
+const LINE_HEIGHTS = ['compact', 'normal', 'relaxed'] as const
 
 const FONT_SIZE_LABELS: Record<string, string> = {
   sm: '紧凑',
@@ -22,6 +27,15 @@ const FONT_SIZE_LABELS: Record<string, string> = {
 const DOC_WIDTH_LABELS: Record<string, string> = {
   normal: '标准',
   wide: '宽栏',
+}
+const FONT_FAMILY_LABELS: Record<string, string> = {
+  sans: '无衬线',
+  serif: '书卷衬线',
+}
+const LINE_HEIGHT_LABELS: Record<string, string> = {
+  compact: '紧凑',
+  normal: '标准',
+  relaxed: '舒展',
 }
 const THEME_COLOR_MAP: Record<string, string> = {
   light: '#ffffff',
@@ -150,6 +164,53 @@ export function applyDocWidth(width: string, notify = false) {
   }
 }
 
+export function applyFontFamily(family: string, notify = false) {
+  if (!(FONT_FAMILIES as readonly string[]).includes(family)) return
+  document.documentElement.dataset.fontFamily = family
+  try {
+    localStorage.setItem(FONT_FAMILY_KEY, family)
+  } catch {}
+  syncActive('data-font-family-value', family)
+  if (notify) {
+    emitToast(`正文字体：${FONT_FAMILY_LABELS[family] || family}`)
+  }
+}
+
+export function applyLineHeight(lh: string, notify = false) {
+  if (!(LINE_HEIGHTS as readonly string[]).includes(lh)) return
+  document.documentElement.dataset.lineHeight = lh
+  try {
+    localStorage.setItem(LINE_HEIGHT_KEY, lh)
+  } catch {}
+  syncActive('data-line-height-value', lh)
+  if (notify) {
+    emitToast(`行间距：${LINE_HEIGHT_LABELS[lh] || lh}`)
+  }
+}
+
+export function applyFocusPara(on: boolean, notify = false) {
+  const root = document.documentElement
+  if (on) root.dataset.focusPara = 'true'
+  else delete root.dataset.focusPara
+  try {
+    if (on) localStorage.setItem(FOCUS_PARA_KEY, '1')
+    else localStorage.removeItem(FOCUS_PARA_KEY)
+  } catch {}
+  syncFocusParaButtons()
+  document.dispatchEvent(new CustomEvent('vp:focus-para-change', { detail: on }))
+  if (notify) {
+    emitToast(on ? '已开启段落聚焦 · 按 F 退出' : '已关闭段落聚焦')
+  }
+}
+
+function syncFocusParaButtons() {
+  const on = document.documentElement.dataset.focusPara === 'true'
+  document.querySelectorAll<HTMLElement>('[data-focus-para-toggle]').forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(on))
+    btn.classList.toggle('is-active', on)
+  })
+}
+
 function syncActive(attr: string, value: string) {
   document.querySelectorAll(`[${attr}]`).forEach((el) => {
     const on = el.getAttribute(attr) === value
@@ -171,13 +232,18 @@ function syncCurrent() {
   const currentLanding = root.dataset.landingTheme || 'quiet'
   const currentFontSize = root.dataset.fontSize || 'md'
   const currentDocWidth = root.dataset.docWidth || 'normal'
+  const currentFontFamily = root.dataset.fontFamily || 'sans'
+  const currentLineHeight = root.dataset.lineHeight || 'normal'
   root.classList.toggle('dark', currentTheme === 'dark')
   updateThemeColorMeta(currentTheme)
   syncActive('data-theme-value', currentTheme)
   syncActive('data-landing-theme-value', currentLanding)
   syncActive('data-font-size-value', currentFontSize)
   syncActive('data-doc-width-value', currentDocWidth)
+  syncActive('data-font-family-value', currentFontFamily)
+  syncActive('data-line-height-value', currentLineHeight)
   syncZenButtons()
+  syncFocusParaButtons()
 }
 
 const w = window as any
@@ -220,6 +286,34 @@ if (!w.__vpThemeBound) {
     const dwValBtn = target.closest('[data-doc-width-value]')
     if (dwValBtn) {
       applyDocWidth(dwValBtn.getAttribute('data-doc-width-value')!, true)
+      return
+    }
+
+    const ffValBtn = target.closest('[data-font-family-value]')
+    if (ffValBtn) {
+      applyFontFamily(ffValBtn.getAttribute('data-font-family-value')!, true)
+      return
+    }
+
+    const lhValBtn = target.closest('[data-line-height-value]')
+    if (lhValBtn) {
+      applyLineHeight(lhValBtn.getAttribute('data-line-height-value')!, true)
+      return
+    }
+
+    if (target.closest('[data-focus-para-toggle]')) {
+      closeAppearancePopover()
+      applyFocusPara(document.documentElement.dataset.focusPara !== 'true', true)
+      return
+    }
+
+    if (target.closest('[data-notes-drawer-open]')) {
+      closeAppearancePopover()
+      return
+    }
+
+    if (target.closest('[data-tts-toggle]')) {
+      closeAppearancePopover()
       return
     }
 
@@ -273,6 +367,13 @@ if (!w.__vpThemeBound) {
       return
     }
 
+    if (e.key === 'f' || e.key === 'F') {
+      if (!document.querySelector('.vp-doc-content')) return
+      closeAppearancePopover()
+      applyFocusPara(document.documentElement.dataset.focusPara !== 'true', true)
+      return
+    }
+
     if (e.key === 'Escape' && document.documentElement.dataset.zen === 'true') {
       applyZen(false, true)
     }
@@ -293,6 +394,10 @@ if (!w.__vpThemeBound) {
     else delete next.dataset.zen
     if (cur.dataset.fontSize) next.dataset.fontSize = cur.dataset.fontSize
     if (cur.dataset.docWidth) next.dataset.docWidth = cur.dataset.docWidth
+    if (cur.dataset.fontFamily) next.dataset.fontFamily = cur.dataset.fontFamily
+    if (cur.dataset.lineHeight) next.dataset.lineHeight = cur.dataset.lineHeight
+    if (cur.dataset.focusPara === 'true') next.dataset.focusPara = 'true'
+    else delete next.dataset.focusPara
 
     updateThemeColorMeta(theme, e.newDocument)
   })
@@ -305,6 +410,13 @@ if (!w.__vpThemeBound) {
   })
   document.addEventListener('vp:cmd-font-size', () => {
     cycleFontSize()
+  })
+  document.addEventListener('vp:cmd-font-family', () => {
+    const cur = document.documentElement.dataset.fontFamily || 'sans'
+    applyFontFamily(cur === 'serif' ? 'sans' : 'serif', true)
+  })
+  document.addEventListener('vp:cmd-focus-para', () => {
+    applyFocusPara(document.documentElement.dataset.focusPara !== 'true', true)
   })
 
   document.addEventListener('astro:page-load', syncCurrent)

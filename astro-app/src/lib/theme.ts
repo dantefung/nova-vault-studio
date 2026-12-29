@@ -23,11 +23,20 @@ export type FontSize = (typeof FONT_SIZES)[number]
 export const DOC_WIDTHS = ['normal', 'wide'] as const
 export type DocWidth = (typeof DOC_WIDTHS)[number]
 
+export const FONT_FAMILIES = ['sans', 'serif'] as const
+export type FontFamily = (typeof FONT_FAMILIES)[number]
+
+export const LINE_HEIGHTS = ['compact', 'normal', 'relaxed'] as const
+export type LineHeight = (typeof LINE_HEIGHTS)[number]
+
 export const THEME_STORAGE_KEY = 'vp-theme'
 export const LANDING_STORAGE_KEY = 'vp-landing-theme'
 export const ZEN_STORAGE_KEY = 'vp-zen'
 export const FONT_SIZE_STORAGE_KEY = 'vp-font-size'
 export const DOC_WIDTH_STORAGE_KEY = 'vp-doc-width'
+export const FONT_FAMILY_STORAGE_KEY = 'vp-font-family'
+export const LINE_HEIGHT_STORAGE_KEY = 'vp-line-height'
+export const FOCUS_PARA_STORAGE_KEY = 'vp-focus-para'
 
 export const THEME_COLOR_MAP: Record<Theme, string> = {
   light: '#ffffff',
@@ -88,6 +97,18 @@ export const THEME_INIT_SCRIPT = `
     var dw = localStorage.getItem('${DOC_WIDTH_STORAGE_KEY}');
     if (!dw || ['normal','wide'].indexOf(dw) === -1) dw = 'normal';
     root.dataset.docWidth = dw;
+
+    var ff = localStorage.getItem('${FONT_FAMILY_STORAGE_KEY}');
+    if (!ff || ['sans','serif'].indexOf(ff) === -1) ff = 'sans';
+    root.dataset.fontFamily = ff;
+
+    var lh = localStorage.getItem('${LINE_HEIGHT_STORAGE_KEY}');
+    if (!lh || ['compact','normal','relaxed'].indexOf(lh) === -1) lh = 'normal';
+    root.dataset.lineHeight = lh;
+
+    if (localStorage.getItem('${FOCUS_PARA_STORAGE_KEY}') === '1') {
+      root.dataset.focusPara = 'true';
+    }
   } catch(e) {}
 })();
 `
