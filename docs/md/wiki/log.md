@@ -4,6 +4,13 @@ date: "2026-05-29"
 source: "llm-wiki"
 ---
 
+## [2026-12-27] ingest: Wayne 给抖音小站的 20 类小游戏补充清单（含难度分级与开工提示词）
+
+- 来源：`https://x.com/CheungWaiPan5/status/2137105868437250357`（X/Twitter：Wayne）
+- 归档《Wayne：给抖音小站的 20 类小游戏补充清单（含难度分级与开工提示词）》至 `sources/cheungwaipan5-20-game-types-supplement-prompts.md`
+- 配图本地化：`images/cheungwaipan5-20-game-types-supplement-prompts/`（5 张 134–166KB 长图，Wayne 自制的 20 游戏类型图鉴）
+- 内容摘要：接山雀在野 Rosie 的 30 个游戏创意，Wayne 补充 20 个不同类型的游戏——卡牌构筑、塔防、模拟经营、种田农场、餐厅经营、侦探推理、密室逃脱、平台跳跃、无尽跑酷、弹幕射击、幸存者割草、放置挂机、合成进化、三消消除、节奏音游、赛车竞速、体育竞技、自走棋、文字冒险、物理沙盒，按小白能不能做出来分难度（最快成品/发帖爽感/做系列三档），每个类型配核心循环、香港味点子和一条可复制的开工提示词，3 分钟一局把开始、游玩、结算、重开做完整。引用 Rosie 原帖 30 游戏创意图鉴（blockquote + 溯源保留）。属游戏类型补充清单，无提炼价值，未做 /wiki-ingest 提炼。
+
 ## [2026-12-27] ingest: Zevorn 层层递进法——一段 Prompt 让 AI 审查大型代码效果炸裂
 
 - 来源：`https://x.com/zevorn86488/status/2137173419099902439`（X/Twitter：Zevorn(Chao Liu)）
