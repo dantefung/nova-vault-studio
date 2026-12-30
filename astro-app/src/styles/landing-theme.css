@@ -45,6 +45,19 @@ html[data-landing-theme='easton'][data-theme='sepia'] {
   --landing-rule: #cdb9a4;
 }
 
+html[data-landing-theme='easton'][data-theme='blue'] {
+  --landing-bg: #f3f6fb;
+  --landing-surface: #ffffff;
+  --landing-soft: #e7eef8;
+  --landing-ink: #0f172a;
+  --landing-body: #475569;
+  --landing-muted: #74849c;
+  --landing-accent: #1e4ed8;
+  --landing-accent-2: #2b62eb;
+  --landing-btn-fg: #ffffff;
+  --landing-rule: #d8e2f0;
+}
+
 /* 同步顶栏与全局交互色（仅在落地页/博客/资源页生效） */
 html[data-landing-theme='easton']:has(body.vp-landing),
 html[data-landing-theme='easton']:has(body.vp-blog-page),

@@ -646,3 +646,70 @@ html[data-theme='sepia'] {
   --vp-shadow-2: 0 4px 16px -6px rgba(43, 36, 28, 0.08), 0 1px 3px rgba(43, 36, 28, 0.05);
   --vp-shadow-3: 0 14px 36px -14px rgba(43, 36, 28, 0.13), 0 2px 6px rgba(43, 36, 28, 0.06);
 }
+
+/**
+ * Theme: Blue "钴蓝" — Swiss Ceramic Cobalt 建筑感釉蓝
+ * 冰瓷画布 #f7f9fc + 纯白浮卡 + 墨蓝灰正文字 #0f172a + 画廊钴蓝 #1e4ed8，
+ * 正文对比度约 17:1，次文 #475569 对比度约 7.1:1，满足 WCAG AAA。
+ * -------------------------------------------------------------------------- */
+
+html[data-theme='blue'] {
+  color-scheme: light;
+
+  --vp-c-gray-1: #94a3b8;
+  --vp-c-gray-2: #cbd5e1;
+  --vp-c-gray-3: #e2e8f0;
+  --vp-c-gray-soft: rgba(71, 85, 105, 0.09);
+
+  --vp-c-indigo-1: #1e4ed8;
+  --vp-c-indigo-2: #173da8;
+  --vp-c-indigo-3: #2b62eb;
+  --vp-c-indigo-soft: rgba(30, 78, 216, 0.085);
+
+  --vp-c-purple-1: #6d28d9;
+  --vp-c-purple-2: #5b21b6;
+  --vp-c-purple-3: #7c3aed;
+  --vp-c-purple-soft: rgba(109, 40, 217, 0.1);
+
+  --vp-c-green-1: #0f766e;
+  --vp-c-green-2: #0d9488;
+  --vp-c-green-3: #115e59;
+  --vp-c-green-soft: rgba(15, 118, 110, 0.11);
+
+  --vp-c-yellow-1: #92400e;
+  --vp-c-yellow-2: #b45309;
+  --vp-c-yellow-3: #d97706;
+  --vp-c-yellow-soft: rgba(217, 119, 6, 0.11);
+
+  --vp-c-red-1: #be123c;
+  --vp-c-red-2: #e11d48;
+  --vp-c-red-3: #9f1239;
+  --vp-c-red-soft: rgba(190, 18, 60, 0.1);
+
+  --vp-c-bg: #f7f9fc;
+  --vp-c-bg-alt: #eef3fa;
+  --vp-c-bg-elv: #ffffff;
+  --vp-c-bg-soft: #edf2f9;
+
+  --vp-c-border: #c4d1e3;
+  --vp-c-divider: #dde5f0;
+  --vp-c-gutter: #dde5f0;
+
+  --vp-c-text-1: #0f172a;
+  --vp-c-text-2: #475569;
+  --vp-c-text-3: #74849c;
+
+  --vp-c-brand-1: var(--vp-c-indigo-1);
+  --vp-c-brand-2: var(--vp-c-indigo-2);
+  --vp-c-brand-3: var(--vp-c-indigo-3);
+  --vp-c-brand-soft: var(--vp-c-indigo-soft);
+
+  --vp-code-block-bg: #eef3fa;
+  --vp-code-copy-code-bg: #ffffff;
+
+  --vp-shadow-1: 0 1px 2px rgba(15, 35, 88, 0.04);
+  --vp-shadow-2: 0 4px 16px -6px rgba(15, 35, 88, 0.09), 0 1px 3px rgba(15, 35, 88, 0.04);
+  --vp-shadow-3: 0 14px 36px -14px rgba(15, 35, 88, 0.14), 0 2px 6px rgba(15, 35, 88, 0.05);
+  --vp-shadow-4: 0 18px 48px -18px rgba(15, 35, 88, 0.16), 0 3px 10px rgba(15, 35, 88, 0.06);
+  --vp-shadow-5: 0 24px 64px -22px rgba(15, 35, 88, 0.2), 0 4px 14px rgba(15, 35, 88, 0.08);
+}

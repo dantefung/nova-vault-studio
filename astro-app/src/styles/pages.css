@@ -1672,3 +1672,22 @@
     font-size: 12px;
   }
 }
+
+/* ── 钴蓝主题（Swiss Ceramic Cobalt）首页与卡片精修 ─────── */
+html[data-theme='blue'] .vp-library-kicker {
+  color: var(--ui-accent-ink);
+}
+html[data-theme='blue'] .vp-library-entry.is-featured {
+  border-color: color-mix(in oklab, var(--ui-accent) 32%, var(--vp-c-divider));
+  background: linear-gradient(180deg, rgba(30, 78, 216, 0.045) 0%, #ffffff 56%);
+}
+html[data-theme='blue'] .vp-library-entry:hover,
+html[data-theme='blue'] .vp-article-card:hover,
+html[data-theme='blue'] .vp-res-card:hover,
+html[data-theme='blue'] .vp-continue-card:hover {
+  border-color: color-mix(in oklab, var(--ui-accent) 40%, var(--vp-c-divider));
+  box-shadow: var(--vp-shadow-2);
+}
+html[data-theme='blue'] .vp-library-action:hover {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 6px 16px -6px rgba(23, 61, 168, 0.38);
+}

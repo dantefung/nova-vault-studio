@@ -144,6 +144,10 @@ html:not([data-theme]) .vp-theme-cycle-btn .vp-icon-sun {
   display: block;
 }
 
+html[data-theme='blue'] .vp-theme-cycle-btn .vp-icon-blue {
+  display: block;
+}
+
 html[data-theme='dark'] .vp-theme-cycle-btn .vp-icon-moon {
   display: block;
 }

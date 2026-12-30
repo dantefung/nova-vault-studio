@@ -82,6 +82,13 @@ const QUICK_COMMANDS: QuickCommand[] = [
     run: () => document.dispatchEvent(new CustomEvent('vp:cmd-theme', { detail: 'light' })),
   },
   {
+    id: 'theme-blue',
+    label: '切换到钴蓝配色（Cobalt 经典蓝）',
+    hint: '主题',
+    keywords: 'theme blue cobalt indigo 蓝色 钴蓝 经典蓝 蔚蓝 海蓝',
+    run: () => document.dispatchEvent(new CustomEvent('vp:cmd-theme', { detail: 'blue' })),
+  },
+  {
     id: 'theme-dark',
     label: '切换到深色配色（Dark）',
     hint: '主题',

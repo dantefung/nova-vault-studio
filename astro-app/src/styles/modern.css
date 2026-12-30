@@ -67,6 +67,58 @@ html[data-theme='sepia'] {
   --ui-shadow: 0 1px 2px rgba(43, 36, 28, 0.045), 0 8px 24px -14px rgba(43, 36, 28, 0.16);
 }
 
+html[data-theme='blue'] {
+  --ui-accent: #1e4ed8;
+  --ui-accent-2: #2b62eb;
+  --ui-accent-soft: rgba(30, 78, 216, 0.085);
+  --ui-accent-ink: #173da8;
+
+  --ui-btn-bg: #1b49c9;
+  --ui-btn-bg-hover: #153ca8;
+  --ui-btn-fg: #ffffff;
+
+  --vp-c-brand-1: #1e4ed8;
+  --vp-c-brand-2: #173da8;
+  --vp-c-brand-soft: rgba(30, 78, 216, 0.085);
+  --ui-shadow: 0 1px 2px rgba(15, 29, 64, 0.04), 0 10px 28px -14px rgba(23, 61, 168, 0.18);
+}
+
+/* ── 钴蓝主题专属釉瓷精修（Swiss Ceramic Cobalt） ───────── */
+html[data-theme='blue'] .vp-nav {
+  background: color-mix(in oklab, #f7f9fc 86%, transparent);
+}
+html[data-theme='blue'] .vp-brand-mark {
+  color: var(--ui-accent);
+}
+html[data-theme='blue'] .vp-brand-mark rect {
+  fill: rgba(30, 78, 216, 0.08);
+}
+html[data-theme='blue'] .vp-library-action,
+html[data-theme='blue'] .vp-resume-jump,
+html[data-theme='blue'] .vp-tts-btn.is-primary,
+html[data-theme='blue'] .vp-hl-pop-btn.is-primary {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 2px 6px -2px rgba(23, 61, 168, 0.28);
+}
+html[data-theme='blue'] .vp-zen-enter-btn {
+  border-color: color-mix(in oklab, var(--ui-accent) 26%, var(--vp-c-divider));
+  color: var(--ui-accent-ink);
+  background: rgba(30, 78, 216, 0.04);
+}
+html[data-theme='blue'] .vp-zen-enter-btn:hover {
+  border-color: transparent;
+  background: var(--ui-btn-bg);
+  color: var(--ui-btn-fg);
+}
+html[data-theme='blue'] .vp-doc .vp-doc-content blockquote {
+  border-left: 2.5px solid color-mix(in oklab, var(--ui-accent) 62%, transparent);
+  background: rgba(30, 78, 216, 0.036);
+}
+html[data-theme='blue'] .vp-doc .vp-doc-content :not(pre) > code {
+  background: rgba(30, 78, 216, 0.07);
+  color: #173da8;
+  border: 1px solid rgba(30, 78, 216, 0.14);
+}
+
 /* ── 全局字体、焦点与滚动条 ─────────────────────────────── */
 html {
   font-family: var(--ui-font);
@@ -2160,6 +2212,10 @@ html[data-theme='sepia'] mark.vp-user-hl[data-hl-color='amber'] { background: rg
 html[data-theme='sepia'] mark.vp-user-hl[data-hl-color='mint'] { background: rgba(74, 138, 102, 0.25); }
 html[data-theme='sepia'] mark.vp-user-hl[data-hl-color='sky'] { background: rgba(76, 135, 168, 0.25); }
 
+html[data-theme='blue'] mark.vp-user-hl[data-hl-color='amber'] { background: rgba(245, 191, 56, 0.3); }
+html[data-theme='blue'] mark.vp-user-hl[data-hl-color='mint'] { background: rgba(20, 184, 166, 0.2); }
+html[data-theme='blue'] mark.vp-user-hl[data-hl-color='sky'] { background: rgba(37, 99, 235, 0.18); }
+
 @keyframes vpHlPulse {
   0%, 100% { box-shadow: 0 0 0 0 transparent; }
   40% { box-shadow: 0 0 0 4px color-mix(in oklab, var(--ui-accent) 36%, transparent); }
@@ -2658,6 +2714,7 @@ html[data-zen] .vp-zen-hud:focus-within {
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 .vp-zen-swatch.is-light { background: #fafaf8; }
+.vp-zen-swatch.is-blue { background: #2153d6; border-color: rgba(23, 61, 168, 0.35); }
 .vp-zen-swatch.is-sepia { background: #ebe1d0; }
 .vp-zen-swatch.is-dark { background: #18181c; }
 .vp-zen-swatch:hover { transform: scale(1.1); }
@@ -2800,22 +2857,22 @@ html[data-zen] .vp-zen-hud:focus-within {
     top: 10px;
     width: calc(100vw - 16px);
     height: 40px;
-    padding: 0 6px 0 8px;
+    padding: 0 5px 0 7px;
     gap: 4px;
   }
   .vp-zen-toc-btn {
-    padding: 0 6px;
-    gap: 5px;
+    padding: 0 5px;
+    gap: 4px;
   }
   .vp-zen-chapter {
-    max-width: 82px;
+    max-width: 68px;
   }
   .vp-zen-hud-right {
     gap: 2px;
   }
   .vp-zen-swatches {
-    gap: 4px;
-    padding: 0 3px;
+    gap: 3px;
+    padding: 0 2px;
   }
   .vp-zen-swatch {
     width: 14px;
@@ -2828,11 +2885,12 @@ html[data-zen] .vp-zen-hud:focus-within {
   .vp-zen-hud-btn,
   .vp-zen-speed-btn {
     height: 26px;
-    padding: 0 6px;
+    padding: 0 5px;
     font-size: 11px;
   }
   .vp-zen-exit-btn {
     margin-left: 0;
+    padding: 0 7px;
   }
   .vp-zen-toc-popover {
     top: 56px;

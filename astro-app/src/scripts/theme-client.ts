@@ -12,7 +12,7 @@ const LINE_HEIGHT_KEY = 'vp-line-height'
 const FOCUS_PARA_KEY = 'vp-focus-para'
 const SIDEBAR_COLLAPSED_KEY = 'vp-sidebar-collapsed'
 
-const THEMES = ['light', 'dark', 'sepia'] as const
+const THEMES = ['light', 'blue', 'sepia', 'dark'] as const
 const LANDING_THEMES = ['quiet', 'easton'] as const
 const FONT_SIZES = ['sm', 'md', 'lg'] as const
 const FONT_SIZE_CYCLE = ['md', 'lg', 'sm'] as const
@@ -40,8 +40,9 @@ const LINE_HEIGHT_LABELS: Record<string, string> = {
 }
 const THEME_COLOR_MAP: Record<string, string> = {
   light: '#fafaf8',
-  dark: '#111113',
+  blue: '#f7f9fc',
   sepia: '#f4efe6',
+  dark: '#111113',
 }
 
 function emitToast(message: string) {
@@ -95,7 +96,7 @@ export function applyTheme(name: string, notify = false) {
   syncActive('data-theme-value', name)
   document.dispatchEvent(new CustomEvent('vp:theme-change', { detail: name }))
   if (notify) {
-    const label = name === 'dark' ? '深色' : name === 'sepia' ? '纸卷' : '浅色'
+    const label = name === 'dark' ? '深色' : name === 'sepia' ? '纸卷' : name === 'blue' ? '钴蓝' : '浅色'
     emitToast(`已切换至${label}配色`)
   }
 }

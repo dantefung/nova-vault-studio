@@ -53,6 +53,22 @@ html[data-theme='sepia'] {
   --hl-deletion-fg: #7d3218;
 }
 
+html[data-theme='blue'] {
+  --hl-fg: #17253a;
+  --hl-comment: #64748b;
+  --hl-keyword: #1d4ed8;
+  --hl-string: #0f6e56;
+  --hl-number: #b45309;
+  --hl-title: #0c4a9e;
+  --hl-attr: #7c3aed;
+  --hl-type: #be123c;
+  --hl-meta: #475569;
+  --hl-addition-bg: rgba(15, 118, 110, 0.11);
+  --hl-addition-fg: #0f6e56;
+  --hl-deletion-bg: rgba(190, 18, 60, 0.1);
+  --hl-deletion-fg: #9f1239;
+}
+
 /* ── 代码块容器 ───────────────────────────────────────────── */
 
 .vp-code-block {

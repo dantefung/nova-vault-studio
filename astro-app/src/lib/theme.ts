@@ -2,7 +2,7 @@
  * 主题、字号与阅读模式状态管理
  *
  * 维度：
- *   1. 站点配色 vp-theme：light / dark / sepia
+ *   1. 站点配色 vp-theme：light / blue / sepia / dark
  *   2. 落地页版式 landing-theme：quiet / easton
  *   3. 正文字号 vp-font-size：sm / md / lg
  *   4. 禅模式 vp-zen：on/off
@@ -11,7 +11,7 @@
  * View Transitions 切页前由 theme-client.ts 的 astro:before-swap 同步到新文档。
  */
 
-export const THEMES = ['light', 'dark', 'sepia'] as const
+export const THEMES = ['light', 'blue', 'sepia', 'dark'] as const
 export type Theme = (typeof THEMES)[number]
 
 export const LANDING_THEMES = ['quiet', 'easton'] as const
@@ -41,14 +41,16 @@ export const SIDEBAR_COLLAPSED_STORAGE_KEY = 'vp-sidebar-collapsed'
 
 export const THEME_COLOR_MAP: Record<Theme, string> = {
   light: '#fafaf8',
-  dark: '#111113',
+  blue: '#f7f9fc',
   sepia: '#f4efe6',
+  dark: '#111113',
 }
 
 export const THEME_META: Record<Theme, { label: string; desc: string }> = {
   light: { label: 'Light', desc: '默认浅色' },
-  dark: { label: 'Dark', desc: '深色模式' },
+  blue: { label: 'Cobalt', desc: '经典钴蓝' },
   sepia: { label: 'Sepia', desc: '纸卷护眼' },
+  dark: { label: 'Dark', desc: '深色模式' },
 }
 
 export const LANDING_THEME_META: Record<LandingTheme, { label: string; desc: string }> = {
@@ -70,7 +72,7 @@ export const THEME_INIT_SCRIPT = `
   try {
     var root = document.documentElement;
     var t = localStorage.getItem('${THEME_STORAGE_KEY}');
-    if (!t || ['light','dark','sepia'].indexOf(t) === -1) {
+    if (!t || ['light','blue','sepia','dark'].indexOf(t) === -1) {
       t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     }
     root.dataset.theme = t;
@@ -79,7 +81,7 @@ export const THEME_INIT_SCRIPT = `
 
     var mc = document.querySelector('meta[name="theme-color"]');
     if (mc) {
-      var map = { light: '#fafaf8', dark: '#111113', sepia: '#f4efe6' };
+      var map = { light: '#fafaf8', blue: '#f7f9fc', sepia: '#f4efe6', dark: '#111113' };
       mc.setAttribute('content', map[t] || '#fafaf8');
     }
 

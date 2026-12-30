@@ -32,7 +32,7 @@ const { landingSwitcher = false, isDoc = false } = Astro.props
           data-theme-value={t}
           aria-pressed="false"
         >
-          {t === 'light' ? '浅色' : t === 'dark' ? '深色' : '纸卷'}
+          {t === 'light' ? '浅色' : t === 'blue' ? '钴蓝' : t === 'sepia' ? '纸卷' : '深色'}
         </button>
       ))}
     </div>
