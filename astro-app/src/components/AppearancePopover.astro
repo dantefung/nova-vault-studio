@@ -97,7 +97,7 @@ const { landingSwitcher = false, isDoc = false } = Astro.props
 
   <div class="vp-ap-actions">
     <button type="button" class="vp-ap-action-btn" data-zen-toggle aria-pressed="false">
-      <span>专注模式</span>
+      <span>沉浸阅读</span>
       <kbd>Z</kbd>
     </button>
     {isDoc && (
@@ -105,6 +105,9 @@ const { landingSwitcher = false, isDoc = false } = Astro.props
         <button type="button" class="vp-ap-action-btn" data-focus-para-toggle aria-pressed="false">
           <span>段落聚焦</span>
           <kbd>F</kbd>
+        </button>
+        <button type="button" class="vp-ap-action-btn" data-autoscroll-toggle aria-pressed="false">
+          <span>自动缓滚</span>
         </button>
         <button type="button" class="vp-ap-action-btn" data-notes-drawer-open>
           <span>划线与笔记<span data-notes-count></span></span>

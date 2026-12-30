@@ -355,6 +355,17 @@ function paintScrollUI() {
     mobilePct.textContent = pct >= 1 ? `${Math.round(pct)}%` : ''
   }
 
+  const zenPct = document.getElementById('vp-zen-progress')
+  if (zenPct) {
+    zenPct.textContent = pct >= 99 ? '已读完' : `${Math.round(pct)}%`
+  }
+
+  const zenChapter = document.getElementById('vp-zen-chapter')
+  if (zenChapter && !spyLinks.length) {
+    const docTitle = document.querySelector<HTMLElement>('.vp-doc-title')?.textContent?.trim()
+    if (docTitle) zenChapter.textContent = docTitle
+  }
+
   if (window.scrollY > 180) {
     hideResumeBar()
   }
@@ -392,6 +403,11 @@ function paintScrollUI() {
         }
         const mobileLabel = document.getElementById('vp-mobile-outline-current')
         if (mobileLabel) mobileLabel.textContent = a.textContent?.trim() || '本页大纲'
+        if (zenChapter) {
+          const docTitle = document.querySelector<HTMLElement>('.vp-doc-title')?.textContent?.trim()
+          zenChapter.textContent =
+            window.scrollY < 160 && docTitle ? docTitle : a.textContent?.trim() || docTitle || '目录'
+        }
       }
     })
   }

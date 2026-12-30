@@ -93,13 +93,13 @@
   vertical-align: -1px;
 }
 
-/* 引用块：品牌色左边框 + 柔和背景 */
+/* 引用块：克制中性书卷左线 + 淡纸底 */
 .vp-doc .vp-doc-content blockquote {
-  margin: 1.5em 0;
-  padding: 0.8em 1.2em;
-  border-left: 3px solid var(--vp-c-brand-1);
-  border-radius: 0 8px 8px 0;
-  background: color-mix(in srgb, var(--vp-c-brand-1) 6%, var(--vp-c-bg));
+  margin: 1.55em 0;
+  padding: 0.85em 1.25em;
+  border-left: 2px solid var(--vp-c-border);
+  border-radius: 0 6px 6px 0;
+  background: color-mix(in srgb, var(--vp-c-bg-soft) 72%, transparent);
   color: var(--vp-c-text-2);
 }
 
@@ -228,14 +228,15 @@ html[data-focus-para='true'] .vp-doc .vp-doc-content > :hover {
   opacity: 1;
 }
 
-/* 行内代码：不再与粗体混淆，加柔和底色与字重 */
+/* 行内代码：克制中性纸感胶囊 */
 .vp-doc .vp-doc-content :not(pre) > code {
-  font-size: 0.9em;
+  font-size: 0.88em;
   font-weight: 500;
-  background: color-mix(in srgb, var(--vp-c-brand-1) 10%, var(--vp-c-bg-soft));
-  color: var(--vp-c-brand-1);
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-1);
+  border: 1px solid color-mix(in srgb, var(--vp-c-divider) 85%, transparent);
   border-radius: 5px;
-  padding: 0.15em 0.45em;
+  padding: 0.12em 0.42em;
 }
 
 /* 代码块：行距与内边距更舒展 */
@@ -257,9 +258,9 @@ html[data-focus-para='true'] .vp-doc .vp-doc-content > :hover {
   margin: 2.5em 0;
 }
 
-/* ── 二、禅模式 ────────────────────────────────────────── */
+/* ── 二、沉浸阅读模式（禅模式） ─────────────────────────── */
 
-/* 隐藏周边 chrome，正文独占视口 */
+/* 隐藏周边 chrome，保留回顶进度环（滚过阈值后显示） */
 html[data-zen] .vp-nav,
 html[data-zen] .vp-sidebar,
 html[data-zen] .vp-outline,
@@ -268,51 +269,68 @@ html[data-zen] .vp-comments,
 html[data-zen] .vp-skip-link,
 html[data-zen] .vp-mobile-doc-bar,
 html[data-zen] .vp-appearance-popover,
-html[data-zen] .vp-float-corner > *:not(.vp-zen-exit-pill) {
+html[data-zen] .vp-breadcrumbs,
+html[data-zen] .vp-doc-actions,
+html[data-zen] .vp-zen-exit-pill {
   display: none !important;
 }
 
-/* 单列居中，去掉三栏网格与内边距 */
+/* 单列居中，顶部留出舒展呼吸空间 */
 html[data-zen] .vp-shell {
   grid-template-columns: minmax(0, 1fr) !important;
-  max-width: 860px;
+  max-width: 780px;
   padding: 0 32px;
   gap: 0;
 }
+html[data-zen][data-doc-width='wide'] .vp-shell {
+  max-width: 920px;
+}
 html[data-zen] .vp-main {
-  padding: 0 0 120px;
+  padding: 88px 0 156px;
 }
 
-/* 正文居中、行宽与字号放大 */
+/* 正文居中，尊重用户的字号与行高偏好 */
 html[data-zen] .vp-doc {
   max-width: 100%;
   margin: 0 auto;
 }
-html[data-zen] .vp-doc .vp-doc-content {
-  font-size: 18px;
-  line-height: 1.95;
-  letter-spacing: 0.015em;
+html[data-zen] .vp-doc .vp-doc-hero {
+  margin-bottom: 2.2em;
+  padding-bottom: 1.5em;
 }
 html[data-zen] .vp-doc .vp-doc-title {
-  font-size: 2.4em;
-  line-height: 1.25;
-  margin-bottom: 1.2em;
+  font-size: clamp(1.95em, 3.6vw, 2.35em);
+  line-height: 1.24;
+  letter-spacing: -0.025em;
+  margin-bottom: 0.75em;
 }
 html[data-zen] .vp-doc .vp-doc-meta {
-  font-size: 14px;
-  gap: 20px;
-  margin-bottom: 3em;
-  padding-bottom: 1.5em;
-  border-bottom: 1px solid var(--vp-c-divider);
+  font-size: 13.5px;
+  gap: 6px 10px;
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
 }
+html[data-zen] .vp-doc .vp-doc-content {
+  font-size: 18px;
+  line-height: 1.86;
+  letter-spacing: 0.012em;
+}
+html[data-zen][data-font-size='sm'] .vp-doc .vp-doc-content { font-size: 16.5px; }
+html[data-zen][data-font-size='md'] .vp-doc .vp-doc-content { font-size: 18px; }
+html[data-zen][data-font-size='lg'] .vp-doc .vp-doc-content { font-size: 19.5px; }
+html[data-zen][data-line-height='compact'] .vp-doc .vp-doc-content { line-height: 1.68; }
+html[data-zen][data-line-height='normal'] .vp-doc .vp-doc-content { line-height: 1.86; }
+html[data-zen][data-line-height='relaxed'] .vp-doc .vp-doc-content { line-height: 2.06; }
 
-/* 禅模式下的开关固定在右下角，半透明、hover 显现 */
-/* 禅模式下的开关固定在右下角，半透明、hover 显现 —— 样式在 modern.css */
-
-/* ── 三、禅模式开关按钮 ────────────────────────────────── */
-/* 按钮外观由组件里的 Tailwind 工具类承担，这里不再重复定义 */
+/* ── 三、沉浸阅读 HUD 与开关样式在 modern.css ──────────── */
 
 @media (max-width: 768px) {
   html[data-zen] .vp-shell { padding: 0 20px; }
-  html[data-zen] .vp-doc .vp-doc-content { font-size: 17px; line-height: 1.9; }
+  html[data-zen] .vp-main { padding: 72px 0 120px; }
+  html[data-zen] .vp-doc .vp-doc-title { font-size: 1.85em; }
+  html[data-zen] .vp-doc .vp-doc-content { font-size: 17px; }
+  html[data-zen][data-font-size='sm'] .vp-doc .vp-doc-content { font-size: 15.5px; }
+  html[data-zen][data-font-size='md'] .vp-doc .vp-doc-content { font-size: 17px; }
+  html[data-zen][data-font-size='lg'] .vp-doc .vp-doc-content { font-size: 18.5px; }
 }

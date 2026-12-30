@@ -39,9 +39,9 @@ const LINE_HEIGHT_LABELS: Record<string, string> = {
   relaxed: '舒展',
 }
 const THEME_COLOR_MAP: Record<string, string> = {
-  light: '#ffffff',
-  dark: '#1b1b1f',
-  sepia: '#f5f0e8',
+  light: '#fafaf8',
+  dark: '#111113',
+  sepia: '#f4efe6',
 }
 
 function emitToast(message: string) {
@@ -61,7 +61,7 @@ function hasOpenDialog(): boolean {
 
 function updateThemeColorMeta(theme: string, doc: Document = document) {
   const mc = doc.querySelector('meta[name="theme-color"]')
-  if (mc) mc.setAttribute('content', THEME_COLOR_MAP[theme] || '#ffffff')
+  if (mc) mc.setAttribute('content', THEME_COLOR_MAP[theme] || '#fafaf8')
 }
 
 function closeAppearancePopover() {
@@ -129,8 +129,9 @@ export function applyZen(on: boolean, notify = false) {
     else localStorage.removeItem(ZEN_KEY)
   } catch {}
   syncZenButtons()
+  document.dispatchEvent(new CustomEvent('vp:zen-change', { detail: on }))
   if (notify) {
-    emitToast(on ? '已进入专注模式 · 按 Esc 或 Z 退出' : '已退出专注模式')
+    emitToast(on ? '已进入沉浸阅读 · Esc 退出' : '已退出沉浸阅读')
   }
 }
 
@@ -172,9 +173,18 @@ export function applyFontFamily(family: string, notify = false) {
     localStorage.setItem(FONT_FAMILY_KEY, family)
   } catch {}
   syncActive('data-font-family-value', family)
+  syncFontFamilyToggles()
   if (notify) {
     emitToast(`正文字体：${FONT_FAMILY_LABELS[family] || family}`)
   }
+}
+
+function syncFontFamilyToggles() {
+  const isSerif = (document.documentElement.dataset.fontFamily || 'sans') === 'serif'
+  document.querySelectorAll<HTMLElement>('[data-font-family-toggle]').forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(isSerif))
+    btn.classList.toggle('is-active', isSerif)
+  })
 }
 
 export function applyLineHeight(lh: string, notify = false) {
@@ -267,6 +277,7 @@ function syncCurrent() {
   syncActive('data-font-family-value', currentFontFamily)
   syncActive('data-line-height-value', currentLineHeight)
   syncZenButtons()
+  syncFontFamilyToggles()
   syncFocusParaButtons()
   syncSidebarToggleButtons()
 }
@@ -317,6 +328,22 @@ if (!w.__vpThemeBound) {
     const ffValBtn = target.closest('[data-font-family-value]')
     if (ffValBtn) {
       applyFontFamily(ffValBtn.getAttribute('data-font-family-value')!, true)
+      return
+    }
+
+    if (target.closest('[data-font-family-toggle]')) {
+      const cur = document.documentElement.dataset.fontFamily || 'sans'
+      applyFontFamily(cur === 'serif' ? 'sans' : 'serif', true)
+      return
+    }
+
+    const fsStepBtn = target.closest('[data-font-size-step]')
+    if (fsStepBtn) {
+      const step = Number(fsStepBtn.getAttribute('data-font-size-step') || 0)
+      const cur = document.documentElement.dataset.fontSize || 'md'
+      const idx = (FONT_SIZES as readonly string[]).indexOf(cur)
+      const nextIdx = Math.max(0, Math.min(FONT_SIZES.length - 1, (idx < 0 ? 1 : idx) + step))
+      applyFontSize(FONT_SIZES[nextIdx], true)
       return
     }
 
@@ -422,6 +449,8 @@ if (!w.__vpThemeBound) {
     }
 
     if (e.key === 'Escape' && document.documentElement.dataset.zen === 'true') {
+      const tocPop = document.getElementById('vp-zen-toc-popover')
+      if (tocPop && !tocPop.hidden) return
       applyZen(false, true)
     }
   })

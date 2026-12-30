@@ -91,7 +91,7 @@ const isDocContext = isDoc || sidebar
     {canonical && <link rel="canonical" href={canonical} />}
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="alternate" type="application/rss+xml" title="System Vault 博客" href="/rss.xml" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#fafaf8" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title || 'System Vault'} />
     <meta property="og:description" content={description} />
@@ -177,6 +177,49 @@ const isDocContext = isDoc || sidebar
       <button type="button" class="vp-resume-close" data-resume-close aria-label="关闭续读提示">×</button>
     </div>
 
+    <div class="vp-zen-hud" id="vp-zen-hud" role="toolbar" aria-label="沉浸阅读工具栏">
+      <div class="vp-zen-hud-left">
+        <button
+          type="button"
+          class="vp-zen-toc-btn"
+          id="vp-zen-toc-btn"
+          aria-expanded="false"
+          aria-controls="vp-zen-toc-popover"
+          title="章节目录"
+        >
+          <span class="vp-zen-chapter" id="vp-zen-chapter">目录</span>
+          <span class="vp-zen-progress" id="vp-zen-progress">0%</span>
+        </button>
+      </div>
+
+      <div class="vp-zen-hud-right">
+        <div class="vp-zen-swatches" role="group" aria-label="纸张配色">
+          <button type="button" class="vp-zen-swatch is-light" data-theme-value="light" aria-pressed="false" aria-label="浅色" title="浅色"></button>
+          <button type="button" class="vp-zen-swatch is-sepia" data-theme-value="sepia" aria-pressed="false" aria-label="宣纸" title="宣纸"></button>
+          <button type="button" class="vp-zen-swatch is-dark" data-theme-value="dark" aria-pressed="false" aria-label="曜石" title="曜石"></button>
+        </div>
+
+        <span class="vp-zen-sep" aria-hidden="true"></span>
+
+        <button type="button" class="vp-zen-hud-btn" data-font-family-toggle aria-pressed="false" title="切换书卷衬线 / 无衬线">衬线</button>
+        <button type="button" class="vp-zen-hud-btn" data-font-size-step="-1" aria-label="减小字号" title="减小字号">A−</button>
+        <button type="button" class="vp-zen-hud-btn" data-font-size-step="1" aria-label="增大字号" title="增大字号">A+</button>
+
+        <span class="vp-zen-sep" aria-hidden="true"></span>
+
+        <button type="button" class="vp-zen-hud-btn vp-zen-desktop-only" data-focus-para-toggle aria-pressed="false" title="段落聚焦 (F)">聚焦</button>
+        <button type="button" class="vp-zen-hud-btn vp-zen-desktop-only" data-autoscroll-toggle aria-pressed="false" title="自动缓滚阅读">缓滚</button>
+        <button type="button" class="vp-zen-speed-btn vp-zen-desktop-only" id="vp-zen-scroll-speed" hidden title="切换缓滚速度">中</button>
+        <button type="button" class="vp-zen-hud-btn vp-zen-desktop-only" data-notes-drawer-open title="划线与笔记 (H)">划线</button>
+        <button type="button" class="vp-zen-hud-btn vp-zen-desktop-only" data-tts-toggle aria-pressed="false" title="语音朗读 (R)">朗读</button>
+        <button type="button" class="vp-zen-hud-btn vp-zen-desktop-only" data-zen-fullscreen aria-pressed="false" title="切换全屏">全屏</button>
+
+        <button type="button" class="vp-zen-hud-btn vp-zen-exit-btn" data-zen-toggle title="退出沉浸阅读 (Esc)">退出</button>
+      </div>
+    </div>
+
+    <div class="vp-zen-toc-popover" id="vp-zen-toc-popover" role="dialog" aria-label="章节跳转" hidden></div>
+
     <div class="vp-toast" id="vp-toast" role="status" aria-live="polite"></div>
 
     <div class="vp-float-corner">
@@ -209,6 +252,7 @@ const isDocContext = isDoc || sidebar
 
     <script>
       import '../scripts/theme-client.ts'
+      import '../scripts/immersive.ts'
       import '../scripts/nav-menu.ts'
       import '../scripts/reading.ts'
       import '../scripts/sidebar.ts'

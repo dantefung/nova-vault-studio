@@ -40,9 +40,9 @@ export const FOCUS_PARA_STORAGE_KEY = 'vp-focus-para'
 export const SIDEBAR_COLLAPSED_STORAGE_KEY = 'vp-sidebar-collapsed'
 
 export const THEME_COLOR_MAP: Record<Theme, string> = {
-  light: '#ffffff',
-  dark: '#1b1b1f',
-  sepia: '#f5f0e8',
+  light: '#fafaf8',
+  dark: '#111113',
+  sepia: '#f4efe6',
 }
 
 export const THEME_META: Record<Theme, { label: string; desc: string }> = {
@@ -79,8 +79,8 @@ export const THEME_INIT_SCRIPT = `
 
     var mc = document.querySelector('meta[name="theme-color"]');
     if (mc) {
-      var map = { light: '#ffffff', dark: '#1b1b1f', sepia: '#f5f0e8' };
-      mc.setAttribute('content', map[t] || '#ffffff');
+      var map = { light: '#fafaf8', dark: '#111113', sepia: '#f4efe6' };
+      mc.setAttribute('content', map[t] || '#fafaf8');
     }
 
     var l = localStorage.getItem('${LANDING_STORAGE_KEY}');

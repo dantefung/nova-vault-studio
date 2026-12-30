@@ -57,8 +57,8 @@ html[data-theme='sepia'] {
 
 .vp-code-block {
   margin: 1.35em 0;
-  border: 1px solid color-mix(in oklab, var(--vp-c-divider) 85%, transparent);
-  border-radius: 12px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
   background: var(--vp-code-block-bg);
   overflow: hidden;
   max-width: 100%;
@@ -71,8 +71,8 @@ html[data-theme='sepia'] {
   justify-content: space-between;
   gap: 12px;
   padding: 6px 12px 6px 16px;
-  border-bottom: 1px solid color-mix(in oklab, var(--vp-c-divider) 70%, transparent);
-  background: color-mix(in oklab, var(--vp-c-bg-soft) 55%, var(--vp-code-block-bg));
+  border-bottom: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
 }
 
 .vp-code-meta {

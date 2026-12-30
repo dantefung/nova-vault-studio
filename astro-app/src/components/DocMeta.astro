@@ -92,6 +92,18 @@ if (source) metaParts.push(source)
     <div class="vp-doc-actions">
       <button
         type="button"
+        class="vp-doc-action-btn vp-zen-enter-btn"
+        data-zen-toggle
+        aria-pressed="false"
+        title="进入沉浸式无干扰阅读 (Z)"
+      >
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4" />
+        </svg>
+        <span>沉浸阅读</span>
+      </button>
+      <button
+        type="button"
         class="vp-doc-action-btn vp-bookmark-btn"
         data-doc-bookmark
         data-url={url}
