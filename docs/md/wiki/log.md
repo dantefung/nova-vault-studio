@@ -4,6 +4,13 @@ date: "2026-05-29"
 source: "llm-wiki"
 ---
 
+## [2026-02-04] ingest: 沈宥 你的专属 AI 运维官——用 Skill 自动化日志分析与故障排查（LogSherlock）
+
+- 来源：`https://cloud.tencent.com/developer/article/2627610`（腾讯云开发者社区，去 cps_key 推广参数）
+- 归档《你的专属 AI 运维官：用 Skill 自动化日志分析与故障排查》至 `sources/shenyou-log-sherlock-ai-ops-skill.md`
+- 无配图；删除页面导航/腾讯云推广/代金券/采购季/版权等页面元素
+- 内容摘要：构建 `LogSherlock` Skill，读取应用日志（stdout/文件/ELK），自动聚类异常、定位根因、关联指标，生成人类可读故障报告和修复建议。四层次：智能日志摄取与预处理（多源适配：本地文件/远程 ELK/Loki/流式 kubectl logs -f；上下文感知聚焦告警前后 10-15 分钟）、异常检测与模式聚类（语义识别 Connection refused/Timeout/NullPointer 等不同错误；聚合成问题簇）、根因分析与因果推理（时序关联/依赖分析结合 package.json/指标联动 Prometheus）、生成可执行修复建议（摘要/具体步骤/预防措施）。零侵入集成：Cursor 安装 Skill（curl SKILL.md）+ 配置 config.yaml（log_sources type:file/script + prometheus queries）+ /run log-sherlock 命令。实战案例：order-processing-service HTTP 500 错误率 18.7%，3 个问题簇，根因是数据库连接池耗尽（HikariCP maxPoolSize=20 满），故障传播链（连接超时→createOrder 提前退出→customer 未赋值→getName() 抛 NPE→500），从告警到修复方案 3-5 分钟。工具链联动：Prometheus→Alertmanager webhook 自动调用 LogSherlock→推送钉钉/飞书/Slack 值班群，SRE 从告警接收者变决策执行者（需 CLI 支持/JSON 结构化输出/最小权限）。安全隐私：数据不出域（本地/私有云 Cursor/Antigravity 实例，原始日志不上传公有云 LLM）、本地模型（Ollama/vLLM 部署 Qwen-Max/Llama-3-70B）、PII 脱敏脚本。结语：AI 赋能 SRE 而非替代，未来 SRE 是指挥 AI 军团的将军。附录灵感源 langchain LogAnalyzer + OpenObserve，安全参考 NIST SP 800-207。属方法帖，未做 /wiki-ingest 提炼。
+
 ## [2026-12-29] ingest: AYi 0 成本全网自媒体爆款雷达 Skill 开源（OmniViral Radar，YouTube/TikTok/Reddit/X/小红书/抖音）
 
 - 来源：`https://x.com/AYi_AInotes/status/2137728486328713219`（X/Twitter：AYi）
