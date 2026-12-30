@@ -9,7 +9,6 @@
 
 import { defineConfig } from 'astro/config'
 import sitemap from '@astrojs/sitemap'
-import tailwindcss from '@tailwindcss/vite'
 import fs from 'node:fs'
 
 import copyMdAssets from './integrations/copy-md-assets.mjs'
@@ -48,8 +47,7 @@ export default defineConfig({
     // 与 VitePress 时期的产物形状一致（VitePress：普通页面 .html，
     // 目录索引页 index.html），Cloudflare Pages 打开即为干净 URL，无需尾斜杠跳转。
     format: 'file',
-    // 4000+ 页面时并发拉高会吃掉大量内存，压到 4 与 VitePress 时期一致
-    concurrency: 4,
+    concurrency: 6,
   },
   integrations: [
     pdfWorker,
@@ -81,9 +79,6 @@ export default defineConfig({
     service: { entrypoint: 'astro/assets/services/noop' },
   },
   vite: {
-    // Tailwind v4 通过 Vite 插件编译，扫描 .astro 里的工具类。
-    // 只用工具类（无 daisyUI、无 preflight），详见 src/styles/tailwind.css。
-    plugins: [tailwindcss()],
     resolve: {
       alias: {
         '@repo': REPO_ROOT,

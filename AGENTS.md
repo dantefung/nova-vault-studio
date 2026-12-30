@@ -4,13 +4,25 @@ title: "AI Agent 操作规范"
 
 # Agent 操作规范 (Nova Vault Studio)
 
-> VitePress 文档站点，没有传统工程工具链（无 lint/test/TS），内容即代码。
+> Astro 5 静态文档站点（`astro-app/`），内容源为 `docs/md/`（唯读）。仓库根目录无传统工程工具链，`astro-app/` 提供零依赖属性测试（`cd astro-app && npm test`）。
+
+---
+
+## 唯一真相分支（Single Source of Truth）
+
+- **`feat/astro-rebuild` 是本仓库当前唯一的真相分支（Single Source of Truth）**。
+- 所有内容归档、UI/UX 改造、性能优化与生产部署均必须基于并推送至 `feat/astro-rebuild`。
+- 历史分支（`main`、`feat/cubxxw-theme-clone` 等）已归档，**不再作为源码事实来源**；切勿在这些旧分支上提交业务改动。
+- 站点引擎以 `astro-app/`（Astro 5 静态站）为准，`docs/md/` 仍为唯读内容源，`docs/.vitepress/` 仅作历史遗留参考。
+- **Cloudflare Pages `nova-vault` 部署约定**：项目为 Direct Upload 且历史 `production_branch` 仍指向 `feat/cubxxw-theme-clone`；在控制台或 API 将其切到 `feat/astro-rebuild` 之前，部署同一份 `astro-app/dist/` 时需同时执行：
+  - `--branch=feat/astro-rebuild`（预览别名 `https://feat-astro-rebuild.nova-vault-f1p.pages.dev`）
+  - `--branch=feat/cubxxw-theme-clone`（正式域名 `https://docs.moneylab.ccwu.cc/`）
 
 ---
 
 ## 项目本质
 
-- 这是一个 **纯内容站点**，不要运行 `npm test`/`npm run lint` — 这些命令不存在
+- **不要在仓库根目录**运行 `npm test`/`npm run lint` — 根目录无对应脚本；属性测试位于 `astro-app/`（`cd astro-app && npm test`）
 - 所有 `.md` 文件放在 `docs/md/` 下，侧边栏和导航由文件系统扫描自动生成
 - **每次完成任务都要主动汇报进度**
 - **每次完成任务都要直接提交并推送（commit + push），无需询问用户**
@@ -812,8 +824,8 @@ manifest 每项字段：`slug` / `src` / `out` / `title` / `author` / `url` / `d
 
 站点有两套构建系统并存：
 
-- **Astro（新，全量站）**：`astro-app/` 目录，整站 3,999 篇文档由 Astro 静态输出
-- **VitePress（旧，尚未下线）**：`docs/` 目录，仍可构建
+- **Astro（唯一活跃站）**：`astro-app/` 目录，整站 5,100+ 篇文档由 Astro 5 静态输出
+- **VitePress（遗留参考）**：`docs/` 目录（`docs/md/` 为内容源）
 
 ### Astro（当前主线）
 
@@ -829,11 +841,11 @@ npm run check:links # 站内死链扫描
 
 | 脚本 | 作用 |
 |---|---|
-| `scripts/normalize-dates.mjs` | 统一 frontmatter 的 date 格式（中文日期 → ISO） |
+| `scripts/normalize-dates.mjs` | 仅读文件头 512 字节快速统一 frontmatter `date` 格式（中文日期 → ISO） |
+| `scripts/run-build-data.mjs` | 并行编排 `build:data` 数据生成流水线 |
 | `scripts/build-astro-nav.mjs` | 生成侧边栏/导航 JSON（与 VitePress 共用 `scripts/lib/sidebar-core.mjs`） |
-| `scripts/build-astro-doc-index.mjs` | 生成全站文档 id 清单（wikilink 存在性判定） |
-| `scripts/build-astro-search-index.mjs` | 生成搜索索引 |
-| `scripts/copy-assets.mjs` | 把 `docs/md` 的静态资源复制到 `astro-app/public/md/`（约 868 MB，构建产物，不入库） |
+| `scripts/build-astro-indexes.mjs` | 单趟扫描同时生成 `doc-index.json`、`backlinks.json`、`direct-pdfs.json` 与搜索索引 |
+| `scripts/copy-assets.mjs` | 基于硬链接零拷贝（跨分区回退 `copyFileSync`）将 `docs/md` 静态资源写入 `dist/md/` |
 
 ### VitePress（遗留）
 
@@ -860,9 +872,10 @@ npm run preview   # 预览构建产物
 - 图片与 PDF 按原路径提供（`/md/.../images/x.png`），不经过 Astro 资产管线
 - 新增 Markdown 无需改任何配置：侧边栏、搜索索引、文档索引都在构建期自动生成
 
-### 迁移期校验脚本
+### 校验与测试命令
 
 ```bash
+cd astro-app && npm test                # 零依赖属性测试（回归守卫）
 node scripts/check-links.mjs            # 站内死链扫描
 node scripts/compare-dead-links.mjs     # 迁移前后死链对比（应为 0 新增）
 ```

@@ -1,11 +1,7 @@
 /**
- * Wikipedia / Obsidian 风格内链悬停预览卡
- *
- * - 仅在支持精细指针悬停的桌面端启用（matchMedia('(hover: hover) and (pointer: fine)')）。
- * - 复用 search.ts 中已缓存的 /search-index.json，零额外重复请求。
- * - 使用安全 DOM 构建（textContent），绝不拼接未转义 HTML。
+ * 内链悬停预览卡（桌面端精细指针启用，复用 search.ts 索引缓存，安全 DOM 构建）
  */
-
+import { el, normUrl } from './dom.ts'
 import { loadIndex, type SearchEntry } from './search.ts'
 
 let indexMapPromise: Promise<Map<string, SearchEntry>> | null = null
@@ -14,212 +10,98 @@ let hideTimer: ReturnType<typeof setTimeout> | undefined
 let activeLink: HTMLAnchorElement | null = null
 let renderToken = 0
 
-function normalizePath(path: string): string {
-  const clean = path.replace(/\/+$/, '')
-  return clean || '/'
-}
-
-function getIndexMap(): Promise<Map<string, SearchEntry>> {
-  if (!indexMapPromise) {
-    indexMapPromise = loadIndex().then((items) => {
-      const map = new Map<string, SearchEntry>()
-      for (const entry of items) {
-        if (!entry?.u) continue
-        const norm = normalizePath(entry.u)
-        map.set(norm, entry)
-        if (entry.u.endsWith('/')) {
-          map.set(`${norm}/`, entry)
-        }
-        map.set(entry.u, entry)
-      }
-      return map
-    })
-  }
-  return indexMapPromise
-}
+const getIndexMap = () =>
+  (indexMapPromise ||= loadIndex().then((items) => {
+    const map = new Map<string, SearchEntry>()
+    for (const entry of items) {
+      if (!entry?.u) continue
+      const norm = normUrl(entry.u)
+      map.set(norm, entry); map.set(entry.u, entry)
+      if (entry.u.endsWith('/')) map.set(`${norm}/`, entry)
+    }
+    return map
+  }))
 
 function ensureCard(): HTMLElement {
   let card = document.getElementById('vp-link-preview')
   if (!card) {
-    card = document.createElement('aside')
-    card.id = 'vp-link-preview'
-    card.className = 'vp-link-preview'
-    card.setAttribute('role', 'tooltip')
-    card.hidden = true
+    card = el('aside', { id: 'vp-link-preview', class: 'vp-link-preview', role: 'tooltip', hidden: true })
     document.body.appendChild(card)
   }
   return card
 }
 
-function clearTimers() {
-  if (showTimer) {
-    clearTimeout(showTimer)
-    showTimer = undefined
-  }
-  if (hideTimer) {
-    clearTimeout(hideTimer)
-    hideTimer = undefined
-  }
-}
-
 function hidePreview() {
-  clearTimers()
-  renderToken++
-  activeLink = null
+  if (showTimer) { clearTimeout(showTimer); showTimer = undefined }
+  if (hideTimer) { clearTimeout(hideTimer); hideTimer = undefined }
+  renderToken++; activeLink = null
   const card = document.getElementById('vp-link-preview')
   if (card) card.hidden = true
 }
 
-function scheduleHide() {
-  if (hideTimer) clearTimeout(hideTimer)
-  hideTimer = setTimeout(() => {
-    hidePreview()
-  }, 140)
-}
-
 function populateCard(card: HTMLElement, entry: SearchEntry) {
   card.textContent = ''
-
-  const meta = document.createElement('div')
-  meta.className = 'vp-lp-meta'
-
-  if (entry.c) {
-    const cat = document.createElement('span')
-    cat.className = 'vp-lp-cat'
-    cat.textContent = entry.c
-    meta.appendChild(cat)
-  }
-
-  if (entry.dt) {
-    const dt = document.createElement('span')
-    dt.className = 'vp-lp-date'
-    dt.textContent = entry.dt
-    meta.appendChild(dt)
-  }
-
-  if (meta.childNodes.length) {
-    card.appendChild(meta)
-  }
-
-  const title = document.createElement('p')
-  title.className = 'vp-lp-title'
-  title.textContent = entry.t || ''
-  card.appendChild(title)
-
-  if (entry.d) {
-    const desc = document.createElement('p')
-    desc.className = 'vp-lp-desc'
-    desc.textContent = entry.d
-    card.appendChild(desc)
-  }
-
-  const foot = document.createElement('div')
-  foot.className = 'vp-lp-foot'
-  foot.textContent = '点击阅读全文 →'
-  card.appendChild(foot)
+  card.append(
+    entry.c || entry.dt
+      ? el('div', { class: 'vp-lp-meta' },
+          entry.c ? el('span', { class: 'vp-lp-cat', text: entry.c }) : null,
+          entry.dt ? el('span', { class: 'vp-lp-date', text: entry.dt }) : null)
+      : '',
+    el('p', { class: 'vp-lp-title', text: entry.t || '' }),
+    entry.d ? el('p', { class: 'vp-lp-desc', text: entry.d }) : '',
+    el('div', { class: 'vp-lp-foot', text: '点击阅读全文 →' })
+  )
 }
 
 function positionCard(card: HTMLElement, link: HTMLAnchorElement) {
   const margin = 12
   const gap = 10
-  const linkRect = link.getBoundingClientRect()
-
-  card.style.visibility = 'hidden'
-  card.hidden = false
-  card.style.left = '0px'
-  card.style.top = '0px'
-
-  const cardRect = card.getBoundingClientRect()
-  const cardWidth = cardRect.width || 320
-  const cardHeight = cardRect.height || 140
-
-  let top = linkRect.bottom + gap
-  if (top + cardHeight > window.innerHeight - margin) {
-    top = linkRect.top - gap - cardHeight
-  }
-  top = Math.max(margin, Math.min(top, window.innerHeight - cardHeight - margin))
-
-  const left = Math.max(
-    margin,
-    Math.min(linkRect.left, window.innerWidth - cardWidth - margin)
-  )
-
-  card.style.left = `${Math.round(left)}px`
-  card.style.top = `${Math.round(top)}px`
+  const lr = link.getBoundingClientRect()
+  card.style.visibility = 'hidden'; card.hidden = false
+  card.style.left = '0px'; card.style.top = '0px'
+  const cr = card.getBoundingClientRect()
+  const w = cr.width || 320
+  const h = cr.height || 140
+  let top = lr.bottom + gap
+  if (top + h > window.innerHeight - margin) top = lr.top - gap - h
+  card.style.top = `${Math.round(Math.max(margin, Math.min(top, window.innerHeight - h - margin)))}px`
+  card.style.left = `${Math.round(Math.max(margin, Math.min(lr.left, window.innerWidth - w - margin)))}px`
   card.style.visibility = ''
 }
 
 function findEligibleLink(target: EventTarget | null): HTMLAnchorElement | null {
-  const el = target as Element | null
-  if (!el) return null
-  const link = el.closest<HTMLAnchorElement>(
-    '.vp-doc-content a[href^="/md/"], .vp-backlinks a[href^="/md/"]'
-  )
-  if (!link) return null
-  if (link.classList.contains('vp-heading-anchor')) return null
-  if (link.hasAttribute('data-no-preview')) return null
-
-  let url: URL
+  const link = (target as Element | null)?.closest<HTMLAnchorElement>('.vp-doc-content a[href^="/md/"], .vp-backlinks a[href^="/md/"]')
+  if (!link || link.classList.contains('vp-heading-anchor') || link.hasAttribute('data-no-preview')) return null
   try {
-    url = new URL(link.href, window.location.origin)
-  } catch {
-    return null
-  }
-  if (url.origin !== window.location.origin) return null
-  if (normalizePath(url.pathname) === normalizePath(window.location.pathname)) return null
-  return link
+    const url = new URL(link.href, window.location.origin)
+    return url.origin === window.location.origin && normUrl(url.pathname) !== normUrl(window.location.pathname) ? link : null
+  } catch { return null }
 }
 
 export function initLinkPreview() {
-  if (typeof window === 'undefined') return
-  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return
-
+  if (typeof window === 'undefined' || !matchMedia('(hover: hover) and (pointer: fine)').matches) return
   const w = window as any
   if (w.__vpLinkPreviewBound) return
   w.__vpLinkPreviewBound = true
 
   document.addEventListener('pointerover', (e) => {
-    const target = e.target as Node | null
     const card = document.getElementById('vp-link-preview')
-    if (card && target && card.contains(target)) {
-      if (hideTimer) {
-        clearTimeout(hideTimer)
-        hideTimer = undefined
-      }
-      return
-    }
-
+    if (card && e.target && card.contains(e.target as Node)) { if (hideTimer) { clearTimeout(hideTimer); hideTimer = undefined } return }
     const link = findEligibleLink(e.target)
     if (!link) return
-
-    if (hideTimer) {
-      clearTimeout(hideTimer)
-      hideTimer = undefined
-    }
+    if (hideTimer) { clearTimeout(hideTimer); hideTimer = undefined }
     if (link === activeLink && card && !card.hidden) return
-
     if (showTimer) clearTimeout(showTimer)
     activeLink = link
     const token = ++renderToken
-
     showTimer = setTimeout(async () => {
       if (token !== renderToken || !link.isConnected) return
       let pathname = ''
-      try {
-        pathname = new URL(link.href, window.location.origin).pathname
-      } catch {
-        return
-      }
-      const norm = normalizePath(pathname)
+      try { pathname = new URL(link.href, window.location.origin).pathname } catch { return }
       const map = await getIndexMap()
       if (token !== renderToken || !link.isConnected) return
-
-      const entry = map.get(norm) ?? map.get(pathname)
-      if (!entry) {
-        hidePreview()
-        return
-      }
-
+      const entry = map.get(normUrl(pathname)) ?? map.get(pathname)
+      if (!entry) { hidePreview(); return }
       const preview = ensureCard()
       populateCard(preview, entry)
       positionCard(preview, link)
@@ -230,35 +112,19 @@ export function initLinkPreview() {
     const target = e.target as Node | null
     const related = e.relatedTarget as Node | null
     const card = document.getElementById('vp-link-preview')
-
-    const leftActiveLink = activeLink && target && activeLink.contains(target)
-    const leftCard = card && target && card.contains(target)
-    if (!leftActiveLink && !leftCard) return
-
-    if (related && ((activeLink && activeLink.contains(related)) || (card && card.contains(related)))) {
-      return
-    }
-
-    if (showTimer) {
-      clearTimeout(showTimer)
-      showTimer = undefined
-    }
-    scheduleHide()
+    if (!(activeLink && target && activeLink.contains(target)) && !(card && target && card.contains(target))) return
+    if (related && ((activeLink && activeLink.contains(related)) || (card && card.contains(related)))) return
+    if (showTimer) { clearTimeout(showTimer); showTimer = undefined }
+    if (hideTimer) clearTimeout(hideTimer)
+    hideTimer = setTimeout(hidePreview, 140)
   })
 
   document.addEventListener('click', (e) => {
-    const target = e.target as Node | null
     const card = document.getElementById('vp-link-preview')
-    if (card && target && card.contains(target)) return
-    hidePreview()
+    if (!card || !e.target || !card.contains(e.target as Node)) hidePreview()
   })
-
   window.addEventListener('scroll', hidePreview, { passive: true })
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') hidePreview()
-  })
-
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hidePreview() })
   document.addEventListener('astro:before-swap', hidePreview)
 }
 

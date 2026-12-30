@@ -8,7 +8,6 @@
 import '../styles/site.css'
 import '../styles/pages.css'
 import { ClientRouter } from 'astro:transitions'
-import '../styles/tailwind.css'
 import '../styles/zen.css'
 import '../styles/landing-theme.css'
 import '../styles/modern.css'
@@ -253,20 +252,110 @@ const isDocContext = isDoc || sidebar
 
     <script>
       import '../scripts/theme-client.ts'
-      import '../scripts/immersive.ts'
       import '../scripts/nav-menu.ts'
       import '../scripts/reading.ts'
-      import '../scripts/sidebar.ts'
-      import '../scripts/islands.ts'
-      import '../scripts/link-preview.ts'
-      import '../scripts/table-enhancer.ts'
-      import '../scripts/highlights.ts'
-      import '../scripts/tts.ts'
-      import { initMermaid } from '../scripts/mermaid.ts'
-      import { initMarkmap } from '../scripts/markmap.ts'
 
-      initMermaid()
-      initMarkmap()
+      let sidebarLoaded = false
+      let islandsLoaded = false
+      let tableLoaded = false
+      let mermaidLoaded = false
+      let markmapLoaded = false
+      let previewLoaded = false
+      let immersiveP: Promise<typeof import('../scripts/immersive.ts')> | null = null
+      let ttsP: Promise<typeof import('../scripts/tts.ts')> | null = null
+      let hlP: Promise<typeof import('../scripts/highlights.ts')> | null = null
+
+      const ensureImmersive = () => (immersiveP ||= import('../scripts/immersive.ts'))
+      const ensureTts = () => (ttsP ||= import('../scripts/tts.ts'))
+      const ensureHighlights = () => (hlP ||= import('../scripts/highlights.ts'))
+
+      const hasPageHighlights = () => {
+        try {
+          const raw = localStorage.getItem('vp-highlights')
+          if (!raw || raw.length < 4) return false
+          const p = location.pathname.replace(/\/+$/, '') || '/'
+          return raw.includes(p)
+        } catch { return false }
+      }
+
+      const hydrateByDom = () => {
+        if (!sidebarLoaded && document.getElementById('vp-sidebar')) {
+          sidebarLoaded = true; void import('../scripts/sidebar.ts')
+        }
+        if (!islandsLoaded && document.querySelector('pdf-viewer, html-viewer, pdf-list')) {
+          islandsLoaded = true; void import('../scripts/islands.ts')
+        }
+        if (!tableLoaded && document.querySelector('.vp-doc-content table')) {
+          tableLoaded = true; void import('../scripts/table-enhancer.ts')
+        }
+        if (!mermaidLoaded && document.querySelector('.vp-doc-content .mermaid')) {
+          mermaidLoaded = true; void import('../scripts/mermaid.ts').then((m) => m.initMermaid())
+        }
+        if (!markmapLoaded && document.querySelector('svg.markmap-svg')) {
+          markmapLoaded = true; void import('../scripts/markmap.ts').then((m) => m.initMarkmap())
+        }
+        if (!previewLoaded && document.querySelector('.vp-doc-content') && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+          previewLoaded = true; void import('../scripts/link-preview.ts')
+        }
+        if (!immersiveP && document.documentElement.dataset.zen === 'true') {
+          void ensureImmersive()
+        }
+        if (!hlP && document.querySelector('.vp-doc-content') && hasPageHighlights()) {
+          void ensureHighlights()
+        }
+      }
+
+      const w = window as any
+      if (!w.__vpLazyBound) {
+        w.__vpLazyBound = true
+        document.addEventListener('astro:page-load', hydrateByDom)
+
+        document.addEventListener('vp:zen-change', (e: any) => {
+          if (immersiveP) return
+          void ensureImmersive().then((m) => m.handleZenChange(!!e.detail))
+        })
+        document.addEventListener('vp:cmd-autoscroll', () => {
+          if (immersiveP) return
+          void ensureImmersive().then((m) => m.toggleAutoScroll())
+        })
+        document.addEventListener('vp:cmd-tts', () => {
+          if (ttsP) return
+          void ensureTts().then((m) => m.togglePauseResume())
+        })
+        document.addEventListener('vp:cmd-notes', () => {
+          if (hlP) return
+          void ensureHighlights().then((m) => m.toggleNotesDrawer())
+        })
+        document.addEventListener('click', (e) => {
+          const t = e.target as Element | null
+          if (!t) return
+          if (!immersiveP && t.closest('[data-autoscroll-toggle]')) {
+            e.preventDefault()
+            void ensureImmersive().then((m) => m.toggleAutoScroll())
+          } else if (!ttsP && t.closest('[data-tts-toggle]')) {
+            e.preventDefault()
+            void ensureTts().then((m) => m.togglePauseResume())
+          } else if (!hlP && t.closest('[data-notes-drawer-open]')) {
+            e.preventDefault()
+            void ensureHighlights().then((m) => m.toggleNotesDrawer())
+          }
+        }, true)
+        const selInsideDoc = () => {
+          const docEl = document.querySelector('.vp-doc-content')
+          if (!docEl) return false
+          const sel = window.getSelection()
+          if (!sel || sel.isCollapsed || sel.toString().trim().length < 2) return false
+          const node = sel.anchorNode
+          return !!node && docEl.contains(node.nodeType === 1 ? node : node.parentElement)
+        }
+        const maybeLoadHighlightsFromSel = () => {
+          if (hlP || !selInsideDoc()) return
+          void ensureHighlights().then((m) => m.handleSelectionCheck())
+        }
+        document.addEventListener('mouseup', maybeLoadHighlightsFromSel, { passive: true })
+        document.addEventListener('selectionchange', maybeLoadHighlightsFromSel, { passive: true })
+      }
+      hydrateByDom()
     </script>
   </body>
 </html>

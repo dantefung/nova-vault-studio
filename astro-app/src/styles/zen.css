@@ -1,329 +1,84 @@
 /**
- * 正文阅读排版增强 + 禅模式
- *
- * 1) 所有文档页：改善正文字号/行距/标题层级/段间距（替代浏览器默认）。
- * 2) 禅模式（html[data-zen]）：隐藏顶栏/侧栏/大纲/页脚/评论，正文居中放大。
- * 只作用于文档正文容器，与首页 tw-* / 顶栏 vp-nav 等零冲突。
- * 颜色取 --vp-* 变量，随 light/dark 主题自动切换。
+ * 正文阅读排版增强 + 沉浸阅读模式（html[data-zen]）
  */
 
-/* ── 一、正文排版增强（默认生效）───────────────────────── */
-
-.vp-doc .vp-doc-content {
-  font-size: 16.5px;
-  line-height: 1.75;
-  color: var(--vp-c-text-1);
-  letter-spacing: 0.01em;
-}
-
-/* 现代舒适段落：取消生硬首行缩进，拉开段距 */
-.vp-doc .vp-doc-content > p {
-  margin: 1em 0;
-  text-indent: 0;
-  color: var(--vp-c-text-1);
-}
-
-/* 标题层级：字号递减、字重区分、上方留白下方收紧 */
-.vp-doc .vp-doc-title,
-.vp-doc .vp-doc-content h2,
-.vp-doc .vp-doc-content h3 {
-  text-wrap: balance;
-}
-.vp-doc .vp-doc-content p,
-.vp-doc .vp-doc-content li {
-  text-wrap: pretty;
-}
-.vp-doc .vp-doc-content h1,
-.vp-doc .vp-doc-content h2,
-.vp-doc .vp-doc-content h3,
-.vp-doc .vp-doc-content h4 {
-  font-weight: 700;
-  line-height: 1.35;
-  letter-spacing: -0.01em;
-  color: var(--vp-c-text-1);
-  scroll-margin-top: 76px;
-}
+.vp-doc .vp-doc-content { font-size: 16.5px; line-height: 1.75; color: var(--vp-c-text-1); letter-spacing: 0.01em; }
+.vp-doc .vp-doc-content > p { margin: 1em 0; text-indent: 0; color: var(--vp-c-text-1); }
+.vp-doc .vp-doc-title, .vp-doc .vp-doc-content h2, .vp-doc .vp-doc-content h3 { text-wrap: balance; }
+.vp-doc .vp-doc-content p, .vp-doc .vp-doc-content li { text-wrap: pretty; }
+.vp-doc .vp-doc-content h1, .vp-doc .vp-doc-content h2, .vp-doc .vp-doc-content h3, .vp-doc .vp-doc-content h4 { font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; color: var(--vp-c-text-1); scroll-margin-top: 76px; }
 .vp-doc .vp-doc-content h1 { font-size: 1.9em; margin: 1.4em 0 0.7em; }
-/* DocMeta 已经渲染了大标题，正文里重复的 H1 不再显示 */
 .vp-doc-hero + .vp-doc-content > h1:first-child { display: none; }
-.vp-doc .vp-doc-content h2 {
-  font-size: 1.5em;
-  margin: 2.2em 0 0.9em;
-  padding-bottom: 0.3em;
-  border-bottom: 1px solid var(--vp-c-divider);
-}
+.vp-doc .vp-doc-content h2 { font-size: 1.5em; margin: 2.2em 0 0.9em; padding-bottom: 0.3em; border-bottom: 1px solid var(--vp-c-divider); }
 .vp-doc .vp-doc-content h3 { font-size: 1.22em; margin: 1.9em 0 0.7em; }
 .vp-doc .vp-doc-content h4 { font-size: 1.06em; margin: 1.6em 0 0.6em; }
-/* 正文首个 h1 与 DocMeta 标题重复时收紧上边距 */
 .vp-doc .vp-doc-content > h1:first-child { margin-top: 0.5em; }
 
-/* 列表：显式恢复 vp-base.css 重置掉的项目符号与数字序号 */
-.vp-doc .vp-doc-content ul,
-.vp-doc .vp-doc-content ol {
-  margin: 0.9em 0;
-  padding-left: 1.6em;
-}
-.vp-doc .vp-doc-content ul {
-  list-style-type: disc;
-  padding-left: 1.55em;
-}
+.vp-doc .vp-doc-content ul, .vp-doc .vp-doc-content ol { margin: 0.9em 0; padding-left: 1.6em; }
+.vp-doc .vp-doc-content ul { list-style-type: disc; padding-left: 1.55em; }
 .vp-doc .vp-doc-content ul ul { list-style-type: circle; }
 .vp-doc .vp-doc-content ul ul ul { list-style-type: square; }
-.vp-doc .vp-doc-content ol {
-  list-style-type: decimal;
-  padding-left: 1.65em;
-}
+.vp-doc .vp-doc-content ol { list-style-type: decimal; padding-left: 1.65em; }
 .vp-doc .vp-doc-content ol ol { list-style-type: lower-alpha; }
 .vp-doc .vp-doc-content li { margin: 0.42em 0; }
-.vp-doc .vp-doc-content li > ul,
-.vp-doc .vp-doc-content li > ol {
-  margin: 0.35em 0;
-}
+.vp-doc .vp-doc-content li > ul, .vp-doc .vp-doc-content li > ol { margin: 0.35em 0; }
 .vp-doc .vp-doc-content li::marker { color: var(--vp-c-brand-1); }
-.vp-doc .vp-doc-content ul.contains-task-list,
-.vp-doc .vp-doc-content li.task-list-item {
-  list-style: none;
-}
-.vp-doc .vp-doc-content ul.contains-task-list {
-  padding-left: 0.25em;
-}
-.vp-doc .vp-doc-content li.task-list-item input[type='checkbox'] {
-  margin-right: 0.55em;
-  accent-color: var(--ui-accent, var(--vp-c-brand-1));
-  vertical-align: -1px;
-}
+.vp-doc .vp-doc-content ul.contains-task-list, .vp-doc .vp-doc-content li.task-list-item { list-style: none; }
+.vp-doc .vp-doc-content ul.contains-task-list { padding-left: 0.25em; }
+.vp-doc .vp-doc-content li.task-list-item input[type='checkbox'] { margin-right: 0.55em; accent-color: var(--ui-accent, var(--vp-c-brand-1)); vertical-align: -1px; }
 
-/* 引用块：克制中性书卷左线 + 淡纸底 */
-.vp-doc .vp-doc-content blockquote {
-  margin: 1.55em 0;
-  padding: 0.85em 1.25em;
-  border-left: 2px solid var(--vp-c-border);
-  border-radius: 0 6px 6px 0;
-  background: color-mix(in srgb, var(--vp-c-bg-soft) 72%, transparent);
-  color: var(--vp-c-text-2);
-}
+.vp-doc .vp-doc-content blockquote { margin: 1.55em 0; padding: 0.85em 1.25em; border-left: 2px solid var(--vp-c-border); border-radius: 0 6px 6px 0; background: color-mix(in srgb, var(--vp-c-bg-soft) 72%, transparent); color: var(--vp-c-text-2); }
+.vp-doc .vp-doc-content blockquote p + p, .vp-doc .vp-doc-content li p + p, .vp-doc .vp-doc-content .vp-block p + p, .vp-doc .vp-doc-content details p + p { margin-top: 0.72em; }
+.vp-doc .vp-doc-content strong { font-weight: 650; color: var(--vp-c-text-1); }
+.vp-doc .vp-doc-content kbd { display: inline-block; padding: 1px 6px; border: 1px solid var(--vp-c-border); border-bottom-width: 2px; border-radius: 5px; background: var(--vp-c-bg-elv); font-family: var(--ui-mono); font-size: 0.82em; line-height: 1.45; color: var(--vp-c-text-1); vertical-align: 1px; }
+.vp-doc .vp-doc-content mark:not(.vp-user-hl) { padding: 0.08em 0.28em; border-radius: 4px; background: color-mix(in srgb, #f5c542 36%, transparent); color: var(--vp-c-text-1); }
 
-/* 嵌套多段落呼吸感（引用块、列表项、提示块、折叠卡片） */
-.vp-doc .vp-doc-content blockquote p + p,
-.vp-doc .vp-doc-content li p + p,
-.vp-doc .vp-doc-content .vp-block p + p,
-.vp-doc .vp-doc-content details p + p {
-  margin-top: 0.72em;
-}
+.vp-doc .vp-doc-content details { margin: 1.3em 0; padding: 10px 14px; border: 1px solid var(--vp-c-divider); border-radius: 10px; background: color-mix(in srgb, var(--vp-c-bg-soft) 65%, var(--vp-c-bg-elv)); }
+.vp-doc .vp-doc-content details > summary { position: relative; padding: 2px 4px 2px 18px; font-weight: 600; color: var(--vp-c-text-1); cursor: pointer; list-style: none; user-select: none; }
+.vp-doc .vp-doc-content details > summary::-webkit-details-marker { display: none; }
+.vp-doc .vp-doc-content details > summary::before { content: '▸'; position: absolute; left: 2px; color: var(--ui-accent, var(--vp-c-brand-1)); transition: transform 0.16s ease; }
+.vp-doc .vp-doc-content details[open] > summary::before { transform: rotate(90deg); }
+.vp-doc .vp-doc-content details[open] > summary { margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--vp-c-divider); }
 
-/* 加粗、按键帽与高亮标记 */
-.vp-doc .vp-doc-content strong {
-  font-weight: 650;
-  color: var(--vp-c-text-1);
-}
-.vp-doc .vp-doc-content kbd {
-  display: inline-block;
-  padding: 1px 6px;
-  border: 1px solid var(--vp-c-border);
-  border-bottom-width: 2px;
-  border-radius: 5px;
-  background: var(--vp-c-bg-elv);
-  font-family: var(--ui-mono);
-  font-size: 0.82em;
-  line-height: 1.45;
-  color: var(--vp-c-text-1);
-  vertical-align: 1px;
-}
-.vp-doc .vp-doc-content mark:not(.vp-user-hl) {
-  padding: 0.08em 0.28em;
-  border-radius: 4px;
-  background: color-mix(in srgb, #f5c542 36%, transparent);
-  color: var(--vp-c-text-1);
-}
+.vp-doc .vp-doc-content figure.vp-figure { margin: 1.8em auto; text-align: center; }
+.vp-doc .vp-doc-content figure.vp-figure img { margin: 0 auto; }
+.vp-doc .vp-doc-content figure.vp-figure figcaption { margin-top: 8px; font-size: 12.5px; line-height: 1.5; color: var(--vp-c-text-3); }
 
-/* 折叠详情卡片 <details> / <summary> */
-.vp-doc .vp-doc-content details {
-  margin: 1.3em 0;
-  padding: 10px 14px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--vp-c-bg-soft) 65%, var(--vp-c-bg-elv));
-}
-.vp-doc .vp-doc-content details > summary {
-  position: relative;
-  padding: 2px 4px 2px 18px;
-  font-weight: 600;
-  color: var(--vp-c-text-1);
-  cursor: pointer;
-  list-style: none;
-  user-select: none;
-}
-.vp-doc .vp-doc-content details > summary::-webkit-details-marker {
-  display: none;
-}
-.vp-doc .vp-doc-content details > summary::before {
-  content: '▸';
-  position: absolute;
-  left: 2px;
-  color: var(--ui-accent, var(--vp-c-brand-1));
-  transition: transform 0.16s ease;
-}
-.vp-doc .vp-doc-content details[open] > summary::before {
-  transform: rotate(90deg);
-}
-.vp-doc .vp-doc-content details[open] > summary {
-  margin-bottom: 10px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--vp-c-divider);
-}
+html[data-theme='dark'] .vp-doc-content img { filter: brightness(0.9) contrast(1.04); transition: filter 0.2s ease; }
+html[data-theme='dark'] .vp-doc-content img:hover { filter: brightness(1) contrast(1); }
 
-/* 编辑风插图与图注 */
-.vp-doc .vp-doc-content figure.vp-figure {
-  margin: 1.8em auto;
-  text-align: center;
-}
-.vp-doc .vp-doc-content figure.vp-figure img {
-  margin: 0 auto;
-}
-.vp-doc .vp-doc-content figure.vp-figure figcaption {
-  margin-top: 8px;
-  font-size: 12.5px;
-  line-height: 1.5;
-  color: var(--vp-c-text-3);
-}
-
-/* 深色模式图片柔和护眼 */
-html[data-theme='dark'] .vp-doc-content img {
-  filter: brightness(0.9) contrast(1.04);
-  transition: filter 0.2s ease;
-}
-html[data-theme='dark'] .vp-doc-content img:hover {
-  filter: brightness(1) contrast(1);
-}
-
-/* 书卷衬线字体与三档行间距 */
-html[data-font-family='serif'] .vp-doc .vp-doc-title,
-html[data-font-family='serif'] .vp-doc .vp-doc-lead,
-html[data-font-family='serif'] .vp-doc .vp-doc-content {
-  font-family: var(--ui-font-serif);
-}
-html[data-font-family='serif'] .vp-doc .vp-doc-content pre,
-html[data-font-family='serif'] .vp-doc .vp-doc-content code,
-html[data-font-family='serif'] .vp-doc .vp-doc-content kbd {
-  font-family: var(--ui-mono);
-}
-html[data-font-family='serif'] .vp-doc .vp-doc-content .vp-code-header,
-html[data-font-family='serif'] .vp-doc .vp-doc-content .vp-code-expand-btn,
-html[data-font-family='serif'] .vp-doc .vp-doc-content .vp-table-toolbar,
-html[data-font-family='serif'] .vp-doc .vp-doc-content .pdf-list-root {
-  font-family: var(--ui-font);
-}
+html[data-font-family='serif'] .vp-doc .vp-doc-title, html[data-font-family='serif'] .vp-doc .vp-doc-lead, html[data-font-family='serif'] .vp-doc .vp-doc-content { font-family: var(--ui-font-serif); }
+html[data-font-family='serif'] .vp-doc .vp-doc-content pre, html[data-font-family='serif'] .vp-doc .vp-doc-content code, html[data-font-family='serif'] .vp-doc .vp-doc-content kbd { font-family: var(--ui-mono); }
+html[data-font-family='serif'] .vp-doc .vp-doc-content .vp-code-header, html[data-font-family='serif'] .vp-doc .vp-doc-content .vp-code-expand-btn, html[data-font-family='serif'] .vp-doc .vp-doc-content .vp-table-toolbar, html[data-font-family='serif'] .vp-doc .vp-doc-content .pdf-list-root { font-family: var(--ui-font); }
 
 html[data-line-height='compact'] .vp-doc .vp-doc-content { line-height: 1.62; }
 html[data-line-height='normal'] .vp-doc .vp-doc-content { line-height: 1.78; }
 html[data-line-height='relaxed'] .vp-doc .vp-doc-content { line-height: 1.98; }
 
-/* 段落聚焦聚光灯模式 */
-html[data-focus-para='true'] .vp-doc .vp-doc-content > :not(.is-spotlight-active) {
-  opacity: 0.34;
-  transition: opacity 0.2s ease;
-}
-html[data-focus-para='true'] .vp-doc .vp-doc-content > .is-spotlight-active,
-html[data-focus-para='true'] .vp-doc .vp-doc-content > :hover {
-  opacity: 1;
-}
+html[data-focus-para='true'] .vp-doc .vp-doc-content > :not(.is-spotlight-active) { opacity: 0.34; transition: opacity 0.2s ease; }
+html[data-focus-para='true'] .vp-doc .vp-doc-content > .is-spotlight-active, html[data-focus-para='true'] .vp-doc .vp-doc-content > :hover { opacity: 1; }
 
-/* 行内代码：克制中性纸感胶囊 */
-.vp-doc .vp-doc-content :not(pre) > code {
-  font-size: 0.88em;
-  font-weight: 500;
-  background: var(--vp-c-bg-soft);
-  color: var(--vp-c-text-1);
-  border: 1px solid color-mix(in srgb, var(--vp-c-divider) 85%, transparent);
-  border-radius: 5px;
-  padding: 0.12em 0.42em;
-}
+.vp-doc .vp-doc-content :not(pre) > code { font-size: 0.88em; font-weight: 500; background: var(--vp-c-bg-soft); color: var(--vp-c-text-1); border: 1px solid color-mix(in srgb, var(--vp-c-divider) 85%, transparent); border-radius: 5px; padding: 0.12em 0.42em; }
+.vp-doc .vp-doc-content pre { line-height: 1.65; padding: 18px 20px; border: 1px solid var(--vp-c-divider); }
+.vp-doc .vp-doc-content tbody tr:nth-child(even) { background: color-mix(in srgb, var(--vp-c-text-1) 3%, transparent); }
+.vp-doc .vp-doc-content hr { border: none; border-top: 1px solid var(--vp-c-divider); margin: 2.5em 0; }
 
-/* 代码块：行距与内边距更舒展 */
-.vp-doc .vp-doc-content pre {
-  line-height: 1.65;
-  padding: 18px 20px;
-  border: 1px solid var(--vp-c-divider);
-}
-
-/* 表格：斑马纹提升可读性 */
-.vp-doc .vp-doc-content tbody tr:nth-child(even) {
-  background: color-mix(in srgb, var(--vp-c-text-1) 3%, transparent);
-}
-
-/* 分隔线 */
-.vp-doc .vp-doc-content hr {
-  border: none;
-  border-top: 1px solid var(--vp-c-divider);
-  margin: 2.5em 0;
-}
-
-/* ── 二、沉浸阅读模式（禅模式） ─────────────────────────── */
-
-/* 隐藏周边 chrome，保留回顶进度环（滚过阈值后显示） */
-html[data-zen] .vp-nav,
-html[data-zen] .vp-sidebar,
-html[data-zen] .vp-outline,
-html[data-zen] .vp-footer,
-html[data-zen] .vp-comments,
-html[data-zen] .vp-skip-link,
-html[data-zen] .vp-mobile-doc-bar,
-html[data-zen] .vp-appearance-popover,
-html[data-zen] .vp-breadcrumbs,
-html[data-zen] .vp-doc-actions,
-html[data-zen] .vp-zen-exit-pill {
-  display: none !important;
-}
-
-/* 单列居中，顶部留出舒展呼吸空间 */
-html[data-zen] .vp-shell {
-  grid-template-columns: minmax(0, 1fr) !important;
-  max-width: 780px;
-  padding: 0 32px;
-  gap: 0;
-}
-html[data-zen][data-doc-width='wide'] .vp-shell {
-  max-width: 920px;
-}
-html[data-zen] .vp-main {
-  padding: 88px 0 156px;
-}
-
-/* 正文居中，尊重用户的字号与行高偏好 */
-html[data-zen] .vp-doc {
-  max-width: 100%;
-  margin: 0 auto;
-}
-html[data-zen] .vp-doc .vp-doc-hero {
-  margin-bottom: 2.2em;
-  padding-bottom: 1.5em;
-}
-html[data-zen] .vp-doc .vp-doc-title {
-  font-size: clamp(1.95em, 3.6vw, 2.35em);
-  line-height: 1.24;
-  letter-spacing: -0.025em;
-  margin-bottom: 0.75em;
-}
-html[data-zen] .vp-doc .vp-doc-meta {
-  font-size: 13.5px;
-  gap: 6px 10px;
-  margin-bottom: 0;
-  padding-bottom: 0;
-  border-bottom: none;
-}
-html[data-zen] .vp-doc .vp-doc-content {
-  font-size: 18px;
-  line-height: 1.86;
-  letter-spacing: 0.012em;
-}
+/* ── 沉浸阅读模式（保留 #vp-back-to-top） ── */
+html[data-zen] .vp-nav, html[data-zen] .vp-sidebar, html[data-zen] .vp-outline, html[data-zen] .vp-footer, html[data-zen] .vp-comments, html[data-zen] .vp-skip-link, html[data-zen] .vp-mobile-doc-bar, html[data-zen] .vp-appearance-popover, html[data-zen] .vp-breadcrumbs, html[data-zen] .vp-doc-actions, html[data-zen] .vp-zen-exit-pill { display: none !important; }
+html[data-zen] .vp-shell { grid-template-columns: minmax(0, 1fr) !important; max-width: 780px; padding: 0 32px; gap: 0; }
+html[data-zen][data-doc-width='wide'] .vp-shell { max-width: 920px; }
+html[data-zen] .vp-main { padding: 88px 0 156px; }
+html[data-zen] .vp-doc { max-width: 100%; margin: 0 auto; }
+html[data-zen] .vp-doc .vp-doc-hero { margin-bottom: 2.2em; padding-bottom: 1.5em; }
+html[data-zen] .vp-doc .vp-doc-title { font-size: clamp(1.95em, 3.6vw, 2.35em); line-height: 1.24; letter-spacing: -0.025em; margin-bottom: 0.75em; }
+html[data-zen] .vp-doc .vp-doc-meta { font-size: 13.5px; gap: 6px 10px; margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+html[data-zen] .vp-doc .vp-doc-content { font-size: 18px; line-height: 1.86; letter-spacing: 0.012em; }
 html[data-zen][data-font-size='sm'] .vp-doc .vp-doc-content { font-size: 16.5px; }
 html[data-zen][data-font-size='md'] .vp-doc .vp-doc-content { font-size: 18px; }
 html[data-zen][data-font-size='lg'] .vp-doc .vp-doc-content { font-size: 19.5px; }
 html[data-zen][data-line-height='compact'] .vp-doc .vp-doc-content { line-height: 1.68; }
 html[data-zen][data-line-height='normal'] .vp-doc .vp-doc-content { line-height: 1.86; }
 html[data-zen][data-line-height='relaxed'] .vp-doc .vp-doc-content { line-height: 2.06; }
-
-/* ── 三、沉浸阅读 HUD 与开关样式在 modern.css ──────────── */
 
 @media (max-width: 768px) {
   html[data-zen] .vp-shell { padding: 0 20px; }
