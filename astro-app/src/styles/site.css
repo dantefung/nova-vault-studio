@@ -14,7 +14,7 @@ a:hover { color: var(--vp-c-brand-2); }
 
 /* ── 顶栏骨架 ── */
 .vp-nav { position: sticky; top: 0; z-index: 30; background: var(--vp-c-bg-elv); border-bottom: 1px solid var(--vp-c-divider); }
-.vp-nav-inner { max-width: 1440px; margin: 0 auto; padding: 0 24px; height: 64px; display: flex; align-items: center; gap: 24px; }
+.vp-nav-inner { width: 100%; max-width: none; margin: 0 auto; padding: 0 24px; height: 64px; display: flex; align-items: center; gap: 24px; }
 .vp-nav-brand { font-weight: 700; font-size: 17px; color: var(--vp-c-text-1); white-space: nowrap; }
 .vp-nav-links { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 0; flex-wrap: nowrap; }
 .vp-nav-right { display: flex; align-items: center; gap: 6px; margin-left: auto; flex: none; }
@@ -36,11 +36,11 @@ html[data-theme='sepia'] .vp-theme-cycle-btn .vp-icon-sepia { display: block; }
 .vp-nav-group { position: relative; }
 
 /* ── 三栏布局 ── */
-.vp-shell { max-width: 1440px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: start; }
+.vp-shell { width: 100%; max-width: none; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: start; }
 .vp-shell.has-sidebar { grid-template-columns: 280px minmax(0, 1fr) 220px; }
 .vp-sidebar { position: sticky; top: 60px; max-height: calc(100vh - 60px); overflow-y: auto; padding: 20px 16px 48px 0; font-size: 14px; border-right: 1px solid var(--vp-c-divider); }
 .vp-main { min-width: 0; padding: 32px 0 64px; }
-.vp-outline { position: sticky; top: 60px; max-height: calc(100vh - 60px); overflow-y: auto; padding: 28px 0 48px 16px; font-size: 13px; border-left: 1px solid var(--vp-c-divider); }
+.vp-outline { position: sticky; top: 60px; max-height: calc(100vh - 60px); overflow-y: auto; padding: 28px 6px 48px 14px; font-size: 13px; border-left: 1px solid var(--vp-c-divider); }
 .vp-outline-title { font-weight: 600; margin: 0 0 8px; color: var(--vp-c-text-2); }
 .vp-outline-list { list-style: none; margin: 0; padding: 0; }
 .vp-outline-item.depth-3 { padding-left: 14px; }
@@ -75,7 +75,7 @@ html[data-theme='sepia'] .vp-theme-cycle-btn .vp-icon-sepia { display: block; }
 
 /* ── 页脚与评论 ── */
 .vp-footer { border-top: 1px solid var(--vp-c-divider); padding: 24px; }
-.vp-footer-inner { max-width: 1440px; margin: 0 auto; display: flex; justify-content: space-between; gap: 16px; font-size: 13px; color: var(--vp-c-text-3); }
+.vp-footer-inner { width: 100%; max-width: none; margin: 0 auto; display: flex; justify-content: space-between; gap: 16px; font-size: 13px; color: var(--vp-c-text-3); }
 .vp-comments { max-width: 100%; margin: 2.5rem 0 0; padding: 1.5rem 0 0; border-top: 1px solid var(--vp-c-divider); }
 
 pdf-viewer, html-viewer, pdf-list { display: block; margin: 20px 0; }

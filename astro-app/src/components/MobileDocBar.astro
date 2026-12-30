@@ -20,7 +20,7 @@ const { hasSidebar = false, headings = [] } = Astro.props
 const items = headings.filter((h) => h.depth >= 2 && h.depth <= 3)
 ---
 
-{(hasSidebar || items.length > 0) && (
+{(hasSidebar || items.length >= 2) && (
   <div class="vp-mobile-doc-bar" role="region" aria-label="文档快捷导航">
     <div class="vp-mobile-doc-bar-inner">
       {hasSidebar ? (
@@ -34,7 +34,7 @@ const items = headings.filter((h) => h.depth >= 2 && h.depth <= 3)
         <span />
       )}
 
-      {items.length > 0 && (
+      {items.length >= 2 && (
         <button
           type="button"
           class="vp-mobile-doc-btn is-outline"
@@ -51,7 +51,7 @@ const items = headings.filter((h) => h.depth >= 2 && h.depth <= 3)
       )}
     </div>
 
-    {items.length > 0 && (
+    {items.length >= 2 && (
       <div class="vp-mobile-outline-panel" id="vp-mobile-outline-panel" hidden>
         <ul class="vp-mobile-outline-list">
           {items.map((h) => (

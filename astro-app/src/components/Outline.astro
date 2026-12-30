@@ -19,7 +19,7 @@ const items = headings.filter((h) => h.depth >= 2 && h.depth <= 3)
 ---
 
 {
-  items.length > 0 && (
+  items.length >= 2 && (
     <aside class="vp-outline" aria-label="本页大纲" data-reading-minutes={readingMinutes || undefined}>
       <div class="vp-outline-head">
         <p class="vp-outline-title">本页大纲</p>
@@ -32,6 +32,10 @@ const items = headings.filter((h) => h.depth >= 2 && h.depth <= 3)
           </li>
         ))}
       </ul>
+      <div class="vp-outline-foot">
+        <button type="button" class="vp-outline-action" data-zen-toggle>沉浸阅读</button>
+        <button type="button" class="vp-outline-action" data-scroll-top>回到顶部 ↑</button>
+      </div>
     </aside>
   )
 }

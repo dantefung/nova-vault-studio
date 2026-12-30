@@ -67,7 +67,8 @@ const {
 
 const pageTitle = title ? `${title} | System Vault` : 'System Vault — 系统知识库'
 const currentPath = Astro.url.pathname
-const showDocBar = sidebar || headings.filter((h) => h.depth >= 2 && h.depth <= 3).length > 0
+const outlineCount = headings.filter((h) => h.depth >= 2 && h.depth <= 3).length
+const showDocBar = sidebar || outlineCount >= 2
 const isDocContext = isDoc || sidebar
 ---
 
@@ -122,7 +123,7 @@ const isDocContext = isDoc || sidebar
       <main class="vp-main" id="vp-main">
         <slot />
       </main>
-      {headings.length > 0 && <Outline headings={headings} readingMinutes={readingMinutes} />}
+      {outlineCount >= 2 && <Outline headings={headings} readingMinutes={readingMinutes} />}
     </div>
     {!bare && (
       <footer class="vp-footer">

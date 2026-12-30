@@ -264,6 +264,10 @@ test('prop 12: CSS cascade, Zen fixes, Markmap overrides, and 4-theme component 
   assert.ok(readAstro('src/components/AppearancePopover.astro').includes('钴蓝'))
   assert.ok(readAstro('src/components/MobileNavSheet.astro').includes("blue: '钴蓝'"))
   assert.ok(readAstro('src/layouts/BaseLayout.astro').includes('data-theme-value="blue"'))
+  assert.ok(!site.includes('max-width: 1440px'))
+  assert.ok(modern.includes('.vp-shell.has-sidebar:not(:has(.vp-outline))'))
+  assert.ok(modern.includes('border-radius: 0 6px 6px 0'))
+  assert.ok(readAstro('src/components/Outline.astro').includes('items.length >= 2'))
 })
 
 // 13. scripts/normalize-typo.py property suite + existing unit tests
