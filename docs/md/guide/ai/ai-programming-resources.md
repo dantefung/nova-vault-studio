@@ -141,6 +141,7 @@ date: "2026-05-05"
 - [X-article-publisher-skill](https://github.com/x-article-publisher/x-article-publisher-skill) — 使 AI 能像人类一样操作网页（登录、填表、上传），将网站变成私人工具
 - [seo-audit](https://github.com/seo-audit/seo-audit) — 提供标题、元标签和页面速度检查清单，可直接转化为任务清单
 - [copywriting](https://github.com/copywriting-skill/copywriting) — 定义受众和卖点以避免通用 AI 文案并提高转化率
+- [wechat-article-skills](https://github.com/aiworkskills/wechat-article-skills) — **828 Stars**，Apache-2.0，Python 实现的**微信公众号 AI 运营助手 Skill 全家桶**：**选题、写稿、审稿、排版、配图、发布**全流程覆盖，支持 OpenClaw / Claude Code / Cursor / Codex。对「公众号日更 + AI 代运营」场景是端到端的一条龙 Skill，内容创作者可了解其全流程编排思路
 - [claude-scientific-skills](https://github.com/claude-scientific/claude-scientific-skills) — 学术场景：论文写作、数据可视化和 LaTeX 公式处理
 - [Awesome-claude-skills](https://github.com/anthropic/awesome-claude-skills) — 26,000+ stars 中心仓库，收集 10+ 类别精选技能
 - [yao-geo-skills](https://github.com/yaojingang/yao-geo-skills) — **912 Stars**，姚金刚开源的 **GEO（生成式引擎优化）Skill 全套系统**，24 个 Skill 覆盖 7 大类：GEO 全景诊断与 30/60/90 天路线图、页面技术审计与友好页面蓝图、内容生产（标题/科普/对比/榜单评测/旧文 AI 友好化）、品牌知识图谱与事实卡、归因追踪与多模型答案监测（DeepSeek / 豆包 / ChatGPT AI Search 重复采样）、AI 搜索问题集与拓词。每个 Skill 均含 `SKILL.md` + `manifest.json` + 输入简报模板 + `evals/` 触发与产物校验，可 `git clone` 或 Sparse Checkout 单独取用
