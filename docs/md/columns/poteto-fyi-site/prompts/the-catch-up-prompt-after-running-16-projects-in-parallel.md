@@ -9,6 +9,12 @@ url: "https://poteto.fyi/prompts/the-catch-up-prompt-after-running-16-projects-i
 
 > 同时跑 16 个 Cursor Projects 之后，他最常用的提示词变成了 /bro catch me up on everything since my last message，并且要求对需要她决策的事项给出足够上下文（exec summary）以便直接拍板。
 
+## 中文提示词（对照翻译）
+
+```text
+/bro 把我上一条消息之后的进展全部追一遍，如果有任何需要我拍板的事项，就给我足够的上下文（执行摘要）好让我做决定
+```
+
 ## 原版英文提示词（逐字）
 
 ```text
@@ -33,4 +39,4 @@ i have so many cursor Projects running in parallel (16 right now) that my most u
 
 ---
 
-信源核验：以上英文 Prompt、数字与引语均摘录自公开发布的原帖 https://x.com/poteto/status/2109024196760305861。
+信源核验：以上英文 Prompt、数字与引语均摘录自公开发布的原帖；中文版为对照翻译，非原帖原文 https://x.com/poteto/status/2109024196760305861。

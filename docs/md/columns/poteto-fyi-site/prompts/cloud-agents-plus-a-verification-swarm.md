@@ -9,6 +9,12 @@ url: "https://poteto.fyi/prompts/cloud-agents-plus-a-verification-swarm/"
 
 > worktree 已死，云 agent 是未来：每个 agent 有自己的电脑，能跑代码、录视频、截图、像用户一样操作 UI，这才是她敢信任 agent 的原因。云 agent + pstack 是她每月高产的基础；起一个验证 /swarm 去“fuzz”每一叠 PR，就能让 agent 自己合并工作，你去睡觉。
 
+## 中文提示词（对照翻译）
+
+```text
+拉起一个由 Grok 4.6 agent 组成的验证 /swarm，去「fuzz」每一摞 PR；这样你就能在睡觉时让 agent 们自己把活合掉！
+```
+
 ## 原版英文提示词（逐字）
 
 ```text
@@ -37,4 +43,4 @@ although i miss writing the code myself, the combination of using @bot, @cursor_
 
 ---
 
-信源核验：以上英文 Prompt、数字与引语均摘录自公开发布的原帖 https://x.com/poteto/status/2087977008253071816。
+信源核验：以上英文 Prompt、数字与引语均摘录自公开发布的原帖；中文版为对照翻译，非原帖原文 https://x.com/poteto/status/2087977008253071816。

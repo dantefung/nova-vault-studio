@@ -9,6 +9,12 @@ url: "https://poteto.fyi/prompts/every-team-needs-a-gardener/"
 
 > 每个团队都需要一个园丁：安静地盯着流入代码库的 PR 流，注意到各种味道——本周第三个 isRecord、像常春藤一样蔓延的 lint 抑制。精心打理才是花园；每拔一根杂草就把它变成一条规则，让它长不回来；不这么做，它就只是“随便长出来的东西”。
 
+## 中文提示词（对照翻译）
+
+```text
+你拔掉的每一棵杂草都会变成一条规则，所以它再也长不回来。
+```
+
 ## 原版英文提示词（逐字）
 
 ```text
@@ -33,4 +39,4 @@ with careful grooming it stays a garden. every weed you pull becomes a rule, so 
 
 ---
 
-信源核验：以上英文 Prompt、数字与引语均摘录自公开发布的原帖 https://x.com/poteto/status/2090546476464451907。
+信源核验：以上英文 Prompt、数字与引语均摘录自公开发布的原帖；中文版为对照翻译，非原帖原文 https://x.com/poteto/status/2090546476464451907。

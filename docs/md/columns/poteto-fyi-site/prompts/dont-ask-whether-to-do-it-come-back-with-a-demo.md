@@ -9,6 +9,12 @@ url: "https://poteto.fyi/prompts/dont-ask-whether-to-do-it-come-back-with-a-demo
 
 > Lauren 总结 2026 年最重要的一条行动准则：不要反复空谈该不该做某个想法，直接动手做一个可交互原型或具体产物再回来讨论。
 
+## 中文提示词（对照翻译）
+
+```text
+别问「这事该不该做」。直接做，然后带着一个 demo 或者别的东西 tangible 的成果回来
+```
+
 ## 原版英文提示词（逐字）
 
 ```text
@@ -35,4 +41,4 @@ you can just do things
 
 ---
 
-信源核验：以上英文 Prompt、数字与引语均摘录自公开发布的原帖 https://x.com/poteto/status/2121417335055831368。
+信源核验：以上英文 Prompt、数字与引语均摘录自公开发布的原帖；中文版为对照翻译，非原帖原文 https://x.com/poteto/status/2121417335055831368。

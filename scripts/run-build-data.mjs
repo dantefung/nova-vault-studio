@@ -34,6 +34,7 @@ await Promise.all([
   runNode('build-blog-index.js'),
   runNode('build-astro-indexes.mjs'),
   runNode('build-resource-nav.js', ['--all']),
+  runNode('build-poteto-prompts.mjs'),
 ])
 await runNode('build-astro-nav.mjs')
 console.log(`[run-build-data] done in ${Math.round(performance.now() - t0)} ms`)

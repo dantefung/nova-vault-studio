@@ -9,6 +9,13 @@ url: "https://poteto.fyi/prompts/sprinkle-empirical-into-your-prompts/"
 
 > 在提示词里撒入 empirical / empirically 几乎是作弊码。她只给了两个最短的用法：be empirical、prove empirically。
 
+## 中文提示词（对照翻译）
+
+```text
+• 要实证（be empirical）
+• 用实证来证明（prove empirically）
+```
+
 ## 原版英文提示词（逐字）
 
 ```text
@@ -35,4 +42,4 @@ it’s kind of a cheat code to sprinkle in “empirical(ly)” into your prompts
 
 ---
 
-信源核验：以上英文 Prompt、数字与引语均摘录自公开发布的原帖 https://x.com/poteto/status/2127183911050690606。
+信源核验：以上英文 Prompt、数字与引语均摘录自公开发布的原帖；中文版为对照翻译，非原帖原文 https://x.com/poteto/status/2127183911050690606。

@@ -9,6 +9,12 @@ url: "https://poteto.fyi/prompts/you-dont-need-a-software-factory-you-need-solid
 
 > 泼冷水反击「Software Factory」营销概念：真正把 Agent 用好靠的不是玄学工厂名号，而是扎实的软件工程基础，把 Token 投在确定性更高的地方。
 
+## 中文提示词（对照翻译）
+
+```text
+你需要的只是扎实的软件工程，以及把 token 花在对的地方。越确定越好（而且更省 token）
+```
+
 ## 原版英文提示词（逐字）
 
 ```text
@@ -33,4 +39,4 @@ all you need is good software engineering and investing your tokens in the right
 
 ---
 
-信源核验：以上英文 Prompt、数字与引语均摘录自公开发布的原帖 https://x.com/poteto/status/2118613050462728659。
+信源核验：以上英文 Prompt、数字与引语均摘录自公开发布的原帖；中文版为对照翻译，非原帖原文 https://x.com/poteto/status/2118613050462728659。

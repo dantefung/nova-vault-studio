@@ -9,6 +9,25 @@ url: "https://poteto.fyi/prompts/vocabulary-is-capability-you-can-only-ask-for-w
 
 > 学新词——你只能要求你能想象的东西。她列了一批值得掌握的术语：coyote time、hitstop、impact frame、perceived latency、optimistic UI、graceful degradation、progressive disclosure、information scent、liveness、deadlock freedom、linearizability、vacuously true。续帖：用 pstack 的 /reframe 帮你学会并使用这些词。
 
+## 中文提示词（对照翻译）
+
+```text
+• coyote time
+• hitstop
+• impact frame
+• perceived latency
+• optimistic UI
+• graceful degradation
+• progressive disclosure
+• information scent
+• liveness
+• deadlock freedom
+• linearizability
+• vacuously true
+
+试试 pstack 的 /reframe，帮你学会并用上这些词！
+```
+
 ## 原版英文提示词（逐字）
 
 ```text
@@ -80,4 +99,4 @@ https://github.com/cursor/plugins/blob/main/pstack/skills/reframe/SKILL.md
 
 ---
 
-信源核验：以上英文 Prompt、数字与引语均摘录自公开发布的原帖 https://x.com/poteto/status/2128224903812006072。
+信源核验：以上英文 Prompt、数字与引语均摘录自公开发布的原帖；中文版为对照翻译，非原帖原文 https://x.com/poteto/status/2128224903812006072。

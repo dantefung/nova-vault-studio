@@ -9,6 +9,12 @@ url: "https://poteto.fyi/prompts/reframe-when-you-know-what-you-want-but-cant-sa
 
 > 你只能 prompt 你能想象的东西。/reframe 用于“知道自己要什么但表达不出来”的场景，与 /sharpen 配合效果很好。
 
+## 中文提示词（对照翻译）
+
+```text
+试试 pstack 里新的 /reframe skill——它适合「你知道想要什么、却说不清楚」的时候。和 /sharpen 搭配起来效果极好！
+```
+
 ## 原版英文提示词（逐字）
 
 ```text
@@ -35,4 +41,4 @@ https://x.ai/bot/plugin/9717366
 
 ---
 
-信源核验：以上英文 Prompt、数字与引语均摘录自公开发布的原帖 https://x.com/poteto/status/2125029185379008573。
+信源核验：以上英文 Prompt、数字与引语均摘录自公开发布的原帖；中文版为对照翻译，非原帖原文 https://x.com/poteto/status/2125029185379008573。

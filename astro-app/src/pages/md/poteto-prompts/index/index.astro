@@ -1,0 +1,239 @@
+---
+/**
+ * 土豆姐（Lauren Tan @poteto）提示词库专页
+ *
+ * 数据来自构建期生成的 @generated/poteto-prompts.json：
+ *   - prompts：专栏 39 条提示词，每条含中文对照翻译 + 英文原版，可一键切换 / 复制
+ *   - docs：知识库（wiki/sources、guide/ai）里采集到的相关提示词文章
+ *
+ * 样式走页面内 <style>（Astro scoped，会被内联进本页 HTML，不占共享 CSS 预算）。
+ */
+import BaseLayout from '../../../../layouts/BaseLayout.astro'
+import potetoData from '@generated/poteto-prompts.json'
+
+const data = potetoData as any
+const prompts = (data.prompts ?? []) as any[]
+const docs = (data.docs ?? []) as any[]
+---
+
+<BaseLayout
+  title="土豆姐提示词库"
+  description="土豆姐（Lauren Tan @poteto）的全部提示词：中英双语对照、可直接复制，附知识库采集的相关文章索引。"
+  landingTheme="quiet"
+  landingSwitcher
+  bodyClass="vp-blog-page vp-poteto-page"
+>
+  <div class="vp-blog-main vp-poteto-main" id="poteto-root" data-lang="zh">
+    <section class="vp-blog-hero">
+      <h1>土豆姐提示词库</h1>
+      <p class="vp-blog-lead">
+        Lauren Tan（@poteto，前 Meta React Compiler 核心作者，现 xAI Grok Bot 负责人）的全部提示词，
+        共 <strong>{prompts.length}</strong> 条中英双语对照，另有 <strong>{docs.length}</strong> 篇知识库采集的相关文章。
+      </p>
+
+      <nav class="vp-blog-views" aria-label="视图切换">
+        <a href="/md/poteto-prompts/" class="is-active">土豆姐提示词</a>
+        <a href="/md/resources/">资源导航</a>
+        <a href="/md/columns/poteto-fyi-site/prompts/">专栏原文</a>
+      </nav>
+
+      <div class="vp-poteto-toolbar">
+        <div class="vp-res-searchbar vp-poteto-search">
+          <svg class="vp-res-search-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" />
+            <path d="m20 20-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <input
+            id="poteto-search"
+            type="search"
+            placeholder="搜索提示词内容、标题或关键词（中英文均可）…"
+            aria-label="搜索提示词"
+            autocomplete="off"
+          />
+          <button type="button" id="poteto-clear" class="vp-res-clear" aria-label="清空搜索" hidden>×</button>
+        </div>
+
+        <div class="vp-poteto-lang" role="group" aria-label="提示词语言">
+          <button type="button" class="vp-blog-filter-chip is-active" data-poteto-lang="zh">中文</button>
+          <button type="button" class="vp-blog-filter-chip" data-poteto-lang="en">English</button>
+        </div>
+
+        <span id="poteto-count" class="vp-res-count" aria-live="polite"></span>
+      </div>
+
+      <div id="poteto-empty" class="vp-res-empty" hidden>
+        没有匹配的提示词，换个关键词试试。
+      </div>
+    </section>
+
+    <section class="vp-blog-section">
+      <h2 class="vp-blog-section-title">专栏提示词 <small>({prompts.length})</small></h2>
+      <div class="vp-poteto-grid" id="poteto-grid">
+        {prompts.map((p: any) => (
+          <article class="vp-res-card vp-poteto-card" data-poteto-item>
+            <div class="vp-poteto-card-head">
+              <h3 class="vp-poteto-card-title">
+                <span class="vp-poteto-zh">{p.titleZh}</span>
+                <span class="vp-poteto-en">{p.titleEn}</span>
+              </h3>
+              <span class="vp-res-card-tag">{p.kind === 'post' ? '长帖' : '提示词'}</span>
+            </div>
+
+            {p.summaryZh && <p class="vp-poteto-summary vp-poteto-zh">{p.summaryZh}</p>}
+
+            <div class="vp-code-block is-wrapped vp-poteto-zh">
+              <div class="vp-code-header">
+                <div class="vp-code-meta"><span class="vp-code-lang">中文版（对照翻译）</span></div>
+                <div class="vp-code-actions">
+                  <button type="button" class="vp-code-copy" aria-label="复制中文提示词">复制</button>
+                </div>
+              </div>
+              <pre class="vp-code"><code>{p.promptZh}</code></pre>
+            </div>
+
+            <div class="vp-code-block is-wrapped vp-poteto-en">
+              <div class="vp-code-header">
+                <div class="vp-code-meta"><span class="vp-code-lang">English (verbatim)</span></div>
+                <div class="vp-code-actions">
+                  <button type="button" class="vp-code-copy" aria-label="Copy English prompt">Copy</button>
+                </div>
+              </div>
+              <pre class="vp-code"><code>{p.promptEn}</code></pre>
+            </div>
+
+            {(p.scene || p.insight) && (
+              <div class="vp-poteto-notes vp-poteto-zh">
+                {p.scene && <p><span class="vp-poteto-note-label">适用场景</span>{p.scene}</p>}
+                {p.insight && <p><span class="vp-poteto-note-label">核心洞察</span>{p.insight}</p>}
+              </div>
+            )}
+
+            <div class="vp-poteto-links">
+              <a href={p.docUrl}>站内详情 →</a>
+              {p.url && <a href={p.url} target="_blank" rel="noreferrer">原帖 ↗</a>}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="vp-blog-section">
+      <h2 class="vp-blog-section-title">知识库采集的相关文章 <small>({docs.length})</small></h2>
+      <ul class="vp-poteto-doc-list" id="poteto-doc-list">
+        {docs.map((d: any) => (
+          <li class="vp-res-card vp-poteto-doc" data-poteto-item>
+            <a class="vp-poteto-doc-title" href={d.docUrl}>{d.title}</a>
+            {d.summary && <p class="vp-res-card-desc">{d.summary}</p>}
+            <span class="vp-poteto-doc-meta">
+              {d.author && <span>{d.author}</span>}
+              {d.source && <span>{d.source}</span>}
+              {d.date && <span>{d.date}</span>}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .vp-poteto-main { max-width: 1200px; }
+  .vp-poteto-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 24px; }
+  .vp-poteto-search { flex: 1 1 320px; min-width: 0; margin-top: 0; }
+  .vp-poteto-lang { display: inline-flex; gap: 6px; }
+  .vp-poteto-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(430px, 1fr)); gap: 12px; }
+  .vp-poteto-card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .vp-poteto-card-title { margin: 0; font-size: 15px; font-weight: 650; line-height: 1.4; }
+  .vp-poteto-summary { margin: 0; font-size: 12.5px; line-height: 1.6; color: var(--vp-c-text-2); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .vp-poteto-card .vp-code-block { margin: 0; }
+  .vp-poteto-card .vp-code-block > pre { max-height: 340px; overflow-y: auto; }
+  .vp-poteto-card .vp-code-lang { text-transform: none; letter-spacing: 0; }
+  .vp-poteto-notes { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; line-height: 1.6; color: var(--vp-c-text-2); }
+  .vp-poteto-notes p { margin: 0; }
+  .vp-poteto-note-label { margin-right: 6px; padding: 1px 6px; border-radius: 5px; background: var(--vp-c-brand-soft); color: var(--vp-c-brand-1); font-size: 11px; white-space: nowrap; }
+  .vp-poteto-links { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13px; }
+  .vp-poteto-doc-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .vp-poteto-doc-title { font-size: 14px; font-weight: 600; line-height: 1.4; color: var(--vp-c-text-1); }
+  .vp-poteto-doc-title:hover { color: var(--vp-c-brand-1); }
+  .vp-poteto-doc-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 11.5px; color: var(--vp-c-text-3); }
+  #poteto-root[data-lang='zh'] .vp-poteto-en { display: none; }
+  #poteto-root[data-lang='en'] .vp-poteto-zh { display: none; }
+  @media (max-width: 768px) {
+    .vp-poteto-grid, .vp-poteto-doc-list { grid-template-columns: minmax(0, 1fr); }
+    .vp-poteto-search { flex: 1 1 100%; }
+  }
+</style>
+
+<script>
+  function initPotetoPage() {
+    const root = document.getElementById('poteto-root')
+    const input = document.querySelector<HTMLInputElement>('#poteto-search')
+    const clearBtn = document.querySelector<HTMLButtonElement>('#poteto-clear')
+    const countEl = document.querySelector<HTMLElement>('#poteto-count')
+    const emptyEl = document.querySelector<HTMLElement>('#poteto-empty')
+    const langBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-poteto-lang]'))
+    if (!root || !input || !countEl || !emptyEl || root.dataset.init === '1') return
+    root.dataset.init = '1'
+
+    const promptCards = Array.from(root.querySelectorAll<HTMLElement>('.vp-poteto-card'))
+    const docItems = Array.from(root.querySelectorAll<HTMLElement>('.vp-poteto-doc'))
+    const items = [...promptCards, ...docItems]
+    const total = items.length
+
+    // 语言切换：中文 / English，记在 localStorage
+    const LANG_KEY = 'vp-poteto-lang'
+    const applyLang = (lang: string) => {
+      root.dataset.lang = lang
+      langBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.potetoLang === lang))
+      try {
+        localStorage.setItem(LANG_KEY, lang)
+      } catch {}
+    }
+    langBtns.forEach((b) =>
+      b.addEventListener('click', () => applyLang(b.dataset.potetoLang || 'zh'))
+    )
+    let saved = 'zh'
+    try {
+      saved = localStorage.getItem(LANG_KEY) || 'zh'
+    } catch {}
+    applyLang(saved === 'en' ? 'en' : 'zh')
+
+    const apply = () => {
+      const q = input.value.trim().toLowerCase()
+      if (clearBtn) clearBtn.hidden = !q
+      let visible = 0
+      items.forEach((item) => {
+        const hit = !q || (item.textContent ?? '').toLowerCase().includes(q)
+        item.hidden = !hit
+        if (hit) visible++
+      })
+      countEl.textContent = q
+        ? `${visible} / ${total}`
+        : `${promptCards.length} 条提示词 · ${docItems.length} 篇采集文章`
+      emptyEl.hidden = visible > 0
+    }
+
+    let timer: ReturnType<typeof setTimeout> | undefined
+    input.addEventListener('input', () => {
+      if (timer) clearTimeout(timer)
+      timer = setTimeout(apply, 90)
+    })
+    clearBtn?.addEventListener('click', () => {
+      input.value = ''
+      apply()
+      input.focus()
+    })
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        input.value = ''
+        apply()
+        input.blur()
+      }
+    })
+
+    apply()
+  }
+
+  initPotetoPage()
+  document.addEventListener('astro:page-load', initPotetoPage)
+</script>

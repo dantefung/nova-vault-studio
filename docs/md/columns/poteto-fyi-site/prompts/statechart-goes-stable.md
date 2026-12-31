@@ -9,6 +9,14 @@ url: "https://poteto.fyi/prompts/statechart-goes-stable/"
 
 > /statechart 在 pstack v0.15.36 稳定：最好与 /create-formal-verification-skill 组合，抽象建模状态机和分布式系统来抓 bug。skill 内含一个迷你 TLC 编译器（解析、下沉到小型 IR、后端输出 mmd 语法）；也可以让 agent 用任意风格画图，skill 会指向 pele.run（主题化能力强，能做蓝图、手绘百科插图等）。她用它抓到了两个真 bug。
 
+## 中文提示词（对照翻译）
+
+```text
+pstack v0.15.36 里的 /statechart skill 已经转正、可以放心用了！它最好和 /create-formal-verification-skill 搭配，用来抽象地建模状态机和分布式系统、找出 bug。
+
+如果你愿意，还可以让 agent 用任意风格出图；这个 skill 会引导它使用 https://pele.run/ ，它的主题化能力很强，所以你完全可以做成蓝图、手绘百科插图之类的风格
+```
+
 ## 原版英文提示词（逐字）
 
 ```text
@@ -37,4 +45,4 @@ here's a chart of the /statechart skill and 2 real bugs i just found. try it out
 
 ---
 
-信源核验：以上英文 Prompt、数字与引语均摘录自公开发布的原帖 https://x.com/poteto/status/2115880102601101414。
+信源核验：以上英文 Prompt、数字与引语均摘录自公开发布的原帖；中文版为对照翻译，非原帖原文 https://x.com/poteto/status/2115880102601101414。

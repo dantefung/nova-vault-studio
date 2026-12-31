@@ -9,6 +9,18 @@ url: "https://poteto.fyi/prompts/the-verification-skill-and-the-feature-map/"
 
 > /create-verification-skill 会生成一个教 agent 如何运行、控制、调试你应用的 skill，同时生成她称之为 feature map 的东西：应用里所有功能，以及从用户视角如何到达和使用它们，让 agent 像一个真实用户那样导航。feature map 会很快过期，所以要用 /maintain-verification-skill 作为每日自动化（cursor cloud agents）检查应用变化并保持更新。
 
+## 中文提示词（对照翻译）
+
+```text
+/create-verification-skill
+https://github.com/cursor/plugins/blob/main/pstack/skills/create-verification-skill/SKILL.md
+
+/maintain-verification-skill
+https://github.com/cursor/plugins/blob/main/pstack/skills/maintain-verification-skill/SKILL.md
+
+把 /maintain-verification-skill 作为每日自动化任务跑在 cursor cloud agents 上。这个 skill 会检查你的应用有没有变化，并让功能地图（feature map）保持最新。
+```
+
 ## 原版英文提示词（逐字）
 
 ```text
@@ -53,4 +65,4 @@ install https://cursor.com/marketplace/cursor/pstack and you'll get auto updates
 
 ---
 
-信源核验：以上英文 Prompt、数字与引语均摘录自公开发布的原帖 https://x.com/poteto/status/2082874054483255805。
+信源核验：以上英文 Prompt、数字与引语均摘录自公开发布的原帖；中文版为对照翻译，非原帖原文 https://x.com/poteto/status/2082874054483255805。

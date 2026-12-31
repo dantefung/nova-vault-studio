@@ -9,6 +9,14 @@ url: "https://poteto.fyi/prompts/two-team-bots-for-release-and-qa/"
 
 > 她用 Grok Bot 做了两个 Team Bot：sandcastle（发布经理）和 poteto（工程师 bot），加进 Slack 并新建发布频道。说一声要 cut，sandcastle 就 DM 所有贡献者附上各自 PR 链接，收集阻塞和异议；然后启动构建、自动盯构建、拉起 fuzz swarm——通常 10+ 个跑在 Grok 4.7 xhigh 上的 agent，用验证 skill 和 feature map 像真实用户一样点击，部分是定向的，少数是 chaos monkey 随机乱点看什么会坏。发现问题就让它 @ poteto，起 Cursor Project 负责分级并修复所有高优问题；按严重程度决定 cherry-pick 到发布分支发 patch，还是作为既有问题并入下个版本。
 
+## 中文提示词（对照翻译）
+
+```text
+我先告诉 sandcastle 我要做一次 cut（发版）。它会私信所有贡献者，附上他们 PR 的链接，让他们知道下个版本会包含什么；有阻塞或异议的话，也可以私信 bot 回来。
+
+每当它发现一个问题，我就让它 @ 我那个负责工程事务的 bot poteto，拉起一个 Cursor Project 专门负责分流和修复所有高优问题。看严重程度，我有时会让它把修复 cherry-pick 进我们的 release 分支并发一个补丁版本；如果这是一个早就存在的问题，我照样修，但把它放进下一个版本。
+```
+
 ## 原版英文提示词（逐字）
 
 ```text
@@ -42,4 +50,4 @@ that's one more tedious task that Grok Bot now handles for our team
 
 ---
 
-信源核验：以上英文 Prompt、数字与引语均摘录自公开发布的原帖 https://x.com/poteto/status/2107527180263829827。
+信源核验：以上英文 Prompt、数字与引语均摘录自公开发布的原帖；中文版为对照翻译，非原帖原文 https://x.com/poteto/status/2107527180263829827。

@@ -57,6 +57,17 @@ function countResourceLinks() {
   return matches ? matches.length : 0
 }
 
+function countPotetoPrompts() {
+  const json = path.join(ROOT, 'docs/.vitepress/generated/poteto-prompts.json')
+  if (!fs.existsSync(json)) return 0
+  try {
+    const data = JSON.parse(fs.readFileSync(json, 'utf8'))
+    return (data.prompts || []).length
+  } catch {
+    return 0
+  }
+}
+
 function extractDocTitle(relPath) {
   const full = path.join(ROOT, relPath)
   if (!fs.existsSync(full)) return ''
@@ -75,7 +86,7 @@ function extractDocTitle(relPath) {
 
 function linkExists(url) {
   if (!url) return false
-  if (url === '/md/resources/' || url === '/md/blog/') return true
+  if (url === '/md/resources/' || url === '/md/blog/' || url === '/md/poteto-prompts/') return true
   const clean = url.replace(/^\/md\//, '').replace(/\/+$/, '')
   if (!clean) return false
   const asIndex = path.join(ROOT, 'docs/md', clean, 'index.md')
@@ -286,8 +297,10 @@ const guideGroupItems = [
 ]
 
 const resourceTotal = countResourceLinks()
+const potetoTotal = countPotetoPrompts()
 const resourceMenuItems = [
   { text: 'AI 编程资源导航', link: '/md/resources/', desc: '按分类、域名与标签实时筛选', count: resourceTotal || undefined },
+  { text: '土豆姐提示词库', link: '/md/poteto-prompts/', desc: 'Lauren Tan 的全部提示词，中英双语对照', count: potetoTotal || undefined },
   { text: '商业分析总览', link: '/md/business/', desc: '商业模式、数字产品与机会判断', count: countMdFiles('docs/md/business') },
   { text: '市场分析', link: '/md/business/market-analysis/', desc: '行业调研与产品需求拆解', count: countMdFiles('docs/md/business/market-analysis') },
   { text: 'Slides 演示文稿', link: '/md/slides/', desc: '可横向翻页与全屏放映的 PPT', count: countMdFiles('docs/md/slides') },
@@ -343,7 +356,7 @@ const nav = [
     id: 'resources',
     text: '资源',
     link: '/md/resources/',
-    matchPrefixes: ['/md/resources', '/md/business', '/md/slides'],
+    matchPrefixes: ['/md/resources', '/md/business', '/md/slides', '/md/poteto-prompts'],
     desc: '精选工具目录、商业分析与演示文稿',
     cols: 1,
     count: resourceTotal + countMdFiles('docs/md/business') + countMdFiles('docs/md/slides'),

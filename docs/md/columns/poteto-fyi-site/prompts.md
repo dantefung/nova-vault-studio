@@ -9,6 +9,8 @@ url: "https://poteto.fyi/prompts/"
 
 从 174 条一手完整抓取的 @poteto 推文中系统去重与串帖合并，提炼出的全部高价值 X 提示词与教学帖。每条含原版英文提示词（逐字）、适用场景与核心洞察。
 
+每条另附中文对照翻译；想一次看全 39 条并在中英文之间切换，去 [土豆姐提示词库](/md/poteto-prompts/)。
+
 ## 目录
 
 - [Grok Bot 高质量 bot 与团队管理指南](prompts/a-guide-to-high-quality-bots-and-managing-a-bot-team.md)

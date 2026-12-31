@@ -845,6 +845,7 @@ npm run check:links # 站内死链扫描
 | `scripts/run-build-data.mjs` | 并行编排 `build:data` 数据生成流水线 |
 | `scripts/build-astro-nav.mjs` | 生成侧边栏/导航 JSON（与 VitePress 共用 `scripts/lib/sidebar-core.mjs`） |
 | `scripts/build-astro-indexes.mjs` | 单趟扫描同时生成 `doc-index.json`、`backlinks.json`、`direct-pdfs.json` 与搜索索引 |
+| `scripts/build-poteto-prompts.mjs` | 抽取土豆姐 39 条提示词的中英双语对照 + 知识库采集文章，生成 `poteto-prompts.json`（专页 `/md/poteto-prompts/`） |
 | `scripts/copy-assets.mjs` | 基于硬链接零拷贝（跨分区回退 `copyFileSync`）将 `docs/md` 静态资源写入 `dist/md/` |
 
 ### VitePress（遗留）
@@ -865,6 +866,7 @@ npm run preview   # 预览构建产物
 - `docs/md/wiki/index.md` → `/md/wiki/`（目录索引页，带尾斜杠）
 - 博客 `/md/blog/`、归档 `/md/blog/archive/`、分类 `/md/blog/category/<slug>/`、系列 `/md/blog/series/<slug>/`
 - 资源导航 `/md/resources/`、RSS `/rss.xml`、sitemap `/sitemap-index.xml`
+- 土豆姐提示词库 `/md/poteto-prompts/`（专页，非 Markdown 文档；由 `scripts/build-poteto-prompts.mjs` 从 `docs/md/columns/poteto-fyi-site/prompts/` + 知识库采集文档抽取生成 `docs/.vitepress/generated/poteto-prompts.json`）
 
 ### 内容源约定
 

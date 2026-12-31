@@ -9,6 +9,12 @@ url: "https://poteto.fyi/prompts/adversarial-reviews-mostly-waste-tokens-next-to
 
 > Lauren 反思了此前频繁使用的对抗式代码审查（/interrogate），认为抽象层面的代码审查很容易让 Agent 陷入吹毛求疵和过度防御，把同样 Token 投入到实证运行验证与形式化验证价值高得多。
 
+## 中文提示词（对照翻译）
+
+```text
+也许是个会被骂的观点，但我现在认为对抗式 review 大部分是浪费 token。把这些 token 花在「实证 + 形式化验证」上要好得多。
+```
+
 ## 原版英文提示词（逐字）
 
 ```text
@@ -33,4 +39,4 @@ i have found very little value with code review in the abstract, agents tend to 
 
 ---
 
-信源核验：以上英文 Prompt、数字与引语均摘录自公开发布的原帖 https://x.com/poteto/status/2117437607940681849。
+信源核验：以上英文 Prompt、数字与引语均摘录自公开发布的原帖；中文版为对照翻译，非原帖原文 https://x.com/poteto/status/2117437607940681849。

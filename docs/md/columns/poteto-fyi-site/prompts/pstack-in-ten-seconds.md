@@ -9,6 +9,15 @@ url: "https://poteto.fyi/prompts/pstack-in-ten-seconds/"
 
 > pstack 是她个人的 skill 集，用于严谨且自主的 agent 工程，会持续精简。十秒教程：① 跑 /setup-pstack 选预算；② 在任何想要严谨执行的 prompt 前加 /poteto-mode；③ 不确定用哪个 skill 就问 /poteto-help。
 
+## 中文提示词（对照翻译）
+
+```text
+1. 运行 /setup-pstack 并选一个预算
+2. 在任何你希望被严格执行的提示词前面加上 /poteto-mode
+3. 不确定该用哪些 pstack skill 的时候，就问 /poteto-help
+4. 就这样！
+```
+
 ## 原版英文提示词（逐字）
 
 ```text
@@ -44,4 +53,4 @@ Source: https://github.com/cursor/plugins/tree/main/pstack
 
 ---
 
-信源核验：以上英文 Prompt、数字与引语均摘录自公开发布的原帖 https://x.com/poteto/status/2110757066709356851。
+信源核验：以上英文 Prompt、数字与引语均摘录自公开发布的原帖；中文版为对照翻译，非原帖原文 https://x.com/poteto/status/2110757066709356851。

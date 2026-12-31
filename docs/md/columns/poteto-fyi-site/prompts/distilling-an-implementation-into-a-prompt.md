@@ -9,6 +9,16 @@ url: "https://poteto.fyi/prompts/distilling-an-implementation-into-a-prompt/"
 
 > 她把 tibo.dog 的音乐系统蒸馏成一段 prompt 的示例：AudioWorklet 里实时合成的 Game Boy 风格芯片（两个脉冲声部、4-bit 波形声部、噪声声部、两个音效声部）叠在立体声 synthwave 床上；旋律是手写的步进序列模式行、一个 token 一步、按 order list 播放；两 deck 的交叉淡化与 DJ 混音规则（每首至少 16 小节、只在 8 小节乐句起混、重叠 4 小节、按两首歌的相似度选择混音方式）。
 
+## 中文提示词（对照翻译）
+
+```text
+http://tibo.dog 的音乐是在 AudioWorklet 里实时合成的。这个芯片是一个 Game Boy 风格的合成器：两个脉冲声部、一个 4-bit 波形声部、一个噪声声部，外加两个音效声部，铺在一层立体声 synthwave 底噪之上——贝斯、pad、鼓、sidechain ducking、乒乓延迟和混响。主线程把游戏事件转成音乐和音效提示，post 给 worklet，由它渲染每一个采样。
+
+旋律是手写的步进序列行，每步一个 token，按顺序表播放。Pulse 1 唱主旋律。Pulse 2 弹琶音——以 60 Hz 循环的和弦，比如 C4:47 代表 C、E、G。波形声部弹对旋律，底噪负责贝斯线和 pad 和弦。每首歌都是 128 BPM，各生态区的歌曲和第一首 boss 曲都是同一段主主题的不同版本。强度靠分层把旋律推进来：主旋律在 0.5 进入，对旋律在 0.85 进入。运行时不会生成或移调任何音符。
+
+音乐在两个唱盘上播放。普通的换歌是一次从小节线开始的两小节交叉淡入。跑起来之后，DJ 像现场 set 那样混歌。每首歌至少保持十六小节，只有遇到八小节乐句才起混，两边唱盘重叠四小节。每首歌被拆成声部（lead、arp、counter、bass、pad），在交换小节上声部在两个唱盘之间对调。DJ 按两首歌有多接近来决定混法。同一主题的两个版本会融合，把两首歌的 lead、arp、pad 叠在一起，同时 bass 和 counter 互换。共用同一小节网格的歌会齐奏，两个 lead 在重叠段同时演奏，伴奏换成对方的歌。其它组合走旋律混音：正在退场的 lead 压在正在进场的伴奏上继续唱。The lift 和 peak 两轨是 DJ 现场版，各自保留自己的 lead，伴奏则按当前生态区的主题版本重建。
+```
+
 ## 原版英文提示词（逐字）
 
 ```text
@@ -41,4 +51,4 @@ Music plays on two decks. A plain song change is a two-bar crossfade that starts
 
 ---
 
-信源核验：以上英文 Prompt、数字与引语均摘录自公开发布的原帖 https://x.com/poteto/status/2119313623155888626。
+信源核验：以上英文 Prompt、数字与引语均摘录自公开发布的原帖；中文版为对照翻译，非原帖原文 https://x.com/poteto/status/2119313623155888626。

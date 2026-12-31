@@ -9,6 +9,12 @@ url: "https://poteto.fyi/prompts/samwise-the-gardener-bot-for-your-codebase/"
 
 > 新 bot samwise 负责“给代码除草”：帮你建立固定 routine，让代码库对 agent 更确定、更可验证、更省 token，底层用 pstack。
 
+## 中文提示词（对照翻译）
+
+```text
+他会给你搭一个定期运行的 routine，让你的代码库对 agent 来说更确定、更可验证、更省 token；底层用的是 pstack
+```
+
 ## 原版英文提示词（逐字）
 
 ```text
@@ -35,4 +41,4 @@ https://x.ai/bot/XVhPCRTLUKviN4Lr4-AlP
 
 ---
 
-信源核验：以上英文 Prompt、数字与引语均摘录自公开发布的原帖 https://x.com/poteto/status/2129302748898484386。
+信源核验：以上英文 Prompt、数字与引语均摘录自公开发布的原帖；中文版为对照翻译，非原帖原文 https://x.com/poteto/status/2129302748898484386。

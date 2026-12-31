@@ -12,7 +12,7 @@ import { pickSidebar, buildBreadcrumbs, getPrevNext, getBacklinks } from '../../
 
 export async function getStaticPaths() {
   const entries = await getCollection('docs')
-  const SPECIAL = /^(blog(\/|$)|resources(\/|$))/
+  const SPECIAL = /^(blog(\/|$)|resources(\/|$)|poteto-prompts(\/|$))/
   const byPath = new Map<string, any>()
   for (const entry of entries) {
     if (SPECIAL.test(entry.id)) continue

@@ -363,3 +363,51 @@ test('prop 15: highlight offset anchoring & selection-bar scroll-delta guard', (
     return true
   }, { trials: 60 })
 })
+
+// 16. 土豆姐提示词库：39 条提示词中英双语齐全 + 专页产物
+test('prop 16: poteto prompt library keeps every prompt bilingual and ships the dedicated page', () => {
+  const dataPath = path.join(REPO_ROOT, 'docs/.vitepress/generated/poteto-prompts.json')
+  assert.ok(fs.existsSync(dataPath), 'poteto-prompts.json missing — run scripts/build-poteto-prompts.mjs')
+  const data = JSON.parse(fs.readFileSync(dataPath, 'utf8'))
+
+  assert.ok(data.prompts.length >= 39, `prompts=${data.prompts.length}`)
+  assert.ok(data.docs.length > 0, 'no collected docs')
+
+  const slugs = new Set()
+  for (const p of data.prompts) {
+    assert.ok(p.slug && !slugs.has(p.slug), `duplicate slug ${p.slug}`)
+    slugs.add(p.slug)
+    assert.ok(p.titleZh && p.titleEn, `title missing in ${p.slug}`)
+    assert.ok(p.promptZh && p.promptEn, `bilingual prompt missing in ${p.slug}`)
+    assert.ok(p.promptZh.length > 10 && p.promptEn.length > 10, `prompt too short in ${p.slug}`)
+    assert.ok(p.docUrl.startsWith('/md/columns/poteto-fyi-site/prompts/'), `docUrl broken in ${p.slug}`)
+    // 源文档必须真的存在，且同时含中英两段
+    const src = path.join(REPO_ROOT, 'docs/md/columns/poteto-fyi-site/prompts', `${p.slug}.md`)
+    assert.ok(fs.existsSync(src), `source missing: ${p.slug}`)
+    const text = fs.readFileSync(src, 'utf8')
+    assert.ok(text.includes('## 中文提示词（对照翻译）'), `zh section missing in ${p.slug}`)
+    assert.ok(text.includes('## 原版英文提示词（逐字）') || text.includes('## 完整英文原帖'), `en section missing in ${p.slug}`)
+  }
+
+  // 中文版必须真的和英文版不同（防止把同一段文本复制成两份）
+  for (const p of data.prompts) {
+    assert.notEqual(p.promptZh.trim(), p.promptEn.trim(), `zh == en in ${p.slug}`)
+  }
+
+  // 采集文章清单：docUrl 必须指向真实存在的文档
+  for (const d of data.docs) {
+    assert.ok(d.docUrl.startsWith('/md/'), `docUrl broken in ${d.slug}`)
+    const rel = d.docUrl.replace(/^\/md\//, '')
+    assert.ok(fs.existsSync(path.join(REPO_ROOT, 'docs/md', `${rel}.md`)), `doc missing: ${d.docUrl}`)
+  }
+
+  // 专页产物
+  const page = path.join(ASTRO_ROOT, 'dist/md/poteto-prompts/index.html')
+  if (fs.existsSync(path.dirname(page))) {
+    assert.ok(fs.existsSync(page), 'poteto-prompts page not built')
+    const html = fs.readFileSync(page, 'utf8')
+    assert.ok(html.includes('data-poteto-lang="en"'), 'language toggle missing')
+    assert.ok(html.includes('中文版（对照翻译）') && html.includes('English (verbatim)'), 'bilingual blocks missing')
+    assert.ok(html.includes('/md/columns/poteto-fyi-site/prompts/'), 'detail links missing')
+  }
+})
