@@ -4,6 +4,13 @@ date: "2026-05-29"
 source: "llm-wiki"
 ---
 
+## [2027-01-01] ingest: 独立站转化低？派 AI 假装海外买家逛店抓漏：3 个必藏开源 AI Skills
+
+- 来源：`https://x.com/ZBaishan3076/status/2138994769112252463`（X/Twitter：白衫 (@ZBaishan3076)）
+- 归档《独立站转化低？派 AI 假装海外买家逛店抓漏：3 个必藏开源 AI Skills》至 `sources/baishan-3-shopify-independent-site-cro-ai-skills.md`
+- 配图本地化：`images/baishan-3-shopify-independent-site-cro-ai-skills/`（1 张）
+- 内容摘要：白衫 推荐 3 个做 Shopify 和独立站必藏的开源 AI Skills（所属仓库合计超 12.6 万 Star，Vercel 官方那款单项安装超 230 万次，Codex 与 Claude Code 都能跑）：① Agent Browser（Vercel 官方，57.1K）模拟手机端买家选规格、加购、一路走到结账页并截图；② CRO（69.5K）诊断转化流失卡点，如卖点与首屏对不上、包邮门槛藏太深、加购按钮不好找；③ Copywriting（69.5K）按美国买家习惯重写首屏标题、卖点和配送提示，引用麦肯锡调查「超 95% 美国买家宁愿慢点收货也要包邮」，建议把真实包邮门槛和送达天数放到加购按钮旁。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
 ## [2027-01-01] ingest: 给 Coding Agent 搭纯 Markdown 的 LLM Wiki，最管用的 5 个工程组件
 
 - 来源：`https://x.com/XiaotiaoWang/status/2138950407510507552`（X/Twitter：Pei (@XiaotiaoWang)）
