@@ -4,6 +4,160 @@ date: "2026-05-29"
 source: "llm-wiki"
 ---
 
+## [2027-01-01] ingest: 给 Coding Agent 搭纯 Markdown 的 LLM Wiki，最管用的 5 个工程组件
+
+- 来源：`https://x.com/XiaotiaoWang/status/2138950407510507552`（X/Twitter：Pei (@XiaotiaoWang)）
+- 归档《给 Coding Agent 搭纯 Markdown 的 LLM Wiki，最管用的 5 个工程组件》至 `sources/xiaotiaowang-markdown-llm-wiki-5-components.md`
+- 配图本地化：`images/xiaotiaowang-markdown-llm-wiki-5-components/`（0 张）
+- 内容摘要：Pei 认为把几千篇笔记切碎塞进向量库，搜具体配置照样飘；2027 年给 Coding Agent 搭纯 Markdown 的 LLM Wiki，亲手做 5 个工程组件最管用：① 根目录极薄 AGENTS.md 路由表（≤120 行）映射子目录，实测两跳定位目标文件 Token 消耗降 70%；② 每篇笔记配 YAML Frontmatter（status/owner），用 Node 脚本把日期日志与稳定正文分离，杜绝过期文档覆盖；③ 封 ripgrep（rg --json）加 tree-sitter 符号提取做检索工具，30 条实测对比向量 RAG，精准配置项 Recall@5 拉到 95%+；④ 写确定性审计脚本 audit-wiki.mjs，提交前自动扫断链、孤儿文档与超期草稿，报错直接拦提交；⑤ 接 Git Hook 自动刷新索引树，零数据库容器即可支撑长期复利。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 别再乱装 skills 了：给 AI 做一次大扫除，省 80% Token
+
+- 来源：`https://x.com/goan999999/status/2138867540109787625`（X/Twitter：govin.eth | G哥 (@goan999999)）
+- 归档《别再乱装 skills 了：给 AI 做一次大扫除，省 80% Token》至 `sources/govin-skills-mcp-cleanup-token-sweep.md`
+- 配图本地化：`images/govin-skills-mcp-cleanup-token-sweep/`（1 张）
+- 内容摘要：govin.eth 提醒：疯狂收藏 GitHub 给 AI 装上百个 Skills，真正常用的只有几个，多余技能描述占上下文、重复指令干扰判断。给出五步清理法：检查各工具 skills 目录（~/.codex/skills、~/.claude/skills、~/.gemini/skills、~/.agents/skills）→ du -sh 看占用 → 把闲置/重复的移入 ~/skills-backup 备份目录 → 用 codex/claude/gemini mcp list 清闲置 MCP → 清理过时的全局指令文件（AGENTS.md / CLAUDE.md / GEMINI.md）。精准调用 10 个核心 Skills 远比堆砌 100 个更有价值。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: zhouluobo：GitHub 上 9 个好用的开源 PPT Skill
+
+- 来源：`https://x.com/zhouluobo/status/2138915631286325320`（X/Twitter：zhouluobo (@zhouluobo)）
+- 归档《zhouluobo：GitHub 上 9 个好用的开源 PPT Skill》至 `sources/zhouluobo-9-open-source-ppt-skills.md`
+- 配图本地化：`images/zhouluobo-9-open-source-ppt-skills/`（0 张）
+- 内容摘要：zhouluobo 列了 9 个 GitHub 上比较好用的开源 PPT Skill：luobo-ppt（中文社区、可编辑原生 PPT）、ppt-master（体量最大，支持原生形状可编辑 PPTX、48 种翻页切换、203 种对象动画预设）、frontend-slides（零依赖单文件网页幻灯片，12 套主题）、anthropics/skills · pptx（官方参考实现，PptxGenJS）、ppt-agent-skills（代码驱动工程化路线）、slides_maker（论文/代码仓库/文档转原生 PPTX）、ppt-agent-workflow-san（渐进交互式中文生成）、PPT-Design-Skill（面向 OpenCode/Claude Code/Codex）、Mck-ppt-design-skill（麦肯锡风格，70 种版式）。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 字节跳动把一整支 AI 团队开源了：DeerFlow，91.8K Stars
+
+- 来源：`https://x.com/jiege2288/status/2138692158735392800`（X/Twitter：刘小杰 (@jiege2288)）
+- 归档《字节跳动把一整支 AI 团队开源了：DeerFlow，91.8K Stars》至 `sources/jiege2288-bytedance-deerflow-ai-team-open-source.md`
+- 配图本地化：`images/jiege2288-bytedance-deerflow-ai-team-open-source/`（0 张）
+- 内容摘要：刘小杰 介绍字节跳动开源的 DeerFlow（GitHub 91.8K Stars，MIT）：你只负责提需求，任务拆解、分工、协同执行全丢给 AI——一个管市场调研、一个管数据分析、一个管竞品调查、一个管报告撰写、一个管 PPT 制作，几个 AI 同时开工，成品最后送到你手上。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 如何用 AI 复刻写作风格？公众号单篇 100 万阅读选手倾情相授（附提示词）
+
+- 来源：`https://x.com/waterkk0720/status/2138895444411650402`（X/Twitter：草木沛沛 (@waterkk0720)）
+- 归档《如何用 AI 复刻写作风格？公众号单篇 100 万阅读选手倾情相授（附提示词）》至 `sources/waterkk-ai-writing-style-replication-4-layers.md`
+- 配图本地化：`images/waterkk-ai-writing-style-replication-4-layers/`（1 张）
+- 内容摘要：草木沛沛 复盘用 AI 模仿张爱玲失败的原因：AI 不知道「尺度」，学到表层词藻最多是「画皮」，到不了「画骨」。给出「四层基因法」和两段提示词：① 准备「3+1」类核心素材（5 篇左右标杆样本、风格拆解清单等），样本要去噪、别混不同时期风格；② 用拆解清单把规则写明白（人称、句式长短、修辞、语气）；③ 按架构拆解再生成。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2026-12-31] ingest: 不用 AE！一段文案自动做出抖音 300w 爆款「Vibe 知识短片」（附开源 Skill + 4 步实操）
+
+- 来源：`https://x.com/Tanghulu188/status/2138600662036341025`（X/Twitter：夏木GROW (@Tanghulu188)）
+- 归档《不用 AE！一段文案自动做出抖音 300w 爆款「Vibe 知识短片」（附开源 Skill + 4 步实操）》至 `sources/tanghulu188-script-to-film-vibe-knowledge-short-video.md`
+- 配图本地化：`images/tanghulu188-script-to-film-vibe-knowledge-short-video/`（14 张）
+- 内容摘要：夏木GROW 拆解抖音「Vibe 知识短片」赛道（16:9 横屏、无配音、底部一行字幕 + 强视觉画面 + 踩点音乐，单条动辄几十万赞）的做法：核心是代码驱动画面，把少量关键生图抠出来按远近拆层打光，最后在浏览器里导出 1080p MP4，不用打开 AE 也不抽视频模型的卡。整套工作流打包成免费开源 Agent Skill script-to-film（Claude Code、Codex、Antigravity 都能装），全文拿一条 48 镜成片《没有调查，没有发言权》演示 4 步流程。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: Agent Infra 系列 · LayerFS：Coding Agent 工作区的快照与回退
+
+- 来源：`https://x.com/FishWoWaterA/status/2138985528183922925`（X/Twitter：我喜欢秋天 (@FishWoWaterA)）
+- 归档《Agent Infra 系列 · LayerFS：Coding Agent 工作区的快照与回退》至 `sources/fishwowatera-layerfs-coding-agent-snapshot-rollback.md`
+- 配图本地化：`images/fishwowatera-layerfs-coding-agent-snapshot-rollback/`（4 张）
+- 内容摘要：我喜欢秋天 实测 Coding Agent 回退的坑：Git 只管理被跟踪的文件，node_modules 和 dist 在 .gitignore 里，退回第 5 步后有 5 个文件对不上、一个依赖文件被删后仍缺失，而 git status 干净、测试也通过。LayerFS（Ephemeral AI Lab 开源，Rust + MIT）沿用 Git 的分支与提交，但管理范围扩大到整个项目目录（含 .git、依赖和构建产物）：先导入 Store（SQLite 或 PostgreSQL），把分支挂载成 Workspace 目录，按内容切块、相同块只存一份。同样步骤 15,847 个文件全部一致，回退 0.06 秒。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 谷歌官方出手提升 AI 前端开发能力：Modern Web Guidance，测试通过率 51%→91%
+
+- 来源：`https://x.com/lwssfxhj/status/2138774702747435450`（X/Twitter：小洛~(努力赚钱) (@lwssfxhj)）
+- 归档《谷歌官方出手提升 AI 前端开发能力：Modern Web Guidance，测试通过率 51%→91%》至 `sources/xiaoluo-google-modern-web-guidance-skill.md`
+- 配图本地化：`images/xiaoluo-google-modern-web-guidance-skill/`（0 张）
+- 内容摘要：小洛 介绍谷歌开源的 Modern Web Guidance（GitHub 3.2 万 Star）：把最新的前端开发规范做成 Skill，一行命令 npx modern-web-guidance@latest install 就能给项目装上 200 多份现代 Web 开发指南。覆盖现代 CSS 布局与响应式、原生动画与交互、JS 性能优化、移动端适配与兼容、加载速度优化、自动扫描老旧代码给重构建议。附一段可直接丢给 Muse + Codex 的审查提示词。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2026-12-31] ingest: 别再让 Claude 和 Codex 徒手搓游戏：20 个游戏开发开源项目
+
+- 来源：`https://x.com/JamesDa55049936/status/2138417351460864376`（X/Twitter：路遥 (@JamesDa55049936)）
+- 归档《别再让 Claude 和 Codex 徒手搓游戏：20 个游戏开发开源项目》至 `sources/luchao-20-game-dev-open-source-projects.md`
+- 配图本地化：`images/luchao-20-game-dev-open-source-projects/`（0 张）
+- 内容摘要：路遥 提醒别再让 Claude 和 Codex 徒手搓游戏——花几十万 Token 从零写的碰撞系统、光影、地图生成，GitHub 上早就有更成熟方案。整理了 20 个游戏开发项目按需组合：画面质感（Postprocessing、LYGIA、00GameDevs VFX、WebGL Fluid Simulation）、自动生成世界（WaveFunctionCollapse、EZ-Tree、Procedural Terrains、Spark）、引擎框架（Three.js、Babylon.js、PlayCanvas、LittleJS、Q1K3），以及音频、物理、输入、相机控制、单文件打包等。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 从脚手架到确定性运行时：Agent Harness 2026 复盘与 2027 架构演进
+
+- 来源：`https://x.com/sedibuilds/status/2138990239066866175`（X/Twitter：Sedi (@sedibuilds)）
+- 归档《从脚手架到确定性运行时：Agent Harness 2026 复盘与 2027 架构演进》至 `sources/sedi-agent-harness-2026-review-2027-architecture.md`
+- 配图本地化：`images/sedi-agent-harness-2026-review-2027-architecture/`（5 张）
+- 内容摘要：Sedi 复盘 2026 年把长程 Agent 推上生产环境踩穿的四堵墙：① Harness 是概率世界与确定性世界之间的「阻抗匹配器」，不是脚手架——删掉所有 LLM Judge，因为误差乘以误差只会制造更隐蔽的灾难；② 上下文不是内存，「沉没成本幻觉」说明滚动 Compaction 治不了已证伪假设的鬼打墙，要做外科手术式遗忘；③ ④ 另两堵墙。并给出 2027 年 Harness 架构的演进观点。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 土豆姐又把让 AI 自我反思、不断进化的「大脑」开源了：Brainmaxxing
+
+- 来源：`https://x.com/Jackmudr/status/2138846953626898819`（X/Twitter：Jack (@Jackmudr)）
+- 归档《土豆姐又把让 AI 自我反思、不断进化的「大脑」开源了：Brainmaxxing》至 `sources/jackmudr-poteto-brainmaxxing-five-commands.md`
+- 配图本地化：`images/jackmudr-poteto-brainmaxxing-five-commands/`（0 张）
+- 内容摘要：Jack 介绍土豆姐开源的 Brainmaxxing（MIT 免费）：在项目里给 AI 建一个持续积累经验的本地知识库 + 自我反思机制。五个核心指令：/reflect 复盘当前对话把错误与解决方案写入长期记忆、/ruminate 翻阅历史聊天找出遗漏知识和反复强调的要求、/meditate 清理过时记忆与知识冲突并发现 Skills 改进空间、/plan 结合过去工程经验制定分阶段方案、/review 按工程原则审查架构/质量/测试/性能。所有记忆以 Markdown 存本地，可用 Obsidian 查看编辑，新会话自动加载记忆索引。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 混用 Cursor / Claude Code / Codex 最烦切工具就失忆：开源 Personal Context
+
+- 来源：`https://x.com/zmwl1978/status/2138996089546326143`（X/Twitter：zmwl1978 (@zmwl1978)）
+- 归档《混用 Cursor / Claude Code / Codex 最烦切工具就失忆：开源 Personal Context》至 `sources/zmwl1978-personal-context-cross-tool-memory.md`
+- 配图本地化：`images/zmwl1978-personal-context-cross-tool-memory/`（0 张）
+- 内容摘要：zmwl1978 开源 Personal Context：五端互通的本地 Markdown 记忆库（0 依赖、0 常驻进程）。区分「我的决定」与「AI 提议」，每条必带原话出处；Obsidian 直开，每周自动找反例复盘。3 秒免安装试玩：uvx personal-context demo --lang zh。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 森Eason：14 部搞钱纪录片，每部的知识点都拆成图了
+
+- 来源：`https://x.com/yttySs/status/2138957238094139560`（X/Twitter：森Eason (@yttySs)）
+- 归档《森Eason：14 部搞钱纪录片，每部的知识点都拆成图了》至 `sources/ytty-14-money-documentaries-breakdown.md`
+- 配图本地化：`images/ytty-14-money-documentaries-breakdown/`（14 张）
+- 内容摘要：森Eason 把 14 部搞钱纪录片做成 14 张图，每部最有价值的知识点都拆出来了并结合今天中国的情况：《经济机器是如何运行的》《无节制消费的元凶》《货币崛起：世界金融史》《成为沃伦·巴菲特》《安然：房间里最聪明的人》《隐形亿万富翁》《金钱与我》《富哥哥穷弟弟》《金钱通解》《超级顾客》《十分钟速成课：经济学》《致富之道》《美国商业大亨传奇》《为什么贫穷》。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: Open WebUI 本地私密 AI 创作工作台搭建教程
+
+- 来源：`https://x.com/zzuurn/status/2138792667698155942`（X/Twitter：字母圈之主 (@zzuurn)）
+- 归档《Open WebUI 本地私密 AI 创作工作台搭建教程》至 `sources/zzuurn-open-webui-local-private-ai-workbench.md`
+- 配图本地化：`images/zzuurn-open-webui-local-private-ai-workbench/`（5 张）
+- 内容摘要：zzuurn 的本地私密 AI 创作工作台搭建教程：从零安装 Docker、Ollama 与 Open WebUI，跑起适合中文创作的模型，建立懂你设定的小说资料库，接上 ComfyUI 绘图与语音合成，并做好断网运行与数据备份。含 Open WebUI 与 Ollama 的分工比喻、按显存/内存选模型体量的对照表（8GB→1.5B-3B、16GB+8GB→7B/8B 量化、32GB+16GB→14B、64GB+24GB→32B）、Windows 下 Docker Desktop + WSL2 部署与容器通信桥梁。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 让 AI 写前端别再重复造轮子：抖音开源的 Semi Design（10.9K Stars）
+
+- 来源：`https://x.com/frcpph/status/2138869829339668901`（X/Twitter：无颜祖 (@frcpph)）
+- 归档《让 AI 写前端别再重复造轮子：抖音开源的 Semi Design（10.9K Stars）》至 `sources/frcpph-douyin-semi-design-react-system.md`
+- 配图本地化：`images/frcpph-douyin-semi-design-react-system/`（1 张）
+- 内容摘要：无颜祖 推荐抖音开源的 Semi Design（GitHub 10.9K Stars）：80+ 高质量 React 组件、3000+ 可配置设计变量、Figma 设计稿一键转代码、内置 AI 对话相关组件、官方 MCP 和 Skills 都提供、支持暗色模式与自定义主题。与其让 AI 一次次重复造轮子，不如直接给它一套成熟的设计系统。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2026-12-27] ingest: 李尚龙：很久没自己剪视频了，开源竖屏口播剪辑 skill
+
+- 来源：`https://x.com/lishanglongmic/status/2136947359368233231`（X/Twitter：李尚龙 (@lishanglongmic)）
+- 归档《李尚龙：很久没自己剪视频了，开源竖屏口播剪辑 skill》至 `sources/lishanglong-koubou-vertical-talking-head-edit-skill.md`
+- 配图本地化：`images/lishanglong-koubou-vertical-talking-head-edit-skill/`（0 张）
+- 内容摘要：李尚龙 首次来 X 送干货：很久做视频都没自己剪辑了，都是 AI 剪的。开源第一套工具——竖屏口播剪辑 skill，适合抖音、视频号、推特、TikTok 等平台（github.com/lishanglong90/koubou-video-edit）。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 写给每个人的学习手册（一）方法篇：顺应大脑规律，用清晰、专注、反馈与匹配告别无效努力
+
+- 来源：`https://x.com/longhaiqwe123/status/2139009531887898927`（X/Twitter：龙海 (@longhaiqwe123)）
+- 归档《写给每个人的学习手册（一）方法篇：顺应大脑规律，用清晰、专注、反馈与匹配告别无效努力》至 `sources/longhaiqwe-learning-handbook-methods-brain-rules.md`
+- 配图本地化：`images/longhaiqwe-learning-handbook-methods-brain-rules/`（19 张）
+- 内容摘要：龙海 的《写给每个人的学习手册》方法篇：以周岭《认知觉醒（青少年学习版）》为蓝本，结合脑科学与认知心理学一手研究重新梳理。第一部分讲清大脑与能力成长的四条底层原理（本能脑/情绪脑/理智脑的力量对比与演化跨度、节能天性等），解释为什么越盲目刻苦越难进步；第二部分从原理推导出四套核心技法，对应明确目标、保持专注、获取反馈、把握难度四个日常环节；最后用普通一天的串联方式与排查对照表收束。全系列分方法篇、心法篇、环境篇三篇。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2026-12-31] ingest: 一人公司只适合在 Muse 上开：这是我半个月的全部心得体会
+
+- 来源：`https://x.com/oragnes/status/2138449491816837223`（X/Twitter：比特币橙子 | AI & Crypto (@oragnes)）
+- 归档《一人公司只适合在 Muse 上开：这是我半个月的全部心得体会》至 `sources/chengzi-muse-one-person-company-half-month.md`
+- 配图本地化：`images/chengzi-muse-one-person-company-half-month/`（10 张）
+- 内容摘要：比特币橙子 复盘半个月用 Muse 跑一人公司：Muse 坐在中枢位置，通过命令行指挥 Gemini 和 GPT 干活（谁写剧本、谁看视频、谁做图、谁写代码），干完回读验收、不合格打回重做，人醒来只做批准、验收、拍板。为什么中枢必须是 Muse 的五条：记忆是基础设施、有主动性（定时任务按排班表自己开工）、旁聊就是组织架构（总台谈战略专窗干生产，上下文互不污染）、有执行权（能进电脑落文件开浏览器）、技能沉淀成资产。后文给出六套方法搭出这家公司的全部骨架。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 别再拿纯提示词硬搓 AI 动漫：20 个二次元动画开源仓库（合计 39 万星）
+
+- 来源：`https://x.com/mugen_drift/status/2139010255656726998`（X/Twitter：mugen (@mugen_drift)）
+- 归档《别再拿纯提示词硬搓 AI 动漫：20 个二次元动画开源仓库（合计 39 万星）》至 `sources/mugen-20-anime-3d-animation-open-source-repos.md`
+- 配图本地化：`images/mugen-20-anime-3d-animation-open-source-repos/`（0 张）
+- 内容摘要：mugen 整理 20 个做二次元动画的开源仓库（合计超 39 万星），包括 ToonCrafter（两张动漫关键帧自动补中间帧）、FramePack（单张 6GB 显存显卡生成 60 秒连贯视频）、AnimateDiff、OpenToonz（吉卜力用过的 2D 动画软件开源版）、Tahoma2D、ComfyUI、ControlNet、LivePortrait、LatentSync、IC-Light、StoryDiffusion、RIFE、Real-ESRGAN、video2x、Anime4K、style2paints、talking-head-anime-3、Style-Bert-VITS2、ACE-Step、MMAudio。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 想系统学 AI Agent 开发：Datawhale 开源的 Agent-Learning-Hub（破万星）
+
+- 来源：`https://x.com/baibaikei/status/2138846915529974036`（X/Twitter：藤原拖孩 (@baibaikei)）
+- 归档《想系统学 AI Agent 开发：Datawhale 开源的 Agent-Learning-Hub（破万星）》至 `sources/tengyuan-datawhale-agent-learning-hub.md`
+- 配图本地化：`images/tengyuan-datawhale-agent-learning-hub/`（0 张）
+- 内容摘要：藤原拖孩 推荐 Datawhale 开源的 Agent-Learning-Hub（已破 1 万星）：把社区高赞工程经验和官方文档整理成一张照着做就能落地的学习清单。只押真生产力方向（Coding Agent、Harness 工程、个人常驻 Agent、Skills/MCP/A2A 协议、评测与安全）；做成可打勾的 Todo List（从 Stage 0 区分工作流和 Agent，到循环、工具调用、上下文压缩）；配套 Project Ladder 实战项目阶梯，新手和有 LLM 开发经验的人都能切入对应档位。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 让 Claude 学会做 3D 网页：装这 12 个 Skill
+
+- 来源：`https://x.com/awe0_io/status/2138879575375688007`（X/Twitter：阿零 (@awe0_io)）
+- 归档《让 Claude 学会做 3D 网页：装这 12 个 Skill》至 `sources/aling-12-threejs-3d-web-skills.md`
+- 配图本地化：`images/aling-12-threejs-3d-web-skills/`（0 张）
+- 内容摘要：阿零 列出 12 个让 Claude 做 3D 网页的 Skill：3D 基础（threejs-skills）、滚动 3D 页面（open-3d-skills）、光影质感（Threejs-Awesome-Graphics-Agent-Skills）、着色器（shader-skills）、粒子（webgl-animation-skills）、一张图变 3D（immersive-section-skill）、建模（blender-skills）、古建筑（threejs-architecture-effects）、网页游戏（threejs-game-skills）、动效视频变代码（motion2code）、动效审美（genjutsu）、滚动体验打分（web-design-studio）。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2026-12-30] ingest: 如何领取甲骨文永久免费的东京 VPS 服务器，去搭建 VPN 机场
+
+- 来源：`https://x.com/xiping_ai/status/2138167591625515184`（X/Twitter：希平 (@xiping_ai)）
+- 归档《如何领取甲骨文永久免费的东京 VPS 服务器，去搭建 VPN 机场》至 `sources/xiping-oracle-free-vps-tokyo-vpn-guide.md`
+- 配图本地化：`images/xiping-oracle-free-vps-tokyo-vpn-guide/`（25 张）
+- 内容摘要：希平 的甲骨文免费 VPS 全流程教程：为什么建议升级 PAYG 付费计划（免费额度内仍 0 元，月免费流量 10TB）、注册前准备、注册免费账号、登录控制台、升级 PAYG、设置扣费提醒、手动开 ARM 服务器、绑定固定公网 IP、让 AI 搭建 VPN、扩容。附实例名 oracle-tokyo-arm / 东京区域 / AD-1 的部署脚本说明，以及 Oracle 禁止同一人创建多个免费账号的提醒。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
 ## [2027-01-01] ingest: 外链很快就发完了？分享一个大家都在用的免费外链找法
 
 - 来源：`https://x.com/ting_267/status/2138870088006865052`（X/Twitter：听｜月入万刀版 (@ting_267)）
