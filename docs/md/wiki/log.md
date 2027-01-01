@@ -4,6 +4,20 @@ date: "2026-05-29"
 source: "llm-wiki"
 ---
 
+## [2026-12-14] ingest: 讲透企业级 Agent 权限落地：从提示词防越权，到数据库引擎硬锁死
+
+- 来源：`https://x.com/szw666888/status/2132435983140532720`（X/Twitter：shane wei (@szw666888)）
+- 归档《讲透企业级 Agent 权限落地：从提示词防越权，到数据库引擎硬锁死》至 `sources/shane-wei-enterprise-agent-permission-four-layer-architecture.md`
+- 配图本地化：`images/shane-wei-enterprise-agent-permission-four-layer-architecture/`（4 张）
+- 内容摘要：shane wei 的生产实战长文，拆企业级 Agent 权限落地。先把权限划成三层：认证（你是谁，只能由应用网关做）、粗粒度授权（工具和表让不让碰）、细粒度数据过滤（表里哪几行哪几列能看）。底线是模型层默认不可信、零安全裁决权。生产里最容易翻车的 3 个越权坑：拿系统提示词求模型「守规矩」（概率性引导早晚穿帮）、图省事给 AI 开一个全能服务账号（Uber Vibe 平台的做法是应用绝不保存凭证、必须经 MCP 网关带真实身份）、在网关里靠正则或硬拼 WHERE 做行过滤（子查询/CTE/视图嵌套极易漏防）。给出生产跑通的四层权限架构：模型层只管「想查什么」、MCP 网关查身份证和门口安检、会话注入层把身份干净塞进连接用完擦干净、数据库引擎（RLS）负责金库最后一道门锁。附多归属角色索引失效、会话分享与跨人交接二次泄露等暗坑。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 治好 Codex「不擦屁股、爱瞎编、磨洋工」：把这段规则写进 AGENTS.md
+
+- 来源：`https://x.com/ai_suxiaole/status/2138820001239052546`（X/Twitter：苏乐 (@ai_suxiaole)）
+- 归档《治好 Codex「不擦屁股、爱瞎编、磨洋工」：把这段规则写进 AGENTS.md》至 `sources/sule-codex-anti-sloppy-4-rules-agents-md.md`
+- 配图本地化：`images/sule-codex-anti-sloppy-4-rules-agents-md/`（1 张）
+- 内容摘要：苏乐 给出一段可直接复制进 Codex 对话、写进 AGENTS.md 与长期记忆的规则，治「不擦屁股、爱瞎编、磨洋工」：① 磁盘垃圾零残留（严禁遗留临时帧文件、原始渲染产物、废弃重构副本、临时浏览器配置、重复媒体、一次性构建缓存；任务结束前强制清理检查）；② 严格管控宿主机硬件资源、散热与进程（禁止盲目并行高负载进程、浏览器实例、模拟器、渲染器；限制并发度；每步完成后终止临时进程并核实无孤儿/僵尸进程）；③ 零幻觉原则（严禁猜测臆断捏造文件状态、路径、测试结果或性能指标，必须查验实际文件或命令输出）；④ 果断作出工程判断（结果已压倒性优势时立即停止拖延，150 对 20 这种明显胜出就选定继续）。Claude Code 把 AGENTS.md 换成 CLAUDE.md 同样适用。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
 ## [2027-01-01] ingest: 大佬 Matt Pocock 休陪产假：顺手给 AI 搭了个包工头看板、把代码评审给废了，还把 X 给戒了
 
 - 来源：`https://x.com/etneng1/status/2138932470712328210`（X/Twitter：SUN搞搞震 (@etneng1)）
