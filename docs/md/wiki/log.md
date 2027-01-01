@@ -11,6 +11,20 @@ source: "llm-wiki"
 - 配图本地化：`images/shane-wei-enterprise-agent-permission-four-layer-architecture/`（4 张）
 - 内容摘要：shane wei 的生产实战长文，拆企业级 Agent 权限落地。先把权限划成三层：认证（你是谁，只能由应用网关做）、粗粒度授权（工具和表让不让碰）、细粒度数据过滤（表里哪几行哪几列能看）。底线是模型层默认不可信、零安全裁决权。生产里最容易翻车的 3 个越权坑：拿系统提示词求模型「守规矩」（概率性引导早晚穿帮）、图省事给 AI 开一个全能服务账号（Uber Vibe 平台的做法是应用绝不保存凭证、必须经 MCP 网关带真实身份）、在网关里靠正则或硬拼 WHERE 做行过滤（子查询/CTE/视图嵌套极易漏防）。给出生产跑通的四层权限架构：模型层只管「想查什么」、MCP 网关查身份证和门口安检、会话注入层把身份干净塞进连接用完擦干净、数据库引擎（RLS）负责金库最后一道门锁。附多归属角色索引失效、会话分享与跨人交接二次泄露等暗坑。 属观点/方法帖，未做 /wiki-ingest 提炼。
 
+## [2026-12-31] ingest: 2026 年我和团队的开源项目攒了 1.2 万星：6 个代表项目、4 个网站、11 篇教程
+
+- 来源：`https://x.com/FiniYang/status/2138635337635434920`（X/Twitter：Fini.Yang (@FiniYang)）
+- 归档《2026 年我和团队的开源项目攒了 1.2 万星：6 个代表项目、4 个网站、11 篇教程》至 `sources/finiyang-2026-open-source-40-projects-11-tutorials.md`
+- 配图本地化：`images/finiyang-2026-open-source-40-projects-11-tutorials/`（1 张）
+- 内容摘要：Fini.Yang 的 2026 年终答卷：全年 40+ 开源项目攒了 1.2 万多颗星（其中全能 AI 设计工具 OP Studio 8.2k Star），X 上写了 30 多篇长文、11 篇教程合计被收藏 1.2 万多次。从 UI 框架到 AI 设计工具、游戏引擎、协同办公软件：OP Studio（原名 OpenPencil，2 月 24 日发的 0.0.1，12 月改名；可让 Codex/Claude Code 先画一版界面再自己改图层调布局做交互、导出代码，还能画 CAD 图、搭 3D 场景、剪视频）、OP Nova（做游戏）、OpenLark（写文档），三个项目共用 Rust 写的 UI 框架 Jian · 简（界面/状态/交互写在 .op 文件里，AI 可直接操作控件做自动化测试）。整理 6 个代表项目、4 个可直接体验的网站、11 篇教程。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 2027 最重要的第一件事：把项目里的 AGENTS.md、CLAUDE.md、Skills 和 MCP 彻底清理一遍
+
+- 来源：`https://x.com/nanyuan0412/status/2138827466202550567`（X/Twitter：南鸢 nuyoah (@nanyuan0412)）
+- 归档《2027 最重要的第一件事：把项目里的 AGENTS.md、CLAUDE.md、Skills 和 MCP 彻底清理一遍》至 `sources/nanyuan-2027-clean-up-agent-config-declutter.md`
+- 配图本地化：`images/nanyuan-2027-clean-up-agent-config-declutter/`（1 张）
+- 内容摘要：南鸢 nuyoah 的观点：2027 年第一件事是把项目里的 AGENTS.md、CLAUDE.md 以及 .claude/skills/、.cursor/rules/ 和 MCP 彻底清理一遍，能删的通通删掉——现在的 AI 已不需要 2026 年那些「拐杖」，过去一年塞进去的 Skill、防呆规则和凑数 MCP 不仅每次开局白吞几万上下文 Token，还会把新模型的原生推理上限锁死。附完整指令（结合 git log 逐一排查过去一年添加的所有 Skills、MCP 与规则文件修改，移除为弥补旧模型缺陷写的防呆补丁、通用方法论 Skill、原生工具/CLI 已能替代的冗余 MCP，保留并精简项目独有业务逻辑、架构红线与必须连接外部系统的核心工具；在新分支更新并创建 Draft PR 列出每项删留建议与理由）。使用条件：已切到最新一代主力模型、且之前一直到处找 Skill 缝缝补补。补充：GEMINI.md 也漏了。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
 ## [2027-01-01] ingest: 对年轻人来说，最重要的不是多卷几个技能，而是跳出老登们制定规则的游戏
 
 - 来源：`https://x.com/MetaHunter168/status/2138877902544683273`（X/Twitter：小人物 (@MetaHunter168)）
