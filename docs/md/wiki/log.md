@@ -4,6 +4,20 @@ date: "2026-05-29"
 source: "llm-wiki"
 ---
 
+## [2027-01-01] ingest: Claude Code 至少应装的 5 个技能
+
+- 来源：`https://x.com/gbox679/status/2138907527697912260`（X/Twitter：范跑跑 (@gbox679)）
+- 归档《Claude Code 至少应装的 5 个技能》至 `sources/fanpaopao-5-claude-code-must-install-skills.md`
+- 配图本地化：`images/fanpaopao-5-claude-code-must-install-skills/`（0 张）
+- 内容摘要：范跑跑 列了 Claude Code 至少应装的 5 个技能（补的是没规矩、没记忆、审美还飘这些短板）：① addyosmani/agent-skills（从写规格到上线一整套工程流程，12 月 30 日刚发 0.6.22）；② DietrichGebert/ponytail（「懒人高级工程师」模式，用最小改动把问题真解决、不堆代码）；③ thedotmack/claude-mem（跨会话记忆，上次干了什么压缩存好下次接着来）；④ Leonxlnx/taste-skill（管审美，页面别再一眼 AI 味）；⑤ blader/humanizer（管文字，把 AI 腔改成人话）。提醒装之前先看权限和脚本，别整包无脑全装；再养成让智能体每天自动扒过去 24 小时新技能、按用途打分、每天最多推 5 个的习惯。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 不必硬学土豆姐：6 个社区高星开源项目（合计 75 万⭐），$20 订阅也能搭出「睡后」一人公司
+
+- 来源：`https://x.com/leaf_sanren/status/2138900532651811143`（X/Twitter：Leaf Yeah! (@leaf_sanren)）
+- 归档《不必硬学土豆姐：6 个社区高星开源项目（合计 75 万⭐），$20 订阅也能搭出「睡后」一人公司》至 `sources/leaf-sanren-6-open-source-projects-one-person-company.md`
+- 配图本地化：`images/leaf-sanren-6-open-source-projects-one-person-company/`（4 张）
+- 内容摘要：Leaf Yeah! 把整套架构、跨平台 6 件套和一键搭建提示词压成 4 张图解手册（Claude Code / Codex / Antigravity 全通用）：① 多车间总控 + 手机审批 Agent Orchestrator（1.6 万⭐）；② 写码纪律（先方案再 TDD）Superpowers（34.6 万⭐）；③ 实时拉最新官方库文档 Context7（6.7 万⭐）；④ 独立审查 + 防删库护栏 gstack（14.6 万⭐）；⑤ 轻量真机点网页验货 agent-browser（5.7 万⭐）；⑥ 跨会话自动记错题 claude-mem（12.4 万⭐）。经验提醒别一口气全装（上下文撑爆），图 4 附 3 阶段上车顺序和可直接复制的搭建提示词。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
 ## [2027-01-01] ingest: 独立站转化低？派 AI 假装海外买家逛店抓漏：3 个必藏开源 AI Skills
 
 - 来源：`https://x.com/ZBaishan3076/status/2138994769112252463`（X/Twitter：白衫 (@ZBaishan3076)）
