@@ -4,6 +4,545 @@ date: "2026-05-29"
 source: "llm-wiki"
 ---
 
+## [2027-01-01] ingest: 外链很快就发完了？分享一个大家都在用的免费外链找法
+
+- 来源：`https://x.com/ting_267/status/2138870088006865052`（X/Twitter：听｜月入万刀版 (@ting_267)）
+- 归档《外链很快就发完了？分享一个大家都在用的免费外链找法》至 `sources/ting-267-free-backlink-finding-method.md`
+- 配图本地化：`images/ting-267-free-backlink-finding-method/`（0 张）
+- 内容摘要：外链找不完的 6 步方法：从 3-5 个对手站导出 Semrush 活跃外链 → 合并按域名出现次数排序 → 筛 WordPress/开放评论区/谷歌收录/月流量 1k+ 的可发页面 → 正文自然带 dofollow 链接 → 评论区继续挖竞品域名循环 → 建表跟踪状态。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 土豆姐把培养 AI 员工的记忆系统开源了：Brainmaxxing（Claude Code 长期记忆）
+
+- 来源：`https://x.com/Tanghulu188/status/2138796636927320173`（X/Twitter：夏木GROW (@Tanghulu188)）
+- 归档《土豆姐把培养 AI 员工的记忆系统开源了：Brainmaxxing（Claude Code 长期记忆）》至 `sources/tanghulu188-poteto-brainmaxxing-claude-code-memory.md`
+- 配图本地化：`images/tanghulu188-poteto-brainmaxxing-claude-code-memory/`（2 张）
+- 内容摘要：土豆姐（@poteto）开源 Brainmaxxing——为 Claude Code 打造的长期记忆系统：/reflect 写工作总结、/ruminate 翻历史旧账、/meditate 自我反思与改进，所有记忆以 Markdown 存本地、可用 Obsidian 查看，附两张拆解长图与评论区安装提示词。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2026-12-31] ingest: Alma 把 Karpathy 的演化搜索工作流做进看板：多个 Coding Agent 并行试错
+
+- 来源：`https://x.com/yetone/status/2138421135159230594`（X/Twitter：yetone (@yetone)）
+- 归档《Alma 把 Karpathy 的演化搜索工作流做进看板：多个 Coding Agent 并行试错》至 `sources/yetone-alma-evolutionary-search-coding-agents.md`
+- 配图本地化：`images/yetone-alma-evolutionary-search-coding-agents/`（0 张）
+- 内容摘要：受 Karpathy 软件工厂（autoresearch）启发，Alma v0.4.3210 把「演化搜索」工作流做进看板和 Legion：人定目标与边界，多个 Coding Agent 在独立 worktree 并行试错，看门狗防早停，宿主机真实校验 + 独立代码审查裁判，更优且更简洁的保留推进、失败自动回退归档到 Git ref，主分支全程零污染。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2026-12-31] ingest: 程序员的新工作：资深程序员负责搭建 AI 软件工厂
+
+- 来源：`https://x.com/JamesDa55049936/status/2138606122248368561`（X/Twitter：路遥 (@JamesDa55049936)）
+- 归档《程序员的新工作：资深程序员负责搭建 AI 软件工厂》至 `sources/jamesda-ai-software-factory-programmer-new-job.md`
+- 配图本地化：`images/jamesda-ai-software-factory-programmer-new-job/`（0 张）
+- 内容摘要：国外开发者 @enunomaduro 提出激进观点：若你还需花大量时间深入审查 AI 写的代码，说明开发流程出了问题；理想情况下任何人都能通过 Agent 交付高质量代码，资深程序员负责搭建「AI 软件工厂」——经验封装成 Skills、规范写进 Rules、历史 Bug 转自动化测试、架构约束写进 Lint、高风险操作纳入审批，让 Agent 自己验证修复交付。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2026-12-31] ingest: 找词能做，能赚钱么？——白宦成谈 SEO 找词、知识付费与护城河
+
+- 来源：`https://x.com/xiqingongzi/status/2138644509517136361`（X/Twitter：Bestony | 白宦成 (@xiqingongzi)）
+- 归档《找词能做，能赚钱么？——白宦成谈 SEO 找词、知识付费与护城河》至 `sources/xiqingongzi-seo-keyword-hunt-and-moat.md`
+- 配图本地化：`images/xiqingongzi-seo-keyword-hunt-and-moat/`（0 张）
+- 内容摘要：白宦成谈找词与知识付费：找词能做也能赚，但绝大多数人赚不到钱，因为「在里面」和「真的做事」是两码事；每个付费要想清楚你要什么——绝大多数知识付费只给信息，能否赚钱看商业认知与执行力；长期稳定赚钱要回归自身经历，找到「什么是我不同于他人的」才是护城河。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 暴力 AI 编程玩法：让 Codex 激进重构整个项目（提示词）
+
+- 来源：`https://x.com/JJBondBuilds/status/2138840134309306865`（X/Twitter：JJBond (@JJBondBuilds)）
+- 归档《暴力 AI 编程玩法：让 Codex 激进重构整个项目（提示词）》至 `sources/jjbondbuilds-violent-ai-refactor-prompt.md`
+- 配图本地化：`images/jjbondbuilds-violent-ai-refactor-prompt/`（0 张）
+- 内容摘要：把写了几个月的项目丢给 Codex（GPT-6.3 Astra，推理拉满）让它推翻自己写的屎山：一段 5 部分激进重构提示词——榨干性能（内存-70%/加载-90%/速度+200%，须实测）、消灭屎山（删冗余/高内聚低耦合/补测试）、重塑用户体验（Apple 克制感+Awwwards 水准）、推翻你自己（最多追加两轮）、拿结果说话（性能对比表/UI 对比图/回归报告）。用前务必先 Git Commit。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2026-12-31] ingest: 土豆姐的高信念提示词：你对你的建议有足够高的信念吗？
+
+- 来源：`https://x.com/poteto/status/2138460115108057535`（X/Twitter：lauren (@poteto)）
+- 归档《土豆姐的高信念提示词：你对你的建议有足够高的信念吗？》至 `sources/poteto-high-conviction-prompt.md`
+- 配图本地化：`images/poteto-high-conviction-prompt/`（0 张）
+- 内容摘要：土豆姐分享的一个新提示词：「你对你的建议有足够高的信念吗？你愿意为这些决定冒生命危险吗？」她补充：这也是一个值得问队友的好问题。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 如果 2027 年从零开始赚美金，第一周只做这 8 件事（实盘复盘）
+
+- 来源：`https://x.com/ChainEpic/status/2138804394984710613`（X/Twitter：Roland (@ChainEpic)）
+- 归档《如果 2027 年从零开始赚美金，第一周只做这 8 件事（实盘复盘）》至 `sources/chainepic-2027-first-week-8-things-overseas.md`
+- 配图本地化：`images/chainepic-2027-first-week-8-things-overseas/`（6 张）
+- 内容摘要：2027 出海第一周准备清单：①Wise+香港银行卡打通收款 ②美国手机卡+iPhone 备用机 ③高性价比海外 VPS 做试验田 ④按量计费需求调研 API ⑤把 X 账号当优先级最高的产品养 ⑥多调研多上不同行业项目（询单站/垂直 SaaS/海外 AFF/长线游戏）⑦给工作流配 AI / Personal Agent 杠杆 ⑧把个人信息铺进搜索引擎与 AI 搜索视野。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2026-12-31] ingest: 一燊Builds：有人把实战复盘做得如此精准还开源了
+
+- 来源：`https://x.com/YishenBuilds/status/2138623095468589199`（X/Twitter：一燊Builds (@YishenBuilds)）
+- 归档《一燊Builds：有人把实战复盘做得如此精准还开源了》至 `sources/yishenbuilds-natupy-open-source.md`
+- 配图本地化：`images/yishenbuilds-natupy-open-source/`（0 张）
+- 内容摘要：一燊Builds 推荐一个开源项目（NatuPy），称赞它把每次起伏都复刻得精准，并附上项目链接与演示视频。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 雷达站动作很快：Cloudflare NS、GeFeiSite 新站都有了（含新站聚类信号）
+
+- 来源：`https://x.com/ejfkdev/status/2138894149546094702`（X/Twitter：ejfkdev (@ejfkdev)）
+- 归档《雷达站动作很快：Cloudflare NS、GeFeiSite 新站都有了（含新站聚类信号）》至 `sources/ejfkdev-new-site-radar-gefeisite.md`
+- 配图本地化：`images/ejfkdev-new-site-radar-gefeisite/`（4 张）
+- 内容摘要：ejfkdev 观察到雷达站动作很快：Cloudflare NS、GeFeiSite 新站都有了，并附引用 @aikenhk1 的补充视角——公布网站解决的是「他做了什么」而非「我现在该做什么」，真正有信号的是新站聚类（同一主题 7 天内 3 个以上独立新站扎堆），做成每 4 小时更新的 10.5 万域名库工具。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2026-12-31] ingest: 路遥：搭建私人 AI 软件工厂的 6 个步骤（10 个 GitHub 资源 + 提示词）
+
+- 来源：`https://x.com/JamesDa55049936/status/2138666240369360909`（X/Twitter：路遥 (@JamesDa55049936)）
+- 归档《路遥：搭建私人 AI 软件工厂的 6 个步骤（10 个 GitHub 资源 + 提示词）》至 `sources/jamesda-private-ai-software-factory-6-steps.md`
+- 配图本地化：`images/jamesda-private-ai-software-factory-6-steps/`（0 张）
+- 内容摘要：让一个 AI Agent 自己跑了 126 次实验（23 次保留、102 次淘汰、1 次跑崩），结合 Karpathy 公开项目整理出搭建私人「AI 软件工厂」的 6 步方案：明确任务目标、建立长期记忆、研究开源项目、多 Agent 并行、通宵自动优化、多模型匿名互评，每步附可复制提示词与 GitHub 资源。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2026-12-31] ingest: 2026 年终总结：一个失业又失恋的普通人的逆袭故事（一个月赚了之前的年薪）
+
+- 来源：`https://x.com/AdrianPunk115/status/2138625200732491917`（X/Twitter：Adrian Punk (@AdrianPunk115)）
+- 归档《2026 年终总结：一个失业又失恋的普通人的逆袭故事（一个月赚了之前的年薪）》至 `sources/adrianpunk-2026-annual-review-ai-comeback.md`
+- 配图本地化：`images/adrianpunk-2026-annual-review-ai-comeback/`（10 张）
+- 内容摘要：2026 年终总结：一个完全不会代码的工科生从五月开始做自媒体/AI，经历被裁、分手、封号后一个月万粉，靠重度使用 Agent 搭工作流与 B 端业务实现「一个月赚过去一年」，并总结「成事七力」（学习力/执行力/心力/判断力/连接力/整合力/定力）与给不同阶段的 4 点建议。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 阿里开源 Page Agent：不用重写后端就能给现有网站装上 AI Agent
+
+- 来源：`https://x.com/Linwzot/status/2138851459315961951`（X/Twitter：搬砖阿灿 (@Linwzot)）
+- 归档《阿里开源 Page Agent：不用重写后端就能给现有网站装上 AI Agent》至 `sources/linwzot-alibaba-page-agent.md`
+- 配图本地化：`images/linwzot-alibaba-page-agent/`（0 张）
+- 内容摘要：阿里开源 Page Agent（2.98 万 Star、MIT 允许商用）：通过网页 DOM 读取界面信息、直接用文本模型理解并操作网页，无需截图识别；JavaScript 集成、后端不必重写、可嵌进现有 SaaS，兼容主流大模型/本地模型、MCP 外部控制。附安装命令、Agent 提示词与商业场景思考。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 虹安：到 2027 年真正要自己写的 Skill 可能就 3 个
+
+- 来源：`https://x.com/yaohongan2025/status/2139001195096404380`（X/Twitter：虹安 (@yaohongan2025)）
+- 归档《虹安：到 2027 年真正要自己写的 Skill 可能就 3 个》至 `sources/yaohongan-2027-3-skills-principle-goal-research.md`
+- 配图本地化：`images/yaohongan-2027-3-skills-principle-goal-research/`（0 张）
+- 内容摘要：虹安转述土豆姐（@poteto）的判断：到 2027 年真正要自己写的 Skill 可能就 3 个——一个写原则（碰到两条路怎么选）、一个写目标（做成什么样才算完）、一个管调研（想加新功能得查过跑过有结果再动手）。工具类 Skill 该装还得装，两者不冲突；初期仍要人在旁边盯着边干边补。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2026-12-29] ingest: D.总：土豆姐的 3 个基础 Skill 拆解（附 3 张可直喂 AI 的卡片）
+
+- 来源：`https://x.com/DDz9999/status/2137853633626518002`（X/Twitter：D.总 (@DDz9999)）
+- 归档《D.总：土豆姐的 3 个基础 Skill 拆解（附 3 张可直喂 AI 的卡片）》至 `sources/ddz9999-poteto-3-elemental-skills-cards.md`
+- 配图本地化：`images/ddz9999-poteto-3-elemental-skills-cards/`（3 张）
+- 内容摘要：D.总 拆解土豆姐（@poteto）「2027 年只需要 3 个最底层 Skill」的判断：/design-principles（教 AI 怎么拍板）、/project-goals（给 AI 一把硬验收尺）、/empirical-research（先实证再动手）。同时强调绝不是写三份空文件就能躺平，前期人必须 stay in the loop。附 3 张可直接喂给 Claude Code / Codex 的卡片。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 薛猫：土豆姐开源的 Noodle——用 Skills 编排一支 AI 开发团队
+
+- 来源：`https://x.com/EeAkkzdtv/status/2138795064122126673`（X/Twitter：薛猫 (@EeAkkzdtv)）
+- 归档《薛猫：土豆姐开源的 Noodle——用 Skills 编排一支 AI 开发团队》至 `sources/eeakkzdtv-poteto-noodle-multi-agent-team.md`
+- 配图本地化：`images/eeakkzdtv-poteto-noodle-multi-agent-team/`（0 张）
+- 内容摘要：薛猫推荐土豆姐开源的 Noodle（MIT，支持商用）：一个 Agent 拆解需求安排任务，其余 Agent 并行开发、测试和审查，用 Skills 定义职责与执行条件，Noodle 负责调度。附可直接丢给 Claude Code / Codex 的提示词。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 土豆姐这一年的 AI 编程三步进化：从 deepcoding 到只留 3 个决策技能
+
+- 来源：`https://x.com/Ai_SoloWalker/status/2138679308743004548`（X/Twitter：特立独行 (@Ai_SoloWalker)）
+- 归档《土豆姐这一年的 AI 编程三步进化：从 deepcoding 到只留 3 个决策技能》至 `sources/aisolowalker-poteto-year-of-ai-coding-evolution.md`
+- 配图本地化：`images/aisolowalker-poteto-year-of-ai-coding-evolution/`（0 张）
+- 内容摘要：汇总土豆姐（@poteto）这一年的 AI 编程演进：第一阶段把随便聊聊变成工程（deepcoding、Coding is Dead，开源 brainmaxxing/noodle/how）；第二阶段验证为王（自动验证放第一、7 层确定性清单、Grok Bot 五条铁律）；第三阶段极端左移，只留 3 个决策技能，全队只有 Lander 能写主分支，7 天 5,386 次提交仅回滚 3 次。附全部原帖与 GitHub 链接。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 除了打工，至少还有 16 种赚钱的办法
+
+- 来源：`https://x.com/Bondy_888/status/2138678569236619703`（X/Twitter：Bondy (@Bondy_888)）
+- 归档《除了打工，至少还有 16 种赚钱的办法》至 `sources/bondy-16-ways-to-make-money-besides-job.md`
+- 配图本地化：`images/bondy-16-ways-to-make-money-besides-job/`（0 张）
+- 内容摘要：Bondy 列举除打工外的 16 种赚钱方式：倒腾差价、流量钱、稀缺钱、抽成钱、地域差、认知差、品牌钱、规模钱、时间差、模仿钱、投资钱、广告钱、包装钱、细分钱、人设钱、链接钱。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: Jack：土豆姐「通宵软件工厂」——一个月合并 3127 个 PR 的 4 个设计
+
+- 来源：`https://x.com/Jackmudr/status/2138796345519652905`（X/Twitter：Jack (@Jackmudr)）
+- 归档《Jack：土豆姐「通宵软件工厂」——一个月合并 3127 个 PR 的 4 个设计》至 `sources/jackmudr-poteto-software-factory-3127-prs.md`
+- 配图本地化：`images/jackmudr-poteto-software-factory-3127-prs/`（0 张）
+- 内容摘要：Jack 拆解土豆姐 Lauren Tan 的「通宵软件工厂」（去年 10 月个人合并 3127 个 PR、团队 10926 个、回滚率约 0.5%）的 4 个设计：专门安排一个不写代码的 AI 当主管、谁写的代码谁负责证明能用、让整个团队记住犯过的错（Lint 从 7 条涨到 167 条）、睡觉前给团队安排夜班。附 7 个核心 GitHub 仓库与一段提示词。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 小游戏「从 0 到上线」的保姆级 SOP
+
+- 来源：`https://x.com/songsong/status/2138918640057766112`（X/Twitter：宋宋 (@songsong)）
+- 归档《小游戏「从 0 到上线」的保姆级 SOP》至 `sources/songsong-wechat-minigame-launch-sop.md`
+- 配图本地化：`images/songsong-wechat-minigame-launch-sop/`（8 张）
+- 内容摘要：宋宋复盘自己做微信小游戏（《好神奇的葫芦》）上线踩过的坑：不要等代码写完才去办资质——ICP 备案、备案过的 HTTPS 域名、隐私指引、AppID 都应在玩法确认后立刻并行起跑；个人小游戏变现只能靠广告、只需备案不强制软著；起名避免英文/「软件」字样。按真实推进顺序给出 6 大准备步骤。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 记忆也是数据：把 Agent 长期记忆当成数据库治理
+
+- 来源：`https://x.com/thilon/status/2138803058951991758`（X/Twitter：Thilon (@thilon)）
+- 归档《记忆也是数据：把 Agent 长期记忆当成数据库治理》至 `sources/thilon-agent-memory-as-database-governance.md`
+- 配图本地化：`images/thilon-agent-memory-as-database-governance/`（2 张）
+- 内容摘要：Thilon 讲 Agent 记忆工程治理：为什么「塞满窗口」治不好周四失忆（成本线性放大、中间信息衰减、跨会话无法沉淀）；分层存储（工作记忆 / 会话检查点 / 跨会话长期记忆）与全量塞 Prompt 的成本与可靠性对比；数据库治理的四条硬规矩——写什么、什么时候写、怎么删/过期、如何防记忆投毒。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2026-12-31] ingest: Ember 余烬：看完土豆姐的演讲，我发现咱们用的可能不是同一种 AI
+
+- 来源：`https://x.com/EmberBuilds8/status/2138649524570644934`（X/Twitter：Ember 余烬 (@EmberBuilds8)）
+- 归档《Ember 余烬：看完土豆姐的演讲，我发现咱们用的可能不是同一种 AI》至 `sources/emberbuilds8-poteto-software-factory-7-repos.md`
+- 配图本地化：`images/emberbuilds8-poteto-software-factory-7-repos/`（0 张）
+- 内容摘要：Ember 余烬 复盘土豆姐（@poteto）的软件工厂：个人一个月合并 3,127 个 PR，Grok Bot 团队 4 个月内月合并 PR 从 809 涨到 10,926、贡献人数从 15 涨到 227、回滚率反从 0.98% 降到 0.47%。拆解 4 个玩法（给 AI 招项目经理、别让写代码的 AI 给自己打分、让错误成为下一批 AI 的入职培训、给 AI 安排夜班）+ 7 个 GitHub 项目 + 一段可复用的提示词。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 2027 年推荐关注的 10 个女性 AI 宝藏博主
+
+- 来源：`https://x.com/KinGao476942/status/2138985145285624159`（X/Twitter：Kin (@KinGao476942)）
+- 归档《2027 年推荐关注的 10 个女性 AI 宝藏博主》至 `sources/kingao-10-female-ai-bloggers-to-follow-2027.md`
+- 配图本地化：`images/kingao-10-female-ai-bloggers-to-follow-2027/`（1 张）
+- 内容摘要：Kin 推荐 2027 年 X 上值得关注的 10 位女性 AI 博主：Jijing（Orca 创始人）、土豆女神 poteto、eliza_huang（Google DeepMind）、Cat Wu（OpenAI 核心产品）、Lilian Weng（OpenAI 研究员）、Mira Murati（Thinking Machines 创始人）、Fei-Fei Li、小晚老师（AI 自媒体顾问）、木渡川（独立设计师）、JKL（AI 活动组织者）。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 良子：顺着土豆姐的项目挖出的 10 个 GitHub 项目（分 5 层）
+
+- 来源：`https://x.com/xuliang198241/status/2138862793281642951`（X/Twitter：@良子 (@xuliang198241)）
+- 归档《良子：顺着土豆姐的项目挖出的 10 个 GitHub 项目（分 5 层）》至 `sources/xuliang-poteto-software-factory-10-github-projects.md`
+- 配图本地化：`images/xuliang-poteto-software-factory-10-github-projects/`（4 张）
+- 内容摘要：良子 顺着土豆姐公开的 AI 软件工厂项目挖出 10 个 GitHub 项目，分 5 层：第一层先让 AI 学会正确开发（pstack、how）；第二层多 Agent 协作（noodle、brainmaxxing）；第三层更高效代码（React Compiler）；第四层自我检查（verification-skill-example、Playwright、Bombadil）；第五层严格验证（TLA+、Lean）。核心不是项目本身，而是背后思路。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: Matt Pocock 开源了自己每天在用的 6 个 Agent Skills（36.4 万 Star）
+
+- 来源：`https://x.com/Ethan_xhlin/status/2138854252768362872`（X/Twitter：Mr. Burger 汉堡 (@Ethan_xhlin)）
+- 归档《Matt Pocock 开源了自己每天在用的 6 个 Agent Skills（36.4 万 Star）》至 `sources/ethanxhlin-mattpocock-6-agent-skills.md`
+- 配图本地化：`images/ethanxhlin-mattpocock-6-agent-skills/`（0 张）
+- 内容摘要：前 Vercel 工程师 Matt Pocock 把自己每天使用的 AI Agent Skills 开源（36.4 万 Star）：/grill-me（反复追问明确需求）、/tdd（先写测试再写代码）、/diagnosing-bugs（系统化排查 Bug）、/code-review（审查代码质量）、/improve-codebase-architecture（优化代码架构）、/handoff（跨 Agent 交接工作）。兼容 Claude Code、Codex、Cursor。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 路遥：10 个设计 Skills 和资源库，给 AI 配齐一支设计团队
+
+- 来源：`https://x.com/JamesDa55049936/status/2138983580588253327`（X/Twitter：路遥 (@JamesDa55049936)）
+- 归档《路遥：10 个设计 Skills 和资源库，给 AI 配齐一支设计团队》至 `sources/jamesda-10-design-skills-resources.md`
+- 配图本地化：`images/jamesda-10-design-skills-resources/`（0 张）
+- 内容摘要：路遥整理 10 个设计 Skills 和资源库，解决用 Codex/Claude Code 做网页「一股 AI 味」：Taste Skill（审美）、UI UX Pro Max（用户体验）、Awesome Design MD（品牌设计）、Logo Design Skill、Hallmark（落地页）、Anthropic Frontend Design、GSAP Skills（动效）、Emil Design Engineering（细节打磨）、Dimensional Drawing（设计标注）、Impeccable（设计质检）。附一段提示词与「只装三个」的优先建议。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 半醒：OpenFactory 把买过的 Claude / ChatGPT / Grok 账号全收编进一个终端
+
+- 来源：`https://x.com/banxing_Nox/status/2138837353271865741`（X/Twitter：半醒_Nox (@banxing_Nox)）
+- 归档《半醒：OpenFactory 把买过的 Claude / ChatGPT / Grok 账号全收编进一个终端》至 `sources/banxing-openfactory-unify-ai-subscriptions.md`
+- 配图本地化：`images/banxing-openfactory-unify-ai-subscriptions/`（0 张）
+- 内容摘要：半醒 推荐刚开源 6 天就 1500+ star 的 OpenFactory：把买过的 Claude、ChatGPT、Grok 账号收编进一个黑框终端，直接榨干现成的月卡订阅而不用另烧 API，面板实时显示各家剩余额度（Claude 71% / ChatGPT 38% / Grok 19%）；安排一个写代码、另一个审代码，整条流水线用纯文本配置，MIT 开源。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 不想露脸当网红，内向者怎么做个人品牌？Dan Koe 最新完整手册
+
+- 来源：`https://x.com/BIANHAI123/status/2138670241060196817`（X/Twitter：黑皮K (@BIANHAI123)）
+- 归档《不想露脸当网红，内向者怎么做个人品牌？Dan Koe 最新完整手册》至 `sources/bianhaik-dan-koe-introvert-personal-brand.md`
+- 配图本地化：`images/bianhaik-dan-koe-introvert-personal-brand/`（4 张）
+- 内容摘要：黑皮K 精译 Dan Koe（@thedankoe）跨年夜长文《How to build a personal brand as an introvert》：AI 时代为什么必须重视个人品牌（6 条底层逻辑）、拆掉内向者的 3 个借口、第一步建立「思想签名（Intellectual Signature）」。附 3 张速查图、2 套可复制提示词与内向者 0 粉冷启动的 4 个坑。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 2 万粉复盘：大专的我在县城坐班，如何凭下班副业做自媒体月增收 3 万+
+
+- 来源：`https://x.com/cgnot996/status/2138937129342472627`（X/Twitter：铁柱AGI (@cgnot996)）
+- 归档《2 万粉复盘：大专的我在县城坐班，如何凭下班副业做自媒体月增收 3 万+》至 `sources/cgnot996-20k-followers-county-town-side-hustle.md`
+- 配图本地化：`images/cgnot996-20k-followers-county-town-side-hustle/`（13 张）
+- 内容摘要：铁柱AGI 2 万粉复盘：浙江小县城稳定工作、无大厂履历、英语 B 级都没过，七月中旬认真做 X，100 天破 1 万粉、再 63 天破 2 万粉，全年 48 篇长文，靠业余时间月增收 3 万+。拆解三阶段时间线、主业待机节能、选题与产能（附 2 段可复制 Agent 指令）、互动抱团与线下、踩过的 3 个坑、2027 计划与 6 条避坑 QA。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 让 Codex 帮 Mac 清理出几十 G 硬盘空间（提示词）
+
+- 来源：`https://x.com/CodeYuSheng/status/2139008222346530903`（X/Twitter：代码余生 (@CodeYuSheng)）
+- 归档《让 Codex 帮 Mac 清理出几十 G 硬盘空间（提示词）》至 `sources/codeyusheng-codex-mac-disk-cleanup-prompt.md`
+- 配图本地化：`images/codeyusheng-codex-mac-disk-cleanup-prompt/`（1 张）
+- 内容摘要：代码余生 分享一段提示词：让 Codex 全面扫描电脑磁盘空间，排查 12 类可清理内容（废弃 node_modules、Node 历史版本、Maven/Gradle 缓存、npm/yarn/pnpm 缓存、Docker 镜像与构建缓存、Xcode 构建产物与模拟器、IDEA/VS Code 缓存、Python venv 与 pip 缓存、Homebrew 历史版本、软件卸载残留、重复文件与 >1GB 大文件、历史日志），按可释放空间排序并列出路径、大小、用途、删除风险与是否会重新生成。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 浅水虾：跨模型独立评审这招我现在几乎天天用
+
+- 来源：`https://x.com/qianshuixia2026/status/2138889295545114909`（X/Twitter：浅水虾 (@qianshuixia2026)）
+- 归档《浅水虾：跨模型独立评审这招我现在几乎天天用》至 `sources/qianshuixia-cross-model-independent-review.md`
+- 配图本地化：`images/qianshuixia-cross-model-independent-review/`（0 张）
+- 内容摘要：浅水虾 分享跨模型独立评审的做法：同一个模型顺着聊天记录自己查自己大概率会帮着圆过去；换另一个模型开干净上下文、只给事实和成品，挑刺狠多了，昨天发推前就拦下三处事实口径偏差。引用雪瑜（@xueyu1125）的同类做法。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2026-12-31] ingest: 雪瑜：做了个 skill 把 Gemini 上下文扔给 Codex 来 review
+
+- 来源：`https://x.com/xueyu1125/status/2138631287187669155`（X/Twitter：雪瑜 (@xueyu1125)）
+- 归档《雪瑜：做了个 skill 把 Gemini 上下文扔给 Codex 来 review》至 `sources/xueyu-cross-model-gemini-codex-review-skill.md`
+- 配图本地化：`images/xueyu-cross-model-gemini-codex-review-skill/`（1 张）
+- 内容摘要：雪瑜 为了减少 Gemini 降智反杀，做了个 skill 把 Gemini 的上下文扔给 Codex 来 review，再叠加土豆姐最新提示词「你对自己的建议有十足的把握吗？你愿意为这些决定冒生命危险吗？」。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 杨潇潇：土豆姐目前最高频的 3 个提示词
+
+- 来源：`https://x.com/Vivienyxxx/status/2138926924529631555`（X/Twitter：杨潇潇 (@Vivienyxxx)）
+- 归档《杨潇潇：土豆姐目前最高频的 3 个提示词》至 `sources/vivienyxxx-poteto-3-most-used-prompts.md`
+- 配图本地化：`images/vivienyxxx-poteto-3-most-used-prompts/`（0 张）
+- 内容摘要：杨潇潇 列出土豆姐目前最常被用到的 3 个提示词：目标对齐（让 AI 复述它理解的你的目标和待解决的问题）、激进优化（要求提速 100 倍、删一半代码不破坏原有功能）、反向采访（需求模糊时先问清关键信息再输出）。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 1 天 7 轮多 Agent 重做白泽 v7.0：砍掉 9656 行代码、首页提速 49 倍
+
+- 来源：`https://x.com/waterxig/status/2138821612803936288`（X/Twitter：梁朝伟Jason (@waterxig)）
+- 归档《1 天 7 轮多 Agent 重做白泽 v7.0：砍掉 9656 行代码、首页提速 49 倍》至 `sources/waterxig-7-swarm-rounds-baize-v7-refactor-sop.md`
+- 配图本地化：`images/waterxig-7-swarm-rounds-baize-v7-refactor-sop/`（6 张）
+- 内容摘要：梁朝伟Jason 用 7 轮多 Agent（/swarm）把私有闭源桌面工作台白泽 v6.0.0 重做成 v7.0.0：全仓净减 9,656 LOC、前端包体 -34%、首页 list_author_research 从 119.49ms 压到 2.43ms（49.2×）、memory_recall 34.9× 提速、165/165 Rust 单测 0 warnings。公开重构 SOP、压测实测账与 6 次真翻车，含两个反直觉发现（亲手加的索引把查询拖慢一倍、LIMIT 200 悄悄丢掉 96% 老文章）。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 20 天外贸连续剧第二阶段速查包：选品、找厂、谈价、算运费与报价总卡
+
+- 来源：`https://x.com/ZhuYiheng36033/status/2138916363460853906`（X/Twitter：小八大王 (@ZhuYiheng36033)）
+- 归档《20 天外贸连续剧第二阶段速查包：选品、找厂、谈价、算运费与报价总卡》至 `sources/zhuyiheng-trade-stage2-quick-reference-card.md`
+- 配图本地化：`images/zhuyiheng-trade-stage2-quick-reference-card/`（1 张）
+- 内容摘要：小八大王 把过去 9 天（Day 11–19）的外贸实操精华重组成「外贸防爆盾」速查包：选品与微定制快筛（4 类必死红海、$3,000–$15,000 黄金缝隙带、FOB×4 ≤ 零售价、5 招 0 开模微定制）、1688 找厂与 6 招扒皮贸易商、「1 主 + 2 备」三家工厂池，以及 7 个官方查询工具。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2026-12-31] ingest: Viking 推荐《How LLMs work》：带交互例子的 LLM 原理长文
+
+- 来源：`https://x.com/vikingmute/status/2138604506342629645`（X/Twitter：Viking (@vikingmute)）
+- 归档《Viking 推荐《How LLMs work》：带交互例子的 LLM 原理长文》至 `sources/vikingmute-how-llms-work-interactive-article.md`
+- 配图本地化：`images/vikingmute-how-llms-work-interactive-article/`（1 张）
+- 内容摘要：Viking 推荐一篇讲 LLM 原理的文章《How LLMs work》：全程有交互式例子，从最简单的 bigram 语言模型开始逐步推到 Transformer 架构，用极小的数字把每一步都可视化出来，通俗易懂。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 把微信变成程序可调用的自动化入口：Agent WeChat 的商业化四步
+
+- 来源：`https://x.com/RachidSettas/status/2138691655578357961`（X/Twitter：MX狗哥 (@RachidSettas)）
+- 归档《把微信变成程序可调用的自动化入口：Agent WeChat 的商业化四步》至 `sources/rachidsettas-agent-wechat-automation-business.md`
+- 配图本地化：`images/rachidsettas-agent-wechat-automation-business/`（0 张）
+- 内容摘要：MX狗哥 挖到开源项目 Agent WeChat（5700+ stars、2300+ forks、MIT 可商用）：把微信客户端能力封装成程序接口，读取联系人、处理私聊与群聊、搜索聊天记录，结合 AI 做自动化工作流。给出商业化四步：锁定垂直高频场景（电商/教培/美容院/房产中介/汽车服务/私域代运营）、把开源项目包装成商业产品（6 步）、四层收费模式（部署费 1999–3999 元等）、用功能演示内容获客。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: goncy：Orca 协调者 Bot 的 SOUL.md（西语原文）
+
+- 来源：`https://x.com/goncy/status/2138726496013361405`（X/Twitter：goncy.tsx (@goncy)）
+- 归档《goncy：Orca 协调者 Bot 的 SOUL.md（西语原文）》至 `sources/goncy-orca-coordinator-soul-md.md`
+- 配图本地化：`images/goncy-orca-coordinator-soul-md/`（0 张）
+- 内容摘要：goncy 公开自己 Orca 协调者 Bot 的 SOUL.md（西班牙语原文）：用 rioplatense 西语协调项目，把项目工作委派给 Orca 原生 workers；按可独立交付/验证的结果拆分 Item 与会话，兼容工作并行启动、明确文件/端口/数据边界；只在用户要求范围内授权变更与部署；通过共享 Board 读 channel、post 汇报。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 观默：几百万人看过的去 AI 味视频，现在它的 skill 来了
+
+- 来源：`https://x.com/guanmo_ai/status/2138943061791019302`（X/Twitter：观默 (@guanmo_ai)）
+- 归档《观默：几百万人看过的去 AI 味视频，现在它的 skill 来了》至 `sources/guanmo-unslop-dashboard-de-ai-flavor-skill.md`
+- 配图本地化：`images/guanmo-unslop-dashboard-de-ai-flavor-skill/`（0 张）
+- 内容摘要：观默 推荐去 AI 味项目 unslop-dashboard（yasirnoori/unslop-dashboard）的开源 skill 版，附演示视频。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2026-12-31] ingest: Acbox：花一天让 Codex 用照片 + 户型图做完整个新房设计
+
+- 来源：`https://x.com/AcboxLiu/status/2138665669877248147`（X/Twitter：📦Acbox (@AcboxLiu)）
+- 归档《Acbox：花一天让 Codex 用照片 + 户型图做完整个新房设计》至 `sources/acboxliu-codex-home-interior-design.md`
+- 配图本地化：`images/acboxliu-codex-home-interior-design/`（4 张）
+- 内容摘要：Acbox 租了新房，花一天时间让 Codex 根据房屋现有照片、户型图、MUJI 和 IKEA 官网以及小红书设计思路笔记，完成整房设计 / 插线板布线 / 饮水机扫地机器人上下水改造，之后只需按清单去 IKEA 和 MUJI 买来摆。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2026-12-31] ingest: 夏木GROW：顺着土豆姐的 AI 软件工厂挖出的 10 个 GitHub 项目（5 个层次）
+
+- 来源：`https://x.com/Tanghulu188/status/2138455107775631477`（X/Twitter：夏木GROW (@Tanghulu188)）
+- 归档《夏木GROW：顺着土豆姐的 AI 软件工厂挖出的 10 个 GitHub 项目（5 个层次）》至 `sources/tanghulu188-poteto-software-factory-10-projects-5-layers.md`
+- 配图本地化：`images/tanghulu188-poteto-software-factory-10-projects-5-layers/`（4 张）
+- 内容摘要：夏木GROW 顺着土豆姐的 AI 软件工厂整理出 10 个 GitHub 项目，分 5 个层次解决「同一个错误反复犯 / 换窗口就忘 / 修一个 Bug 制造三个 / 嘴上说修好了 / 折腾一晚积分扣完没做完」：pstack+how、noodle+brainmaxxing、React Compiler、verification-skill-example/Playwright/Bombadil、TLA+/Lean。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 00 后做 AI 工具站半年月入万刀拆解
+
+- 来源：`https://x.com/TraceJie/status/2138842933608743300`（X/Twitter：Traceward (@TraceJie)）
+- 归档《00 后做 AI 工具站半年月入万刀拆解》至 `sources/tracejie-00s-ai-tool-site-10k-month-deep-dive.md`
+- 配图本地化：`images/tracejie-00s-ai-tool-site-10k-month-deep-dive/`（3 张）
+- 内容摘要：Traceward 复盘据哥飞 2026 年 7 月文章转述的深圳分享内容：无大厂背景的 2025 届 00 后本科毕业生 Asnull，2025 年 4 月起步做 AI 出海上站，6 月 12 日赚到第一美元，9 月做到月入万刀。全文区分月度毛收入与净利润，拆解底层逻辑、首站练手与次站抢新词节奏、复用基建、去 AI 演示感的信任排查、外链 5 条筛查经验、三档定价设计与假设成本利润账。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: Roland：两句话让 Codex 把网站构建速度提升 64 倍
+
+- 来源：`https://x.com/ChainEpic/status/2138763341694906624`（X/Twitter：Roland (@ChainEpic)）
+- 归档《Roland：两句话让 Codex 把网站构建速度提升 64 倍》至 `sources/chainepic-codex-64x-website-speedup-prompt.md`
+- 配图本地化：`images/chainepic-codex-64x-website-speedup-prompt/`（1 张）
+- 内容摘要：Roland 用两句话让 Codex 把网站构建速度提升 64 倍，附提示词：设定资深性能优化专家 / 后端架构师 / DevOps 工程师角色，要求深入分析整个网站项目及服务器环境，直接检查真实代码、配置文件、服务器资源、构建日志和运行数据，不要只给通用优化建议。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 哥飞 2026 年终唠嗑：这门技能像导航，能实时纠偏
+
+- 来源：`https://x.com/gefei55/status/2138674271627128869`（X/Twitter：哥飞 (@gefei55)）
+- 归档《哥飞 2026 年终唠嗑：这门技能像导航，能实时纠偏》至 `sources/gefei55-2026-year-end-chat-navigation-skill.md`
+- 配图本地化：`images/gefei55-2026-year-end-chat-navigation-skill/`（0 张）
+- 内容摘要：哥飞 2026 年终唠嗑：大家进群学的是一门不需要再给别人打工就能自己谋生的技能——不只是 SEO，还包含需求挖掘、需求理解、产品开发、体验打磨、商业策略设计、运营宣传、广告投放、红人营销、社媒裂变、收单收款。这门技能靠大量练习才能掌握，所以短时间可见效的正反馈特别重要；他用「导航实时纠偏」比喻这种正反馈机制。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2026-12-31] ingest: 土豆姐 12 年全网 56 篇封神干货合集（分平台 × 场景 × 带解读）
+
+- 来源：`https://x.com/LanGeNiu/status/2138619869272973429`（X/Twitter：LanGe (Rebuild) (@LanGeNiu)）
+- 归档《土豆姐 12 年全网 56 篇封神干货合集（分平台 × 场景 × 带解读）》至 `sources/langeniu-poteto-12-years-56-pieces-collection.md`
+- 配图本地化：`images/langeniu-poteto-12-years-56-pieces-collection/`（16 张）
+- 内容摘要：LanGe 把土豆姐（Lauren Tan，@poteto）跨度 12 年、散落在 5 大平台上百份一手资料翻了个底朝天，剔除重复切片、补齐 12 月中下旬到 12 月 30 日的最新神帖，精选出最值得反复翻阅的 56 篇/场/项代表作，按「5 大平台 × 实战场景分类」排成可当案头字典查的总目录，并附「按痛点反查」速查表。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: Yoe：整理了土豆姐的 41 条 AI 编程提示词（4 张长图）
+
+- 来源：`https://x.com/Yeeooc3/status/2138989598714089965`（X/Twitter：Yoe (@Yeeooc3)）
+- 归档《Yoe：整理了土豆姐的 41 条 AI 编程提示词（4 张长图）》至 `sources/yeeooc3-poteto-41-ai-coding-prompts.md`
+- 配图本地化：`images/yeeooc3-poteto-41-ai-coding-prompts/`（4 张）
+- 内容摘要：Yoe 整理了土豆姐（@poteto）的 41 条 AI 编程提示词，并挑出几条有意思的：把代码量砍掉一半但不能破坏任何功能；列出最常见的 10 种设计方案然后全部避开；找出你做决策时依赖的隐含假设；我想让这个任务做得更深而不是更大。从需求沟通、代码重构到自动化工作流，做成了 4 张长图。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 小墨同学：Pi 联创年终长文——靠工程化约束 AI，和土豆姐不谋而合
+
+- 来源：`https://x.com/xiaomovps/status/2138805154237346226`（X/Twitter：小墨同学 (@xiaomovps)）
+- 归档《小墨同学：Pi 联创年终长文——靠工程化约束 AI，和土豆姐不谋而合》至 `sources/xiaomovps-pi-armin-engineering-constraints-ai.md`
+- 配图本地化：`images/xiaomovps-pi-armin-engineering-constraints-ai/`（2 张）
+- 内容摘要：小墨同学 读 Pi 联创 Armin 的年终长文《Endings and Beginnings》，发现判断与土豆姐不谋而合：后面要靠工程化约束 AI，尽可能减少提示词；真正让效率变低的是低效的构建和验证系统，瓶颈已从人变成验证速度。文中三个点：Blood 语言两个月写出 150 万行代码且真能跑、语言和文档不再主要给人看、开源社区的割裂（Rust 社区卡在两难）。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 哥飞网站被公布后社群吵翻：Aiken Helen 做了个「活的」新站雷达
+
+- 来源：`https://x.com/aikenhk1/status/2138940093117448327`（X/Twitter：Aiken Helen｜生财·AI副业 (@aikenhk1)）
+- 归档《哥飞网站被公布后社群吵翻：Aiken Helen 做了个「活的」新站雷达》至 `sources/aikenhk1-new-tool-radar-gefei-debate.md`
+- 配图本地化：`images/aikenhk1-new-tool-radar-gefei-debate/`（0 张）
+- 内容摘要：哥飞网站被公布后社群吵翻，Aiken Helen 认为两边都没说到点子上：上站本身不值钱，值钱的是判断哪群人正在同一时间同一方向扎堆上站。她做了 New Tool Radar：每 4 小时扫一轮全球新站、库里 105,922 个域名只增不删、119 个付费意图词根过滤、聚类评分（同一主题扎堆才高分）、站群反查（同一 Cloudflare 账号下藏了多少站）、API 与 MCP 接口开放。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2026-12-31] ingest: Leaf：2026 年 49 篇长文带来 810 万阅读、5.6 万收藏
+
+- 来源：`https://x.com/leaf_sanren/status/2138617418004177325`（X/Twitter：Leaf Yeah! (@leaf_sanren)）
+- 归档《Leaf：2026 年 49 篇长文带来 810 万阅读、5.6 万收藏》至 `sources/leaf-sanren-2026-49-long-posts-collection.md`
+- 配图本地化：`images/leaf-sanren-2026-49-long-posts-collection/`（5 张）
+- 内容摘要：Leaf Yeah! 按「AI 视频 → 榨干大模型与 Agent → Claude 防封与 DSH 平替 → 涨粉变现收美金 → 极客折腾外挂」拆成 5 大模块，把 2026 年写的 49 篇长文（810 万阅读、5.6 万收藏、2 万+ 粉）的原帖链接全部整理出来。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2026-12-30] ingest: 破除选题荒：从 YouTube 挖 X 爆款，0→1 完整教程（附 6 个 Agent 提示词）
+
+- 来源：`https://x.com/leaf_sanren/status/2138248225450840141`（X/Twitter：Leaf Yeah! (@leaf_sanren)）
+- 归档《破除选题荒：从 YouTube 挖 X 爆款，0→1 完整教程（附 6 个 Agent 提示词）》至 `sources/leaf-sanren-youtube-to-x-viral-topics-tutorial.md`
+- 配图本地化：`images/leaf-sanren-youtube-to-x-viral-topics-tutorial/`（16 张）
+- 内容摘要：Leaf Yeah! 提出 Write from YouTube：把 YouTube 上爆过的题换到 X 再爆一次。拿自己最近一个月的爆帖去对了一遍，对上 7 条、合计 298 万曝光。教程拆 6 节：对答案、YouTube 搜索/字幕/评论免费翻、短推怎么写、长文怎么写、怎么不算抄、6 个 Agent 提示词。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: Ian：170 万浏览那条去 AI 味仪表盘，作者把 Skill 开源了
+
+- 来源：`https://x.com/ianneo_ai/status/2138917374481039637`（X/Twitter：Ian (伊恩) (@ianneo_ai)）
+- 归档《Ian：170 万浏览那条去 AI 味仪表盘，作者把 Skill 开源了》至 `sources/ianneo-unslop-dashboard-skill-open-source.md`
+- 配图本地化：`images/ianneo-unslop-dashboard-skill-open-source/`（0 张）
+- 内容摘要：Ian 分享：前两天 170 万浏览那条去 AI 味仪表盘，作者把 Skill 开源了（yasirnoori/unslop-dashboard），附演示视频。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: Agent 记忆正在变成「操作系统内核」：从外挂插件走向 OS 级底座
+
+- 来源：`https://x.com/thilon/status/2138871063744528476`（X/Twitter：Thilon (@thilon)）
+- 归档《Agent 记忆正在变成「操作系统内核」：从外挂插件走向 OS 级底座》至 `sources/thilon-agent-memory-os-kernel.md`
+- 配图本地化：`images/thilon-agent-memory-os-kernel/`（2 张）
+- 内容摘要：Thilon 讲 Agent 记忆从外挂 RAG 补丁走向 OS 级底座：多 Agent 协作下外挂记忆会崩盘（状态流转断链与重复劳动、脏记忆污染与级联幻觉、并发写冲突与权限失控），这正是传统单机走向多进程操作系统时解决过的问题——需要内核级的地址空间隔离、系统调用边界、同步原语与存储分级。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: Vince：Claude Code 写的页面一眼 AI 味？5 个开源设计 Skills
+
+- 来源：`https://x.com/vincemask/status/2138888835958444418`（X/Twitter：Vince 聊开发 (@vincemask)）
+- 归档《Vince：Claude Code 写的页面一眼 AI 味？5 个开源设计 Skills》至 `sources/vincemask-5-open-source-design-skills.md`
+- 配图本地化：`images/vincemask-5-open-source-design-skills/`（1 张）
+- 内容摘要：Vince 推荐 5 个开源设计 Skills 治 AI 页面「渐变标题、满屏卡片、换项目同一套布局」：Taste Skill（定视觉方向）、UI/UX Pro Max（配色字体间距与组件规范）、Hallmark（官网落地页，检查 AI 设计套路/移动端/可访问性）、Impeccable（做完审查）、Emil Kowalski Skills（交互细节打磨）。建议不必一次装齐。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 30 个独立站被爬虫打穿：Pinterestbot 无头浏览器 + Cloudflare WAF 大小写坑
+
+- 来源：`https://x.com/MarvinTangAI/status/2138801890406314085`（X/Twitter：Marvin Tang (@MarvinTangAI)）
+- 归档《30 个独立站被爬虫打穿：Pinterestbot 无头浏览器 + Cloudflare WAF 大小写坑》至 `sources/marvintang-pinterestbot-crawler-cloudflare-520.md`
+- 配图本地化：`images/marvintang-pinterestbot-crawler-cloudflare-520/`（1 张）
+- 内容摘要：Marvin Tang 名下 30 个独立站的 Cloudflare Workers 每天 10 万次免费额度 6 小时被打爆、PHP 源站狂报 520。扒日志发现 80% 以上请求不是真人：Pinterestbot 开一堆 HeadlessChrome 抓页面，连 HTML、图片、JS、Service Worker 和统计脚本都完整跑一遍，抓 1 个网页放大成 4~10 次请求；而 GA 里 Pinterest 真实流量几乎为 0。另一个坑是 Cloudflare WAF 的 contains 区分大小写，写 Meta-ExternalAgent 拦不住全小写的 meta-externalagent/1.1。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 土豆姐的 41 条提示词（分 4 页）
+
+- 来源：`https://x.com/dmts_hu4195/status/2138890316723994999`（X/Twitter：L (@dmts_hu4195)）
+- 归档《土豆姐的 41 条提示词（分 4 页）》至 `sources/dmts-poteto-41-prompts-four-pages.md`
+- 配图本地化：`images/dmts-poteto-41-prompts-four-pages/`（0 张）
+- 内容摘要：L 整理了土豆姐（@poteto）共 41 条提示词、分 4 页：第 1 页对齐目标、探索更好的方案（用自己的话复述目标；提速 100 倍 / 删掉一半代码但不破坏功能 / 把修过的每个 bug 变成属性测试 / 找出所有隐含不变量并给形式化证明或反例）。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2026-12-31] ingest: 服务器 0 成本，我搭了个 AI 代充独立站：全流程教程
+
+- 来源：`https://x.com/chen_toms613/status/2138665659882217776`（X/Twitter：TOMS CHEN (@chen_toms613)）
+- 归档《服务器 0 成本，我搭了个 AI 代充独立站：全流程教程》至 `sources/chen-toms-ai-subscription-resale-site-tutorial.md`
+- 配图本地化：`images/chen-toms-ai-subscription-resale-site-tutorial/`（1 张）
+- 内容摘要：TOMS CHEN 拆解自己搭 AI 代充独立站（肥鱼小卖铺）的全流程：服务器用 Google Cloud 新人 300 美元赠金（头 90 天 0 成本）、.xyz 域名首年十几块、Cloudflare 免费版管解析与限流、Antigravity/Codex/Gemini 配 gcloud CLI、开源独角数卡或自研代码、USDT 收款（Bitget Wallet + 币安 + NodeReal/Alchemy 扫链）、人民币聚合支付 ZPay、Resend 邮件、上游 API 进货。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 细读 Lucene 底层：搜索和分布式数据库是工程里最复杂的两个领域
+
+- 来源：`https://x.com/antiAIvo/status/2138880548412215555`（X/Twitter：纳米AI (@antiAIvo)）
+- 归档《细读 Lucene 底层：搜索和分布式数据库是工程里最复杂的两个领域》至 `sources/antiaivo-lucene-es-core-difficulty.md`
+- 配图本地化：`images/antiaivo-lucene-es-core-difficulty/`（0 张）
+- 内容摘要：纳米AI 细读 Elasticsearch 内核 Lucene 后意识到这套东西在工程里难度非常靠前：Lucene 之于 ES，就像 InnoDB 之于 MySQL。搜索是互联网技术里皇冠级领域，剥到最底层核心思路全是倒排索引；除了搜索，另一块最难的大概是分布式数据库。文中列出 Lucene 底层四块技术：FST 词典压缩、id 差值压缩 + 跳表/位图列表求交、类 LSM-Tree 不可变段 + mmap、以及分词/BM25/HNSW 向量融合。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 老圈：2027 年一人公司最好的 15 个建站神器
+
+- 来源：`https://x.com/laoquan_ai/status/2138855286328975403`（X/Twitter：老圈啊 (@laoquan_ai)）
+- 归档《老圈：2027 年一人公司最好的 15 个建站神器》至 `sources/laoquan-2027-15-website-building-tools.md`
+- 配图本地化：`images/laoquan-2027-15-website-building-tools/`（0 张）
+- 内容摘要：老圈按建站 15 个环节列出 2027 年一人公司可用的开源工具：设计 Penpot、品味 Anthropic Skills、页面 Astro、样式 Tailwind、按钮 shadcn/ui、字体 Google Fonts、图标 Lucide、动画 GSAP、3D three.js、滚动 Lenis、数据库 Supabase、测试 Playwright、速度 Lighthouse、托管 Cloudflare Workers、分析 Umami。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 夏木GROW：土豆姐的 AI 软件工厂被拆解成 7 个 GitHub 项目
+
+- 来源：`https://x.com/Tanghulu188/status/2138817498157908025`（X/Twitter：夏木GROW (@Tanghulu188)）
+- 归档《夏木GROW：土豆姐的 AI 软件工厂被拆解成 7 个 GitHub 项目》至 `sources/tanghulu188-poteto-ai-software-factory-7-github-projects.md`
+- 配图本地化：`images/tanghulu188-poteto-ai-software-factory-7-github-projects/`（6 张）
+- 内容摘要：夏木GROW 拆解土豆姐（@poteto）的 AI 软件工厂：7 个 GitHub 项目覆盖从派活到验收的整个过程——Noodle（AI 项目经理）、pstack（AI 员工技能包）、How（新员工入职培训）、Verification（质检员）、Playwright（测试员）、Bombadil（专门找茬）、Brainmaxxing（长期记忆）。最让人震惊的是她给 AI 员工安排了一个不写一行代码的 AI 主管，晚上睡觉整个团队继续上夜班；AI 说修好了不算数，必须跑起来模拟真人操作录屏证明。附 6 张长图拆解整套工作流。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 得否：Anthropic 官方《提示词最佳实践》里真正好使的 4 招
+
+- 来源：`https://x.com/wangdefou/status/2138893485860380797`（X/Twitter：得否 (@wangdefou)）
+- 归档《得否：Anthropic 官方《提示词最佳实践》里真正好使的 4 招》至 `sources/wangdefou-anthropic-prompting-best-practices-4-moves.md`
+- 配图本地化：`images/wangdefou-anthropic-prompting-best-practices-4-moves/`（1 张）
+- 内容摘要：得否 通读 Anthropic 官方《提示词最佳实践》：2027 年第一天 Anthropic 收掉旧版独立提示词库，统一指路到这份文档。真正好使的四招：当成派活给新同事（先问完全不懂背景的人能不能一次做对）、给信息分好抽屉（用尖括号标签把背景和指令隔开）、少讲空话直接给 2-3 个样板、难活先让它打草稿。附一段可直接复制给 AI 的需求改写提示词。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2026-11-01] ingest: 万字长文｜Cloudflare 从 0 到 1：域名、邮箱、存储、AI 一站式全攻略
+
+- 来源：`https://x.com/AdrianPunk115/status/2116848372854267963`（X/Twitter：Adrian Punk (@AdrianPunk115)）
+- 归档《万字长文｜Cloudflare 从 0 到 1：域名、邮箱、存储、AI 一站式全攻略》至 `sources/adrianpunk-cloudflare-0-to-1-full-guide.md`
+- 配图本地化：`images/adrianpunk-cloudflare-0-to-1-full-guide/`（25 张）
+- 内容摘要：Adrian Punk 万字长文拆解 Cloudflare 从 0 到 1：从 DNS 记录开始，讲域名邮箱与发验证码、Workers 处理表单发邮件、存图片放资料、加速与更新可见、减少攻击与垃圾留言、定时整理数据、加资料问答或内容摘要、查看访问与查错、后台权限控制，最后按当前需求选一个开始。全文不要求会写代码，需要写代码的功能教你怎么交给 Codex/Claude Code。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2026-12-30] ingest: 知识猫：给一人爆款工作台装上全自动爆款雷达（10 大平台 + 零主号风控）
+
+- 来源：`https://x.com/GeekCatX/status/2138224586307379673`（X/Twitter：知识猫 (@GeekCatX)）
+- 归档《知识猫：给一人爆款工作台装上全自动爆款雷达（10 大平台 + 零主号风控）》至 `sources/geekcatx-viral-radar-studio-10-platforms.md`
+- 配图本地化：`images/geekcatx-viral-radar-studio-10-platforms/`（15 张）
+- 内容摘要：知识猫 手把手搭一套零主号风控的全自动跨平台爆款扫描雷达：Antigravity + Glasser 服务端数据层 + FxTwitter 免费复查 + 开源 popost，串进本地零依赖工作台 viral-radar-studio（MIT 开源）。不登个人社媒账号、不读本地 Cookie、按平台半衰期定时巡检；一次实跑扫完 10 大平台抓回 219 条真实数据，自动清掉 125 条老帖水帖、留下 94 条近期起量黑马。附分平台控窗策略、端到端实战案例、2.1 版算法监控升级与可直接复制的 Prompt。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2026-12-31] ingest: h100envy：2027 年 AI 编程 Agent 完全指南（免费）
+
+- 来源：`https://x.com/h100envy/status/2138658990393307568`（X/Twitter：h100envy (@h100envy)）
+- 归档《h100envy：2027 年 AI 编程 Agent 完全指南（免费）》至 `sources/h100envy-2027-ai-coding-agents-complete-guide.md`
+- 配图本地化：`images/h100envy-2027-ai-coding-agents-complete-guide/`（1 张）
+- 内容摘要：h100envy 分享 2027 年 AI 编程 Agent 完全指南（免费），指向 aileak.zip/coding，附一张配图。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: yvente：目前最强的理科学习插件 dsh-Grind
+
+- 来源：`https://x.com/yi_wen60081/status/2138856281867980995`（X/Twitter：yvente (@yi_wen60081)）
+- 归档《yvente：目前最强的理科学习插件 dsh-Grind》至 `sources/yiwen-dsh-grind-science-learning-plugin.md`
+- 配图本地化：`images/yiwen-dsh-grind-science-learning-plugin/`（0 张）
+- 内容摘要：yvente 强推目前最强的理科学习插件 dsh-Grind（github.com/SenmuuuuW/dsh-Grind），认为这也许是教育发展的方向——不是最终形态，但开了一个好头。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 选 Agent 框架别只看热度：长任务、权限隔离与可替换性才是生产底线
+
+- 来源：`https://x.com/thilon/status/2138966746635911199`（X/Twitter：Thilon (@thilon)）
+- 归档《选 Agent 框架别只看热度：长任务、权限隔离与可替换性才是生产底线》至 `sources/thilon-agent-framework-production-three-lines.md`
+- 配图本地化：`images/thilon-agent-framework-production-three-lines/`（2 张）
+- 内容摘要：Thilon 复盘多 Agent 协作系统的落地经验：Star 数和概念热度不代表稳定性，长任务状态托管、权限隔离与核心组件可替换性才是能不能上生产的分水岭。核心原则是能用代码写死的不交给模型猜——模型只负责拿主意，执行与状态由系统兜底。文中给出确定性流程 vs Agent 自主节点的分工对照表，以及长任务、权限、可替换三条硬底线。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2026-12-31] ingest: 珂米：照着对标网站做个 60% 版本，再去社媒挖用户抱怨补差异化
+
+- 来源：`https://x.com/kkkemiweb/status/2138613792359518465`（X/Twitter：珂米 (@kkkemiweb)）
+- 归档《珂米：照着对标网站做个 60% 版本，再去社媒挖用户抱怨补差异化》至 `sources/kkkemiweb-reverse-reference-site-demand-gap.md`
+- 配图本地化：`images/kkkemiweb-reverse-reference-site-demand-gap/`（0 张）
+- 内容摘要：珂米 分享找到一个需求的四步打法：参考对标网站做核心版本（约 60% 功能）→ 去社媒挖用户抱怨把解决方案做进自己网站 → 解决同一个核心问题但做出差异化、把交付做得更好 → 换一个自己能做的获客方式。工具上先用 GPT 拆解对标网站给数据与可行性判断，再让 Gemini 定稿。附第二条：跟 Gemini 讨论七八个问题后就要新开窗口，后面说啥都别信。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 生产级 AI Agent 架构拆解：同一个模型，工程实现能拉开 3.6 倍延迟与 68% Token 差距
+
+- 来源：`https://x.com/zcswl7961/status/2138882173801320452`（X/Twitter：老Z · 后端与AI工程 (@zcswl7961)）
+- 归档《生产级 AI Agent 架构拆解：同一个模型，工程实现能拉开 3.6 倍延迟与 68% Token 差距》至 `sources/zcswl7961-production-ai-agent-5-layers.md`
+- 配图本地化：`images/zcswl7961-production-ai-agent-5-layers/`（3 张）
+- 内容摘要：老Z 拆解生产级 AI Agent 架构：引 Soheib Kiani 的对照实验——同任务同模型，仅换外围规划方式，延迟从 5.0s 降到 1.4s、Token 从 28,500 降到 9,100（延迟 -72%、账单 -68%）。模型是无状态的，真正决定稳不稳、贵不贵的是外层 Harness 扛的 5 件事：Control Loop、Planning、Execution、Reflection、Memory。附一条排障铁律：症状和病因永远错位，别在报错那一层盲改 Prompt。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 有了 AI 之后，我把学习的顺序颠倒了：先创造，再学习，再创造
+
+- 来源：`https://x.com/Tom75921632/status/2138838699559588011`（X/Twitter：Tom Wu (@Tom75921632)）
+- 归档《有了 AI 之后，我把学习的顺序颠倒了：先创造，再学习，再创造》至 `sources/tomwu-create-first-then-learn-learning-order-reversed.md`
+- 配图本地化：`images/tomwu-create-first-then-learn-learning-order-reversed/`（3 张）
+- 内容摘要：Tom Wu 讲有 AI 之后颠倒的学习顺序：以前觉得把东西做出来就证明学会了，现在发现作品里用到的知识可能远超自己实际掌握的知识。于是先用大白话跟 AI 聊想法做出第一版，边用边改，直到某个地方来回改几次还是不满意、又想不出下一句该怎么说——这时才知道自己该学什么。第二步是看 AI 替自己做了哪些决定。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 别人卖 2999 的 Claude 做美女号教程，直接开源了
+
+- 来源：`https://x.com/YY20070110/status/2138967766208266373`（X/Twitter：22-cxy (@YY20070110)）
+- 归档《别人卖 2999 的 Claude 做美女号教程，直接开源了》至 `sources/yy20070110-claude-beauty-account-tutorial-open-sourced.md`
+- 配图本地化：`images/yy20070110-claude-beauty-account-tutorial-open-sourced/`（1 张）
+- 内容摘要：22-cxy 分享：别人卖 2999 的 Claude 做美女号教程被直接开源，一比一复刻，需过两道门领取（链接见原帖）。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 陈小宇：开源项目 Floorplan 3D，浏览器里画户型直接看 3D 效果
+
+- 来源：`https://x.com/yuyuchen22/status/2138715563807420658`（X/Twitter：陈小宇 (@yuyuchen22)）
+- 归档《陈小宇：开源项目 Floorplan 3D，浏览器里画户型直接看 3D 效果》至 `sources/chenxiaoyu-floorplan-3d-open-source.md`
+- 配图本地化：`images/chenxiaoyu-floorplan-3d-open-source/`（1 张）
+- 内容摘要：陈小宇 推荐开源项目 Floorplan 3D：在浏览器里直接描出户型，再切到 3D 模式看效果，房间布局、家具摆放、空间规划全凭自己折腾。最适合正打算装修、想改造出租屋的人——现实里家具不敢随便下手，先在虚拟房子里可劲儿挪。不用安装，网页一开就能玩。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 向阳乔木：做的自用工具全开源了——Capwise 录屏、Rockshot 截图、Subcast 听播客、Sip 阅读
+
+- 来源：`https://x.com/vista8/status/2139008185176617448`（X/Twitter：向阳乔木 (@vista8)）
+- 归档《向阳乔木：做的自用工具全开源了——Capwise 录屏、Rockshot 截图、Subcast 听播客、Sip 阅读》至 `sources/vista8-capwise-open-source-screen-recorder.md`
+- 配图本地化：`images/vista8-capwise-open-source-screen-recorder/`（2 张）
+- 内容摘要：向阳乔木 说自用工具都开源了：Capwise 录屏、Rockshot 截图、Subcast 听播客、Sip 阅读+播客；并引用小金鱼-箱子对 Capwise 的推荐——Screen Studio 的开源平替「灵录」，自带不露脸虚拟形象出镜、录屏 + AI 后期一站打包（双语字幕、按文字删口水词、提词器、AI 配音、多平台封面、CLI 批量导出），底层 Rust + GPUI。作者还透露下一步用 Blood 编程语言做语音输入法 Voco。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 浅水虾：新站上线前只读自检 Skill website-launch-check（MIT 开源）
+
+- 来源：`https://x.com/qianshuixia2026/status/2138874757139583022`（X/Twitter：浅水虾 (@qianshuixia2026)）
+- 归档《浅水虾：新站上线前只读自检 Skill website-launch-check（MIT 开源）》至 `sources/qianshuixia-website-launch-check-skill.md`
+- 配图本地化：`images/qianshuixia-website-launch-check-skill/`（0 张）
+- 内容摘要：浅水虾 做了个新站上线前只读自检 Skill website-launch-check（MIT 开源）：装进 Claude Code 或 Codex 后自动查 10 项基础坑——HTTPS、唯一主域跳转、真 404、遗留 noindex、Canonical、robots.txt 与 AI 搜索爬虫、Sitemap、无 JS 正文、标题与分享预览。规则写明纯只读 GET、最多 40 次请求、抽 5 页，超时或遇拦截页标 UNKNOWN 不瞎猜，并单独列出 GPTBot/ClaudeBot/Google-Extended 规则。已在 Claude Code 和 Codex 实测跑通；全通过只说明基础技术无障碍，不保证收录或被 AI 引用。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2026-12-31] ingest: 老司基：OpenNana 提示词图库，已攒到 19888 条
+
+- 来源：`https://x.com/Kira199601/status/2138655921748210023`（X/Twitter：老司基 (@Kira199601)）
+- 归档《老司基：OpenNana 提示词图库，已攒到 19888 条》至 `sources/kira-opennana-prompt-gallery.md`
+- 配图本地化：`images/kira-opennana-prompt-gallery/`（1 张）
+- 内容摘要：老司基 推荐 OpenNana 提示词图库（opennana.com/awesome-prompt-gallery），里头提示词已攒到 19888 条。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 用 AI 写代码发现 Bug 后，别只让它修——多追问一句「为什么是我发现的」
+
+- 来源：`https://x.com/AI_DVD6/status/2138812023861297432`（X/Twitter：大卫｜AI抄作业 (@AI_DVD6)）
+- 归档《用 AI 写代码发现 Bug 后，别只让它修——多追问一句「为什么是我发现的」》至 `sources/david-why-didnt-your-tests-catch-this-bug.md`
+- 配图本地化：`images/david-why-didnt-your-tests-catch-this-bug/`（0 张）
+- 内容摘要：大卫 转述 Addy Osmani 的 AI 编程习惯：每次发现 AI 写的代码有 Bug，修完之后多追问一句「为什么这个 Bug 是我发现的，而你自己的测试没发现？」——这个问题可能比修复本身更有价值。然后让它把踩过的坑变成永久生效的检查规则：漏掉的边界条件补进自动化测试、反复出现的低级错误写进代码检查规则、容易遗漏的验证环节写进 Agent 的 Skills。附一段可直接丢给 AI 的提示词。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2026-12-30] ingest: It's time to fix your agent's verification loop
+
+- 来源：`https://x.com/BHolmesDev/status/2138010573598032078`（X/Twitter：Ben Holmes (@BHolmesDev)）
+- 归档《It's time to fix your agent's verification loop》至 `sources/bholmesdev-fix-your-agents-verification-loop.md`
+- 配图本地化：`images/bholmesdev-fix-your-agents-verification-loop/`（9 张）
+- 内容摘要：Ben Holmes 认为验证是代码评审瓶颈的最大来源：团队把编码自动化了，但看到 Agent 给出的信息时不敢点 merge，根源是不信任测试套件。文章给出三条改进方向——Lean（按值得验证的行为裁剪测试套件，删掉与实现强耦合的测试）、Fast（把 Jest 迁 Vitest、开启 eslint --cache、把规则交给 Oxlint/Biome，让 Agent 每轮都能低成本验证）、Robust（补 QA Agent、属性测试 fast-check/Go fuzzing、TLA+ 模型检查，以及关注 Bend、Rattle 这类语言前沿）。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 给编程 AI 的记忆加一道「筛选闸门」：开源工具 memorch
+
+- 来源：`https://x.com/ArthurLiu0725/status/2138728935147835539`（X/Twitter：Arthur. (@ArthurLiu0725)）
+- 归档《给编程 AI 的记忆加一道「筛选闸门」：开源工具 memorch》至 `sources/arthur-memorch-ai-memory-gate.md`
+- 配图本地化：`images/arthur-memorch-ai-memory-gate/`（1 张）
+- 内容摘要：Arthur 介绍开源工具 memorch（开发者 @sermakarevich 按 DeepMind 与萨尔兰大学 2026 年 12 月论文 arXiv:2612.45291 实现）：把 Markdown 记忆放在 ~/.memorch/memories/*.md，每轮对话先由轻量裁判模型把候选记忆分成 Active/Shadow/Unused 三类，回复后再检查草稿有没有漏掉关键偏好或误泄后台限制，默认 fail-open。限制：需要 Python 3.13+ 和 uv，每轮多跑一次裁判模型；作者坦诚事后审计只能打回重答、抹不掉已打印内容。v0.1.0，UNLICENSE。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2026-12-31] ingest: Remy Gaskell 对谈实录：搭建个人 AI 操作系统完整实战课
+
+- 来源：`https://x.com/dotey/status/2138570246747234407`（X/Twitter：宝玉 (@dotey)）
+- 归档《Remy Gaskell 对谈实录：搭建个人 AI 操作系统完整实战课》至 `sources/dotey-remy-gaskell-personal-ai-os-course.md`
+- 配图本地化：`images/dotey-remy-gaskell-personal-ai-os-course/`（42 张）
+- 内容摘要：宝玉 整理 Open Residency 播客 2 小时 24 分长视频《AI Agents: The Most Valuable Skill You Can Learn in 2027》的精编文稿：Remy Gaskell 从零拆解非技术背景创业者如何走出聊天框搭建个人 AI 操作系统——用本地 Markdown 文件（CLAUDE.md、context/、@memory.md）拿回被平台锁在黑箱里的业务记忆，用「控股公司 + 子公司」两层目录调度全盘，拆解 MCP 协议与起步六大工具栈，现场演示把竞品广告分析等流程封存为按需加载的技能资产，并算了包月 300 美元背后约 6000 美元真实算力补贴的行业账本。七大章节 + 原视频时间戳。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
 ## [2026-10-17] ingest: Ryan 让 Muse 全权自动运营微信贴图号——手把手实操教程
 
 - 来源：`https://x.com/7998l201/status/2111258888146468968`（X/Twitter：Ryan）
