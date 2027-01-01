@@ -4,6 +4,97 @@ date: "2026-05-29"
 source: "llm-wiki"
 ---
 
+## [2027-01-01] ingest: 大佬 Matt Pocock 休陪产假：顺手给 AI 搭了个包工头看板、把代码评审给废了，还把 X 给戒了
+
+- 来源：`https://x.com/etneng1/status/2138932470712328210`（X/Twitter：SUN搞搞震 (@etneng1)）
+- 归档《大佬 Matt Pocock 休陪产假：顺手给 AI 搭了个包工头看板、把代码评审给废了，还把 X 给戒了》至 `sources/sun-gaogao-matt-pocock-paternity-leave-ai-list.md`
+- 配图本地化：`images/sun-gaogao-matt-pocock-paternity-leave-ai-list/`（0 张）
+- 内容摘要：SUN搞搞震 翻译并扒皮 Matt Pocock 晒的「陪产假折腾清单」7 条：① 形式化验证 + 属性测试（TLA+、Quint 实操全是坑，真香的是规范驱动开发 SDD 变体 + 属性测试防「规范漂移」）；② 手搓 AI 包工头看板 Cookout（给本地或远程 Agent 当协作看板，人和 Agent 共用频道和消息串，多数 Agent 会话靠它在跑）；③ 废掉卡进度的 Code Review，改审「决策」（Decision Reviews，审查最小单位从一行行代码变成方案决策）；④ 上下文自动压缩实测摸出甜点窗口，把「幕僚长」指令改名成「行政助理」；⑤ 推出 VECTOR 方法论，把写代码之外的杂活全甩给 AI（细节待公布）；⑥ 戒掉 X 一段时间反而更懂行——靠 Cookout 挂的 Agent 自动扒精选技术演讲塞进 YouTube 播放列表；⑦ 2027 年搞大事预警。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 2026 收官：这一年 X 上刷到的 10 篇最值得反复回看的长文
+
+- 来源：`https://x.com/zhouluobo/status/2138809936943665373`（X/Twitter：zhouluobo (@zhouluobo)）
+- 归档《2026 收官：这一年 X 上刷到的 10 篇最值得反复回看的长文》至 `sources/zhouluobo-2026-10-high-density-long-articles.md`
+- 配图本地化：`images/zhouluobo-2026-10-high-density-long-articles/`（10 张）
+- 内容摘要：zhouluobo 把 2026 年在 X 上刷到的高密度内容筛了一遍，挑出 10 篇最值得反复回看的长文：@thorstenball《How I work with Agents》别微操步骤、给完整工具链和验收标准；@addyosmani《How the Claude Code team does code review》自动化接管机械读代码、人退回系统架构与最终责任；@poteto《别微操 Agent，去改塑造它行为的环境（/correct）》改底层规则脚本与检查机制；@mitchellh《Defining Taste》品味是可定义可训练的核心护城河；@op7418《做了些爆款 Skills 以后，我对 Skills 的看法》Skill 是把专家经验封装成可分发的中间层；@thedankoe《How to fix your entire life in 1 day》先挖「反愿景」再倒推；@levelsio 用 Vibe Coding 换掉一堆 SaaS（约省 $25k/月）；@gregisenberg《If your website says "AI powered,"...》用户买的是结果不是「AI 驱动」；@Nicolascole77 把 David Ogilvy 的写作规则做成 AI 写作教练；@Alfred_Lin《No Defaults》定期主动重审默认选项。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 不会 UI 设计也能让 AI 做出漂亮网页：Google 开源的 Stitch Skills
+
+- 来源：`https://x.com/guochen622/status/2138812702701322566`（X/Twitter：投喂猫 (@guochen622)）
+- 归档《不会 UI 设计也能让 AI 做出漂亮网页：Google 开源的 Stitch Skills》至 `sources/touweimao-google-stitch-skills-ai-designer.md`
+- 配图本地化：`images/touweimao-google-stitch-skills-ai-designer/`（0 张）
+- 内容摘要：投喂猫 介绍 Google 开源的 Stitch Skills：直接给 AI Agent 配了个设计师，把设计需求交给 Agent，让 AI 帮你处理界面设计工作流。落地页、App 界面、产品原型都可以拿来尝试。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 别再自己熬夜盯着 Codex 写代码了！ChatGPT Dot 实战指南：让 AI 管理 AI，自动推进项目
+
+- 来源：`https://x.com/Jackmudr/status/2138682638743609571`（X/Twitter：Jack (@Jackmudr)）
+- 归档《别再自己熬夜盯着 Codex 写代码了！ChatGPT Dot 实战指南：让 AI 管理 AI，自动推进项目》至 `sources/jackmudr-chatgpt-dot-ai-project-manager-codex.md`
+- 配图本地化：`images/jackmudr-chatgpt-dot-ai-project-manager-codex/`（1 张）
+- 内容摘要：Jack 的 ChatGPT Dot 实战指南：让一个长期在线的 AI 负责管理项目、调度工具、跟踪进度、安排后续任务。分工：GPT 做技术分析与方案设计、Codex 做代码实现、Dot 做目标拆解与任务分配与进度跟踪与交付验收。含 Plus/Pro 用户可用性说明、双电脑配置教程、多 Agent 并行开发方案、AI 资讯雷达、完整实战提示词，以及「Dot 不会凭空增加 Codex 额度」的边界提醒。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 装修前最怕买回家才发现放不下：开源项目 Digitize Home，先把家电子化成 3D 模型
+
+- 来源：`https://x.com/armstronglu6/status/2138970063894175954`（X/Twitter：Armstrong (@armstronglu6)）
+- 归档《装修前最怕买回家才发现放不下：开源项目 Digitize Home，先把家电子化成 3D 模型》至 `sources/armstrong-digitize-home-3d-space-before-buying-furniture.md`
+- 配图本地化：`images/armstrong-digitize-home-3d-space-before-buying-furniture/`（0 张）
+- 内容摘要：Armstrong 推荐开源项目 Digitize Home（电子化自己的家）：配套 AI 助手使用的家庭空间数字化工具，用手机扫描房间、核对尺寸，就能把家里的空间建立成 3D 模型。装修或买家具之前，可以先把家具放进「数字化的家」里看尺寸是否合适、动线是否拥挤，不用先学专业 3D 建模。记录时 167 个 GitHub Star（相比之前记录的 140 个增加 27 个）；作者注明商用需另外获得授权。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: PostHog 的 tastelab：编码助手动手之前，先在浏览器里并排甩出界面草图等你拍板
+
+- 来源：`https://x.com/tutukeke22/status/2138762623005200600`（X/Twitter：可可图图 (@tutukeke22)）
+- 归档《PostHog 的 tastelab：编码助手动手之前，先在浏览器里并排甩出界面草图等你拍板》至 `sources/tutukeke22-posthog-tastelab-ai-design-sketch-decisions.md`
+- 配图本地化：`images/tutukeke22-posthog-tastelab-ai-design-sketch-decisions/`（0 张）
+- 内容摘要：可可图图 介绍 PostHog 开源的 tastelab：卡在编码助手动手之前，它遇到的界面抉择会先在浏览器标签里并排甩出草图等你拍板——两种布局、几条文案选项或一个短问题，你点选、改措辞、在草图上钉评论甚至自己画一笔，它读完再推进下一步；确认「就做这个」之后才按选定版本写进代码库。几款主流编码智能体都能接。每张草图可标成接受、待定或拒绝，方向不对就点「换个方向」再出一批，顶部步骤条能翻回任一步，草图还能套用项目自己的颜色和字体。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 2027 年值得继续坚持的 8 个好习惯
+
+- 来源：`https://x.com/ooeli_eth/status/2138946511048482950`（X/Twitter：OōEli.eth (@ooeli_eth)）
+- 归档《2027 年值得继续坚持的 8 个好习惯》至 `sources/ooeli-2027-8-habits-worth-keeping.md`
+- 配图本地化：`images/ooeli-2027-8-habits-worth-keeping/`（1 张）
+- 内容摘要：OōEli.eth 列了 2027 年值得继续坚持的 8 个好习惯：① 每晚列出第二天待办（工作、家务、周末活动都写），避免无所事事刷手机；② 每天固定 30-60 分钟专注一件事，状态不好也别中断；③ 不要把自己逼太狠，每天只做一点保持长期稳定；④ 卸载容易沉迷的 APP（抖音、游戏）；⑤ 写下人生目标，每天早晨醒来看一眼；⑥ 每天晒太阳、散步、坚持力量训练，晚上早睡；⑦ 停止与别人攀比，多表达感激、对自己宽容；⑧ 建立人际关系的边界，让别人自己解决自己的问题，说话更直接清楚。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2026-12-19] ingest: 一文讲透我是如何用 Claude Code + Obsidian 治理我的 3000 维基页的个人知识库
+
+- 来源：`https://x.com/svskywalker/status/2134180518459539470`（X/Twitter：Valley Life (@svskywalker)）
+- 归档《一文讲透我是如何用 Claude Code + Obsidian 治理我的 3000 维基页的个人知识库》至 `sources/valley-life-claude-code-obsidian-3000-wiki-governance.md`
+- 配图本地化：`images/valley-life-claude-code-obsidian-3000-wiki-governance/`（1 张）
+- 内容摘要：Valley Life 把 Karpathy 的 LLM Wiki 模式扩展到近 20 个主题库、约 3,000 个 Wiki 页面之后建立的治理机制。起点：一周前让 AI 横向扫描 19 个知识库找共同机制，发现 13 处事实问题——其中三个数字在原始资料里根本不存在，还有把 2024/2025 年数据标成 2026 年的错标。基础三层架构（Raw 原始资料 / Wiki 结构化知识 / Schema 运行规则），另加两个目录：idea_museum/ 洞察候选区、待证伪假设。给出逐字引用规范、事实核查与质疑机制、跨领域知识发现流程。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 微软开源 Skill Recorder：亲自演示一遍电脑操作，就把工作流程变成可复用的 Agent Skill
+
+- 来源：`https://x.com/EeAkkzdtv/status/2138848929802543188`（X/Twitter：薛猫 (@EeAkkzdtv)）
+- 归档《微软开源 Skill Recorder：亲自演示一遍电脑操作，就把工作流程变成可复用的 Agent Skill》至 `sources/xuemiao-microsoft-skill-recorder-demo-to-skill.md`
+- 配图本地化：`images/xuemiao-microsoft-skill-recorder-demo-to-skill/`（0 张）
+- 内容摘要：薛猫 介绍微软开源的 Skill Recorder（GitHub 突破 6100 Star，MIT 免费可商用）：只需亲自演示一遍电脑操作，它就能把工作流程转化为 Agent 可重复使用的 Skill。记录鼠标操作、窗口切换、网页访问，还支持一边操作一边用语音解释为什么这么做；随后 AI 把操作还原成有序执行步骤，人工确认后生成可复用的 SKILL.md。三个特点：操作录制（不用手写 SOP）、智能技能生成（理解操作意图、优先调用 Agent 自身工具）、自动化执行（可设为定时或条件触发）。以前录制的教学视频符合格式及大小要求也能直接导入。提醒：模型调用可能产生费用，分析录屏时会向所选模型服务商发送数据，不要录入密码、密钥等敏感信息。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 从 Matt Pocock 的反问法开始，我给 AI 加了 4 道关
+
+- 来源：`https://x.com/ecmoment/status/2138776663781679322`（X/Twitter：NathanWu AI 工作流 (@ecmoment)）
+- 归档《从 Matt Pocock 的反问法开始，我给 AI 加了 4 道关》至 `sources/nathanwu-matt-pocock-grill-me-4-gates-for-ai-code.md`
+- 配图本地化：`images/nathanwu-matt-pocock-grill-me-4-gates-for-ai-code/`（5 张）
+- 内容摘要：NathanWu 复盘一次自动审核系统上线：第一次把真实数据放进测试环境，跑完结果清一色写着「待核」，顺着往回查揪出 3 个平时很难看出来的数据问题。借鉴 @mattpocockuk 的 /grill-me，把 4 道关串成工作流：开工前预留 1 分钟让 AI 反问、把打回标准写成 1 页 TASTE.md、拿二元 Eval 出考题（19 道）、真跑起来缺了关键证据就用 fail-closed 拦住相关判断。文末附可直接复制的提示词。核心是「资料没拿到却填了 0」和「没拿到 vs 确实为 0 要分开显示」这类断点。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 关于 2027 年投资怎么做到每天精力充沛？（深度思考）
+
+- 来源：`https://x.com/DtDt666/status/2139010004225249557`（X/Twitter：看不懂的SOL (@DtDt666)）
+- 归档《关于 2027 年投资怎么做到每天精力充沛？（深度思考）》至 `sources/sol-2027-investment-daily-energy-20-tips.md`
+- 配图本地化：`images/sol-2027-investment-daily-energy-20-tips/`（0 张）
+- 内容摘要：看不懂的SOL 列了 20 条 2027 年投资时保持每天精力充沛的方法：睡好 8 小时打底 12 小时封顶（下午 3-4 点超日节律与近日节律最低潮）、吃好七分饱（低 GI 食物、两餐间零食 100-150 卡）、旁观者意识、钝感力+屏蔽力、接纳不完美、三种心态（没人在意我 / 我可以不用那么完美 / 一切问题都有解法）、不与他人情绪对立、向内求索、内核稳定、不抱怨、不回应大脑、不在意别人怎么看、升维让问题消失、森田疗法减少精神内耗、晒太阳抱树、情绪稳定是最简单的养生、若干冷知识、强大肠胃与随时随地入睡的能力、允许一切发生、以及投资的格局（先守住本金=先睡好觉，少看行情=屏蔽力，买宽基指数定投、拿得住比看得准更重要）。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 开源免费 SSH 终端直接把 Termius 干碎了：Motty，纯 Go 零 Electron 套壳
+
+- 来源：`https://x.com/quietpartsx/status/2138978191868047778`（X/Twitter：言外 Quiet (@quietpartsx)）
+- 归档《开源免费 SSH 终端直接把 Termius 干碎了：Motty，纯 Go 零 Electron 套壳》至 `sources/yanwai-motty-open-source-ssh-terminal.md`
+- 配图本地化：`images/yanwai-motty-open-source-ssh-terminal/`（1 张）
+- 内容摘要：言外 Quiet 推荐 GitHub 热榜 6500+ 星的开源 SSH 终端 Motty：纯 Go 写的原生桌面端，零 Electron 套壳，一个窗口塞进 SSH、SFTP 传文件、端口转发和 VNC/RDP 远程桌面；右边顺手挂着 AI 助手和 MCP，不用复制粘贴，让它读完满屏日志秒查报错。替代每年续费的 Termius。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
+## [2027-01-01] ingest: 一个后台，九个聊天软件：LangBot 把 AI 助手接进 QQ、微信、飞书、钉钉
+
+- 来源：`https://x.com/sitinme/status/2138813709699231819`（X/Twitter：sitin (@sitinme)）
+- 归档《一个后台，九个聊天软件：LangBot 把 AI 助手接进 QQ、微信、飞书、钉钉》至 `sources/sitin-langbot-one-dashboard-nine-chat-platforms.md`
+- 配图本地化：`images/sitin-langbot-one-dashboard-nine-chat-platforms/`（4 张）
+- 内容摘要：sitin 的 LangBot 深度长文（6 条 Thread）：把 AI 助手接进 QQ、微信、飞书、钉钉这些大家本来就在用的聊天软件，让机器人在群里答疑、查文档、回答客户问题。后端 Python，前端是浏览器里的 Web 面板，配机器人、选模型、建知识库、拖工作流都在页面上点，不用手改配置文件。官方维护 9 个平台接入（QQ、微信、企业微信、飞书、钉钉、Discord、Telegram、Slack、LINE），社区补了 KOOK、Matrix、Mattermost、WhatsApp、Zalo 等。核心能力：多平台接入、多模型支持（GPT/Claude/Gemini/DeepSeek + Ollama/LM Studio 本地模型）、知识库问答、外部应用接入（Dify/n8n/Coze/Langflow）、能力扩展（插件/MCP/Skills）、自动化工作流（Beta）、统一管理（权限控制、消息记录、调用量统计、运行监控、多用户协作）。安装：一键脚本装 lbctl、自动准备 Python 或切 Docker，跑完打开 http://localhost:5300，升级用 lbctl upgrade。仓库带 llms.txt 和 AGENTS.md。 属观点/方法帖，未做 /wiki-ingest 提炼。
+
 ## [2027-01-01] ingest: Claude Code 至少应装的 5 个技能
 
 - 来源：`https://x.com/gbox679/status/2138907527697912260`（X/Twitter：范跑跑 (@gbox679)）
